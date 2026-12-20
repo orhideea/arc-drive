@@ -17,9 +17,14 @@ var dodge_time_left := 0.0
 var dodge_cooldown_left := 0.0
 var dodge_direction := Vector3.ZERO
 var nearest_interactable: Interactable
+var start_position := Vector3.ZERO
 
 @onready var model: Node3D = $Humanoid
 @onready var reach: Area3D = $Reach
+
+
+func _ready() -> void:
+	start_position = global_position
 
 
 func _physics_process(delta: float) -> void:
@@ -46,6 +51,10 @@ func _physics_process(delta: float) -> void:
 		start_dodge(direction)
 
 	move_and_slide()
+	# If Jax ever slips through the world, put them back where they started.
+	if global_position.y < -10.0:
+		global_position = start_position
+		velocity = Vector3.ZERO
 
 	if direction != Vector3.ZERO:
 		face_towards(direction, delta)

@@ -1,8 +1,8 @@
 [gd_resource type="Theme" format=3]
 
 [sub_resource type="SystemFont" id="SystemFont_main"]
-font_names = PackedStringArray("Bahnschrift", "DIN Alternate", "Segoe UI", "Helvetica Neue", "Arial")
-font_weight = 600
+font_names = PackedStringArray("Segoe UI", "Helvetica Neue", "Arial")
+font_weight = 500
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
 content_margin_left = 24.0

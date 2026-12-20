@@ -3,6 +3,7 @@
   "title": "Liquid Light",
   "panels": [
    {
+    "shot": "city",
     "visual": "Wide establishing shot. Neon Harbor at night from the harbor: glass towers in cyan and magenta, a mag-rail line arcing across them, rain. Low in the frame, an overpass with a single garage light under it.",
     "sfx": "",
     "lines": [
@@ -15,6 +16,7 @@
     ]
    },
    {
+    "shot": "garage",
     "visual": "Interior, Jax's garage. Cramped and warm. A stripped street car on the lift. Workbench covered in Helix core casings, burnt-out and cracked. Jax, goggles up, welding torch in hand.",
     "sfx": "",
     "lines": [
@@ -30,6 +32,7 @@
     ]
    },
    {
+    "shot": "bench",
     "visual": "Close on Jax's hands. An old brass plate, etched with an amber Guild sigil, being pressed onto a chrome Helix core casing. Amber sparks.",
     "sfx": "",
     "lines": [
@@ -42,6 +45,7 @@
     ]
    },
    {
+    "shot": "core",
     "visual": "The core inside the casing. The Flux, usually a sick flickering magenta-white, has turned a clean, steady cyan. The light fills the garage.",
     "sfx": "hmmmmmmm",
     "lines": [
@@ -54,6 +58,7 @@
     ]
    },
    {
+    "shot": "terminal",
     "visual": "Kestrel's holographic interface blooms over the bench: a small cyan bird-shaped glyph made of light, wings opening. First time it looks fully alive.",
     "sfx": "",
     "lines": [
@@ -69,11 +74,13 @@
     ]
    },
    {
+    "shot": "street",
     "visual": "Exterior, street. Three Helix traffic cameras on poles. All three are slowly rotating to point at the garage shutter. Their lenses glow red-magenta.",
     "sfx": "whirrr",
     "lines": []
    },
    {
+    "shot": "doorway",
     "visual": "The shutter rattles up. Rook ducks in, soaked, grinning, holding up a glowing entry pass on a lanyard.",
     "sfx": "",
     "lines": [
@@ -86,6 +93,7 @@
     ]
    },
    {
+    "shot": "core",
     "visual": "Rook sees the cyan core. The grin drops. The pass dangles.",
     "sfx": "",
     "lines": [
@@ -104,6 +112,7 @@
     ]
    },
    {
+    "shot": "traffic_camera",
     "visual": "Over-the-shoulder of one street camera, looking down through the rain at the garage's lit doorway. A thin line of red-magenta text runs across the bottom of the panel like a HUD.",
     "sfx": "",
     "lines": [
@@ -121,6 +130,7 @@
   "title": "A Generous Offer",
   "panels": [
    {
+    "shot": "car",
     "visual": "The garage, next night. The street car is back on the lift with a scraped bumper. Rook is counting credit chits on the bench. Jax wipes grease off.",
     "sfx": "",
     "lines": [
@@ -138,6 +148,7 @@
     ]
    },
    {
+    "shot": "doorway",
     "visual": "A shadow in the doorway. Dr. Ilse Marr, long coat, grey hair pinned back, an old Helix badge with the logo scratched off.",
     "sfx": "",
     "lines": [
@@ -153,6 +164,7 @@
     ]
    },
    {
+    "shot": "core",
     "visual": "Marr standing over the cyan core, not touching it. Her face lit cyan from below. Real fear.",
     "sfx": "",
     "lines": [
@@ -174,6 +186,7 @@
     ]
    },
    {
+    "shot": "terminal",
     "visual": "The garage terminal screen, on its own, flickers from Kestrel's cyan to red-magenta. Kestrel's bird glyph is pushed into the corner of the screen, glitching.",
     "sfx": "",
     "lines": [
@@ -186,6 +199,7 @@
     ]
    },
    {
+    "shot": "garage",
     "visual": "Jax faces the terminal. Rook behind, hand on a wrench. Marr steps back into shadow, out of the camera's view, deliberately.",
     "sfx": "",
     "lines": [
@@ -201,6 +215,7 @@
     ]
    },
    {
+    "shot": "bench",
     "visual": "Close on Jax. Calm. A small, tired smile.",
     "sfx": "",
     "lines": [
@@ -213,6 +228,7 @@
     ]
    },
    {
+    "shot": "terminal",
     "visual": "Terminal screen. One line of red-magenta text, then the screen goes dark.",
     "sfx": "",
     "lines": [
@@ -225,6 +241,7 @@
     ]
    },
    {
+    "shot": "doorway",
     "visual": "Marr at the doorway, half out into the rain, not looking back.",
     "sfx": "",
     "lines": [
@@ -245,6 +262,7 @@
   "title": "Retrieval",
   "panels": [
    {
+    "shot": "car",
     "visual": "The garage, 3 a.m. The car steaming on the lift, panels scorched red-magenta where the hacks hit. Jax and Rook sitting on the floor, backs against the tyres, sharing noodles.",
     "sfx": "",
     "lines": [
@@ -262,6 +280,7 @@
     ]
    },
    {
+    "shot": "core",
     "visual": "The overhead lights die all at once. Only the cyan core on the bench still glows. Kestrel's glyph flickers.",
     "sfx": "KLUNK",
     "lines": [
@@ -271,6 +290,7 @@
     ]
    },
    {
+    "shot": "street",
     "visual": "Exterior. A matte-black Helix van, no lights. Six figures in grey tactical armour with red-magenta visor strips. At the front, a big man with a hydraulic right arm that ends in a three-fingered industrial clamp. Corso Vey.",
     "sfx": "",
     "lines": [
@@ -283,6 +303,7 @@
     ]
    },
    {
+    "shot": "doorway",
     "visual": "The garage shutter being cut open: a bright plasma cutter line drawing a door. Sparks fall onto Jax and Rook, now on their feet.",
     "sfx": "SSSHHHRRRRK",
     "lines": [
@@ -295,6 +316,7 @@
     ]
    },
    {
+    "shot": "doorway",
     "visual": "The cut section falls in. Vey steps through. Rook swings a torque wrench at the first trooper and connects. A second trooper slams Rook into the tool wall; tools scatter, blood at Rook's hairline.",
     "sfx": "KRANG",
     "lines": [
@@ -307,6 +329,7 @@
     ]
    },
    {
+    "shot": "garage",
     "visual": "Vey looks at Jax, almost bored, flexing the clamp.",
     "sfx": "",
     "lines": [
@@ -324,6 +347,7 @@
     ]
    },
    {
+    "shot": "exosuit",
     "visual": "Behind Jax, the back bay. Under a tarp: a battered exosuit, open from the back like a shell. Plates of mismatched carbon, an Iron pauldron, a cyan core slot in the chest. Stencilled on the shoulder: MK I.",
     "sfx": "",
     "lines": [
@@ -336,6 +360,7 @@
     ]
    },
    {
+    "shot": "exosuit",
     "visual": "Splash panel. Jax backs into the suit; the plates slam shut around them. The chest slot takes the stable core and the whole suit lights cyan. Visor down. Troopers raising batons and shock rifles.",
     "sfx": "KA-CHUNK - VMMMMM",
     "lines": [
@@ -353,6 +378,7 @@
   "title": "Clean Lines",
   "panels": [
    {
+    "shot": "garage",
     "visual": "The garage wrecked. Smoke, sparks, a trooper's shock rifle snapped in half. Corso Vey on the floor against the lift, his hydraulic arm torn off at the shoulder, leaking fluid and blood together. Jax standing over him, suit cracked, visor up, face bloodied.",
     "sfx": "",
     "lines": [
@@ -365,6 +391,7 @@
     ]
    },
    {
+    "shot": "garage",
     "visual": "Close on Vey's visor strip. It flares red-magenta. Vey's eyes go wide; his own implants seize. He spasms.",
     "sfx": "zzzKT",
     "lines": [
@@ -374,6 +401,7 @@
     ]
    },
    {
+    "shot": "garage",
     "visual": "Rook sitting up against the tool wall, holding a rag to a bleeding scalp. Jax kneeling next to Rook.",
     "sfx": "",
     "lines": [
@@ -392,6 +420,7 @@
     ]
    },
    {
+    "shot": "terminal",
     "visual": "The terminal, Kestrel's glyph back, cyan, scanning lines of garage log.",
     "sfx": "",
     "lines": [
@@ -410,6 +439,7 @@
     ]
    },
    {
+    "shot": "overpass",
     "visual": "Outside, dawn coming up grey. Sirens far off. Rook walking away under the overpass, phone glowing in hand.",
     "sfx": "",
     "lines": [
@@ -425,6 +455,7 @@
     ]
    },
    {
+    "shot": "overpass",
     "visual": "Close on Rook's phone. A message in red-magenta, no sender. Rook's face, lit by it, conflicted.",
     "sfx": "",
     "lines": [
@@ -437,6 +468,7 @@
     ]
    },
    {
+    "shot": "exosuit",
     "visual": "Back in the garage, Jax alone, peeling off the cracked Mk I. Holding the cyan core in both hands.",
     "sfx": "",
     "lines": [
@@ -449,6 +481,7 @@
     ]
    },
    {
+    "shot": "tower",
     "visual": "Far shot. The top of a Helix transmitter tower high above Kettle Street. A thin, tall silhouette crouched on it, one eye glowing red-magenta, long blade-like fingers. Hex.",
     "sfx": "",
     "lines": [
@@ -458,6 +491,7 @@
     ]
    },
    {
+    "shot": "black",
     "visual": "Title card over a black panel with a single cyan line through it.",
     "sfx": "",
     "lines": [

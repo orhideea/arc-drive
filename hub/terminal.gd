@@ -42,7 +42,8 @@ func close() -> void:
 	closed.emit()
 
 
-func _unhandled_input(event: InputEvent) -> void:
+# Uses _input so Esc still closes the terminal while the command line has focus.
+func _input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
 		close()

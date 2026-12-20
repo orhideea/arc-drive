@@ -164,13 +164,13 @@ func current_step() -> Dictionary:
 func continue_story() -> void:
 	match current_step().kind:
 		"cutscene":
-			get_tree().change_scene_to_file(CUTSCENE)
+			Loading.go_to(CUTSCENE)
 		"credits":
-			get_tree().change_scene_to_file(CREDITS)
+			Loading.go_to(CREDITS)
 		"fight":
-			get_tree().change_scene_to_file(FIGHT)
+			Loading.go_to(FIGHT)
 		_:
-			get_tree().change_scene_to_file(HUB)
+			Loading.go_to(HUB)
 
 
 func complete_step() -> void:
@@ -187,9 +187,9 @@ func complete_step() -> void:
 func start_event() -> void:
 	match current_step().kind:
 		"race":
-			get_tree().change_scene_to_file(RACE)
+			Loading.go_to(RACE)
 		"fight":
-			get_tree().change_scene_to_file(FIGHT)
+			Loading.go_to(FIGHT)
 
 
 func race_finished(place: int) -> int:
