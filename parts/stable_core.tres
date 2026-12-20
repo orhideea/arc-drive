@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "stable_core"
+display_name = "Stable Flux Core"
+slot = "core"
+description = "Jax's own stable Flux. Faster boost refill, and Overclock cannot corrupt it."
+price = 1800
+boost_refill = 0.06
+shielding = 0.5

@@ -1,0 +1,124 @@
+extends MeshInstance3D
+## Builds the car's smooth body and glass canopy by joining cross-sections from front to back.
+
+## Body sections, front to back: z position, half width, bottom height, top height.
+const BODY_SECTIONS := [
+	[2.25, 0.78, 0.44, 0.58],
+	[2.1, 0.92, 0.41, 0.66],
+	[1.7, 0.98, 0.4, 0.79],
+	[1.1, 0.96, 0.4, 0.83],
+	[0.4, 0.93, 0.4, 0.85],
+	[-0.4, 0.95, 0.4, 0.87],
+	[-1.1, 0.99, 0.4, 0.92],
+	[-1.7, 0.98, 0.42, 0.93],
+	[-2.1, 0.93, 0.46, 0.91],
+	[-2.27, 0.86, 0.52, 0.86],
+]
+
+## Canopy sections, front to back: z position, half width, base height, top height.
+const CANOPY_SECTIONS := [
+	[1.0, 0.74, 0.83, 0.83],
+	[0.45, 0.7, 0.845, 1.2],
+	[-0.2, 0.66, 0.86, 1.3],
+	[-0.9, 0.62, 0.885, 1.22],
+	[-1.6, 0.54, 0.925, 0.96],
+	[-1.85, 0.5, 0.93, 0.93],
+]
+
+@export var paint: Material
+@export var glass: Material
+
+
+func _ready() -> void:
+	var body_rings := []
+	for section in BODY_SECTIONS:
+		body_rings.append(body_ring(section[0], section[1], section[2], section[3]))
+	var canopy_rings := []
+	for section in CANOPY_SECTIONS:
+		canopy_rings.append(canopy_ring(section[0], section[1], section[2], section[3]))
+
+	var array_mesh := ArrayMesh.new()
+	add_surface(array_mesh, body_rings, true, paint)
+	add_surface(array_mesh, canopy_rings, false, glass)
+	mesh = array_mesh
+
+
+## A closed loop around the body: up the right side from the bottom centre
+## to the top centre, then back down the left side.
+func body_ring(z: float, width: float, bottom: float, top: float) -> PackedVector3Array:
+	var height := top - bottom
+	var right_side := [
+		Vector2(0.0, bottom),
+		Vector2(0.85 * width, bottom),
+		Vector2(width, bottom + 0.2 * height),
+		Vector2(width, bottom + 0.6 * height),
+		Vector2(0.92 * width, bottom + 0.9 * height),
+		Vector2(0.6 * width, top),
+		Vector2(0.0, top + 0.02),
+	]
+	var ring := PackedVector3Array()
+	for point in right_side:
+		ring.append(Vector3(point.x, point.y, z))
+	for i in range(right_side.size() - 2, 0, -1):
+		ring.append(Vector3(-right_side[i].x, right_side[i].y, z))
+	return ring
+
+
+## An open arch over the top of the car, from the left base to the right base.
+func canopy_ring(z: float, width: float, base: float, top: float) -> PackedVector3Array:
+	var height := top - base
+	var left_side := [
+		Vector2(-width, base),
+		Vector2(-0.85 * width, base + 0.6 * height),
+		Vector2(-0.5 * width, base + 0.95 * height),
+	]
+	var ring := PackedVector3Array()
+	for point in left_side:
+		ring.append(Vector3(point.x, point.y, z))
+	ring.append(Vector3(0.0, top, z))
+	for i in range(left_side.size() - 1, -1, -1):
+		ring.append(Vector3(-left_side[i].x, left_side[i].y, z))
+	return ring
+
+
+func add_surface(array_mesh: ArrayMesh, rings: Array, closed: bool, material: Material) -> void:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var ring_size: int = rings[0].size()
+	var segments := ring_size if closed else ring_size - 1
+	for r in rings.size() - 1:
+		var front: PackedVector3Array = rings[r]
+		var back: PackedVector3Array = rings[r + 1]
+		for i in segments:
+			var next := (i + 1) % ring_size
+			add_quad(surface, front[i], front[next], back[next], back[i])
+
+	if closed:
+		add_cap(surface, rings[0], true)
+		add_cap(surface, rings[rings.size() - 1], false)
+
+	surface.generate_normals()
+	surface.set_material(material)
+	surface.commit(array_mesh)
+
+
+func add_quad(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
+	for point in [a, b, c, a, c, d]:
+		surface.add_vertex(point)
+
+
+## Closes the end of the body with a fan of triangles around its centre.
+func add_cap(surface: SurfaceTool, ring: PackedVector3Array, is_front: bool) -> void:
+	var centre := Vector3.ZERO
+	for point in ring:
+		centre += point
+	centre /= ring.size()
+	for i in ring.size():
+		var a := ring[i]
+		var b := ring[(i + 1) % ring.size()]
+		if is_front:
+			for point in [centre, b, a]:
+				surface.add_vertex(point)
+		else:
+			for point in [centre, a, b]:
+				surface.add_vertex(point)

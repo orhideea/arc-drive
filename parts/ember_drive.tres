@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "ember_drive"
+display_name = "Ember Drive"
+slot = "drive"
+description = "Raw plasma power. Very fast, a little twitchy."
+price = 2200
+engine_power = 1200.0
+grip = -0.3

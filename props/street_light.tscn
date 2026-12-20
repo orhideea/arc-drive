@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Material_metal"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Material_lamp"]
+albedo_color = Color(0.8, 0.95, 1, 1)
+emission_enabled = true
+emission = Color(0.8, 0.95, 1, 1)
+emission_energy_multiplier = 6.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pole"]
+material = SubResource("Material_metal")
+top_radius = 0.1
+bottom_radius = 0.15
+height = 7.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_arm"]
+material = SubResource("Material_metal")
+size = Vector3(0.15, 0.15, 3.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lamp"]
+material = SubResource("Material_lamp")
+size = Vector3(0.4, 0.08, 1.2)
+
+[node name="StreetLight" type="Node3D"]
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+mesh = SubResource("CylinderMesh_pole")
+
+[node name="Arm" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, 1.4)
+mesh = SubResource("BoxMesh_arm")
+
+[node name="Lamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, 2.5)
+mesh = SubResource("BoxMesh_lamp")
+
+[node name="Light" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 6.7, 2.5)
+light_color = Color(0.8, 0.9, 1, 1)
+light_energy = 4.0
+spot_range = 14.0
+spot_angle = 50.0

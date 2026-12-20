@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "helix_cell"
+display_name = "Helix Flux Cell"
+slot = "core"
+description = "Standard Helix power. Cheap and reliable, but Overclock can reach into it."
+price = 0

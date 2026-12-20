@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "no_module"
+display_name = "Empty Module"
+slot = "module"
+description = "Nothing fitted yet."
+price = 0

@@ -1,0 +1,52 @@
+extends Node
+## Drives its parent car around the race line.
+
+@export var race_line: Path3D
+## Multiplies the car's engine power. Above 1 is faster than the player's default car.
+@export var skill := 1.0
+## How far to the side of the centre line this driver likes to drive, in metres.
+@export var lane_offset := 0.0
+@export var look_ahead := 10.0
+
+var stuck_time := 0.0
+
+@onready var car: Car = get_parent()
+
+
+func _ready() -> void:
+	car.player_controlled = false
+	car.engine_power *= skill
+
+
+func _physics_process(delta: float) -> void:
+	if not race_line:
+		return
+
+	var offset := race_line.curve.get_closest_offset(race_line.to_local(car.global_position))
+	var steer_angle := angle_to_track(offset + look_ahead + car.get_speed() * 0.4)
+	car.steer_input = clampf(steer_angle * 2.5, -1.0, 1.0)
+
+	# Look further ahead to brake before corners: the sharper the bend, the slower to go.
+	var corner_angle := absf(angle_to_track(offset + 25.0 + car.get_speed() * 1.2))
+	var safe_speed := lerpf(60.0, 18.0, clampf(corner_angle / 0.9, 0.0, 1.0))
+	car.throttle = -1.0 if car.get_speed() > safe_speed + 3.0 else 1.0
+	car.wants_boost = corner_angle < 0.1
+	car.handbrake = false
+
+	if car.can_drive and (car.get_speed() < 2.0 or car.global_basis.y.y < 0.5):
+		stuck_time += delta
+	else:
+		stuck_time = 0.0
+	if stuck_time > 3.0:
+		car.reset()
+		stuck_time = 0.0
+
+
+## The angle from the car's nose to a point on the race line, `distance` metres along it.
+## The car faces +Z and +X is its left, so a positive angle means the point is to the left.
+func angle_to_track(distance: float) -> float:
+	var curve := race_line.curve
+	var point := curve.sample_baked_with_rotation(fposmod(distance, curve.get_baked_length()))
+	var target := race_line.to_global(point.origin + point.basis.x * lane_offset)
+	var to_target := car.to_local(target)
+	return atan2(to_target.x, to_target.z)

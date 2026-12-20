@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "volt_firewall"
+display_name = "Volt Firewall"
+slot = "module"
+description = "A Volt-charged firewall that shrugs off Overclock's hacks."
+price = 1400
+shielding = 0.6

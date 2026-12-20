@@ -65,7 +65,7 @@ size = Vector3(20, 60, 20)
 environment = SubResource("Environment_night")
 
 [node name="Moonlight" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 50, 0)
+transform = Transform3D(0.866025, -0.321394, 0.383022, 0, 0.766044, 0.642788, -0.5, -0.55667, 0.663414, 0, 50, 0)
 light_color = Color(0.5, 0.6, 1, 1)
 light_energy = 1.0
 shadow_enabled = true
@@ -84,7 +84,7 @@ transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.5, 0, 0.02, 0)
 mesh = SubResource("TorusMesh_center_line")
 
 [node name="Ramp" type="StaticBody3D" parent="."]
-transform = Transform3D(0.978, 0.2079, 0, -0.2079, 0.978, 0, 0, 0, 1, 25, 0.9, -30)
+transform = Transform3D(0.978148, 0.207912, 0, -0.207912, 0.978148, 0, 0, 0, 1, 25, 0.9, -30)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp"]
 shape = SubResource("BoxShape3D_ramp")

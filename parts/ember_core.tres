@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "ember_core"
+display_name = "Ember Core"
+slot = "core"
+description = "Plasma-infused Flux. Hits hard when boosting, but refills slowly."
+price = 1200
+boost_power = 1200.0
+boost_refill = -0.03

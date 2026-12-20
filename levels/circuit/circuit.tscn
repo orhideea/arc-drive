@@ -1,0 +1,1552 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://vehicles/car/car.tscn" id="1_car"]
+[ext_resource type="PackedScene" path="res://camera/chase_camera.tscn" id="2_camera"]
+[ext_resource type="PackedScene" path="res://props/neon_pillar.tscn" id="3_pillar"]
+[ext_resource type="Environment" path="res://levels/night_environment.tres" id="4_environment"]
+[ext_resource type="Script" path="res://race/race.gd" id="5_race"]
+[ext_resource type="PackedScene" path="res://race/race_hud.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://vehicles/car/rival_driver.gd" id="7_driver"]
+[ext_resource type="Shader" path="res://props/building.gdshader" id="8_building"]
+[ext_resource type="PackedScene" path="res://props/street_light.tscn" id="9_light"]
+[ext_resource type="Script" path="res://race/overclock.gd" id="10_overclock"]
+
+[sub_resource type="Curve3D" id="Curve3D_track"]
+closed = true
+bake_interval = 1.0
+_data = {
+"points": PackedVector3Array(-35, 0, 2.3333, 35, 0, -2.3333, 0, 0, 0, -32.6667, 0, -2.3333, 32.6667, 0, 2.3333, 112, 0, 0, -19.8333, 0, -12.8333, 19.8333, 0, 12.8333, 196, 0, 14, -0, 0, -21, 0, 0, 21, 231, 0, 77, 17.5, 0, -9.3333, -17.5, 0, 9.3333, 196, 0, 140, 18.6667, 0, 9.3333, -18.6667, 0, -9.3333, 126, 0, 133, 16.3333, 0, 4.6667, -16.3333, 0, -4.6667, 84, 0, 84, 18.6667, 0, -12.8333, -18.6667, 0, 12.8333, 28, 0, 105, 21, 0, -7, -21, 0, 7, -28, 0, 161, 17.5, 0, 12.8333, -17.5, 0, -12.8333, -98, 0, 147, -0, 0, 22.1667, 0, 0, -22.1667, -133, 0, 84, -22.1667, 0, 14, 22.1667, 0, -14, -98, 0, 14),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 12
+
+[sub_resource type="StandardMaterial3D" id="Material_asphalt"]
+albedo_color = Color(0.1, 0.1, 0.12, 1)
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_color = Color(0.05, 0.05, 0.06, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Material_magenta"]
+albedo_color = Color(1, 0.1, 0.55, 1)
+emission_enabled = true
+emission = Color(1, 0.1, 0.55, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="StandardMaterial3D" id="Material_cyan"]
+albedo_color = Color(0, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.9, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="StandardMaterial3D" id="Material_white_line"]
+albedo_color = Color(1, 1, 1, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Material_metal"]
+albedo_color = Color(0.15, 0.15, 0.18, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+material = SubResource("Material_ground")
+size = Vector2(900, 900)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(900, 1, 900)
+
+[sub_resource type="BoxMesh" id="BoxMesh_start_line"]
+material = SubResource("Material_white_line")
+size = Vector3(1.2, 0.02, 18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gantry_post"]
+material = SubResource("Material_metal")
+size = Vector3(1, 9, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gantry_beam"]
+material = SubResource("Material_metal")
+size = Vector3(1.5, 1.6, 22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gantry_strip"]
+material = SubResource("Material_magenta")
+size = Vector3(1.6, 0.15, 22)
+
+[sub_resource type="ShaderMaterial" id="Material_tower_cyan"]
+render_priority = 0
+shader = ExtResource("8_building")
+shader_parameter/window_color = Color(0.4, 0.8, 1, 1)
+shader_parameter/accent_color = Color(1, 0.2, 0.6, 1)
+
+[sub_resource type="ShaderMaterial" id="Material_tower_amber"]
+render_priority = 0
+shader = ExtResource("8_building")
+shader_parameter/window_color = Color(1, 0.7, 0.35, 1)
+shader_parameter/accent_color = Color(0.3, 0.9, 1, 1)
+shader_parameter/lit_amount = 0.25
+
+[sub_resource type="BoxMesh" id="BoxMesh_tower"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tower"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stand"]
+material = SubResource("Material_metal")
+size = Vector3(60, 1, 4)
+
+[node name="Circuit" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("4_environment")
+
+[node name="Moonlight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.321394, 0.383022, 0, 0.766044, 0.642788, -0.5, -0.55667, 0.663414, 0, 50, 0)
+light_color = Color(0.5, 0.6, 1, 1)
+light_energy = 0.8
+shadow_enabled = true
+directional_shadow_max_distance = 150.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="RaceLine" type="Path3D" parent="."]
+curve = SubResource("Curve3D_track")
+
+[node name="Road" type="CSGPolygon3D" parent="."]
+use_collision = true
+polygon = PackedVector2Array(-10.6, 1, -10, 1, -10, 0, 10, 0, 10, 1, 10.6, 1, 10.6, -0.5, -10.6, -0.5)
+mode = 2
+path_node = NodePath("../RaceLine")
+path_interval_type = 0
+path_interval = 2.0
+path_rotation = 1
+path_joined = true
+material = SubResource("Material_asphalt")
+
+[node name="LeftWallNeon" type="CSGPolygon3D" parent="."]
+polygon = PackedVector2Array(-10.5, 1, -10.1, 1, -10.1, 1.12, -10.5, 1.12)
+mode = 2
+path_node = NodePath("../RaceLine")
+path_interval_type = 0
+path_interval = 2.0
+path_rotation = 1
+path_joined = true
+material = SubResource("Material_magenta")
+
+[node name="RightWallNeon" type="CSGPolygon3D" parent="."]
+polygon = PackedVector2Array(10.1, 1, 10.5, 1, 10.5, 1.12, 10.1, 1.12)
+mode = 2
+path_node = NodePath("../RaceLine")
+path_interval_type = 0
+path_interval = 2.0
+path_rotation = 1
+path_joined = true
+material = SubResource("Material_cyan")
+
+[node name="CenterLine" type="CSGPolygon3D" parent="."]
+polygon = PackedVector2Array(-0.15, 0.01, 0.15, 0.01, 0.15, 0.02, -0.15, 0.02)
+mode = 2
+path_node = NodePath("../RaceLine")
+path_interval_type = 0
+path_interval = 2.0
+path_rotation = 1
+path_joined = true
+material = SubResource("Material_white_line")
+
+[node name="StartGantry" type="Node3D" parent="."]
+transform = Transform3D(-0.0657, 0, 0.9978, 0, 1, 0, -0.9978, 0, -0.0657, 0, 0, 0)
+
+[node name="StartLine" type="MeshInstance3D" parent="StartGantry"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.01, 0)
+mesh = SubResource("BoxMesh_start_line")
+
+[node name="LeftPost" type="MeshInstance3D" parent="StartGantry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 4.5, 0)
+mesh = SubResource("BoxMesh_gantry_post")
+
+[node name="RightPost" type="MeshInstance3D" parent="StartGantry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 4.5, 0)
+mesh = SubResource("BoxMesh_gantry_post")
+
+[node name="Beam" type="MeshInstance3D" parent="StartGantry"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 8.5, 0)
+mesh = SubResource("BoxMesh_gantry_beam")
+
+[node name="BeamStrip" type="MeshInstance3D" parent="StartGantry"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 7.6, 0)
+mesh = SubResource("BoxMesh_gantry_strip")
+
+[node name="Sign" type="Label3D" parent="StartGantry"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 8.5, -0.8)
+pixel_size = 0.02
+modulate = Color(1.6, 0.3, 1, 1)
+text = "HELIX CIRCUIT"
+font_size = 64
+outline_size = 0
+
+[node name="SignBack" type="Label3D" parent="StartGantry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 0.8)
+pixel_size = 0.02
+modulate = Color(1.6, 0.3, 1, 1)
+text = "FINISH"
+font_size = 64
+outline_size = 0
+
+[node name="Stand1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0.0042, 0, 1, 0, 0.0042, 0, 1, 60.305, 0.5, 18.2561)
+mesh = SubResource("BoxMesh_stand")
+
+[node name="Stand2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0.0042, 0, 1, 0, 0.0042, 0, 1, 60.2924, 1.7, 21.2561)
+mesh = SubResource("BoxMesh_stand")
+
+[node name="Stand3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0.0042, 0, 1, 0, 0.0042, 0, 1, 60.2798, 2.9, 24.2561)
+mesh = SubResource("BoxMesh_stand")
+
+[node name="Stand4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0.0042, 0, 1, 0, 0.0042, 0, 1, 60.2673, 4.1, 27.256)
+mesh = SubResource("BoxMesh_stand")
+
+[node name="Stand5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0.0042, 0, 1, 0, 0.0042, 0, 1, 60.2547, 5.3, 30.256)
+mesh = SubResource("BoxMesh_stand")
+
+[node name="Stand6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0.0042, 0, 1, 0, 0.0042, 0, 1, 60.2421, 6.5, 33.256)
+mesh = SubResource("BoxMesh_stand")
+
+[node name="StandSign" type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 0.0042, 0, 1, 0, -0.0042, 0, -1, 60.2337, 10, 35.256)
+pixel_size = 0.03
+modulate = Color(0.3, 1.5, 1.8, 1)
+text = "NEON HARBOR GRAND PRIX"
+font_size = 64
+outline_size = 0
+
+[node name="StreetLights" type="Node3D" parent="."]
+
+[node name="StreetLight1" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.999, 0, -0.0444, 0, 1, 0, 0.0444, 0, -0.999, 15.7241, 0, 11.1454)
+
+[node name="StreetLight2" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(1, 0, 0.0054, 0, 1, 0, -0.0054, 0, 1, 50.942, 0, -13.7323)
+
+[node name="StreetLight3" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.9995, 0, 0.032, 0, 1, 0, -0.032, 0, -0.9995, 85.2562, 0, 10.6813)
+
+[node name="StreetLight4" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(0.9984, 0, -0.0564, 0, 1, 0, 0.0564, 0, 0.9984, 121.46, 0, -11.4232)
+
+[node name="StreetLight5" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.9953, 0, 0.0972, 0, 1, 0, -0.0972, 0, -0.9953, 154.151, 0, 14.6448)
+
+[node name="StreetLight6" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(0.9102, 0, -0.4142, 0, 1, 0, 0.4142, 0, 0.9102, 194.015, 0, -0.6726)
+
+[node name="StreetLight7" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.573, 0, 0.8195, 0, 1, 0, -0.8195, 0, -0.573, 205.281, 0, 39.9437)
+
+[node name="StreetLight8" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(0.2109, 0, -0.9775, 0, 1, 0, 0.9775, 0, 0.2109, 241.317, 0, 62.4777)
+
+[node name="StreetLight9" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(0.3498, 0, 0.9368, 0, 1, 0, -0.9368, 0, 0.3498, 215.234, 0, 94.6533)
+
+[node name="StreetLight10" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.6612, 0, -0.7502, 0, 1, 0, 0.7502, 0, -0.6612, 217.854, 0, 137.106)
+
+[node name="StreetLight11" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(0.9989, 0, 0.0478, 0, 1, 0, -0.0478, 0, 0.9989, 177.576, 0, 132.319)
+
+[node name="StreetLight12" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.9603, 0, 0.2789, 0, 1, 0, -0.2789, 0, -0.9603, 140.47, 0, 151.298)
+
+[node name="StreetLight13" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(0.6082, 0, -0.7938, 0, 1, 0, 0.7938, 0, 0.6082, 123.811, 0, 115.321)
+
+[node name="StreetLight14" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.6076, 0, 0.7942, 0, 1, 0, -0.7942, 0, -0.6076, 86.0717, 0, 100.603)
+
+[node name="StreetLight15" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(0.9529, 0, 0.3032, 0, 1, 0, -0.3032, 0, 0.9529, 60.6696, 0, 73.6857)
+
+[node name="StreetLight16" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.8325, 0, -0.554, 0, 1, 0, 0.554, 0, -0.8325, 40.3112, 0, 111.158)
+
+[node name="StreetLight17" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(0.6162, 0, 0.7876, 0, 1, 0, -0.7876, 0, 0.6162, -1.0302, 0, 118.088)
+
+[node name="StreetLight18" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.7407, 0, -0.6719, 0, 1, 0, 0.6719, 0, -0.7407, -6.1028, 0, 161.068)
+
+[node name="StreetLight19" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(0.9999, 0, -0.0121, 0, 1, 0, 0.0121, 0, 0.9999, -45.9335, 0, 151.57)
+
+[node name="StreetLight20" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.9266, 0, 0.376, 0, 1, 0, -0.376, 0, -0.9266, -85.0566, 0, 167.571)
+
+[node name="StreetLight21" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(0.6722, 0, -0.7404, 0, 1, 0, 0.7404, 0, 0.6722, -99.9784, 0, 129.037)
+
+[node name="StreetLight22" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.3806, 0, 0.9248, 0, 1, 0, -0.9248, 0, -0.3806, -138.716, 0, 112.374)
+
+[node name="StreetLight23" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.1538, 0, -0.9881, 0, 1, 0, 0.9881, 0, -0.1538, -120.288, 0, 75.1889)
+
+[node name="StreetLight24" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(0.4754, 0, 0.8798, 0, 1, 0, -0.8798, 0, 0.4754, -131.697, 0, 34.852)
+
+[node name="StreetLight25" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.8503, 0, -0.5264, 0, 1, 0, 0.5264, 0, -0.8503, -91.6837, 0, 24.2032)
+
+[node name="StreetLight26" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(0.9914, 0, 0.131, 0, 1, 0, -0.131, 0, 0.9914, -66.573, 0, -8.0693)
+
+[node name="StreetLight27" parent="StreetLights" instance=ExtResource("9_light")]
+transform = Transform3D(-0.9993, 0, -0.0372, 0, 1, 0, 0.0372, 0, -0.9993, -29.7872, 0, 13.3151)
+
+[node name="Pillars" type="Node3D" parent="."]
+
+[node name="NeonPillar1" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.9996, 0, -0.0272, 0, 1, 0, 0.0272, 0, -0.9996, 30.5769, 0, 20.6121)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar2" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.9996, 0, 0.0272, 0, 1, 0, -0.0272, 0, 0.9996, 29.3788, 0, -23.3715)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar3" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.9986, 0, 0.0528, 0, 1, 0, -0.0528, 0, -0.9986, 99.6636, 0, 21.2841)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar4" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.9986, 0, -0.0528, 0, 1, 0, 0.0528, 0, 0.9986, 101.985, 0, -22.6547)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar5" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.9836, 0, 0.1805, 0, 1, 0, -0.1805, 0, -0.9836, 165.755, 0, 26.2572)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar6" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.9836, 0, -0.1805, 0, 1, 0, 0.1805, 0, 0.9836, 173.696, 0, -17.0204)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar7" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.4383, 0, 0.8988, 0, 1, 0, -0.8988, 0, -0.4383, 202.969, 0, 55.5641)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar8" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.4383, 0, -0.8988, 0, 1, 0, 0.8988, 0, 0.4383, 242.517, 0, 36.2785)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar9" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.4845, 0, 0.8748, 0, 1, 0, -0.8748, 0, 0.4845, 200.817, 0, 102.217)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar10" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.4845, 0, -0.8748, 0, 1, 0, 0.8748, 0, -0.4845, 239.308, 0, 123.533)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar11" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.9933, 0, -0.1159, 0, 1, 0, 0.1159, 0, 0.9933, 166.322, 0, 121.938)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar12" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.9933, 0, 0.1159, 0, 1, 0, -0.1159, 0, -0.9933, 161.22, 0, 165.641)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar13" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.5067, 0, -0.8621, 0, 1, 0, 0.8621, 0, 0.5067, 124.941, 0, 98.7639)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar14" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.5067, 0, 0.8621, 0, 1, 0, -0.8621, 0, -0.5067, 87.0067, 0, 121.057)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar15" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.8846, 0, 0.4663, 0, 1, 0, -0.4663, 0, 0.8846, 40.2311, 0, 71.5612)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar16" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.8846, 0, -0.4663, 0, 1, 0, 0.4663, 0, -0.8846, 60.7478, 0, 110.485)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar17" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.6238, 0, 0.7816, 0, 1, 0, -0.7816, 0, 0.6238, -17.9514, 0, 123.529)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar18" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.6238, 0, -0.7816, 0, 1, 0, 0.7816, 0, -0.6238, 16.4397, 0, 150.975)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar19" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.9825, 0, -0.1865, 0, 1, 0, 0.1865, 0, 0.9825, -57.1576, 0, 140.44)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar20" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.9825, 0, 0.1865, 0, 1, 0, -0.1865, 0, -0.9825, -65.3637, 0, 183.668)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar21" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.5534, 0, -0.8329, 0, 1, 0, 0.8329, 0, 0.5534, -99.9942, 0, 112.84)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar22" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.5534, 0, 0.8329, 0, 1, 0, -0.8329, 0, -0.5534, -136.644, 0, 137.188)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar23" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.3038, 0, -0.9527, 0, 1, 0, 0.9527, 0, -0.3038, -107.727, 0, 65.2648)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar24" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.3038, 0, 0.9527, 0, 1, 0, -0.9527, 0, 0.3038, -149.647, 0, 51.8994)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar25" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.9559, 0, -0.2937, 0, 1, 0, 0.2937, 0, -0.9559, -77.8968, 0, 28.9348)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar26" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.9559, 0, 0.2937, 0, 1, 0, -0.2937, 0, 0.9559, -90.8202, 0, -13.1245)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar27" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.9992, 0, -0.0403, 0, 1, 0, 0.0403, 0, -0.9992, -14.0897, 0, 22.7454)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar28" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.9992, 0, 0.0403, 0, 1, 0, -0.0403, 0, 0.9992, -15.8618, 0, -21.2189)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="City" type="Node3D" parent="."]
+
+[node name="Tower1" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.2237, 16.3985, -82.1179)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower1"]
+transform = Transform3D(24.415, 0, 0, 0, 33.3971, 0, 0, 0, 15.159, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower1"]
+transform = Transform3D(24.415, 0, 0, 0, 33.3971, 0, 0, 0, 15.159, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Sign" type="Label3D" parent="City/Tower1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.6985, 7.6795)
+pixel_size = 0.04
+modulate = Color(1.6, 0.3, 1, 1)
+text = "HELIX"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower2" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8603, 20.0357, -118.565)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower2"]
+transform = Transform3D(15.4514, 0, 0, 0, 40.6713, 0, 0, 0, 20.7923, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower2"]
+transform = Transform3D(15.4514, 0, 0, 0, 40.6713, 0, 0, 0, 20.7923, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower3" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -221.645, 24.3611, 113.494)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower3"]
+transform = Transform3D(14.7934, 0, 0, 0, 49.3222, 0, 0, 0, 17.5373, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower3"]
+transform = Transform3D(14.7934, 0, 0, 0, 49.3222, 0, 0, 0, 17.5373, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.6611, 8.8687)
+pixel_size = 0.04
+modulate = Color(0.3, 1.5, 1.8, 1)
+text = "FLUX//NOW"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower4" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 282.585, 34.3343, 178.25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower4"]
+transform = Transform3D(18.607, 0, 0, 0, 69.2686, 0, 0, 0, 29.6828, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower4"]
+transform = Transform3D(18.607, 0, 0, 0, 69.2686, 0, 0, 0, 29.6828, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower5" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -235.691, 30.6812, 150.697)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower5"]
+transform = Transform3D(26.2331, 0, 0, 0, 61.9623, 0, 0, 0, 23.1684, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower5"]
+transform = Transform3D(26.2331, 0, 0, 0, 61.9623, 0, 0, 0, 23.1684, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower6" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.8473, 21.8234, 227.986)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower6"]
+transform = Transform3D(29.1149, 0, 0, 0, 44.2469, 0, 0, 0, 21.5856, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower6"]
+transform = Transform3D(29.1149, 0, 0, 0, 44.2469, 0, 0, 0, 21.5856, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower7" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249.593, 9.982, -21.932)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower7"]
+transform = Transform3D(20.1727, 0, 0, 0, 20.5641, 0, 0, 0, 24.6984, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower7"]
+transform = Transform3D(20.1727, 0, 0, 0, 20.5641, 0, 0, 0, 24.6984, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower8" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 351.61, 10.7373, 157.225)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower8"]
+transform = Transform3D(20.0871, 0, 0, 0, 22.0746, 0, 0, 0, 17.692, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower8"]
+transform = Transform3D(20.0871, 0, 0, 0, 22.0746, 0, 0, 0, 17.692, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower9" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -146.947, 17.3227, -23.1312)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower9"]
+transform = Transform3D(16.3308, 0, 0, 0, 35.2453, 0, 0, 0, 22.5535, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower9"]
+transform = Transform3D(16.3308, 0, 0, 0, 35.2453, 0, 0, 0, 22.5535, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower10" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120.517, 53.1414, -118.358)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower10"]
+transform = Transform3D(17.3272, 0, 0, 0, 106.883, 0, 0, 0, 20.0197, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower10"]
+transform = Transform3D(17.3272, 0, 0, 0, 106.883, 0, 0, 0, 20.0197, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 49.4414, 10.1098)
+pixel_size = 0.04
+modulate = Color(1.6, 0.2, 0.4, 1)
+text = "OVERCLOCK TRAFFIC SYSTEMS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower11" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 355.724, 31.6923, 59.6953)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower11"]
+transform = Transform3D(21.7414, 0, 0, 0, 63.9845, 0, 0, 0, 15.3742, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower11"]
+transform = Transform3D(21.7414, 0, 0, 0, 63.9845, 0, 0, 0, 15.3742, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower12" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.1274, 51.6951, -57.6532)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower12"]
+transform = Transform3D(29.2323, 0, 0, 0, 103.99, 0, 0, 0, 19.788, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower12"]
+transform = Transform3D(29.2323, 0, 0, 0, 103.99, 0, 0, 0, 19.788, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower13" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198.721, 20.6778, -47.9672)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower13"]
+transform = Transform3D(22.2822, 0, 0, 0, 41.9556, 0, 0, 0, 19.689, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower13"]
+transform = Transform3D(22.2822, 0, 0, 0, 41.9556, 0, 0, 0, 19.689, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.9778, 9.9445)
+pixel_size = 0.04
+modulate = Color(0.3, 1.5, 1.8, 1)
+text = "FLUX//NOW"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower14" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2812, 14.2579, 271.659)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower14"]
+transform = Transform3D(29.8086, 0, 0, 0, 29.1159, 0, 0, 0, 29.28, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower14"]
+transform = Transform3D(29.8086, 0, 0, 0, 29.1159, 0, 0, 0, 29.28, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower15" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.245, 21.065, 293.362)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower15"]
+transform = Transform3D(23.7642, 0, 0, 0, 42.73, 0, 0, 0, 14.0305, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower15"]
+transform = Transform3D(23.7642, 0, 0, 0, 42.73, 0, 0, 0, 14.0305, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Sign" type="Label3D" parent="City/Tower15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17.365, 7.1153)
+pixel_size = 0.04
+modulate = Color(1.6, 0.2, 0.4, 1)
+text = "OVERCLOCK TRAFFIC SYSTEMS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower16" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 225.028, 31.3381, 187.563)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower16"]
+transform = Transform3D(21.6485, 0, 0, 0, 63.2762, 0, 0, 0, 16.8563, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower16"]
+transform = Transform3D(21.6485, 0, 0, 0, 63.2762, 0, 0, 0, 16.8563, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower17" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -207.35, 17.0852, -78.5148)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower17"]
+transform = Transform3D(29.8898, 0, 0, 0, 34.7703, 0, 0, 0, 14.4408, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower17"]
+transform = Transform3D(29.8898, 0, 0, 0, 34.7703, 0, 0, 0, 14.4408, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower18" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.4802, 27.0865, 270.131)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower18"]
+transform = Transform3D(20.941, 0, 0, 0, 54.773, 0, 0, 0, 27.9479, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower18"]
+transform = Transform3D(20.941, 0, 0, 0, 54.773, 0, 0, 0, 27.9479, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower19" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.734, 20.6771, 216.771)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower19"]
+transform = Transform3D(22.2682, 0, 0, 0, 41.9542, 0, 0, 0, 27.2342, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower19"]
+transform = Transform3D(22.2682, 0, 0, 0, 41.9542, 0, 0, 0, 27.2342, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.9771, 13.7171)
+pixel_size = 0.04
+modulate = Color(1.6, 0.2, 0.4, 1)
+text = "OVERCLOCK TRAFFIC SYSTEMS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower20" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 260.8, 10.6068, -88.2895)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower20"]
+transform = Transform3D(15.946, 0, 0, 0, 21.8137, 0, 0, 0, 21.0739, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower20"]
+transform = Transform3D(15.946, 0, 0, 0, 21.8137, 0, 0, 0, 21.0739, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower21" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -184.143, 14.2773, 199.62)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower21"]
+transform = Transform3D(29.0321, 0, 0, 0, 29.1546, 0, 0, 0, 24.2953, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower21"]
+transform = Transform3D(29.0321, 0, 0, 0, 29.1546, 0, 0, 0, 24.2953, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Sign" type="Label3D" parent="City/Tower21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5773, 12.2477)
+pixel_size = 0.04
+modulate = Color(1.6, 0.3, 1, 1)
+text = "HELIX"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower22" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.0807, 34.8033, 69.2673)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower22"]
+transform = Transform3D(29.8379, 0, 0, 0, 70.2065, 0, 0, 0, 27.3191, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower22"]
+transform = Transform3D(29.8379, 0, 0, 0, 70.2065, 0, 0, 0, 27.3191, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower22"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.1033, 13.7596)
+pixel_size = 0.04
+modulate = Color(0.3, 1.5, 1.8, 1)
+text = "FLUX//NOW"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower23" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -202.84, 33.1521, 14.6786)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower23"]
+transform = Transform3D(19.4077, 0, 0, 0, 66.9041, 0, 0, 0, 21.3387, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower23"]
+transform = Transform3D(19.4077, 0, 0, 0, 66.9041, 0, 0, 0, 21.3387, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower23"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29.4521, 10.7694)
+pixel_size = 0.04
+modulate = Color(1.8, 1.1, 0.3, 1)
+text = "ARCANETICS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower24" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 342.452, 19.4375, -102.849)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower24"]
+transform = Transform3D(18.249, 0, 0, 0, 39.4749, 0, 0, 0, 14.6334, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower24"]
+transform = Transform3D(18.249, 0, 0, 0, 39.4749, 0, 0, 0, 14.6334, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower25" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.104, 37.0114, 275.701)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower25"]
+transform = Transform3D(20.4952, 0, 0, 0, 74.6228, 0, 0, 0, 22.5856, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower25"]
+transform = Transform3D(20.4952, 0, 0, 0, 74.6228, 0, 0, 0, 22.5856, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower25"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33.3114, 11.3928)
+pixel_size = 0.04
+modulate = Color(1.8, 1.1, 0.3, 1)
+text = "ARCANETICS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower26" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -218.694, 52.1334, 238.249)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower26"]
+transform = Transform3D(21.2604, 0, 0, 0, 104.867, 0, 0, 0, 19.4264, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower26"]
+transform = Transform3D(21.2604, 0, 0, 0, 104.867, 0, 0, 0, 19.4264, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Sign" type="Label3D" parent="City/Tower26"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 48.4334, 9.8132)
+pixel_size = 0.04
+modulate = Color(1.8, 1.1, 0.3, 1)
+text = "ARCANETICS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower27" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 321.638, 21.3531, 286.146)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower27"]
+transform = Transform3D(18.1903, 0, 0, 0, 43.3062, 0, 0, 0, 16.8983, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower27"]
+transform = Transform3D(18.1903, 0, 0, 0, 43.3062, 0, 0, 0, 16.8983, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower28" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.594, 12.1828, -11.4976)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower28"]
+transform = Transform3D(17.4429, 0, 0, 0, 24.9656, 0, 0, 0, 17.6731, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower28"]
+transform = Transform3D(17.4429, 0, 0, 0, 24.9656, 0, 0, 0, 17.6731, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower29" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.8608, 53.7418, -79.1102)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower29"]
+transform = Transform3D(21.1332, 0, 0, 0, 108.084, 0, 0, 0, 18.2119, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower29"]
+transform = Transform3D(21.1332, 0, 0, 0, 108.084, 0, 0, 0, 18.2119, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower30" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -246.054, 45.9689, -13.0899)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower30"]
+transform = Transform3D(17.725, 0, 0, 0, 92.5378, 0, 0, 0, 23.3693, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower30"]
+transform = Transform3D(17.725, 0, 0, 0, 92.5378, 0, 0, 0, 23.3693, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower31" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194.988, 16.0046, 215.499)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower31"]
+transform = Transform3D(16.2289, 0, 0, 0, 32.6093, 0, 0, 0, 22.3801, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower31"]
+transform = Transform3D(16.2289, 0, 0, 0, 32.6093, 0, 0, 0, 22.3801, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower32" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 334.9, 9.9355, 19.4782)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower32"]
+transform = Transform3D(21.2222, 0, 0, 0, 20.471, 0, 0, 0, 14.8125, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower32"]
+transform = Transform3D(21.2222, 0, 0, 0, 20.471, 0, 0, 0, 14.8125, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower32"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2355, 7.5062)
+pixel_size = 0.04
+modulate = Color(1.6, 0.3, 1, 1)
+text = "HELIX"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower33" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 241.716, 42.4476, 230.76)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower33"]
+transform = Transform3D(17.7566, 0, 0, 0, 85.4953, 0, 0, 0, 26.1031, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower33"]
+transform = Transform3D(17.7566, 0, 0, 0, 85.4953, 0, 0, 0, 26.1031, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower34" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.8565, 22.7049, 195.226)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower34"]
+transform = Transform3D(29.8928, 0, 0, 0, 46.0098, 0, 0, 0, 22.7852, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower34"]
+transform = Transform3D(29.8928, 0, 0, 0, 46.0098, 0, 0, 0, 22.7852, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower35" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 248.337, 12.323, 285.649)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower35"]
+transform = Transform3D(21.1912, 0, 0, 0, 25.2459, 0, 0, 0, 18.2985, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower35"]
+transform = Transform3D(21.1912, 0, 0, 0, 25.2459, 0, 0, 0, 18.2985, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.623, 9.2493)
+pixel_size = 0.04
+modulate = Color(0.3, 1.5, 1.8, 1)
+text = "FLUX//NOW"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower36" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.6905, 43.5556, 244.265)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower36"]
+transform = Transform3D(20.3053, 0, 0, 0, 87.7112, 0, 0, 0, 16.545, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower36"]
+transform = Transform3D(20.3053, 0, 0, 0, 87.7112, 0, 0, 0, 16.545, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower36"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 39.8556, 8.3725)
+pixel_size = 0.04
+modulate = Color(0.3, 1.5, 1.8, 1)
+text = "FLUX//NOW"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower37" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.8142, 13.9284, -95.5908)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower37"]
+transform = Transform3D(19.3012, 0, 0, 0, 28.4568, 0, 0, 0, 19.1928, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower37"]
+transform = Transform3D(19.3012, 0, 0, 0, 28.4568, 0, 0, 0, 19.1928, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower38" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -173.45, 28.0694, -63.4168)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower38"]
+transform = Transform3D(15.4514, 0, 0, 0, 56.7389, 0, 0, 0, 19.4713, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower38"]
+transform = Transform3D(15.4514, 0, 0, 0, 56.7389, 0, 0, 0, 19.4713, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Sign" type="Label3D" parent="City/Tower38"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24.3694, 9.8356)
+pixel_size = 0.04
+modulate = Color(1.6, 0.3, 1, 1)
+text = "HELIX"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower39" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.107, 21.8035, 41.3399)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower39"]
+transform = Transform3D(26.2191, 0, 0, 0, 44.207, 0, 0, 0, 26.868, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower39"]
+transform = Transform3D(26.2191, 0, 0, 0, 44.207, 0, 0, 0, 26.868, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower40" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 323.724, 15.4166, 174.781)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower40"]
+transform = Transform3D(24.3576, 0, 0, 0, 31.4331, 0, 0, 0, 26.2368, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower40"]
+transform = Transform3D(24.3576, 0, 0, 0, 31.4331, 0, 0, 0, 26.2368, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower40"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.7166, 13.2184)
+pixel_size = 0.04
+modulate = Color(1.6, 0.3, 1, 1)
+text = "HELIX"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower41" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.9524, 18.0419, 153.508)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower41"]
+transform = Transform3D(20.7203, 0, 0, 0, 36.6839, 0, 0, 0, 18.1161, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower41"]
+transform = Transform3D(20.7203, 0, 0, 0, 36.6839, 0, 0, 0, 18.1161, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower42" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -132.764, 27.4505, 286.436)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower42"]
+transform = Transform3D(18.9875, 0, 0, 0, 55.501, 0, 0, 0, 27.1201, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower42"]
+transform = Transform3D(18.9875, 0, 0, 0, 55.501, 0, 0, 0, 27.1201, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower43" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.261, 40.5181, 253.414)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower43"]
+transform = Transform3D(21.7608, 0, 0, 0, 81.6362, 0, 0, 0, 28.5663, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower43"]
+transform = Transform3D(21.7608, 0, 0, 0, 81.6362, 0, 0, 0, 28.5663, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower43"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 36.8181, 14.3832)
+pixel_size = 0.04
+modulate = Color(1.8, 1.1, 0.3, 1)
+text = "ARCANETICS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower44" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 358.469, 21.3985, 269.218)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower44"]
+transform = Transform3D(19.2679, 0, 0, 0, 43.397, 0, 0, 0, 16.9682, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower44"]
+transform = Transform3D(19.2679, 0, 0, 0, 43.397, 0, 0, 0, 16.9682, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower45" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -205.589, 31.0158, 167.365)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower45"]
+transform = Transform3D(17.1315, 0, 0, 0, 62.6316, 0, 0, 0, 22.6645, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower45"]
+transform = Transform3D(17.1315, 0, 0, 0, 62.6316, 0, 0, 0, 22.6645, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower46" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -139.136, 13.8871, -121.717)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower46"]
+transform = Transform3D(23.6899, 0, 0, 0, 28.3743, 0, 0, 0, 19.8076, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower46"]
+transform = Transform3D(23.6899, 0, 0, 0, 28.3743, 0, 0, 0, 19.8076, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower47" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -244.961, 33.228, -44.7602)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower47"]
+transform = Transform3D(21.603, 0, 0, 0, 67.056, 0, 0, 0, 29.3084, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower47"]
+transform = Transform3D(21.603, 0, 0, 0, 67.056, 0, 0, 0, 29.3084, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower48" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 283.667, 20.0491, -45.1983)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower48"]
+transform = Transform3D(14.8063, 0, 0, 0, 40.6981, 0, 0, 0, 23.6079, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower48"]
+transform = Transform3D(14.8063, 0, 0, 0, 40.6981, 0, 0, 0, 23.6079, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower49" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.3356, 54.5817, 104.934)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower49"]
+transform = Transform3D(19.7149, 0, 0, 0, 109.763, 0, 0, 0, 20.6631, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower49"]
+transform = Transform3D(19.7149, 0, 0, 0, 109.763, 0, 0, 0, 20.6631, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower50" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 259.121, 17.2956, -130.426)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower50"]
+transform = Transform3D(28.6048, 0, 0, 0, 35.1911, 0, 0, 0, 19.0324, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower50"]
+transform = Transform3D(28.6048, 0, 0, 0, 35.1911, 0, 0, 0, 19.0324, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower51" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.829, 43.2289, 217.042)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower51"]
+transform = Transform3D(17.0815, 0, 0, 0, 87.0577, 0, 0, 0, 28.1418, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower51"]
+transform = Transform3D(17.0815, 0, 0, 0, 87.0577, 0, 0, 0, 28.1418, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower52" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.0094, 27.9338, 47.2587)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower52"]
+transform = Transform3D(14.374, 0, 0, 0, 56.4676, 0, 0, 0, 23.9023, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower52"]
+transform = Transform3D(14.374, 0, 0, 0, 56.4676, 0, 0, 0, 23.9023, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower53" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -234.796, 22.4989, -91.3781)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower53"]
+transform = Transform3D(28.754, 0, 0, 0, 45.5978, 0, 0, 0, 19.0196, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower53"]
+transform = Transform3D(28.754, 0, 0, 0, 45.5978, 0, 0, 0, 19.0196, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower54" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -243.969, 24.3066, -120.129)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower54"]
+transform = Transform3D(23.826, 0, 0, 0, 49.2132, 0, 0, 0, 25.0808, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower54"]
+transform = Transform3D(23.826, 0, 0, 0, 49.2132, 0, 0, 0, 25.0808, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower55" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -161.564, 37.2776, 253.442)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower55"]
+transform = Transform3D(18.3999, 0, 0, 0, 75.1553, 0, 0, 0, 27.05, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower55"]
+transform = Transform3D(18.3999, 0, 0, 0, 75.1553, 0, 0, 0, 27.05, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower55"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 33.5776, 13.625)
+pixel_size = 0.04
+modulate = Color(1.8, 1.1, 0.3, 1)
+text = "ARCANETICS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower56" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.1719, 43.4888, -133.425)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower56"]
+transform = Transform3D(16.9135, 0, 0, 0, 87.5776, 0, 0, 0, 16.5797, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower56"]
+transform = Transform3D(16.9135, 0, 0, 0, 87.5776, 0, 0, 0, 16.5797, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower57" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -188.651, 20.6119, 88.8246)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower57"]
+transform = Transform3D(24.1811, 0, 0, 0, 41.8238, 0, 0, 0, 19.7565, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower57"]
+transform = Transform3D(24.1811, 0, 0, 0, 41.8238, 0, 0, 0, 19.7565, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower58" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.7551, 20.8965, 284.681)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower58"]
+transform = Transform3D(27.9247, 0, 0, 0, 42.3931, 0, 0, 0, 28.8553, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower58"]
+transform = Transform3D(27.9247, 0, 0, 0, 42.3931, 0, 0, 0, 28.8553, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower58"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17.1965, 14.5277)
+pixel_size = 0.04
+modulate = Color(1.6, 0.2, 0.4, 1)
+text = "OVERCLOCK TRAFFIC SYSTEMS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower59" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -105.932, 14.7749, 256.577)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower59"]
+transform = Transform3D(14.704, 0, 0, 0, 30.1497, 0, 0, 0, 22.5044, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower59"]
+transform = Transform3D(14.704, 0, 0, 0, 30.1497, 0, 0, 0, 22.5044, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Sign" type="Label3D" parent="City/Tower59"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.0749, 11.3522)
+pixel_size = 0.04
+modulate = Color(1.8, 1.1, 0.3, 1)
+text = "ARCANETICS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower60" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.3171, 18.7538, -121.305)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower60"]
+transform = Transform3D(24.0154, 0, 0, 0, 38.1077, 0, 0, 0, 29.905, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower60"]
+transform = Transform3D(24.0154, 0, 0, 0, 38.1077, 0, 0, 0, 29.905, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower61" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305.601, 22.1576, -113.785)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower61"]
+transform = Transform3D(24.4885, 0, 0, 0, 44.9153, 0, 0, 0, 16.8063, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower61"]
+transform = Transform3D(24.4885, 0, 0, 0, 44.9153, 0, 0, 0, 16.8063, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower62" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.7417, 38.4725, 233.368)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower62"]
+transform = Transform3D(28.7468, 0, 0, 0, 77.5449, 0, 0, 0, 29.7066, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower62"]
+transform = Transform3D(28.7468, 0, 0, 0, 77.5449, 0, 0, 0, 29.7066, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower63" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.4268, 17.4746, -72.8043)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower63"]
+transform = Transform3D(14.5266, 0, 0, 0, 35.5492, 0, 0, 0, 15.7903, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower63"]
+transform = Transform3D(14.5266, 0, 0, 0, 35.5492, 0, 0, 0, 15.7903, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Sign" type="Label3D" parent="City/Tower63"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.7746, 7.9951)
+pixel_size = 0.04
+modulate = Color(1.8, 1.1, 0.3, 1)
+text = "ARCANETICS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower64" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -240.626, 10.3015, 83.3801)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower64"]
+transform = Transform3D(15.5728, 0, 0, 0, 21.2029, 0, 0, 0, 21.5031, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower64"]
+transform = Transform3D(15.5728, 0, 0, 0, 21.2029, 0, 0, 0, 21.5031, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower64"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6015, 10.8515)
+pixel_size = 0.04
+modulate = Color(1.6, 0.2, 0.4, 1)
+text = "OVERCLOCK TRAFFIC SYSTEMS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower65" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.0876, 11.074, -53.3785)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower65"]
+transform = Transform3D(25.1917, 0, 0, 0, 22.7481, 0, 0, 0, 21.973, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower65"]
+transform = Transform3D(25.1917, 0, 0, 0, 22.7481, 0, 0, 0, 21.973, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower66" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.9779, 21.3063, -102.949)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower66"]
+transform = Transform3D(19.2263, 0, 0, 0, 43.2126, 0, 0, 0, 15.5224, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower66"]
+transform = Transform3D(19.2263, 0, 0, 0, 43.2126, 0, 0, 0, 15.5224, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Tower67" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -138.832, 13.4176, -82.068)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower67"]
+transform = Transform3D(16.3731, 0, 0, 0, 27.4351, 0, 0, 0, 18.8337, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower67"]
+transform = Transform3D(16.3731, 0, 0, 0, 27.4351, 0, 0, 0, 18.8337, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Sign" type="Label3D" parent="City/Tower67"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.7176, 9.5168)
+pixel_size = 0.04
+modulate = Color(1.8, 1.1, 0.3, 1)
+text = "ARCANETICS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower68" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288.854, 27.4858, 58.7624)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower68"]
+transform = Transform3D(14.2019, 0, 0, 0, 55.5717, 0, 0, 0, 27.6692, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower68"]
+transform = Transform3D(14.2019, 0, 0, 0, 55.5717, 0, 0, 0, 27.6692, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower68"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.7858, 13.9346)
+pixel_size = 0.04
+modulate = Color(1.6, 0.2, 0.4, 1)
+text = "OVERCLOCK TRAFFIC SYSTEMS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Tower69" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.754, 34.3853, 54.2562)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower69"]
+transform = Transform3D(19.0082, 0, 0, 0, 69.3706, 0, 0, 0, 24.0524, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower69"]
+transform = Transform3D(19.0082, 0, 0, 0, 69.3706, 0, 0, 0, 24.0524, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_amber")
+
+[node name="Tower70" type="StaticBody3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 294.587, 23.4233, -2.3759)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower70"]
+transform = Transform3D(14.1701, 0, 0, 0, 47.4466, 0, 0, 0, 27.3099, 0, 0, 0)
+shape = SubResource("BoxShape3D_tower")
+
+[node name="Mesh" type="MeshInstance3D" parent="City/Tower70"]
+transform = Transform3D(14.1701, 0, 0, 0, 47.4466, 0, 0, 0, 27.3099, 0, 0, 0)
+mesh = SubResource("BoxMesh_tower")
+surface_material_override/0 = SubResource("Material_tower_cyan")
+
+[node name="Sign" type="Label3D" parent="City/Tower70"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 19.7233, 13.755)
+pixel_size = 0.04
+modulate = Color(1.8, 1.1, 0.3, 1)
+text = "ARCANETICS"
+font_size = 64
+outline_size = 0
+double_sided = false
+
+[node name="Cars" type="Node3D" parent="."]
+
+[node name="Nova" parent="Cars" instance=ExtResource("1_car")]
+transform = Transform3D(-0.0472, 0, 0.9989, 0, 1, 0, -0.9989, 0, -0.0472, -9.4087, 0.6, 4.028)
+player_controlled = false
+neon_color = Color(1, 0.65, 0.1, 1)
+
+[node name="RivalDriver" type="Node" parent="Cars/Nova" node_paths=PackedStringArray("race_line")]
+script = ExtResource("7_driver")
+race_line = NodePath("../../../RaceLine")
+skill = 1.05
+lane_offset = -2.0
+
+[node name="Vex" parent="Cars" instance=ExtResource("1_car")]
+transform = Transform3D(-0.0393, 0, 0.9992, 0, 1, 0, -0.9992, 0, -0.0393, -16.1985, 0.6, -2.6914)
+player_controlled = false
+neon_color = Color(1, 0.1, 0.55, 1)
+
+[node name="RivalDriver" type="Node" parent="Cars/Vex" node_paths=PackedStringArray("race_line")]
+script = ExtResource("7_driver")
+race_line = NodePath("../../../RaceLine")
+skill = 1.0
+lane_offset = 2.5
+
+[node name="Jax" parent="Cars" instance=ExtResource("1_car")]
+transform = Transform3D(-0.0356, 0, 0.9994, 0, 1, 0, -0.9994, 0, -0.0356, -23.5614, 0.6, 4.5838)
+
+[node name="Kade" parent="Cars" instance=ExtResource("1_car")]
+transform = Transform3D(-0.0372, 0, 0.9993, 0, 1, 0, -0.9993, 0, -0.0372, -30.3645, 0.6, -2.1742)
+player_controlled = false
+neon_color = Color(0.7, 0.2, 1, 1)
+
+[node name="RivalDriver" type="Node" parent="Cars/Kade" node_paths=PackedStringArray("race_line")]
+script = ExtResource("7_driver")
+race_line = NodePath("../../../RaceLine")
+skill = 0.95
+lane_offset = -1.0
+
+[node name="ChaseCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("2_camera")]
+target = NodePath("../Cars/Jax")
+
+[node name="RaceHud" parent="." instance=ExtResource("6_hud")]
+
+[node name="Race" type="Node" parent="." node_paths=PackedStringArray("race_line", "cars", "hud")]
+script = ExtResource("5_race")
+race_line = NodePath("../RaceLine")
+cars = NodePath("../Cars")
+hud = NodePath("../RaceHud")
+
+[node name="Overclock" type="Node" parent="." node_paths=PackedStringArray("race")]
+script = ExtResource("10_overclock")
+race = NodePath("../Race")
