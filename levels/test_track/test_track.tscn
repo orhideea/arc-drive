@@ -1,0 +1,235 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://vehicles/car/car.tscn" id="1_car"]
+[ext_resource type="PackedScene" path="res://camera/chase_camera.tscn" id="2_camera"]
+[ext_resource type="PackedScene" path="res://props/neon_pillar.tscn" id="3_pillar"]
+
+[sub_resource type="Environment" id="Environment_night"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.3, 0.3, 0.45, 1)
+ambient_light_energy = 1.5
+tonemap_mode = 3
+ssr_enabled = true
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.1
+fog_enabled = true
+fog_light_color = Color(0.08, 0.05, 0.15, 1)
+fog_density = 0.006
+
+[sub_resource type="StandardMaterial3D" id="Material_wet_asphalt"]
+albedo_color = Color(0.18, 0.18, 0.22, 1)
+roughness = 0.2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+material = SubResource("Material_wet_asphalt")
+size = Vector2(400, 400)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(400, 1, 400)
+
+[sub_resource type="StandardMaterial3D" id="Material_line"]
+albedo_color = Color(0, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.9, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_center_line"]
+material = SubResource("Material_line")
+inner_radius = 59.8
+outer_radius = 60.2
+
+[sub_resource type="StandardMaterial3D" id="Material_concrete"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_ramp"]
+material = SubResource("Material_concrete")
+size = Vector3(12, 0.5, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ramp"]
+size = Vector3(12, 0.5, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_building"]
+material = SubResource("Material_concrete")
+size = Vector3(20, 60, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_building"]
+size = Vector3(20, 60, 20)
+
+[node name="TestTrack" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_night")
+
+[node name="Moonlight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 50, 0)
+light_color = Color(0.5, 0.6, 1, 1)
+light_energy = 1.0
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="CenterLine" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.5, 0, 0.02, 0)
+mesh = SubResource("TorusMesh_center_line")
+
+[node name="Ramp" type="StaticBody3D" parent="."]
+transform = Transform3D(0.978, 0.2079, 0, -0.2079, 0.978, 0, 0, 0, 1, 25, 0.9, -30)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp"]
+shape = SubResource("BoxShape3D_ramp")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ramp"]
+mesh = SubResource("BoxMesh_ramp")
+
+[node name="Pillars" type="Node3D" parent="."]
+
+[node name="NeonPillar1" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 72, 0, 0)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar2" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.3192, 0, -0.9477, 0, 1, 0, 0.9477, 0, -0.3192, 62.3538, 0, 21)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar3" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.7107, 0, -0.7035, 0, 1, 0, 0.7035, 0, -0.7107, 36, 0, 36.3731)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar4" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, 0, 0, 42)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar5" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.7107, 0, 0.7035, 0, 1, 0, -0.7035, 0, -0.7107, -36, 0, 36.3731)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar6" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.3192, 0, 0.9477, 0, 1, 0, -0.9477, 0, -0.3192, -62.3538, 0, 21)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar7" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0, 0, 1, 0, 1, 0, -1, 0, -0, -72, 0, 0)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar8" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.3192, 0, 0.9477, 0, 1, 0, -0.9477, 0, 0.3192, -62.3538, 0, -21)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar9" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.7107, 0, 0.7035, 0, 1, 0, -0.7035, 0, 0.7107, -36, 0, -36.3731)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar10" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0, 0, -42)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar11" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.7107, 0, -0.7035, 0, 1, 0, 0.7035, 0, 0.7107, 36, 0, -36.3731)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar12" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.3192, 0, -0.9477, 0, 1, 0, 0.9477, 0, 0.3192, 62.3538, 0, -21)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar13" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 48, 0, 0)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar14" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.2116, 0, -0.9774, 0, 1, 0, 0.9774, 0, -0.2116, 41.5692, 0, 9)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar15" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.5447, 0, -0.8386, 0, 1, 0, 0.8386, 0, -0.5447, 24, 0, 15.5885)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar16" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, 0, 0, 18)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar17" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.5447, 0, 0.8386, 0, 1, 0, -0.8386, 0, -0.5447, -24, 0, 15.5885)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar18" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(-0.2116, 0, 0.9774, 0, 1, 0, -0.9774, 0, -0.2116, -41.5692, 0, 9)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar19" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -48, 0, 0)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar20" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.2116, 0, 0.9774, 0, 1, 0, -0.9774, 0, 0.2116, -41.5692, 0, -9)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar21" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.5447, 0, 0.8386, 0, 1, 0, -0.8386, 0, 0.5447, -24, 0, -15.5885)
+color = Color(0, 0.9, 1, 1)
+
+[node name="NeonPillar22" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0, 0, -18)
+color = Color(1, 0.65, 0.1, 1)
+
+[node name="NeonPillar23" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.5447, 0, -0.8386, 0, 1, 0, 0.8386, 0, 0.5447, 24, 0, -15.5885)
+color = Color(1, 0.1, 0.55, 1)
+
+[node name="NeonPillar24" parent="Pillars" instance=ExtResource("3_pillar")]
+transform = Transform3D(0.2116, 0, -0.9774, 0, 1, 0, 0.9774, 0, 0.2116, 41.5692, 0, -9)
+color = Color(0, 0.9, 1, 1)
+
+[node name="Buildings" type="Node3D" parent="."]
+
+[node name="Building1" type="StaticBody3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 30, -90)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/Building1"]
+shape = SubResource("BoxShape3D_building")
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building1"]
+mesh = SubResource("BoxMesh_building")
+
+[node name="Building2" type="StaticBody3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 30, -100)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/Building2"]
+shape = SubResource("BoxShape3D_building")
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building2"]
+mesh = SubResource("BoxMesh_building")
+
+[node name="Building3" type="StaticBody3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 30, 70)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/Building3"]
+shape = SubResource("BoxShape3D_building")
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building3"]
+mesh = SubResource("BoxMesh_building")
+
+[node name="Building4" type="StaticBody3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 30, 110)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/Building4"]
+shape = SubResource("BoxShape3D_building")
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Building4"]
+mesh = SubResource("BoxMesh_building")
+
+[node name="Car" parent="." instance=ExtResource("1_car")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.5, 30)
+
+[node name="ChaseCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("2_camera")]
+target = NodePath("../Car")
