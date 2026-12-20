@@ -18,11 +18,13 @@ const CHECKBOXES := [
 const CONTROLS_TEXT := """DRIVING
 W / S  accelerate, brake      A / D  steer
 Space  handbrake (drift)      Shift  boost
-R  back on the track
+R  back on the track      V  change camera view
+Mouse wheel  zoom the camera
 
 ON FOOT
 W A S D  move      Mouse  look      Space  jump
 Shift  dodge       E  use           Tab  codex
+V  change view (third person, shoulder, first person)
 
 SUIT COMBAT
 Left click  light attack      Right click  heavy attack

@@ -19,7 +19,7 @@ var dodge_direction := Vector3.ZERO
 var nearest_interactable: Interactable
 var start_position := Vector3.ZERO
 
-@onready var model: Node3D = $Humanoid
+@onready var model: Person = $Model
 @onready var reach: Area3D = $Reach
 
 
@@ -44,6 +44,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		if not busy and Input.is_action_just_pressed("jump"):
 			velocity.y = jump_velocity
+			model.play_action("Jump_Start", 0.05, 1.5)
 	else:
 		velocity.y -= gravity * delta
 
@@ -80,7 +81,7 @@ func get_move_direction() -> Vector3:
 func face_towards(direction: Vector3, delta: float) -> void:
 	# The model faces -Z, so this yaw points it along `direction`.
 	var yaw := atan2(-direction.x, -direction.z)
-	model.rotation.y = lerp_angle(model.rotation.y, yaw, 12.0 * delta)
+	model.rotation.y = lerp_angle(model.rotation.y, yaw, minf(12.0 * delta, 1.0))
 
 
 func get_facing() -> Vector3:
@@ -92,6 +93,8 @@ func start_dodge(direction: Vector3) -> void:
 	dodge_direction = dodge_direction.normalized()
 	dodge_time_left = dodge_duration
 	dodge_cooldown_left = dodge_cooldown
+	face_towards(dodge_direction, 1.0)
+	model.play_action("Roll", 0.05, 1.6)
 
 
 func is_dodging() -> bool:

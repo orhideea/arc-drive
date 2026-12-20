@@ -37,7 +37,7 @@ autowrap_mode = 3
 layout_mode = 2
 modulate = Color(1, 1, 1, 0.5)
 theme_override_font_sizes/font_size = 14
-text = "[E] use   [Tab] codex   [Esc] menu"
+text = "[E] use   [V] view   [Tab] codex   [Esc] menu"
 horizontal_alignment = 2
 
 [node name="GarageScreen" parent="." instance=ExtResource("2_garage")]

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/person.gd" id="1_person"]
+
+[node name="Jax" type="Node3D"]
+script = ExtResource("1_person")
+hair = "spiky"
+gear = PackedStringArray("goggles")
+skin_color = Color(0.55, 0.38, 0.27, 1)
+hand_color = Color(0.2, 0.2, 0.22, 1)
+top_color = Color(0.1, 0.12, 0.16, 1)
+sleeve_color = Color(0.1, 0.12, 0.16, 1)
+bottom_color = Color(0.07, 0.08, 0.1, 1)
+seam_color = Color(0, 0.9, 1, 1)
+hair_color = Color(0.06, 0.05, 0.05, 1)

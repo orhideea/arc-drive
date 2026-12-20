@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/person.gd" id="1_person"]
+
+[node name="Trooper" type="Node3D"]
+script = ExtResource("1_person")
+hair = "helmet"
+gear = PackedStringArray("shoulder_pads")
+skin_color = Color(0.5, 0.5, 0.52, 1)
+hand_color = Color(0.15, 0.15, 0.17, 1)
+top_color = Color(0.35, 0.36, 0.38, 1)
+sleeve_color = Color(0.35, 0.36, 0.38, 1)
+bottom_color = Color(0.2, 0.2, 0.22, 1)
+seam_color = Color(1, 0.1, 0.6, 1)
+hair_color = Color(0.3, 0.31, 0.33, 1)

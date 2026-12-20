@@ -12,6 +12,24 @@ extends Node3D
 @export var recenter_delay := 1.5
 @export var min_pitch := -1.0
 @export var max_pitch := 0.2
+## The views the player can switch between with V. Each has a camera distance,
+## a height above the target, how far in front of the target's centre it sits,
+## and whether the target is hidden (for first person).
+const DRIVING_VIEWS := [
+	{"name": "CHASE", "distance": 7.0, "height": 1.6, "forward": 0.0, "hide_target": false},
+	{"name": "CLOSE CHASE", "distance": 4.2, "height": 1.2, "forward": 0.0, "hide_target": false},
+	{"name": "HOOD", "distance": 0.0, "height": 1.05, "forward": 0.6, "hide_target": false},
+]
+const WALKING_VIEWS := [
+	{"name": "THIRD PERSON", "distance": 4.5, "height": 1.6, "forward": 0.0, "hide_target": false},
+	{"name": "OVER THE SHOULDER", "distance": 2.2, "height": 1.7, "forward": 0.0, "hide_target": false},
+	{"name": "FIRST PERSON", "distance": 0.0, "height": 1.65, "forward": 0.15, "hide_target": true},
+]
+
+var views: Array = DRIVING_VIEWS
+var view_index := 0
+## Extra distance from the mouse wheel, added to the view's own distance.
+var zoom := 0.0
 
 var look_yaw := 0.0
 var look_pitch := -0.2
@@ -19,10 +37,14 @@ var follow_yaw := 0.0
 var time_since_look := 0.0
 
 @onready var spring_arm: SpringArm3D = $SpringArm3D
+@onready var view_label: Label = $ViewLabel
 
 
 func _ready() -> void:
 	top_level = true
+	view_label.hide()
+	views = DRIVING_VIEWS if follow_target_rotation else WALKING_VIEWS
+	apply_view()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if target:
 		global_position = target.global_position
@@ -32,6 +54,21 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("camera_view"):
+		view_index = (view_index + 1) % views.size()
+		zoom = 0.0
+		apply_view()
+		show_view_name()
+		return
+	if event is InputEventMouseButton and event.pressed and views[view_index].distance > 0.0:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			zoom = maxf(zoom - 0.5, -views[view_index].distance + 1.5)
+			apply_view()
+			return
+		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			zoom = minf(zoom + 0.5, 8.0)
+			apply_view()
+			return
 	# Clicking the game window takes the mouse back after a menu or after alt-tabbing.
 	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -58,7 +95,8 @@ func _physics_process(delta: float) -> void:
 		time_since_look += delta
 	look_pitch = clamp(look_pitch, min_pitch, max_pitch)
 
-	global_position = global_position.lerp(target.global_position, follow_speed * delta)
+	var offset: Vector3 = get_target_forward() * views[view_index].forward
+	global_position = global_position.lerp(target.global_position + offset, follow_speed * delta)
 	spring_arm.rotation.x = look_pitch
 
 	if follow_target_rotation:
@@ -70,8 +108,33 @@ func _physics_process(delta: float) -> void:
 		rotation.y = look_yaw
 
 
+func apply_view() -> void:
+	var view: Dictionary = views[view_index]
+	spring_arm.spring_length = view.distance + zoom
+	spring_arm.position = Vector3(0, view.height, 0)
+	if target:
+		target.visible = not view.hide_target
+
+
+func show_view_name() -> void:
+	view_label.text = "VIEW:  " + views[view_index].name
+	view_label.show()
+	view_label.modulate.a = 1.0
+	var tween := create_tween()
+	tween.tween_interval(1.0)
+	tween.tween_property(view_label, "modulate:a", 0.0, 0.5)
+
+
 ## The spring arm points along +Z, so to sit behind the target
 ## the rig must face the opposite way to the target's forward (+Z).
+## Which way the target faces: cars drive along their +Z, and on foot
+## "forward" is wherever the camera looks.
+func get_target_forward() -> Vector3:
+	if follow_target_rotation:
+		return target.global_basis.z
+	return Vector3.FORWARD.rotated(Vector3.UP, rotation.y)
+
+
 func yaw_behind(node: Node3D) -> float:
 	var forward := node.global_basis.z
 	return atan2(-forward.x, -forward.z)

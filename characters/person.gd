@@ -1,0 +1,391 @@
+@tool
+class_name Person
+extends Node3D
+## A person in Neon Harbor: an animated body with clothes, hair and gear.
+## Everyone in the game uses this, from Jax to the people on the street. It faces -Z.
+##
+## The body and animations are Quaternius's Universal Animation Library (CC0).
+## Clothes are colours per body part, and the seams between body parts glow like a suit's piping.
+
+const MALE_BODY := "res://assets/characters/UAL1.glb"
+const FEMALE_BODY := "res://assets/characters/Mannequin_F.glb"
+const ANIMATION_FILES := ["res://assets/characters/UAL1.glb", "res://assets/characters/UAL2.glb"]
+const CLOTHES_SHADER := preload("res://characters/person.gdshader")
+
+## Body parts, stored in each vertex's colour so the clothes shader knows what to paint.
+const REGION_SKIN := 0
+const REGION_TOP := 1
+const REGION_SLEEVE := 2
+const REGION_HAND := 3
+const REGION_BOTTOM := 4
+const REGION_SHOE := 5
+const REGION_COUNT := 8.0
+
+@export var female := false:
+	set(value):
+		female = value
+		rebuild()
+@export_group("Clothes")
+@export var skin_color := Color(0.78, 0.57, 0.44):
+	set(value):
+		skin_color = value
+		rebuild()
+@export var top_color := Color(0.12, 0.12, 0.14):
+	set(value):
+		top_color = value
+		rebuild()
+@export var sleeve_color := Color(0.12, 0.12, 0.14):
+	set(value):
+		sleeve_color = value
+		rebuild()
+@export var hand_color := Color(0.78, 0.57, 0.44):
+	set(value):
+		hand_color = value
+		rebuild()
+@export var bottom_color := Color(0.08, 0.08, 0.1):
+	set(value):
+		bottom_color = value
+		rebuild()
+@export var shoe_color := Color(0.04, 0.04, 0.05):
+	set(value):
+		shoe_color = value
+		rebuild()
+## The glowing piping where the suit's panels meet. Black means no glow.
+@export var seam_color := Color(0, 0.9, 1):
+	set(value):
+		seam_color = value
+		rebuild()
+@export_group("Hair and gear")
+@export_enum("none", "short", "spiky", "bun", "long", "beanie", "helmet") var hair := "short":
+	set(value):
+		hair = value
+		rebuild()
+@export var hair_color := Color(0.08, 0.06, 0.05):
+	set(value):
+		hair_color = value
+		rebuild()
+## Any of: goggles, glasses, coat, visor, hydraulic_arm, shoulder_pads, apron, backpack.
+@export var gear: PackedStringArray = []:
+	set(value):
+		gear = value
+		rebuild()
+## Looping animation to play when standing still, for example "Idle_FoldArms".
+@export var idle_animation := "Idle"
+
+static var painted_meshes := {}
+static var animation_libraries: Array[AnimationLibrary] = []
+
+var body: Node3D
+var skeleton: Skeleton3D
+var animation_player: AnimationPlayer
+var is_acting := false
+var current_loop := ""
+
+
+func _ready() -> void:
+	rebuild()
+
+
+## Builds the body, clothes and gear from the settings above.
+func rebuild() -> void:
+	if not is_inside_tree():
+		return
+	if body:
+		body.free()
+	body = load(FEMALE_BODY if female else MALE_BODY).instantiate()
+	# The body faces +Z; turn it so the person faces -Z like everything else in the game.
+	body.rotation.y = PI
+	add_child(body)
+	skeleton = body.find_children("*", "Skeleton3D")[0]
+	dress()
+	if hair != "helmet":
+		add_face()
+	add_hair()
+	for item in gear:
+		add_gear(item)
+	set_up_animations()
+
+
+func dress() -> void:
+	var mesh_instance: MeshInstance3D = skeleton.find_children("*", "MeshInstance3D")[0]
+	mesh_instance.mesh = get_painted_mesh(mesh_instance)
+
+	var clothes := ShaderMaterial.new()
+	clothes.shader = CLOTHES_SHADER
+	clothes.set_shader_parameter("skin_color", skin_color)
+	clothes.set_shader_parameter("top_color", top_color)
+	clothes.set_shader_parameter("sleeve_color", sleeve_color)
+	clothes.set_shader_parameter("hand_color", hand_color)
+	clothes.set_shader_parameter("bottom_color", bottom_color)
+	clothes.set_shader_parameter("shoe_color", shoe_color)
+	mesh_instance.set_surface_override_material(0, clothes)
+
+	var seams := StandardMaterial3D.new()
+	seams.albedo_color = seam_color.darkened(0.4) if seam_color != Color.BLACK else Color(0.05, 0.05, 0.06)
+	seams.roughness = 0.4
+	if seam_color != Color.BLACK:
+		seams.emission_enabled = true
+		seams.emission = seam_color
+		seams.emission_energy_multiplier = 2.5
+	mesh_instance.set_surface_override_material(1, seams)
+
+
+## Copies the body mesh with each vertex coloured by the body part it moves with.
+## Done once per body and shared by everyone.
+func get_painted_mesh(mesh_instance: MeshInstance3D) -> ArrayMesh:
+	var key := mesh_instance.mesh.resource_path + str(female)
+	if painted_meshes.has(key):
+		return painted_meshes[key]
+	var source: ArrayMesh = mesh_instance.mesh
+	var painted := ArrayMesh.new()
+	for surface in source.get_surface_count():
+		var arrays := source.surface_get_arrays(surface)
+		if surface == 0:
+			arrays[Mesh.ARRAY_COLOR] = get_region_colors(arrays, mesh_instance.skin)
+		painted.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		painted.surface_set_name(surface, source.surface_get_name(surface))
+	painted_meshes[key] = painted
+	return painted
+
+
+func get_region_colors(arrays: Array, skin: Skin) -> PackedColorArray:
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var vertex_count: int = arrays[Mesh.ARRAY_VERTEX].size()
+	var influences := bones.size() / vertex_count
+	var colors := PackedColorArray()
+	for vertex in vertex_count:
+		# The bone that moves this vertex the most decides its body part.
+		var strongest := 0
+		for i in influences:
+			if weights[vertex * influences + i] > weights[vertex * influences + strongest]:
+				strongest = i
+		var bind: int = bones[vertex * influences + strongest]
+		var region := get_region(String(skin.get_bind_name(bind)))
+		colors.append(Color(region / REGION_COUNT, 0, 0))
+	return colors
+
+
+func get_region(bone_name: String) -> int:
+	if bone_name.begins_with("Head") or bone_name.begins_with("neck"):
+		return REGION_SKIN
+	if bone_name.contains("arm"):
+		return REGION_SLEEVE
+	if bone_name.begins_with("hand") or bone_name.contains("index") or bone_name.contains("middle") \
+			or bone_name.contains("ring") or bone_name.contains("pinky") or bone_name.contains("thumb"):
+		return REGION_HAND
+	if bone_name.begins_with("pelvis") or bone_name.begins_with("thigh") or bone_name.begins_with("calf"):
+		return REGION_BOTTOM
+	if bone_name.begins_with("foot") or bone_name.begins_with("ball"):
+		return REGION_SHOE
+	return REGION_TOP
+
+
+## Puts a mesh on a bone. The position and turn are given in the body's own space
+## (metres, standing straight, facing +Z), which is easier to picture than bone space.
+func attach(bone_name: String, mesh: Mesh, color: Color, position_on_body: Vector3,
+		turn := Vector3.ZERO, size := Vector3.ONE, glow := false) -> MeshInstance3D:
+	var bone := skeleton.find_bone(bone_name)
+	var attachment := BoneAttachment3D.new()
+	attachment.bone_idx = bone
+	skeleton.add_child(attachment)
+
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = 0.6
+	if glow:
+		material.emission_enabled = true
+		material.emission = color
+		material.emission_energy_multiplier = 3.0
+
+	var part := MeshInstance3D.new()
+	part.mesh = mesh
+	part.material_override = material
+	var bone_on_body := skeleton.transform * skeleton.get_bone_global_rest(bone)
+	var wanted := Transform3D(Basis.from_euler(turn).scaled(size), position_on_body)
+	part.transform = bone_on_body.affine_inverse() * wanted
+	attachment.add_child(part)
+	return part
+
+
+func sphere(radius: float) -> SphereMesh:
+	var mesh := SphereMesh.new()
+	mesh.radius = radius
+	mesh.height = radius * 2.0
+	return mesh
+
+
+func box(size: Vector3) -> BoxMesh:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	return mesh
+
+
+func cylinder(radius: float, height: float) -> CylinderMesh:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = height
+	return mesh
+
+
+## Eyes, brows and a mouth, so people can be told apart and read in close-ups.
+func add_face() -> void:
+	var eye_height := 1.705 if not female else 1.695
+	# The female head sits a little further forward.
+	var face := 0.0 if not female else 0.016
+	for side in [-1.0, 1.0]:
+		attach("Head", sphere(0.016), Color(0.92, 0.92, 0.9), Vector3(side * 0.034, eye_height, 0.093 + face))
+		attach("Head", sphere(0.009), Color(0.12, 0.08, 0.06), Vector3(side * 0.034, eye_height, 0.106 + face))
+		attach("Head", box(Vector3(0.035, 0.008, 0.012)), hair_color, Vector3(side * 0.036, eye_height + 0.028, 0.1 + face),
+				Vector3(0, 0, side * -0.15))
+	attach("Head", box(Vector3(0.04, 0.007, 0.01)), skin_color.darkened(0.45), Vector3(0, eye_height - 0.085, 0.098 + face))
+
+
+func add_hair() -> void:
+	var top := 1.70 if not female else 1.685
+	match hair:
+		"short":
+			attach("Head", sphere(0.1), hair_color, Vector3(0, top + 0.035, -0.015), Vector3.ZERO, Vector3(1.02, 0.8, 1.12))
+			attach("Head", sphere(0.09), hair_color, Vector3(0, top - 0.03, -0.045), Vector3.ZERO, Vector3(1.05, 1.0, 0.9))
+		"spiky":
+			attach("Head", sphere(0.1), hair_color, Vector3(0, top + 0.035, -0.015), Vector3.ZERO, Vector3(1.02, 0.8, 1.12))
+			attach("Head", sphere(0.09), hair_color, Vector3(0, top - 0.03, -0.045), Vector3.ZERO, Vector3(1.05, 1.0, 0.9))
+			for i in 5:
+				var angle := (i - 2) * 0.35
+				attach("Head", cylinder(0.025, 0.12), hair_color, Vector3(sin(angle) * 0.05, top + 0.1, 0.03 - absf(angle) * 0.04),
+						Vector3(-0.5, 0, -angle), Vector3(1.0, 1.0, 0.6))
+		"bun":
+			attach("Head", sphere(0.1), hair_color, Vector3(0, top + 0.025, -0.012), Vector3.ZERO, Vector3(1.0, 0.75, 1.12))
+			attach("Head", sphere(0.05), hair_color, Vector3(0, top + 0.07, -0.1))
+		"long":
+			attach("Head", sphere(0.1), hair_color, Vector3(0, top + 0.025, -0.012), Vector3.ZERO, Vector3(1.05, 0.8, 1.15))
+			attach("Head", box(Vector3(0.18, 0.28, 0.06)), hair_color, Vector3(0, top - 0.12, -0.08))
+		"beanie":
+			attach("Head", sphere(0.105), hair_color, Vector3(0, top + 0.045, -0.01), Vector3.ZERO, Vector3(1.0, 0.85, 1.1))
+			attach("Head", cylinder(0.104, 0.035), hair_color.darkened(0.2), Vector3(0, top - 0.005, -0.01))
+		"helmet":
+			attach("Head", sphere(0.125), hair_color, Vector3(0, top - 0.005, 0.0), Vector3.ZERO, Vector3(1.0, 1.05, 1.1))
+			attach("Head", box(Vector3(0.2, 0.035, 0.02)), seam_color, Vector3(0, top - 0.01, 0.13), Vector3.ZERO, Vector3.ONE, true)
+
+
+func add_gear(item: String) -> void:
+	var eye_height := 1.70 if not female else 1.69
+	match item:
+		"goggles":
+			# Pushed up on the forehead, the way Jax wears them in the workshop.
+			attach("Head", box(Vector3(0.21, 0.025, 0.04)), Color(0.15, 0.12, 0.1), Vector3(0, eye_height + 0.085, 0.05))
+			for side in [-1.0, 1.0]:
+				attach("Head", cylinder(0.028, 0.03), Color(1, 0.6, 0.15), Vector3(side * 0.045, eye_height + 0.09, 0.085),
+						Vector3(PI / 2, 0, 0), Vector3.ONE, true)
+		"glasses":
+			for side in [-1.0, 1.0]:
+				attach("Head", cylinder(0.022, 0.008), Color(0.7, 0.75, 0.8), Vector3(side * 0.034, eye_height + 0.005, 0.118 + (0.016 if female else 0.0)),
+						Vector3(PI / 2, 0, 0))
+		"visor":
+			attach("Head", box(Vector3(0.2, 0.035, 0.03)), seam_color, Vector3(0, eye_height - 0.02, 0.105), Vector3.ZERO, Vector3.ONE, true)
+		"coat":
+			# A long coat: a flared skirt from the waist down to the knees.
+			var skirt := CylinderMesh.new()
+			skirt.top_radius = 0.17
+			skirt.bottom_radius = 0.26
+			skirt.height = 0.6
+			attach("pelvis", skirt, top_color, Vector3(0, 0.72, 0.0), Vector3.ZERO, Vector3(1.0, 1.0, 0.75))
+		"shoulder_pads":
+			for side in ["l", "r"]:
+				var x := 0.2 if side == "l" else -0.2
+				attach("upperarm_" + side, sphere(0.09), top_color.lightened(0.1), Vector3(x, 1.5, -0.03), Vector3.ZERO, Vector3(1.2, 0.7, 1.1))
+		"hydraulic_arm":
+			# Corso Vey's right arm: pistons along the forearm and a heavy clamp for a hand.
+			attach("lowerarm_r", cylinder(0.05, 0.3), Color(0.25, 0.26, 0.28), Vector3(-0.6, 1.44, -0.07), Vector3(0, 0, PI / 2))
+			attach("lowerarm_r", cylinder(0.02, 0.32), Color(0.75, 0.75, 0.78), Vector3(-0.6, 1.49, -0.07), Vector3(0, 0, PI / 2))
+			attach("hand_r", box(Vector3(0.14, 0.11, 0.12)), Color(0.2, 0.21, 0.23), Vector3(-0.82, 1.43, -0.07))
+			attach("upperarm_r", cylinder(0.008, 0.25), Color(1, 0.15, 0.6), Vector3(-0.3, 1.5, 0.0), Vector3(0, 0, PI / 2), Vector3.ONE, true)
+		"apron":
+			attach("spine_02", box(Vector3(0.3, 0.55, 0.02)), Color(0.85, 0.82, 0.75), Vector3(0, 1.0, 0.13))
+		"backpack":
+			attach("spine_03", box(Vector3(0.28, 0.36, 0.14)), Color(0.18, 0.2, 0.17), Vector3(0, 1.3, -0.2))
+
+
+func set_up_animations() -> void:
+	if animation_libraries.is_empty():
+		for path in ANIMATION_FILES:
+			var source: Node = load(path).instantiate()
+			var source_player: AnimationPlayer = source.find_children("*", "AnimationPlayer")[0]
+			animation_libraries.append(source_player.get_animation_library(""))
+			source.free()
+
+	# The male body comes with its own player; use one player for every body.
+	for old_player in body.find_children("*", "AnimationPlayer"):
+		old_player.free()
+	animation_player = AnimationPlayer.new()
+	body.add_child(animation_player)
+	animation_player.root_node = animation_player.get_path_to(body)
+	animation_player.add_animation_library("", animation_libraries[0])
+	animation_player.add_animation_library("more", animation_libraries[1])
+	animation_player.animation_finished.connect(_on_animation_finished)
+	current_loop = ""
+	play_loop(idle_animation)
+
+
+## Plays a looping animation, blending from the last one. Does nothing if it is already playing.
+func play_loop(animation_name: String, blend := 0.2, speed := 1.0) -> void:
+	if not animation_player or is_acting:
+		return
+	if animation_name != current_loop:
+		current_loop = animation_name
+		animation_player.play(get_animation_path(animation_name), blend)
+	animation_player.speed_scale = speed
+
+
+## Plays an animation once, then goes back to looping.
+func play_action(animation_name: String, blend := 0.1, speed := 1.0) -> void:
+	if not animation_player:
+		return
+	is_acting = true
+	current_loop = ""
+	animation_player.play(get_animation_path(animation_name), blend)
+	animation_player.speed_scale = speed
+
+
+func get_animation_path(animation_name: String) -> String:
+	if animation_player.has_animation(animation_name):
+		return animation_name
+	return "more/" + animation_name
+
+
+func _on_animation_finished(_animation_name: String) -> void:
+	is_acting = false
+
+
+## Picks idle, walk, jog or sprint from how fast the person is moving.
+func animate(speed: float, on_floor: bool, _delta: float) -> void:
+	if not on_floor:
+		play_loop("Jump", 0.15)
+	elif speed < 0.4:
+		play_loop(idle_animation)
+	elif speed < 2.5:
+		play_loop("Walk", 0.2, speed / 1.6)
+	elif speed < 6.0:
+		play_loop("Jog_Fwd", 0.2, speed / 4.0)
+	else:
+		play_loop("Sprint", 0.2, speed / 7.0)
+
+
+## A punch for a light attack, a hook or uppercut for a heavy one.
+func swing(use_right_arm: bool, heavy: bool) -> void:
+	if heavy:
+		play_action("Melee_Hook" if use_right_arm else "Melee_Uppercut", 0.08, 1.3)
+	else:
+		play_action("Punch_Cross" if use_right_arm else "Punch_Jab", 0.05, 1.5)
+
+
+func guard() -> void:
+	play_action("Idle_Shield_Break", 0.05, 2.0)
+
+
+## For cutscenes and NPCs: stands still in a pose such as "Idle_Talking" or "Sitting_Idle".
+func set_pose(animation_name: String) -> void:
+	is_acting = false
+	idle_animation = animation_name
+	play_loop(animation_name)

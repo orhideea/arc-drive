@@ -58,12 +58,14 @@ func greet(step: Dictionary) -> void:
 
 func open_screen(screen: Control) -> void:
 	player.can_move = false
+	$HubHud/Info.hide()
 	Messages.show_prompt("")
 	screen.open()
 
 
 func _on_screen_closed() -> void:
 	player.can_move = true
+	$HubHud/Info.show()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	update_credits()
 
