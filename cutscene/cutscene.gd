@@ -37,6 +37,7 @@ var panel_index := -1
 var lines: Array = []
 var line_index := 0
 var wants_skip := false
+var camera_tween: Tween
 
 @onready var camera: Camera3D = %Camera
 @onready var set_root: Node3D = %Set
@@ -97,9 +98,11 @@ func show_shot(shot_name: String) -> void:
 	var focus: Vector3 = shot[1]
 	# A slow push towards the subject keeps the still panel alive.
 	var end := start.lerp(focus, 0.08)
+	if camera_tween:
+		camera_tween.kill()
 	camera.look_at_from_position(start, focus)
-	var tween := create_tween()
-	tween.tween_property(camera, "position", end, 8.0).set_trans(Tween.TRANS_SINE)
+	camera_tween = create_tween()
+	camera_tween.tween_property(camera, "position", end, 8.0).set_trans(Tween.TRANS_SINE)
 	%View.modulate = Color(3, 3, 3)
 	create_tween().tween_property(%View, "modulate", Color.WHITE, 0.3)
 
