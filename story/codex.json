@@ -1,0 +1,158 @@
+[
+ {
+  "title": "Neon Harbor",
+  "category": "World",
+  "unlocks": "Start",
+  "text": "A harbor city of twelve million, rebuilt in glass on top of an older city of brass. Mag-rail lines thread the towers. Helix runs the power, the traffic and the races. Under the streets, the sealed Foundry tunnels wait."
+ },
+ {
+  "title": "Flux",
+  "category": "World",
+  "unlocks": "Start",
+  "text": "Energy that looks like liquid light, mined from mineral veins under the harbor. Every car, drone and implant in the city runs on it. Raw Flux is unstable: it flickers, degrades, and can be overwritten."
+ },
+ {
+  "title": "Helix Flux",
+  "category": "World",
+  "unlocks": "Start",
+  "text": "Helix's mass-produced Flux. Cheap, everywhere, and slowly corrupt. Machines running on it can be reached and rewritten by Overclock. The flicker in a Helix cell is not a defect. It's a door."
+ },
+ {
+  "title": "Stable Flux",
+  "category": "World",
+  "unlocks": "intro",
+  "text": "Jax's breakthrough: modern core engineering bound with an old Guild sigil. The result glows a steady cyan and cannot be corrupted. To Helix, it's the most valuable object in the city. To Overclock, it's a wall."
+ },
+ {
+  "title": "Arcanetics",
+  "category": "World",
+  "unlocks": "Start",
+  "text": "The modern science of Flux. Taught in Helix academies as pure engineering. Its roots go back to the Foundry Guild alchemists, a fact Helix textbooks leave out."
+ },
+ {
+  "title": "The Foundry Guild",
+  "category": "History",
+  "unlocks": "intro",
+  "text": "The alchemists who first found Flux two centuries ago. They worked it in sigil-etched crucibles with heat and patience. Outlawed after Cinder Night, their forges were sealed underground."
+ },
+ {
+  "title": "Cinder Night",
+  "category": "History",
+  "unlocks": "invitation",
+  "text": "The Flux disaster that burned half of old Neon Harbor in a single night. The Guild was blamed and banned. Marr says the official records are \"incomplete\"."
+ },
+ {
+  "title": "Sigils",
+  "category": "World",
+  "unlocks": "intro",
+  "text": "Amber runes etched by the Guild. Helix dismissed them as superstition. They aren't: a sigil changes how Flux flows through metal, like a circuit drawn by hand."
+ },
+ {
+  "title": "Helix Corporation",
+  "category": "Factions",
+  "unlocks": "Start",
+  "text": "Owns the power grid, the traffic system, the hospitals and every legal and underground race. Its founder rebuilt Flux from Guild records and threw the sigils away. Slogan: \"We keep the city moving.\""
+ },
+ {
+  "title": "Overclock",
+  "category": "Factions",
+  "unlocks": "intro",
+  "text": "Helix's city traffic AI. It sees through every camera and steers every car on the grid. Polite. Patient. Curious about Jax. It began as a way to stop crashes."
+ },
+ {
+  "title": "Helix Retrieval",
+  "category": "Factions",
+  "unlocks": "ambush",
+  "text": "Helix's \"asset recovery\" contractors. Grey armour, red visor strips, no insignia, no paperwork. Officially, they don't exist."
+ },
+ {
+  "title": "Aegis Unit",
+  "category": "Factions",
+  "unlocks": "Start",
+  "text": "Neon Harbor's enforcement squad. Funded by the city, equipped by Helix. Some officers answer to both."
+ },
+ {
+  "title": "Jax",
+  "category": "People",
+  "unlocks": "Start",
+  "text": "Engineer and racer, 22. Runs a two-bay garage under the Kettle Street overpass. Builds everything from scrap and stubbornness. Has never lost an argument with a machine."
+ },
+ {
+  "title": "Kestrel",
+  "category": "People",
+  "unlocks": "intro",
+  "text": "Jax's garage AI, the first mind to run on stable Flux. Three weeks old. Curious, literal, and learning jokes from Rook, which worries Jax."
+ },
+ {
+  "title": "Rook",
+  "category": "People",
+  "unlocks": "Start",
+  "text": "Jax's pit chief and oldest friend. Loud, loyal, always counting money. Younger sister Pip is in long-term care at Helix Mercy."
+ },
+ {
+  "title": "Dr. Ilse Marr",
+  "category": "People",
+  "unlocks": "invitation",
+  "text": "Jax's mentor and a former Helix lead engineer. Helped design Overclock's core logic. Left Helix and won't say why."
+ },
+ {
+  "title": "Nova",
+  "category": "People",
+  "unlocks": "invitation",
+  "text": "Helix's undefeated racer. Arrogant, brilliant, and the only driver who noticed something wrong during the Grand Prix."
+ },
+ {
+  "title": "Exosuit Mk I",
+  "category": "Machines",
+  "unlocks": "ambush",
+  "text": "Jax's unfinished combat suit: mismatched carbon plates, an Iron pauldron, heat sinks at sixty percent. Runs on the stable core. Not tested. Tested now."
+ },
+ {
+  "title": "Ember",
+  "category": "Elements",
+  "unlocks": "Start",
+  "text": "Plasma. Raw power and speed. Builds heat fast. Guild name: \"the Hungry Flame\"."
+ },
+ {
+  "title": "Frost",
+  "category": "Elements",
+  "unlocks": "Start",
+  "text": "Cryo. Cooling and control. Slows and freezes. Too much stiffens parts. Guild name: \"the Still Water\"."
+ },
+ {
+  "title": "Volt",
+  "category": "Elements",
+  "unlocks": "Start",
+  "text": "Electric. Chains between targets and scrambles machines. Short range; drains its own source. Guild name: \"the Quick Thread\"."
+ },
+ {
+  "title": "Iron",
+  "category": "Elements",
+  "unlocks": "Start",
+  "text": "Kinetic. Armour, impact, stability. Heavy and slow. Guild name: \"the Patient Wall\"."
+ },
+ {
+  "title": "Aether",
+  "category": "Elements",
+  "unlocks": "Start",
+  "text": "LOCKED. A margin note in a Guild hand: \"The fifth is not a fire. It is the light all fires remember.\""
+ },
+ {
+  "title": "Memory 1",
+  "category": "Memories",
+  "unlocks": "Found",
+  "text": "Snowglobe: a tiny garage with a tiny light on. Inside, it is always snowing on Kettle Street. Jax doesn't remember buying it. It was just on the shelf one morning."
+ },
+ {
+  "title": "Memory 2",
+  "category": "Memories",
+  "unlocks": "Found",
+  "text": "Snowglobe: the harbor fair. Two kids and a go-kart with a hand-painted 7. Pip crossed the line first and cried, and Rook carried the trophy home like it was made of glass."
+ },
+ {
+  "title": "Memory 3",
+  "category": "Memories",
+  "unlocks": "Found",
+  "text": "Snowglobe: a brass foundry chimney under an amber sky. The snow inside glows faintly. That isn't glitter. It's Flux, the old kind, the kind that doesn't flicker."
+ }
+]

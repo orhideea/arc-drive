@@ -8,4 +8,5 @@ id = "light_plating"
 display_name = "Light Plating"
 slot = "armor"
 description = "Thin panels. Keeps the weight down."
+flavour = "Stops rain. Mostly."
 price = 0

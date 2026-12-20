@@ -8,5 +8,6 @@ id = "nitro_injector"
 display_name = "Nitro Injector"
 slot = "module"
 description = "More push from every boost."
+flavour = "Illegal in three districts. Required in two."
 price = 800
 boost_power = 1000.0

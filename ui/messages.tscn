@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/messages.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_tip"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0, 0.1, 0.14, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.9, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Messages" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_script")
+
+[node name="Subtitle" type="PanelContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -190.0
+offset_right = 420.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="Rows" type="VBoxContainer" parent="Subtitle"]
+layout_mode = 2
+
+[node name="Speaker" type="Label" parent="Subtitle/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "KESTREL"
+
+[node name="Text" type="Label" parent="Subtitle/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Hello."
+autowrap_mode = 3
+
+[node name="Continue" type="Label" parent="Subtitle/Rows"]
+layout_mode = 2
+modulate = Color(1, 1, 1, 0.5)
+theme_override_font_sizes/font_size = 14
+text = "[E] / [Space] / click to continue"
+horizontal_alignment = 2
+
+[node name="Prompt" type="Label" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -250.0
+offset_right = 300.0
+offset_bottom = -210.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_theme")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Tip" type="PanelContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 24.0
+offset_right = 300.0
+offset_bottom = 80.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("StyleBox_tip")
+
+[node name="Text" type="Label" parent="Tip"]
+layout_mode = 2
+modulate = Color(0.6, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Tip"
+horizontal_alignment = 1
+autowrap_mode = 3

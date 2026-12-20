@@ -190,7 +190,7 @@ mesh = SubResource("BoxMesh_gantry_strip")
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 8.5, -0.8)
 pixel_size = 0.02
 modulate = Color(1.6, 0.3, 1, 1)
-text = "HELIX CIRCUIT"
+text = "KETTLE CIRCUIT"
 font_size = 64
 outline_size = 0
 
@@ -1503,7 +1503,7 @@ double_sided = false
 [node name="Nova" parent="Cars" instance=ExtResource("1_car")]
 transform = Transform3D(-0.0472, 0, 0.9989, 0, 1, 0, -0.9989, 0, -0.0472, -9.4087, 0.6, 4.028)
 player_controlled = false
-neon_color = Color(1, 0.65, 0.1, 1)
+neon_color = Color(1, 0.1, 0.55, 1)
 
 [node name="RivalDriver" type="Node" parent="Cars/Nova" node_paths=PackedStringArray("race_line")]
 script = ExtResource("7_driver")
@@ -1511,12 +1511,12 @@ race_line = NodePath("../../../RaceLine")
 skill = 1.05
 lane_offset = -2.0
 
-[node name="Vex" parent="Cars" instance=ExtResource("1_car")]
+[node name="Sable" parent="Cars" instance=ExtResource("1_car")]
 transform = Transform3D(-0.0393, 0, 0.9992, 0, 1, 0, -0.9992, 0, -0.0393, -16.1985, 0.6, -2.6914)
 player_controlled = false
-neon_color = Color(1, 0.1, 0.55, 1)
+neon_color = Color(1, 0.75, 0.15, 1)
 
-[node name="RivalDriver" type="Node" parent="Cars/Vex" node_paths=PackedStringArray("race_line")]
+[node name="RivalDriver" type="Node" parent="Cars/Sable" node_paths=PackedStringArray("race_line")]
 script = ExtResource("7_driver")
 race_line = NodePath("../../../RaceLine")
 skill = 1.0
@@ -1525,12 +1525,12 @@ lane_offset = 2.5
 [node name="Jax" parent="Cars" instance=ExtResource("1_car")]
 transform = Transform3D(-0.0356, 0, 0.9994, 0, 1, 0, -0.9994, 0, -0.0356, -23.5614, 0.6, 4.5838)
 
-[node name="Kade" parent="Cars" instance=ExtResource("1_car")]
+[node name="Dex" parent="Cars" instance=ExtResource("1_car")]
 transform = Transform3D(-0.0372, 0, 0.9993, 0, 1, 0, -0.9993, 0, -0.0372, -30.3645, 0.6, -2.1742)
 player_controlled = false
-neon_color = Color(0.7, 0.2, 1, 1)
+neon_color = Color(0.2, 1, 0.35, 1)
 
-[node name="RivalDriver" type="Node" parent="Cars/Kade" node_paths=PackedStringArray("race_line")]
+[node name="RivalDriver" type="Node" parent="Cars/Dex" node_paths=PackedStringArray("race_line")]
 script = ExtResource("7_driver")
 race_line = NodePath("../../../RaceLine")
 skill = 0.95

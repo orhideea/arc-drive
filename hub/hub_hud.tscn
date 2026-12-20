@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme.tres" id="1_theme"]
+[ext_resource type="PackedScene" path="res://garage/garage_screen.tscn" id="2_garage"]
+[ext_resource type="PackedScene" path="res://hub/briefing.tscn" id="3_briefing"]
+[ext_resource type="PackedScene" path="res://hub/terminal.tscn" id="4_terminal"]
+[ext_resource type="PackedScene" path="res://ui/codex_screen.tscn" id="5_codex"]
+
+[node name="HubHud" type="CanvasLayer"]
+
+[node name="Info" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -352.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = 120.0
+grow_horizontal = 0
+mouse_filter = 2
+theme = ExtResource("1_theme")
+
+[node name="Credits" type="Label" parent="Info"]
+layout_mode = 2
+modulate = Color(1, 0.75, 0.25, 1)
+text = "0 CREDITS"
+horizontal_alignment = 2
+
+[node name="Objective" type="Label" parent="Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Objective"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="Keys" type="Label" parent="Info"]
+layout_mode = 2
+modulate = Color(1, 1, 1, 0.5)
+theme_override_font_sizes/font_size = 14
+text = "[E] use   [Tab] codex   [Esc] menu"
+horizontal_alignment = 2
+
+[node name="GarageScreen" parent="." instance=ExtResource("2_garage")]
+
+[node name="Briefing" parent="." instance=ExtResource("3_briefing")]
+
+[node name="Terminal" parent="." instance=ExtResource("4_terminal")]
+
+[node name="CodexScreen" parent="." instance=ExtResource("5_codex")]

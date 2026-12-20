@@ -8,4 +8,5 @@ id = "no_module"
 display_name = "Empty Module"
 slot = "module"
 description = "Nothing fitted yet."
+flavour = "A hole where an idea goes."
 price = 0

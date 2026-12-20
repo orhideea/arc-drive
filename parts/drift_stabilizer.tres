@@ -8,5 +8,6 @@ id = "drift_stabilizer"
 display_name = "Drift Stabilizer"
 slot = "module"
 description = "Extra grip through the corners."
-price = 600
+flavour = "For when the back end has opinions."
+price = 500
 grip = 0.6

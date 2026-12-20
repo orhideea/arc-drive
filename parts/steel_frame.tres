@@ -8,4 +8,5 @@ id = "steel_frame"
 display_name = "Steel Frame"
 slot = "frame"
 description = "Heavy and dependable."
+flavour = "Welded from three wrecks. Only one is still angry about it."
 price = 0

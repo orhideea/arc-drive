@@ -8,5 +8,6 @@ id = "volt_firewall"
 display_name = "Volt Firewall"
 slot = "module"
 description = "A Volt-charged firewall that shrugs off Overclock's hacks."
-price = 1400
+flavour = "Kestrel wrote the code. Kestrel is very proud."
+price = 1100
 shielding = 0.6

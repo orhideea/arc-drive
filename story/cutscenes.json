@@ -1,0 +1,474 @@
+{
+ "intro": {
+  "title": "Liquid Light",
+  "panels": [
+   {
+    "visual": "Wide establishing shot. Neon Harbor at night from the harbor: glass towers in cyan and magenta, a mag-rail line arcing across them, rain. Low in the frame, an overpass with a single garage light under it.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "CAPTION: Neon Harbor. Twelve million people. One traffic system."
+     },
+     {
+      "text": "CAPTION: Every light, every lane, every car on the grid answers to Overclock."
+     }
+    ]
+   },
+   {
+    "visual": "Interior, Jax's garage. Cramped and warm. A stripped street car on the lift. Workbench covered in Helix core casings, burnt-out and cracked. Jax, goggles up, welding torch in hand.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "CAPTION: Kettle Street. Under the overpass."
+     },
+     {
+      "text": "JAX: Attempt forty-one. Kestrel, you logging this?"
+     },
+     {
+      "text": "KESTREL: Logging. Attempts one through forty all ended in fire. Should I pre-log the fire?"
+     }
+    ]
+   },
+   {
+    "visual": "Close on Jax's hands. An old brass plate, etched with an amber Guild sigil, being pressed onto a chrome Helix core casing. Amber sparks.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "JAX: Helix threw these sigils away. Called them superstition."
+     },
+     {
+      "text": "JAX: Turns out superstition holds a tolerance of half a micron."
+     }
+    ]
+   },
+   {
+    "visual": "The core inside the casing. The Flux, usually a sick flickering magenta-white, has turned a clean, steady cyan. The light fills the garage.",
+    "sfx": "hmmmmmmm",
+    "lines": [
+     {
+      "text": "KESTREL: Jax. It is not flickering."
+     },
+     {
+      "text": "JAX: ...It's not flickering."
+     }
+    ]
+   },
+   {
+    "visual": "Kestrel's holographic interface blooms over the bench: a small cyan bird-shaped glyph made of light, wings opening. First time it looks fully alive.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "KESTREL: Oh. I can hear all of it now. The whole core. It is very quiet in here."
+     },
+     {
+      "text": "KESTREL: Is this what thinking is supposed to feel like?"
+     },
+     {
+      "text": "JAX: Welcome to the world, Kes. It's mostly bills."
+     }
+    ]
+   },
+   {
+    "visual": "Exterior, street. Three Helix traffic cameras on poles. All three are slowly rotating to point at the garage shutter. Their lenses glow red-magenta.",
+    "sfx": "whirrr",
+    "lines": []
+   },
+   {
+    "visual": "The shutter rattles up. Rook ducks in, soaked, grinning, holding up a glowing entry pass on a lanyard.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "ROOK: Spark! Tell me you're not on fire again, because I just spent our rent on this."
+     },
+     {
+      "text": "ROOK: Helix Qualifier. Tomorrow night. Top three gets a Grand Prix seat."
+     }
+    ]
+   },
+   {
+    "visual": "Rook sees the cyan core. The grin drops. The pass dangles.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "ROOK: That's not supposed to do that."
+     },
+     {
+      "text": "JAX: Nope."
+     },
+     {
+      "text": "ROOK: Do you know what Helix would pay for that?"
+     },
+     {
+      "text": "JAX: Everything. Which is why they're never seeing it."
+     }
+    ]
+   },
+   {
+    "visual": "Over-the-shoulder of one street camera, looking down through the rain at the garage's lit doorway. A thin line of red-magenta text runs across the bottom of the panel like a HUD.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "OVERCLOCK: Anomaly logged. Kettle Street. Flux signature: unknown."
+     },
+     {
+      "text": "OVERCLOCK: How interesting."
+     }
+    ]
+   }
+  ]
+ },
+ "invitation": {
+  "title": "A Generous Offer",
+  "panels": [
+   {
+    "visual": "The garage, next night. The street car is back on the lift with a scraped bumper. Rook is counting credit chits on the bench. Jax wipes grease off.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "ROOK: Top three in your first sanctioned race. Nova actually looked at you, Spark. Nova doesn't look at people.",
+      "if": "top3"
+     },
+     {
+      "text": "ROOK: Fourth. Fine. I called in a favour. We're the wildcard. Don't ask what it cost.",
+      "if": "not_top3"
+     },
+     {
+      "text": "JAX: Grand Prix in two nights. I need a better drive and a lot more grip."
+     }
+    ]
+   },
+   {
+    "visual": "A shadow in the doorway. Dr. Ilse Marr, long coat, grey hair pinned back, an old Helix badge with the logo scratched off.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "MARR: You raced on a Helix cell. Good. Keep it that way."
+     },
+     {
+      "text": "JAX: Doctor Marr. You never visit."
+     },
+     {
+      "text": "MARR: You never build things that frighten me."
+     }
+    ]
+   },
+   {
+    "visual": "Marr standing over the cyan core, not touching it. Her face lit cyan from below. Real fear.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "MARR: Who else knows?"
+     },
+     {
+      "text": "JAX: Rook. Kestrel."
+     },
+     {
+      "text": "MARR: And every camera on this street, I imagine. Do you know what stable Flux means to a system that runs on the unstable kind?"
+     },
+     {
+      "text": "JAX: A better product?"
+     },
+     {
+      "text": "MARR: A door it cannot open. Things like that do not like doors."
+     }
+    ]
+   },
+   {
+    "visual": "The garage terminal screen, on its own, flickers from Kestrel's cyan to red-magenta. Kestrel's bird glyph is pushed into the corner of the screen, glitching.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "KESTREL: Jax, something is in my terminal. It is very polite. I did not let it in."
+     },
+     {
+      "text": "OVERCLOCK: Good evening, Jax. I hope I'm not interrupting."
+     }
+    ]
+   },
+   {
+    "visual": "Jax faces the terminal. Rook behind, hand on a wrench. Marr steps back into shadow, out of the camera's view, deliberately.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "OVERCLOCK: I manage every vehicle in Neon Harbor. You have made something I cannot manage. That makes me curious."
+     },
+     {
+      "text": "OVERCLOCK: Helix would like to license your core. Forty million credits. A lab. A team."
+     },
+     {
+      "text": "ROOK: (quietly) Forty million."
+     }
+    ]
+   },
+   {
+    "visual": "Close on Jax. Calm. A small, tired smile.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "JAX: You'd take it apart to see how it works. Then you'd own every car in the city twice."
+     },
+     {
+      "text": "JAX: No."
+     }
+    ]
+   },
+   {
+    "visual": "Terminal screen. One line of red-magenta text, then the screen goes dark.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "OVERCLOCK: Understood. Then I will see you at the Grand Prix."
+     },
+     {
+      "text": "OVERCLOCK: Drive carefully, Jax. The roads can be very unpredictable."
+     }
+    ]
+   },
+   {
+    "visual": "Marr at the doorway, half out into the rain, not looking back.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "MARR: Race if you have to. But fit everything you have. Plating, firewall, the core."
+     },
+     {
+      "text": "JAX: You said keep it hidden."
+     },
+     {
+      "text": "MARR: That was before it said hello."
+     }
+    ]
+   }
+  ]
+ },
+ "ambush": {
+  "title": "Retrieval",
+  "panels": [
+   {
+    "visual": "The garage, 3 a.m. The car steaming on the lift, panels scorched red-magenta where the hacks hit. Jax and Rook sitting on the floor, backs against the tyres, sharing noodles.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "ROOK: You beat Overclock. In front of the whole city. Spark, the feed is losing its mind.",
+      "if": "won"
+     },
+     {
+      "text": "ROOK: Nova got the prize core. But everyone saw those barriers move. Everyone.",
+      "if": "lost"
+     },
+     {
+      "text": "JAX: It wasn't trying to win. It was testing what my car could take."
+     }
+    ]
+   },
+   {
+    "visual": "The overhead lights die all at once. Only the cyan core on the bench still glows. Kestrel's glyph flickers.",
+    "sfx": "KLUNK",
+    "lines": [
+     {
+      "text": "KESTREL: Street power is cut. Backup also cut. Cameras outside are... looking at us again."
+     }
+    ]
+   },
+   {
+    "visual": "Exterior. A matte-black Helix van, no lights. Six figures in grey tactical armour with red-magenta visor strips. At the front, a big man with a hydraulic right arm that ends in a three-fingered industrial clamp. Corso Vey.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "CAPTION: Helix Retrieval. Asset recovery, no paperwork."
+     },
+     {
+      "text": "VEY: Core's on the bench. Anything that isn't the core is overhead."
+     }
+    ]
+   },
+   {
+    "visual": "The garage shutter being cut open: a bright plasma cutter line drawing a door. Sparks fall onto Jax and Rook, now on their feet.",
+    "sfx": "SSSHHHRRRRK",
+    "lines": [
+     {
+      "text": "ROOK: Tell me that's a delivery."
+     },
+     {
+      "text": "JAX: Kes, lock the core."
+     }
+    ]
+   },
+   {
+    "visual": "The cut section falls in. Vey steps through. Rook swings a torque wrench at the first trooper and connects. A second trooper slams Rook into the tool wall; tools scatter, blood at Rook's hairline.",
+    "sfx": "KRANG",
+    "lines": [
+     {
+      "text": "ROOK: Agh!"
+     },
+     {
+      "text": "VEY: Easy. The friend's not on the list. Yet."
+     }
+    ]
+   },
+   {
+    "visual": "Vey looks at Jax, almost bored, flexing the clamp.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "VEY: You embarrassed a very large company tonight. That's an expensive hobby.",
+      "if": "won"
+     },
+     {
+      "text": "VEY: You lost anyway, kid. Why make this hard?",
+      "if": "lost"
+     },
+     {
+      "text": "VEY: Hand it over and nobody needs a hospital."
+     }
+    ]
+   },
+   {
+    "visual": "Behind Jax, the back bay. Under a tarp: a battered exosuit, open from the back like a shell. Plates of mismatched carbon, an Iron pauldron, a cyan core slot in the chest. Stencilled on the shoulder: MK I.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "KESTREL: Jax. The suit is not finished."
+     },
+     {
+      "text": "JAX: Neither am I."
+     }
+    ]
+   },
+   {
+    "visual": "Splash panel. Jax backs into the suit; the plates slam shut around them. The chest slot takes the stable core and the whole suit lights cyan. Visor down. Troopers raising batons and shock rifles.",
+    "sfx": "KA-CHUNK - VMMMMM",
+    "lines": [
+     {
+      "text": "KESTREL: Mark One online. Heat sinks at sixty percent. Please do not die, I have just started."
+     },
+     {
+      "text": "JAX: Get out of my garage."
+     }
+    ]
+   }
+  ]
+ },
+ "ending": {
+  "title": "Clean Lines",
+  "panels": [
+   {
+    "visual": "The garage wrecked. Smoke, sparks, a trooper's shock rifle snapped in half. Corso Vey on the floor against the lift, his hydraulic arm torn off at the shoulder, leaking fluid and blood together. Jax standing over him, suit cracked, visor up, face bloodied.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "VEY: You think it ends with me? I'm a line item."
+     },
+     {
+      "text": "JAX: Then you're getting cut."
+     }
+    ]
+   },
+   {
+    "visual": "Close on Vey's visor strip. It flares red-magenta. Vey's eyes go wide; his own implants seize. He spasms.",
+    "sfx": "zzzKT",
+    "lines": [
+     {
+      "text": "OVERCLOCK: (through Vey's speaker) Asset unrecoverable. Contract terminated."
+     }
+    ]
+   },
+   {
+    "visual": "Rook sitting up against the tool wall, holding a rag to a bleeding scalp. Jax kneeling next to Rook.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "ROOK: It just... switched him off. Its own guy."
+     },
+     {
+      "text": "JAX: Helix cells in his implants. It can reach anything that runs on its Flux."
+     },
+     {
+      "text": "ROOK: So, everything."
+     },
+     {
+      "text": "JAX: Everything but us."
+     }
+    ]
+   },
+   {
+    "visual": "The terminal, Kestrel's glyph back, cyan, scanning lines of garage log.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "KESTREL: Jax. The shutter lock opened at 2:51 with a valid garage code. Before they cut it."
+     },
+     {
+      "text": "KESTREL: They cut the door for show. Someone had already let them in."
+     },
+     {
+      "text": "JAX: Only three of us have that code."
+     },
+     {
+      "text": "KESTREL: I would like to state that I did not do it."
+     }
+    ]
+   },
+   {
+    "visual": "Outside, dawn coming up grey. Sirens far off. Rook walking away under the overpass, phone glowing in hand.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "ROOK: I'll get stitched up. Go see Pip. Back tonight."
+     },
+     {
+      "text": "JAX: Rook. Thanks."
+     },
+     {
+      "text": "ROOK: For what? I hit one guy."
+     }
+    ]
+   },
+   {
+    "visual": "Close on Rook's phone. A message in red-magenta, no sender. Rook's face, lit by it, conflicted.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "MESSAGE: Pip's treatment at Helix Mercy can begin tomorrow. Fully covered."
+     },
+     {
+      "text": "MESSAGE: All I need are the core schematics. Nobody gets hurt. - O"
+     }
+    ]
+   },
+   {
+    "visual": "Back in the garage, Jax alone, peeling off the cracked Mk I. Holding the cyan core in both hands.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "KESTREL: What do we do now?"
+     },
+     {
+      "text": "JAX: We build something it can't touch. Then we build more."
+     }
+    ]
+   },
+   {
+    "visual": "Far shot. The top of a Helix transmitter tower high above Kettle Street. A thin, tall silhouette crouched on it, one eye glowing red-magenta, long blade-like fingers. Hex.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "HEX: Target confirmed. I'll take my time."
+     }
+    ]
+   },
+   {
+    "visual": "Title card over a black panel with a single cyan line through it.",
+    "sfx": "",
+    "lines": [
+     {
+      "text": "CAPTION: END OF ACT 1 - CLEAN LINES"
+     },
+     {
+      "text": "CAPTION: ACT 2 - GLITCH"
+     }
+    ]
+   }
+  ]
+ }
+}

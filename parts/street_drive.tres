@@ -7,5 +7,6 @@ script = ExtResource("1_script")
 id = "street_drive"
 display_name = "Street Drive"
 slot = "drive"
-description = "A tuned street motor."
+description = "A tuned street motor. Good all-rounder."
+flavour = "Pulled from a delivery van. The van didn't need it anymore."
 price = 0
