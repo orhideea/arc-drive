@@ -136,6 +136,10 @@ func show_tip(id: String, text: String) -> void:
 
 
 func clear() -> void:
+	# Ending a conversation here matters: one left open would stop the player moving.
+	conversation_lines.clear()
+	in_conversation = false
+	continue_label.hide()
 	subtitle_queue.clear()
 	subtitle_time_left = 0.0
 	subtitle_panel.hide()

@@ -127,6 +127,8 @@ mat("Paper", "Color(0.85, 0.82, 0.75, 1)", rough=0.9)
 mat("GlowCyan", CYAN, CYAN, 4.0)
 mat("GlowMagenta", MAGENTA, MAGENTA, 4.0)
 mat("GlowAmber", AMBER, AMBER, 3.0)
+# Worn, barely-there glow for things meant to be found, not pointed at.
+mat("FaintAmber", "Color(0.45, 0.32, 0.15, 1)", AMBER, 0.35)
 mat("GlowWhite", "Color(1, 0.95, 0.85, 1)", "Color(1, 0.95, 0.85, 1)", 2.0)
 mat("Window", "Color(0.2, 0.3, 0.5, 1)", "Color(0.15, 0.25, 0.45, 1)", 1.5)
 sub("ShaderMaterial", "TowerMaterial", {"render_priority": 0, "shader": f'ExtResource("{TOWER_SHADER}")'})
@@ -193,9 +195,17 @@ building("NorthEast1", "Building_Medium_2_001", 8.5, True)
 building("NorthEast2", "Building_Small_1", 24.0, True)
 building("NorthEast3", "Building_Large_2", 37.0, True)
 # South side, west to east, with narrow alleys between.
+# The gap after the second building is the alley to the back court; the narrow gaps get gates.
 edge = -60.0
 for i, kind in enumerate(["Building_Small_1", "Building_Large_2", "Building_Medium_2_001", "Building_Small_1", "Building_Medium_2_001", "Building_Large_2"]):
-    edge = building(f"South{i+1}", kind, edge, False) + 1.5
+    edge = building(f"South{i+1}", kind, edge, False)
+    gap = 6.0 if i == 1 else 1.5
+    if i == 1:
+        ALLEY = (edge, edge + gap)
+    elif i < 5:
+        box(f"Gate{i+1}", "Buildings", (gap, 2.6, 0.08), (edge + gap / 2, 1.45, 20.3), "DarkMetal")
+        box(f"GateTop{i+1}", "Buildings", (gap, 0.06, 0.1), (edge + gap / 2, 2.8, 20.3), "FaintAmber", collide=False)
+    edge += gap
 for i, (x, z, yaw) in enumerate([(-35, -4.05, 0), (-50, -4.05, 0), (18, -4.05, 0), (44, -4.05, 0), (-20, 20.05, math.pi), (5, 20.05, math.pi), (30, 20.05, math.pi)]):
     place(f"ACUnit{i+1}", "Buildings", "Prop_ACUnit", (x, 3.5 + (i % 3) * 3.2, z), yaw=yaw)
 
@@ -263,8 +273,8 @@ interactable("Noodles", "NoodleStall", (0, 1, -1.0), "Talk to Auntie Shu",
 # Brass manhole cover with a Guild sigil
 node("Manhole", "MeshInstance3D", ".", {"transform": tf(10, 0.02, 6), "mesh": 'SubResource("ManholeMesh")'})
 sub("CylinderMesh", "ManholeMesh", {"material": 'SubResource("Brass")', "top_radius": "0.6", "bottom_radius": "0.6", "height": "0.04"})
-box("ManholeSigil", ".", (0.6, 0.01, 0.08), (10, 0.05, 6), "GlowAmber", collide=False, yaw=0.6)
-box("ManholeSigil2", ".", (0.6, 0.01, 0.08), (10, 0.05, 6), "GlowAmber", collide=False, yaw=-0.6)
+box("ManholeSigil", ".", (0.35, 0.005, 0.03), (10, 0.045, 6), "FaintAmber", collide=False, yaw=0.6)
+box("ManholeSigil2", ".", (0.35, 0.005, 0.03), (10, 0.045, 6), "FaintAmber", collide=False, yaw=-0.6)
 interactable("ManholeInspect", ".", (10, 0.5, 6), "Examine manhole cover",
              ["Old Guild sigil on the lid, worn smooth. The Foundry tunnels are under here somewhere."], codex="The Foundry Guild", radius=1.2)
 
@@ -406,11 +416,59 @@ mat("Glass", "Color(0.7, 0.9, 1, 0.35)", rough=0.05)
 for i, (x, y, z, memory) in enumerate([
         (-57, 0.5, -1.5, "Snowglobe: a tiny garage with a tiny light on. Inside, it is always snowing on Kettle Street."),
         (7.4, 2.6, -17.5, "Snowglobe: the harbor fair. Two kids and a go-kart. You can just make out the number 7."),
-        (-14, 1.25, 16.2, "Snowglobe: a brass foundry chimney. The snow inside glows faintly amber. That's not glitter.")]):
+        (ALLEY[0] + 3.3, 2.0, 39.4, "Snowglobe: a brass foundry chimney. The snow inside glows faintly amber. That's not glitter.")]):
     node(f"Snowglobe{i+1}", "MeshInstance3D", ".", {"transform": tf(x, y, z), "mesh": 'SubResource("GlobeMesh")', "script": f'ExtResource("{BOB}")'})
     light(f"SnowglobeLight{i+1}", ".", (x, y + 0.3, z), "Color(0.8, 0.9, 1, 1)", 0.6, 2)
     interactable(f"SnowglobeFind{i+1}", ".", (x, y, z), "Pick up snowglobe", [memory], codex=f"Memory {i+1}", radius=0.8)
 sub("SphereMesh", "GlobeMesh", {"material": 'SubResource("Glass")', "radius": "0.12", "height": "0.24"})
+
+# ---------- The alley and the back court ----------
+# Between the karaoke bar and the clinic, a narrow alley leads to a walled court behind the buildings.
+AX0, AX1 = ALLEY
+node("BackCourt", "Node3D", ".")
+box("AlleyFloor", "BackCourt", (AX1 - AX0, 0.15, 18), ((AX0 + AX1) / 2, 0.075, 29), "Concrete")
+box("CourtFloor", "BackCourt", (22, 0.15, 13), (AX0 + 11, 0.075, 40.5), "Concrete")
+box("CourtWallSouth", "BackCourt", (22, 6, 0.5), (AX0 + 11, 3, 47), "Brick")
+box("CourtWallWest", "BackCourt", (0.5, 6, 10), (AX0 - 0.25, 3, 42), "Brick")
+box("CourtWallEast", "BackCourt", (0.5, 6, 14), (AX0 + 22.25, 3, 40), "Brick")
+for i, z in enumerate((24, 30, 36)):
+    node(f"AlleyLamp{i+1}", "OmniLight3D", "BackCourt", {"transform": tf(AX0 + 0.6, 3.2, z), "light_color": "Color(1, 0.65, 0.3, 1)" if i != 1 else MAGENTA, "light_energy": "1.2", "omni_range": "6"})
+    box(f"AlleyLampBox{i+1}", "BackCourt", (0.2, 0.3, 0.2), (AX0 + 0.15, 3.2, z), "GlowAmber" if i != 1 else "GlowMagenta", collide=False)
+# Pipes and a dripping vent along the alley wall.
+box("Pipe1", "BackCourt", (0.15, 0.15, 18), (AX1 - 0.2, 2.4, 29), "Metal", collide=False)
+box("Pipe2", "BackCourt", (0.1, 0.1, 18), (AX1 - 0.2, 2.7, 29), "Brass", collide=False)
+box("Dumpster", "BackCourt", (1.8, 1.3, 1.1), (AX1 - 1.0, 0.8, 25), "Tarp")
+box("DumpsterLid", "BackCourt", (1.85, 0.08, 1.15), (AX1 - 1.0, 1.48, 25), "DarkMetal", collide=False)
+interactable("DumpsterLook", "BackCourt", (AX1 - 1.0, 1, 26.2), "Look in the dumpster",
+             ["Helix packaging. A burnt-out Flux cell, still warm. Someone's car died tonight."],
+             ["Still Helix packaging. Still warm."], radius=1.2)
+for i, (x, z) in enumerate([(AX0 + 3, 38), (AX0 + 3.8, 38.4), (AX0 + 3.3, 39.4)]):
+    box(f"Crate{i+1}", "BackCourt", (0.9, 0.9, 0.9), (x, 0.6 + (0.9 if i == 2 else 0), z), "Wood")
+# The Guild mural: an old sigil painted on the court wall, half hidden under posters.
+sub("TorusMesh", "SigilRing", {"material": 'SubResource("FaintAmber")', "inner_radius": "1.0", "outer_radius": "1.12"})
+node("MuralRing", "MeshInstance3D", "BackCourt", {"transform": "Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, %s, 2.6, 46.7)" % r(AX0 + 11), "mesh": 'SubResource("SigilRing")'})
+for i, angle in enumerate((0.0, 1.05, 2.1)):
+    c, sn = math.cos(angle), math.sin(angle)
+    node(f"MuralSpoke{i+1}", "MeshInstance3D", "BackCourt", {"transform": "Transform3D(%s, %s, 0, %s, %s, 0, 0, 0, 1, %s, 2.6, 46.7)" % (r(c), r(sn), r(-sn), r(c), r(AX0 + 11)), "mesh": 'SubResource("SpokeMesh")'})
+sub("BoxMesh", "SpokeMesh", {"material": 'SubResource("FaintAmber")', "size": "Vector3(2.0, 0.08, 0.02)"})
+label("MuralText", "BackCourt", (AX0 + 11, 1.2, 46.68), "THE FOUNDRY REMEMBERS", "Color(0.5, 0.35, 0.2, 1)", 0.01, yaw=math.pi)
+light("MuralLight", "BackCourt", (AX0 + 11, 4.5, 45), "Color(1, 0.7, 0.4, 1)", 1.5, 7)
+interactable("MuralLook", "BackCourt", (AX0 + 11, 1.2, 45.6), "Look at the mural",
+             ["A Guild sigil, painted over and painted back. Someone keeps it alive.",
+              "Underneath: THE FOUNDRY REMEMBERS. The paint is new."], codex="The Foundry Guild", radius=1.8)
+# The clinic's back door, where Rook comes to see Pip.
+box("ClinicDoor", "BackCourt", (1.4, 2.4, 0.1), (AX0 + 17, 1.35, 33.0), "DarkMetal")
+label("ClinicDoorSign", "BackCourt", (AX0 + 17, 2.9, 33.1), "HELIX MERCY  //  STAFF", "Color(0.3, 1.5, 1.8, 1)", 0.006)
+interactable("ClinicDoorLook", "BackCourt", (AX0 + 17, 1, 34), "Examine the clinic's back door",
+             ["Helix Mercy's back door. Rook's bike is usually chained here after midnight.",
+              "There's a child's drawing taped inside the window. A car, number 7."], codex="Rook", radius=1.3)
+# A credit chip someone dropped, for those who look around.
+box("CreditChip", "BackCourt", (0.12, 0.02, 0.08), (AX0 + 20.5, 0.17, 45.5), "GlowCyan", collide=False)
+interactable("CreditChipPickup", "BackCourt", (AX0 + 20.5, 0.6, 45.5), "Pick up the credit chip",
+             ["A credit chip, wedged behind a pipe. Two hundred credits. Finders keepers."],
+             ["Nothing else back there but rust."], radius=1.0)
+# A safety floor under the whole block, in case anyone finds a gap.
+solid("SafetyFloor", ".", (300, 0.5, 300), (0, -1.0, 10))
 
 # ---------- People on the street ----------
 LOOKS = [
@@ -438,8 +496,13 @@ node("ParkedCars", "Node3D", ".")
 for i, (x, color) in enumerate([(-36, "Color(1, 0.6, 0.1, 1)"), (-4, "Color(0.4, 1, 0.4, 1)"), (34, "Color(1, 0.2, 0.7, 1)")]):
     node(f"Parked{i+1}", None, "ParkedCars", {"transform": tf(x, 0.6, 13.6, yaw=math.pi / 2), "freeze": "true", "player_controlled": "false", "neon_color": color}, instance=CAR)
 
+# Floating marker over the next thing to do. The hub script moves it.
+node("ObjectiveMarker", "Node3D", ".")
+node("Diamond", "Label3D", "ObjectiveMarker", {"text": '"\u25bc"', "font_size": "48", "outline_size": "10", "pixel_size": "0.0009", "billboard": "1", "no_depth_test": "true", "fixed_size": "true", "modulate": "Color(1, 0.8, 0.2, 1)"})
+node("Distance", "Label3D", "ObjectiveMarker", {"transform": tf(0, 0.25, 0), "text": "\"\"", "font_size": "28", "outline_size": "8", "pixel_size": "0.0009", "billboard": "1", "no_depth_test": "true", "fixed_size": "true", "modulate": "Color(1, 0.9, 0.6, 1)"})
+
 # ---------- Player and camera ----------
-node("Player", None, ".", {"transform": tf(0, 0.4, -7, yaw=math.pi)}, instance=PLAYER)
+node("Player", None, ".", {"transform": tf(1.5, 0.4, -6, yaw=0.3)}, instance=PLAYER)
 node("ChaseCamera", None, ".", {"target": 'NodePath("../Player")', "follow_target_rotation": "false", "min_pitch": "-1.2", "max_pitch": "0.5"}, instance=CAMERA, extra=' node_paths=PackedStringArray("target")')
 node("HubHud", None, ".", None, instance=HUD)
 

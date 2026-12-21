@@ -19,7 +19,31 @@ const ROOK_LATER_LINES := {
 	"grand_prix": ["ROOK: Pip's watching the feed from Helix Mercy tonight. No pressure."],
 }
 
+## What to do next in the garage, in order, for each race. Each goal is done once its flag
+## is set: [flag, the thing to go to, what the HUD says].
+const GOALS := {
+	"qualifier": [
+		["talked_rook_qualifier", "Garage/RookTalk", "Talk to Rook"],
+		["opened_garage_qualifier", "Garage/CarOnLift", "Look over the car on the lift"],
+		["", "Garage/Board", "Check the event board to start the Helix Qualifier"],
+	],
+	"grand_prix": [
+		["talked_rook_grand_prix", "Garage/RookTalk", "Talk to Rook"],
+		["terminal_hacked", "Garage/Terminal", "Trace Overclock from the terminal"],
+		["opened_garage_grand_prix", "Garage/CarOnLift", "Fit the stable core and shielding on the car"],
+		["", "Garage/Board", "Check the event board to start the Grand Prix"],
+	],
+}
+## Kestrel's first words when the player arrives, so someone new knows where they are.
+const FIRST_VISIT_LINES := [
+	"KESTREL: Hello, Jax. This is your garage on Kettle Street, under the old overpass.",
+	"KESTREL: Everything in Neon Harbor runs on Flux: liquid light. Helix sells it, and Overclock runs the roads with it.",
+	"KESTREL: Our core is different. It is stable. That is why the cameras are watching.",
+	"KESTREL: Rook is by the car. The yellow marker shows what to do next. Anything that glows when you get close can be looked at with E.",
+]
+
 var rook_talks := 0
+var goal_target: Node3D
 
 @onready var player: Player = $Player
 @onready var garage_screen: Control = $HubHud/GarageScreen
@@ -36,28 +60,55 @@ func _ready() -> void:
 	$Garage/CarOnLift.interacted.connect(open_screen.bind(garage_screen))
 	$Garage/Board.interacted.connect(open_screen.bind(briefing))
 	$Garage/RookTalk.interacted.connect(_on_rook_talk)
+	$BackCourt/CreditChipPickup.interacted.connect(_on_credit_chip)
+	$BackCourt/CreditChip.visible = not Game.has_flag("found_credit_chip")
 
 	var step: Dictionary = Game.current_step()
 	if step.get("id") == "grand_prix" and not Game.has_flag("terminal_hacked"):
 		$Garage/Terminal.prompt = "Use terminal (trace Overclock)"
 		$Garage/Terminal.interacted.connect(open_screen.bind(terminal))
 
-	$HubHud/Info/Objective.text = "NEXT:  %s\nWork on the car, then check the event board." % step.get("title", "")
 	update_credits()
+	update_goal()
 	greet(step)
 
 
+func _process(_delta: float) -> void:
+	# The marker floats over the next goal and shows how far away it is.
+	var marker := $ObjectiveMarker as Node3D
+	marker.visible = goal_target != null and player.can_move
+	if goal_target:
+		marker.global_position = goal_target.global_position + Vector3(0, 1.6 + sin(Time.get_ticks_msec() * 0.004) * 0.08, 0)
+		var distance := player.global_position.distance_to(goal_target.global_position)
+		$ObjectiveMarker/Distance.text = "%d m" % distance if distance > 3.0 else ""
+
+
+## Points the marker and the HUD at the first goal not done yet.
+func update_goal() -> void:
+	var step: Dictionary = Game.current_step()
+	goal_target = null
+	for goal in GOALS.get(step.get("id", ""), []):
+		if goal[0] == "" or not Game.has_flag(goal[0]):
+			goal_target = get_node(goal[1])
+			$HubHud/Info/Objective.text = "%s\n%s" % [step.get("title", ""), goal[2]]
+			return
+
+
 func greet(step: Dictionary) -> void:
-	Messages.show_tip("hub_move", "[W] [A] [S] [D] to walk, mouse to look. [E] to examine things. [Tab] opens the codex.")
+	Messages.show_tip("hub_move", "[W] [A] [S] [D] or arrow keys to walk, mouse to look. [E] to use things. [V] changes the camera. [Tab] opens the codex.")
 	match step.get("id"):
 		"qualifier":
-			Messages.say("KESTREL: The car is on the lift whenever you want to work on it. The event board is by the door.")
+			if not Game.has_flag("first_visit"):
+				Game.set_flag("first_visit")
+				Messages.play_conversation(FIRST_VISIT_LINES)
 		"grand_prix":
 			Messages.say("KESTREL: I found where it got into my terminal. If you want, we can trace it back.")
 			Messages.say("KESTREL: The stable core is on the parts list now. Marr said to fit everything.")
 
 
 func open_screen(screen: Control) -> void:
+	if screen == garage_screen:
+		Game.set_flag("opened_garage_" + Game.current_step().get("id", ""))
 	player.can_move = false
 	$HubHud/Info.hide()
 	Messages.show_prompt("")
@@ -69,6 +120,7 @@ func _on_screen_closed() -> void:
 	$HubHud/Info.show()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	update_credits()
+	update_goal()
 	$Garage/ProjectCar.apply_design(Game.car_design)
 
 
@@ -82,9 +134,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		open_screen(codex_screen)
 
 
+## A small reward for exploring the back court.
+func _on_credit_chip() -> void:
+	var chip: Interactable = $BackCourt/CreditChipPickup
+	if Game.has_flag("found_credit_chip"):
+		Messages.play_conversation(Array(chip.later_look))
+		return
+	Game.credits += 200
+	Game.set_flag("found_credit_chip")
+	$BackCourt/CreditChip.hide()
+	update_credits()
+	Messages.play_conversation(Array(chip.first_look))
+
+
 func _on_rook_talk() -> void:
 	var step_id: String = Game.current_step().get("id", "")
 	rook_talks += 1
+	Game.set_flag("talked_rook_" + step_id)
+	update_goal()
 	var lines: Array = ROOK_LINES.get(step_id, ["ROOK: Spark."])
 	if rook_talks > 1:
 		lines = ROOK_LATER_LINES.get(step_id, lines)
