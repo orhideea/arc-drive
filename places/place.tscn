@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://places/place.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://camera/chase_camera.tscn" id="3_camera"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="4_theme"]
+
+[node name="Place" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="ChaseCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("3_camera")]
+target = NodePath("../Player")
+follow_target_rotation = false
+min_pitch = -1.2
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Name" type="Label" parent="Hud"]
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 640.0
+offset_bottom = 70.0
+theme = ExtResource("4_theme")
+theme_override_colors/font_color = Color(0.2, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="Next" type="Label" parent="Hud"]
+offset_left = 32.0
+offset_top = 72.0
+offset_right = 760.0
+offset_bottom = 130.0
+theme = ExtResource("4_theme")
+theme_override_colors/font_color = Color(1, 0.8, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3

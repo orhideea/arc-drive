@@ -1,6 +1,7 @@
 extends Node3D
 ## Kettle Street and Jax's garage: where the player goes between events.
-## Connects the garage's interactive objects to the screens they open.
+## Connects the garage's interactive objects to the screens they open, and the
+## mag-rail station and Rook's door to the other places in story/places.json.
 
 const ROOK_LINES := {
 	"qualifier": [
@@ -30,6 +31,8 @@ const GOALS := {
 	],
 	"grand_prix": [
 		["talked_rook_grand_prix", "Garage/RookTalk", "Talk to Rook"],
+		["seen_pip", "MagRailStation", "Visit Pip at Helix Mercy (mag-rail, east end of the street)"],
+		["seen_marr_cemetery", "MagRailStation", "Meet Marr at Kettle Cemetery (mag-rail)"],
 		["terminal_hacked", "Garage/Terminal", "Trace Overclock from the terminal"],
 		["opened_garage_grand_prix", "Garage/CarOnLift", "Fit the stable core and shielding on the car"],
 		["", "Garage/Board", "Check the event board to start the Grand Prix"],
@@ -44,6 +47,9 @@ const FIRST_VISIT_LINES := [
 	"KESTREL: Rook is by the car. The yellow marker shows what to do next. Anything that glows when you get close can be looked at with E.",
 	"KESTREL: When you want to race, use the glowing NEXT EVENT board by the door, or NEXT EVENT on the car's parts screen.",
 ]
+
+## Where Jax appears when coming back from another place.
+const ARRIVAL_SPOTS := {"station": Vector3(53, 0.4, -1.2), "rook_door": Vector3(-27, 0.4, -2.6)}
 
 var rook_talks := 0
 var goal_target: Node3D
@@ -65,6 +71,8 @@ func _ready() -> void:
 	$Garage/RookTalk.interacted.connect(_on_rook_talk)
 	$BackCourt/CreditChipPickup.interacted.connect(_on_credit_chip)
 	$BackCourt/CreditChip.visible = not Game.has_flag("found_credit_chip")
+	$MagRailStation/Gate.interacted.connect(open_station)
+	$RookDoor/Entrance.interacted.connect(go_to_place.bind("rook_flat"))
 
 	var step: Dictionary = Game.current_step()
 	if step.get("id") == "grand_prix" and not Game.has_flag("terminal_hacked"):
@@ -73,7 +81,14 @@ func _ready() -> void:
 
 	update_credits()
 	update_goal()
-	greet(step)
+	if Game.arrive_at != "":
+		# Back from another place: no greeting, just put Jax where they came in.
+		player.position = ARRIVAL_SPOTS[Game.arrive_at]
+		player.rotation.y = PI
+		$ChaseCamera.look_yaw = PI
+		Game.arrive_at = ""
+	else:
+		greet(step)
 
 
 func _process(_delta: float) -> void:
@@ -94,6 +109,7 @@ func update_goal() -> void:
 		if goal[0] == "" or not Game.has_flag(goal[0]):
 			goal_target = get_node(goal[1])
 			$HubHud/Info/Objective.text = "%s\n%s" % [step.get("title", ""), goal[2]]
+			Game.objective = goal[2]
 			return
 
 
@@ -110,6 +126,36 @@ func greet(step: Dictionary) -> void:
 		"grand_prix":
 			Messages.say("KESTREL: I found where it got into my terminal. If you want, we can trace it back.")
 			Messages.say("KESTREL: The stable core is on the parts list now. Marr said to fit everything.")
+
+
+## The mag-rail: a list of stops, with the ones not open yet greyed out.
+func open_station() -> void:
+	player.can_move = false
+	Messages.show_prompt("")
+	var card := ChoiceCard.new()
+	card.add_text("KETTLE STREET STATION", 34, Color(0.2, 0.9, 1))
+	card.add_text("Where to?", 20)
+	var places := Place.load_places()
+	for id: String in places:
+		var place: Dictionary = places[id]
+		if place.reach != "train":
+			continue
+		var open := Place.is_open(place, Game)
+		card.add_choice(id, place.stop, open, "" if open else place.closed_note)
+	card.add_choice("", "Stay on Kettle Street")
+	add_child(card)
+	var id: String = await card.chosen
+	player.can_move = true
+	if id != "":
+		go_to_place(id)
+
+
+func go_to_place(id: String) -> void:
+	var place: Dictionary = Place.load_places()[id]
+	if not Place.is_open(place, Game):
+		Messages.say(place.closed_note)
+		return
+	Game.go_to_place(id, place.name, place.subtitle)
 
 
 func open_screen(screen: Control) -> void:

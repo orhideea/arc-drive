@@ -14,6 +14,7 @@ const SPEAKER_COLORS := {
 	"MARR": Color(0.8, 0.75, 1),
 	"ROOK": Color(1, 0.75, 0.3),
 	"NOVA": Color(1, 0.5, 0.7),
+	"PIP": Color(0.4, 0.95, 1),
 }
 const THOUGHT_COLOR := Color(0.75, 0.8, 0.85)
 const SECONDS_PER_CHARACTER := 0.06

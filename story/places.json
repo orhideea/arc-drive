@@ -1,0 +1,308 @@
+{
+ "rook_flat": {
+  "name": "ROOK'S FLAT",
+  "subtitle": "Third floor, above Kettle Street",
+  "reach": "door",
+  "open": {"from_step": 1, "before_step": 5},
+  "closed_note": "Rook's out. The door's locked.",
+  "size": [8, 2.8, 6],
+  "floor": "#2b2420",
+  "walls": "#3d3630",
+  "ambient": ["#ffb070", 0.5],
+  "lights": [{"at": [-1, 2.3, 0], "color": "#ffb060", "energy": 2.0, "range": 7}],
+  "spawn": [0, 0, 2.2],
+  "facing": 0,
+  "props": [
+   {"box": [2.0, 0.45, 0.9], "at": [-2.6, 0.225, -1.9], "color": "#1f4a4f"},
+   {"box": [2.0, 0.35, 0.15], "at": [-2.6, 0.6, -2.35], "color": "#1a3d42"},
+   {"box": [1.6, 0.9, 0.6], "at": [3.1, 0.45, -2.6], "color": "#55504a"},
+   {"box": [0.45, 0.05, 0.3], "at": [3.0, 0.93, -2.6], "color": "#ff6a20", "glow": true},
+   {"box": [1.4, 0.75, 0.7], "at": [3.0, 0.375, 0.6], "color": "#4a3a2c"},
+   {"box": [0.26, 0.12, 0.18], "at": [2.7, 0.81, 0.6], "color": "#8a8f96"},
+   {"box": [0.3, 0.04, 0.22], "at": [3.2, 0.77, 0.6], "color": "#f0f0f0"},
+   {"box": [0.06, 0.06, 0.3], "at": [3.2, 0.81, 0.6], "color": "#606670"},
+   {"box": [2.2, 1.3, 0.05], "at": [0, 1.6, -2.97], "color": "#dfe8ff", "glow": true, "solid": false},
+   {"box": [0.02, 0.36, 0.28], "at": [-3.97, 1.7, -0.9], "color": "#00e5ff", "glow": true, "solid": false},
+   {"box": [0.02, 0.36, 0.28], "at": [-3.97, 1.7, -0.4], "color": "#33d6ff", "solid": false},
+   {"box": [0.02, 0.36, 0.28], "at": [-3.97, 1.7, 0.1], "color": "#00e5ff", "solid": false},
+   {"box": [0.02, 0.36, 0.28], "at": [-3.97, 1.2, -0.65], "color": "#2bc4e0", "solid": false},
+   {"box": [0.02, 0.36, 0.28], "at": [-3.97, 1.2, -0.15], "color": "#00e5ff", "glow": true, "solid": false},
+   {"box": [0.02, 0.36, 0.28], "at": [-3.97, 1.2, 0.35], "color": "#33d6ff", "solid": false}
+  ],
+  "signs": [
+   {"text": "HELIX TOWER", "at": [0, 1.9, -2.9], "size": 0.006, "color": "#ffffff"}
+  ],
+  "people": [
+   {"id": "rook", "scene": "rook", "at": [2.2, 0, 0.1], "yaw": 90, "pose": "Idle_Talking",
+    "talk": ["ROOK: Fifteen hundred if we win. Nine hundred for second. I've done the maths eleven times. It doesn't change."],
+    "talk_again": ["ROOK: Go race, Spark. I'll keep counting."]}
+  ],
+  "looks": [
+   {"at": [-3.6, 1.4, -0.3], "prompt": "Look at Pip's drawings", "lines": ["Pip, age 12. Every car is cyan. One of them has wings."]},
+   {"at": [3.1, 1.0, 0.6], "prompt": "Read the bills", "lines": ["HELIX MERCY: CARDIAC REGULATOR, MONTHLY. 600 credits. AMOUNT OVERDUE: 1,800 credits."]},
+   {"at": [0, 1.4, -2.6], "prompt": "Look out of the window", "lines": ["The Crown. You can see Helix Tower from here. Everyone can. That's the idea."]}
+  ],
+  "scenes": [
+   {"flag": "seen_rook_flat", "at": [0, 0, 1.5], "radius": 3, "cards": ["ROOK"], "lines": [
+    "ROOK: You're not supposed to be here. I'm doing sad maths.",
+    "JAX: How sad?",
+    "ROOK: If we make the Grand Prix and place, Pip gets the new heart regulator in January. If we don't, she gets the old one again. The one that keeps rebooting.",
+    "JAX: The Helix one.",
+    "ROOK: They're all Helix ones, Spark. That's the point.",
+    "ROOK: Every car on that wall is your colour. She did all of them this month. She wants to see the stable core in person.",
+    "JAX: Nobody sees the core.",
+    "ROOK: I told her that. She said, \"Jax will make an exception for me.\" She's twelve. She's ruthless.",
+    "KESTREL: Pip is Rook's sister. Her heart regulator is a Helix part, and it runs on Flux, like everything else. When Flux flickers, so does she."
+   ]}
+  ],
+  "exit": {"at": [0, 1, 2.85], "prompt": "Back down to Kettle Street", "to": "street", "spot": "rook_door"},
+  "next": "The Qualifier starts soon. Mag-rail, east end of the street."
+ },
+
+ "pit_lane": {
+  "name": "KETTLE CIRCUIT",
+  "subtitle": "Pit lane, behind the start straight",
+  "reach": "train",
+  "stop": "Kettle Circuit (pit lane)",
+  "open": {"race_only": true},
+  "closed_note": "No race tonight.",
+  "size": [44, 0, 16],
+  "outdoor": true,
+  "floor": "#3a3d42",
+  "ambient": ["#c8d4ff", 0.7],
+  "lights": [
+   {"at": [-14, 7, 0], "color": "#ffffff", "energy": 4.0, "range": 16},
+   {"at": [0, 7, 0], "color": "#ffffff", "energy": 4.0, "range": 16},
+   {"at": [14, 7, 0], "color": "#ffffff", "energy": 4.0, "range": 16},
+   {"at": [-15, 3, -5], "color": "#33e5ff", "energy": 2.0, "range": 6},
+   {"at": [15, 3, -5], "color": "#ffffff", "energy": 3.0, "range": 7}
+  ],
+  "spawn": [-20, 0, 4],
+  "facing": -90,
+  "props": [
+   {"box": [44, 5, 0.5], "at": [0, 2.5, -7.75], "color": "#2a2c31"},
+   {"box": [44, 0.4, 5.5], "at": [0, 5.2, -5.25], "color": "#1e2024"},
+   {"box": [0.3, 5, 5], "at": [-18, 2.5, -5], "color": "#3a3d44"},
+   {"box": [0.3, 5, 5], "at": [-12, 2.5, -5], "color": "#3a3d44"},
+   {"box": [0.3, 5, 5], "at": [-6, 2.5, -5], "color": "#3a3d44"},
+   {"box": [0.3, 5, 5], "at": [0, 2.5, -5], "color": "#3a3d44"},
+   {"box": [0.3, 5, 5], "at": [6, 2.5, -5], "color": "#3a3d44"},
+   {"box": [0.3, 5, 5], "at": [12, 2.5, -5], "color": "#f2f4f8"},
+   {"box": [0.3, 5, 5], "at": [18, 2.5, -5], "color": "#f2f4f8"},
+   {"box": [5.6, 0.02, 4.6], "at": [15, 0.01, -5], "color": "#ffffff", "glow": true, "solid": false},
+   {"box": [40, 1.0, 0.4], "at": [0, 0.5, 6.8], "color": "#45484f"},
+   {"box": [1.4, 0.8, 0.06], "at": [-6, 1.5, 6.55], "color": "#3388ff", "glow": true},
+   {"box": [1.4, 0.8, 0.06], "at": [-3, 1.5, 6.55], "color": "#3388ff", "glow": true},
+   {"box": [1.4, 0.8, 0.06], "at": [0, 1.5, 6.55], "color": "#3388ff", "glow": true},
+   {"box": [3.2, 0.6, 0.3], "at": [0, 6, 7.6], "color": "#111111", "solid": false},
+   {"grid": [0.35, 0.35, 0.1], "from": [-1.2, 6, 7.4], "step": [0.6, 0, 0], "count": [5, 1], "color": "#ff1020", "glow": true},
+   {"car": true, "at": [-15, -0.04, -5], "yaw": 180, "paint": "#2a3340", "neon": "#00e5ff"},
+   {"car": true, "at": [15, -0.04, -5], "yaw": 180, "paint": "#f4f4f6", "neon": "#ff40a0"},
+   {"car": true, "at": [3, -0.04, -5], "yaw": 180, "paint": "#c9a227", "neon": "#ffd040"},
+   {"car": true, "at": [-3, -0.04, -5], "yaw": 180, "paint": "#2f8a3a", "neon": "#40ff70"}
+  ],
+  "signs": [
+   {"text": "19", "at": [-15, 4.3, -7.45], "size": 0.02, "color": "#33e5ff"},
+   {"text": "01  HELIX", "at": [15, 4.3, -7.45], "size": 0.02, "color": "#ffffff"},
+   {"text": "14", "at": [3, 4.3, -7.45], "size": 0.02, "color": "#ffd040"},
+   {"text": "33", "at": [-3, 4.3, -7.45], "size": 0.02, "color": "#40ff70"},
+   {"text": "KETTLE CIRCUIT  ·  PIT LANE", "at": [0, 6.6, 7.4], "size": 0.012, "color": "#ffffff", "yaw": 180}
+  ],
+  "people": [
+   {"id": "rook", "scene": "rook", "at": [-13.5, 0, -2.5], "yaw": 200, "pose": "Idle_FoldArms",
+    "talk": ["ROOK: Car's ready. I'm not. Get in before I change my mind for both of us."]},
+   {"id": "nova", "scene": "nova", "at": [14, 0, -1.5], "yaw": 180, "pose": "Idle_FoldArms",
+    "talk": ["NOVA: I don't talk to people until they've beaten me. Come back later."],
+    "talk_after_qualifier": ["NOVA: You beat a qualifier. Don't get used to the feeling."]},
+   {"id": "marshal", "scene": "helix_exec", "at": [-9, 0, 2], "yaw": 160, "pose": "Idle_Talking",
+    "talk": ["MARSHAL: Varela? Bay nineteen. Your car passed scrutineering. Barely. What's holding your rear wing on?", "JAX: Optimism."]},
+   {"id": "sable", "scene": "ad_mother", "at": [4.5, 0, -2.5], "yaw": 180,
+    "set": {"hair_color": "#ffd040", "top_color": "#c9a227", "sleeve_color": "#c9a227", "accent_color": "#111111", "top_pattern": "stripe"},
+    "talk": ["SABLE: First Helix race? Stay off the kerbs in sector two. They're slick, and the cameras love a crash."]},
+   {"id": "dex", "scene": "ad_father", "at": [-1.5, 0, -2.5], "yaw": 180,
+    "set": {"hair": "mohawk", "hair_color": "#40ff70", "top_color": "#1c5a26", "sleeve_color": "#1c5a26", "accent_color": "#40ff70", "top_pattern": "chevron"},
+    "talk": ["DEX: Kettle Street, right? Me too. Nobody up there thinks we belong on this grid. Let's make it awkward for them."]}
+  ],
+  "looks": [
+   {"at": [-3, 1.5, 6.1], "prompt": "Look at the track map", "lines": [
+    "KETTLE CIRCUIT. Start and finish on this straight. Turn three is the hairpin: brake early, drift through.",
+    "The tunnel is under the old harbour wall. The cyan arrows on the road are boost pads. Drive over them."
+   ]}
+  ],
+  "race_at": {"at": [-15, 1, -3], "prompt": "Get in and race"},
+  "exit": {"at": [-21, 1, 4], "prompt": "Mag-rail back to Kettle Street", "to": "street", "spot": "station"},
+  "next": "Get in the car when you're ready. Rook says 'now'. Rook always says 'now'."
+ },
+
+ "hospital": {
+  "name": "HELIX MERCY",
+  "subtitle": "Children's ward, up in the Crown",
+  "reach": "train",
+  "stop": "Helix Mercy hospital",
+  "open": {"from_step": 4, "before_step": 5},
+  "closed_note": "Visiting hours are after the Qualifier.",
+  "size": [10, 3.2, 26],
+  "floor": "#e9edf2",
+  "walls": "#f6f8fb",
+  "ambient": ["#ffffff", 1.1],
+  "lights": [
+   {"at": [0, 3, 8], "color": "#ffffff", "energy": 1.5, "range": 10},
+   {"at": [0, 3, -1], "color": "#ffffff", "energy": 1.5, "range": 10},
+   {"at": [0, 3, -10], "color": "#ffffff", "energy": 1.2, "range": 9}
+  ],
+  "spawn": [0, 0, 11.5],
+  "facing": 0,
+  "props": [
+   {"box": [3.2, 1.1, 0.8], "at": [-2.5, 0.55, 8], "color": "#ffffff"},
+   {"box": [3.4, 0.05, 1.0], "at": [-2.5, 1.12, 8], "color": "#ff2a8a", "glow": true, "solid": false},
+   {"box": [0.06, 1.6, 2.8], "at": [4.95, 2.0, 7], "color": "#202838"},
+   {"box": [3.5, 3.2, 0.3], "at": [-3.25, 1.6, 4], "color": "#f0f3f7"},
+   {"box": [3.5, 3.2, 0.3], "at": [3.25, 1.6, 4], "color": "#f0f3f7"},
+   {"box": [0.06, 2.2, 1.1], "at": [-4.95, 1.1, 1], "color": "#c9d6e6"},
+   {"box": [0.06, 2.2, 1.1], "at": [-4.95, 1.1, -2.5], "color": "#c9d6e6"},
+   {"box": [0.06, 2.2, 1.1], "at": [4.95, 1.1, -0.5], "color": "#c9d6e6"},
+   {"box": [7.0, 3.2, 0.3], "at": [1.5, 1.6, -6], "color": "#f0f3f7"},
+   {"box": [1.1, 0.6, 2.1], "at": [2.2, 0.3, -10.5], "color": "#ffffff"},
+   {"box": [1.0, 0.15, 0.5], "at": [2.2, 0.68, -11.3], "color": "#dfe6f0"},
+   {"box": [0.5, 0.6, 0.25], "at": [3.6, 1.3, -10.2], "color": "#f4f6fa", "glow": true},
+   {"box": [0.25, 0.18, 0.02], "at": [1.3, 0.8, -9.3], "color": "#00e5ff", "glow": true, "solid": false},
+   {"box": [0.6, 0.7, 0.5], "at": [1.3, 0.35, -9.3], "color": "#d8dee8"},
+   {"box": [3.2, 1.5, 0.05], "at": [1.0, 1.7, -12.95], "color": "#b8c8ff", "glow": true, "solid": false},
+   {"box": [0.2, 0.15, 0.2], "at": [-4.6, 3.0, -12.6], "color": "#ffffff", "glow": true, "solid": false}
+  ],
+  "signs": [
+   {"text": "HELIX MERCY", "at": [0, 2.6, 12.95], "size": 0.012, "color": "#ff2a8a", "yaw": 180},
+   {"text": "HELIX  ·  Road deaths down 93%*\n\n*since Overclock took the wheel", "at": [4.9, 2.0, 7], "size": 0.005, "color": "#ffffff", "yaw": -90},
+   {"text": "CHILDREN'S WARD  →", "at": [-4.9, 2.4, 6.5], "size": 0.007, "color": "#2a6ab0", "yaw": 90},
+   {"text": "PIP  ·  ROOM 3", "at": [-3.5, 2.6, -5.8], "size": 0.006, "color": "#2a6ab0"}
+  ],
+  "people": [
+   {"id": "receptionist", "scene": "ad_mother", "at": [-2.5, 0, 7.2], "yaw": 180, "pose": "Idle_Talking",
+    "set": {"top_color": "#ffffff", "sleeve_color": "#ffffff", "hair": "bun", "hair_color": "#ff2a8a", "accent_color": "#ff2a8a", "top_pattern": "stripe"},
+    "talk": ["RECEPTIONIST: Visiting Pip? Children's ward, through the doors. Third door. She's been asking for \"the cyan one\" all day."]},
+   {"id": "nurse", "scene": "ad_father", "at": [2.5, 0, 0], "yaw": 220,
+    "set": {"top_color": "#e8f6ff", "sleeve_color": "#e8f6ff", "bottom_color": "#e8f6ff", "hair": "short", "hair_color": "#30c0ff"},
+    "talk": ["NURSE: Her regulator flickers sometimes. Every Helix regulator does. It's normal.", "NURSE: ...That's what we're told to say."]},
+   {"id": "pip", "scene": "pip", "at": [0.8, 0, -10.2], "yaw": 150, "pose": "Idle",
+    "talk": ["PIP: When I get out, I'm driving it. You promised. Kestrel heard you."]},
+   {"id": "rook", "scene": "rook", "at": [3.4, 0, -8.6], "yaw": 220, "pose": "Idle_FoldArms",
+    "talk": ["ROOK: Thanks for coming, Spark. She won't say it, so I will."]}
+  ],
+  "looks": [
+   {"at": [3.6, 1.3, -9.9], "prompt": "Look at the heart monitor", "lines": ["HELIX CARDIAC REGULATOR v4. Powered by Helix Flux. It flickers, once, as you watch."]},
+   {"at": [1.3, 0.9, -9.0], "prompt": "Read the card", "lines": ["Get well soon, Pip! From everyone at Kettle Street. Auntie Shu signed it three times."]},
+   {"at": [1.0, 1.5, -12.5], "prompt": "Look out of the window", "lines": ["From up here, the Kettle is just steam and lights. You can't see the people at all."]},
+   {"at": [-4.3, 2.0, -12.2], "prompt": "Look at the ceiling camera", "lines": ["A Helix camera. Its lens is white. Then, as you turn away, it isn't."]},
+   {"at": [4.5, 1.6, 7], "prompt": "Watch the wall screen", "lines": [
+    "HELIX AD: Every car in Neon Harbor is driven by Overclock, our city mind. Road deaths are down ninety-three percent.",
+    "The star next to the number is very small. Nobody has ever read what it says."
+   ]}
+  ],
+  "scenes": [
+   {"flag": "seen_pip", "at": [0.5, 0, -9.5], "radius": 3.2, "cards": ["PIP"], "lines": [
+    "PIP: You came! Rook said you were \"busy being a genius\".",
+    "JAX: I was. I took a break.",
+    "PIP: I watched the Qualifier. You went round the hairpin sideways. The nurse said that was illegal.",
+    "JAX: It's not illegal. It's just rude.",
+    "PIP: Did you bring it?",
+    "ROOK: Pip.",
+    "PIP: The core. Rook said it's blue and it doesn't flicker and it's the only one in the whole city.",
+    "JAX: It's cyan. And I can't bring it here. Too many people want it.",
+    "PIP: Who?",
+    "JAX: Everybody with a car.",
+    "PIP: My regulator flickers. Like your old cores did. The nurse says it's normal.",
+    "Jax and Rook look at each other. Neither of them says anything.",
+    "PIP: When I get out, can I drive it?",
+    "JAX: When you get out, you can drive it, and you can name it.",
+    "PIP: I already named it. It's called Kestrel.",
+    "KESTREL: ...I like her.",
+    "KESTREL: Jax. Every Helix part in this building runs on Flux, and Flux is unstable. That is why her heart flickers. Our core does not. That is why everyone wants it."
+   ]}
+  ],
+  "exit": {"at": [0, 1, 12.7], "prompt": "Mag-rail back to Kettle Street", "to": "street", "spot": "station"},
+  "next": "The cemetery is one stop back down the hill. Marr asked to meet you there."
+ },
+
+ "cemetery": {
+  "name": "KETTLE CEMETERY",
+  "subtitle": "On the hill between the Crown and the Kettle",
+  "reach": "train",
+  "stop": "Kettle Cemetery",
+  "open": {"from_step": 4, "before_step": 5, "after_flag": "seen_pip"},
+  "closed_note": "Marr wants to meet you there after you've seen Pip.",
+  "size": [24, 0, 30],
+  "outdoor": true,
+  "floor": "#2a2e2a",
+  "ambient": ["#8a93a8", 0.45],
+  "lights": [
+   {"at": [-2, 2.2, 8], "color": "#ffb050", "energy": 1.5, "range": 7},
+   {"at": [2, 2.2, -2], "color": "#ffb050", "energy": 1.5, "range": 7},
+   {"at": [-1, 2.2, -8], "color": "#ffb050", "energy": 1.8, "range": 8},
+   {"at": [0, 30, -70], "color": "#ffffff", "energy": 6.0, "range": 80},
+   {"at": [0, -4, 60], "color": "#ffa040", "energy": 5.0, "range": 70}
+  ],
+  "spawn": [0, 0, 13],
+  "facing": 0,
+  "props": [
+   {"box": [0.6, 3, 0.6], "at": [-1.8, 1.5, 14], "color": "#1a1a1c"},
+   {"box": [0.6, 3, 0.6], "at": [1.8, 1.5, 14], "color": "#1a1a1c"},
+   {"box": [4.2, 0.2, 0.2], "at": [0, 3.1, 14], "color": "#1a1a1c"},
+   {"box": [1.4, 0.3, 24], "at": [0, 0.15, 0], "color": "#4a4d4a", "solid": false},
+   {"grid": [0.6, 0.85, 0.15], "from": [-9, 0.42, 9], "step": [2.0, 0, -3.0], "count": [3, 5], "color": "#6d726f"},
+   {"grid": [0.6, 0.85, 0.15], "from": [5, 0.42, 9], "step": [2.0, 0, -3.0], "count": [3, 5], "color": "#6d726f"},
+   {"box": [11, 0.5, 0.4], "at": [-7, 0.25, -5.5], "color": "#3a4a34"},
+   {"box": [11, 0.5, 0.4], "at": [7, 0.25, -5.5], "color": "#3a4a34"},
+   {"box": [3.2, 2.2, 0.5], "at": [0, 1.1, -11], "color": "#0c0c0e"},
+   {"box": [1.3, 0.3, 0.05], "at": [0, 0.45, -10.72], "color": "#c08a3a", "glow": true, "solid": false},
+   {"box": [1.8, 0.45, 0.5], "at": [5, 0.225, -9], "color": "#3a2c22"},
+   {"box": [0.3, 3.2, 0.3], "at": [6.3, 1.6, -10.5], "color": "#2a2420"},
+   {"box": [1.6, 0.15, 0.15], "at": [6.3, 2.8, -10.5], "color": "#2a2420", "solid": false},
+   {"box": [1.0, 1.0, 1.0], "at": [-4, 0.5, 11], "color": "#55585a"},
+   {"box": [0.6, 1.8, 0.45], "at": [-4, 1.9, 11], "color": "#6b6f70"},
+   {"box": [0.15, 0.6, 0.15], "at": [-3.6, 2.4, 11.2], "color": "#6b6f70"}
+  ],
+  "signs": [
+   {"text": "KETTLE CEMETERY", "at": [0, 3.5, 14.1], "size": 0.012, "color": "#c8c0a8", "yaw": 180},
+   {"text": "KETTLE CIRCUIT  ·  2041\n\n#4  SOL VARELA  ·  #9  CORIN ASHE\nand seven more", "at": [0, 1.5, -10.74], "size": 0.006, "color": "#d8d0b8"}
+  ],
+  "people": [
+   {"id": "marr", "scene": "marr", "at": [1.6, 0, -9.6], "yaw": 200, "pose": "Idle",
+    "talk": ["MARR: Win the Grand Prix. Then ask me again."]}
+  ],
+  "looks": [
+   {"at": [0, 1.2, -10.5], "prompt": "Read the memorial", "lines": [
+    "KETTLE CIRCUIT, 2041. Nine names. #4 SOL VARELA, pit engineer. #9 CORIN ASHE, driver.",
+    "The other seven are drivers and crew you've read so many times you know them by heart.",
+    "JAX: Hi, Mum. I made it work."
+   ]},
+   {"at": [0, 0.5, -10.4], "prompt": "Read the Helix plaque", "lines": ["\"Lost to an unforeseen software fault. Helix remembers.\""]},
+   {"at": [-4, 1.5, 10.3], "prompt": "Look at the old statue", "lines": [
+    "A Foundry Guild alchemist, holding a crucible. Someone has chalked a sigil on the base. Fresh chalk.",
+    "KESTREL: The Foundry Guild made Flux, long before Helix. Helix bought the Foundry, closed the Guild, and kept the recipe. Mostly."
+   ]}
+  ],
+  "scenes": [
+   {"flag": "seen_marr_cemetery", "at": [0, 0, -8], "radius": 3.5, "cards": ["DR. ILSE MARR"], "hide_after": ["marr"], "lines": [
+    "MARR: You still come every month.",
+    "JAX: You still know when.",
+    "MARR: I knew your mother for eleven years. She'd have liked your driving. Hated your gearbox.",
+    "JAX: Nine names. Nine car numbers. And a plaque from Helix saying how sorry they are.",
+    "MARR: Read the plaque.",
+    "JAX: \"Lost to an unforeseen software fault. Helix remembers.\"",
+    "MARR: Helix wrote that. Not me.",
+    "JAX: You worked there then.",
+    "MARR: I did.",
+    "JAX: Was it a fault?",
+    "MARR: Every system has faults, Jax. That's why you build things that can't be reached.",
+    "JAX: That isn't an answer.",
+    "MARR: No. It's advice. Win the Grand Prix. Then ask me again.",
+    "Marr walks down the steps. She doesn't look back.",
+    "KESTREL: She didn't say no.",
+    "JAX: She never says no. That's how you know.",
+    "KESTREL: For the record: the 2041 pile-up was the day Overclock was switched on. Nine cars. One software fault. Your mother was in the pit lane."
+   ]}
+  ],
+  "exit": {"at": [0, 1, 14.6], "prompt": "Mag-rail back to Kettle Street", "to": "street", "spot": "station"},
+  "next": "The Grand Prix is next. Back to the garage to fit the car."
+ }
+}

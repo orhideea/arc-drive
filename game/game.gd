@@ -10,6 +10,7 @@ const CUTSCENE := "res://cutscene/cutscene.tscn"
 const RACE := "res://levels/circuit/circuit.tscn"
 const FIGHT := "res://levels/arena/arena.tscn"
 const SUIT_TEST := "res://levels/training/suit_test.tscn"
+const PLACE := "res://places/place.tscn"
 const CREDITS := "res://ui/credits.tscn"
 
 ## The Act 1 story, played in order. Races and fights start from the garage.
@@ -87,6 +88,12 @@ var codex: Array = []
 var flags: Array = []
 var settings := DEFAULT_SETTINGS.duplicate()
 var car_design := DEFAULT_DESIGN.duplicate()
+## The place from story/places.json that the place scene builds next.
+var place_id := ""
+## Where on Kettle Street to put Jax when they come back from a place: "station" or "rook_door".
+var arrive_at := ""
+## What to do next, in Kestrel's words. Shown in the pause menu.
+var objective := ""
 
 
 func _ready() -> void:
@@ -207,6 +214,11 @@ func complete_step() -> void:
 	story_step += 1
 	save_game()
 	continue_story()
+
+
+func go_to_place(id: String, place_name: String, subtitle: String) -> void:
+	place_id = id
+	Loading.go_to(PLACE, place_name, subtitle)
 
 
 func start_event() -> void:

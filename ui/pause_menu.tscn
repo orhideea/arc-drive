@@ -38,6 +38,15 @@ theme_override_font_sizes/font_size = 44
 text = "PAUSED"
 horizontal_alignment = 1
 
+[node name="Next" type="Label" parent="Center/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="Resume" type="Button" parent="Center/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2

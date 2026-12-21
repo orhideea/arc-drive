@@ -47,7 +47,7 @@ func _process(_delta: float) -> void:
 
 func can_pause() -> bool:
 	var scene := get_tree().current_scene
-	return scene != null and scene.scene_file_path in [Game.HUB, Game.RACE, Game.FIGHT, Game.SUIT_TEST]
+	return scene != null and scene.scene_file_path in [Game.HUB, Game.RACE, Game.FIGHT, Game.SUIT_TEST, Game.PLACE]
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -65,7 +65,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func pause() -> void:
-	var in_event := get_tree().current_scene.scene_file_path != Game.HUB
+	var in_event := get_tree().current_scene.scene_file_path not in [Game.HUB, Game.PLACE]
+	%Next.text = "NEXT:  " + Game.objective if Game.objective != "" else ""
 	%Restart.visible = in_event
 	%QuitToGarage.visible = in_event
 	%SkipTraining.visible = get_tree().current_scene.scene_file_path == Game.SUIT_TEST

@@ -12,6 +12,7 @@ const PORTRAITS := {
 	"NOVA": "res://characters/nova.tscn",
 	"CORSO VEY": "res://characters/vey.tscn",
 	"HEX": "res://characters/hex.tscn",
+	"PIP": "res://characters/pip.tscn",
 }
 const CARD_COLOR := Color(0, 0.9, 1)
 

@@ -1534,6 +1534,31 @@ emission_energy_multiplier = 0.6
 material = SubResource("RainMaterial")
 size = Vector3(0.015, 0.5, 0.015)
 
+[sub_resource type="StandardMaterial3D" id="Material_StationGlow"]
+albedo_color = Color(0, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.9, 1, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_StationPost"]
+material = SubResource("Material_StationGlow")
+size = Vector3(0.25, 3.4, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_StationBeam"]
+material = SubResource("Material_StationGlow")
+size = Vector3(3.6, 0.25, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="Material_RookDoor"]
+albedo_color = Color(0.25, 0.2, 0.17, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_RookDoor"]
+material = SubResource("Material_RookDoor")
+size = Vector3(1.2, 2.3, 0.1)
+
+[sub_resource type="SphereShape3D" id="Sphere_Doorway"]
+radius = 1.4
+
 [node name="Hub" type="Node3D"]
 script = ExtResource("16_r")
 
@@ -5066,6 +5091,74 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 34, -0.04, 13.6)
 freeze = true
 player_controlled = false
 neon_color = Color(1, 0.2, 0.7, 1)
+
+[node name="MagRailStation" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 53, 0.15, -3.2)
+
+[node name="LeftPost" type="MeshInstance3D" parent="MagRailStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.7, 1.7, 0)
+mesh = SubResource("BoxMesh_StationPost")
+
+[node name="RightPost" type="MeshInstance3D" parent="MagRailStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.7, 1.7, 0)
+mesh = SubResource("BoxMesh_StationPost")
+
+[node name="Beam" type="MeshInstance3D" parent="MagRailStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 3.4, 0)
+mesh = SubResource("BoxMesh_StationBeam")
+
+[node name="Sign" type="Label3D" parent="MagRailStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 4.0, 0.1)
+pixel_size = 0.008
+modulate = Color(0.2, 0.9, 1, 1)
+text = "KETTLE STREET STATION
+MAG-RAIL"
+font_size = 64
+outline_size = 0
+
+[node name="Glow" type="OmniLight3D" parent="MagRailStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.5, 1)
+light_color = Color(0, 0.9, 1, 1)
+light_energy = 2.0
+omni_range = 6.0
+
+[node name="Gate" type="Area3D" parent="MagRailStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0.8)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_r")
+prompt = "Take the mag-rail"
+
+[node name="Shape" type="CollisionShape3D" parent="MagRailStation/Gate"]
+shape = SubResource("Sphere_Doorway")
+
+[node name="RookDoor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -27, 0.15, -4.25)
+
+[node name="Door" type="MeshInstance3D" parent="RookDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("BoxMesh_RookDoor")
+
+[node name="Sign" type="Label3D" parent="RookDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.6, 0.08)
+pixel_size = 0.006
+modulate = Color(1, 0.75, 0.3, 1)
+text = "STAIRS  ·  FLATS 1-9
+ROOK  3F"
+font_size = 64
+outline_size = 0
+
+[node name="Entrance" type="Area3D" parent="RookDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0.8)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_r")
+prompt = "Go up to Rook's flat"
+
+[node name="Shape" type="CollisionShape3D" parent="RookDoor/Entrance"]
+shape = SubResource("Sphere_Doorway")
 
 [node name="ObjectiveMarker" type="Node3D" parent="."]
 

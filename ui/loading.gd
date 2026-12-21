@@ -31,8 +31,12 @@ func _ready() -> void:
 	hide()
 
 
-func go_to(path: String) -> void:
+## Shows the loading screen while the scene at `path` loads. A title and subtitle can be
+## given for places that share one scene.
+func go_to(path: String, title := "", subtitle := "") -> void:
 	var place: Array = PLACES.get(path, ["NEON HARBOR", ""])
+	if title != "":
+		place = [title, subtitle]
 	%Place.text = place[0]
 	%Detail.text = place[1]
 	if path == "res://levels/circuit/circuit.tscn":
