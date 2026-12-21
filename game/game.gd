@@ -43,6 +43,21 @@ const FIGHT_PRIZE := 1200
 const STARTING_CREDITS := 500
 const STARTING_PARTS := ["helix_cell", "steel_frame", "street_drive", "light_plating", "no_module"]
 
+## The look and shape of Jax's car, set in the garage's DESIGN tab.
+## Sliders go from 0 to 1. Material is "steel", "carbon" or "titanium".
+## Finish is "gloss", "matte" or "metallic".
+const DEFAULT_DESIGN := {
+	"nose": 0.5,
+	"width": 0.5,
+	"roof": 0.5,
+	"spoiler": 0.6,
+	"armour": 0.3,
+	"material": "steel",
+	"paint": Color(0.3, 0.32, 0.38),
+	"finish": "metallic",
+	"neon": Color(0, 0.9, 1),
+}
+
 const DEFAULT_SETTINGS := {
 	"master_volume": 0.8,
 	"music_volume": 0.7,
@@ -65,6 +80,7 @@ var codex: Array = []
 ## One-off things that have happened, such as "terminal_hacked" or "tip_boost".
 var flags: Array = []
 var settings := DEFAULT_SETTINGS.duplicate()
+var car_design := DEFAULT_DESIGN.duplicate()
 
 
 func _ready() -> void:
@@ -80,6 +96,7 @@ func reset_progress() -> void:
 	last_place = 1
 	codex = []
 	flags = []
+	car_design = DEFAULT_DESIGN.duplicate()
 	equipped = {}
 	for id in STARTING_PARTS:
 		var part := get_part(id)
@@ -99,6 +116,7 @@ func save_game() -> void:
 	file.set_value("progress", "last_place", last_place)
 	file.set_value("progress", "codex", codex)
 	file.set_value("progress", "flags", flags)
+	file.set_value("progress", "car_design", car_design)
 	file.save(SAVE_PATH)
 
 
@@ -113,6 +131,7 @@ func load_game() -> void:
 	last_place = file.get_value("progress", "last_place", last_place)
 	codex = file.get_value("progress", "codex", codex)
 	flags = file.get_value("progress", "flags", flags)
+	car_design.merge(file.get_value("progress", "car_design", {}), true)
 
 
 func save_settings() -> void:

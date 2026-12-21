@@ -1,5 +1,7 @@
 extends MeshInstance3D
 ## Builds the car's smooth body and glass canopy by joining cross-sections from front to back.
+## The garage design changes the shape: a longer, lower nose, a wider body, a lower roof,
+## and thicker armour that bulks the body out.
 
 ## Body sections, front to back: z position, half width, bottom height, top height.
 const BODY_SECTIONS := [
@@ -30,12 +32,31 @@ const CANOPY_SECTIONS := [
 
 
 func _ready() -> void:
+	build(Game.DEFAULT_DESIGN)
+
+
+func build(design: Dictionary) -> void:
+	var nose_stretch := lerpf(0.92, 1.12, design.nose)
+	var width_scale := lerpf(0.92, 1.08, design.width)
+	var roof_offset := lerpf(-0.12, 0.08, design.roof)
+	var armour_bulk := lerpf(0.0, 0.07, design.armour)
+
 	var body_rings := []
 	for section in BODY_SECTIONS:
-		body_rings.append(body_ring(section[0], section[1], section[2], section[3]))
+		var z: float = section[0]
+		var top: float = section[3]
+		if z > 0.0:
+			z *= nose_stretch
+			# A longer nose also sits lower at the very front.
+			top -= (nose_stretch - 1.0) * z * 0.25
+		var width: float = section[1] * width_scale + armour_bulk
+		body_rings.append(body_ring(z, width, section[2] - armour_bulk * 0.5, top + armour_bulk * 0.5))
 	var canopy_rings := []
 	for section in CANOPY_SECTIONS:
-		canopy_rings.append(canopy_ring(section[0], section[1], section[2], section[3]))
+		var top: float = section[3]
+		if top > section[2]:
+			top = maxf(top + roof_offset, section[2] + 0.1)
+		canopy_rings.append(canopy_ring(section[0], section[1] * width_scale, section[2] + armour_bulk * 0.5, top + armour_bulk * 0.5))
 
 	var array_mesh := ArrayMesh.new()
 	add_surface(array_mesh, body_rings, true, paint)

@@ -37,6 +37,8 @@ const STAT_BARS := [
 
 var selected_slot := "core"
 var selected_part: Part
+var design_button := Button.new()
+var design_panel := preload("res://garage/design_panel.gd").new()
 
 @onready var credits_label: Label = %Credits
 @onready var slot_buttons: VBoxContainer = %SlotButtons
@@ -61,6 +63,15 @@ func _ready() -> void:
 		button.custom_minimum_size = Vector2(320, 64)
 		button.pressed.connect(select_slot.bind(slot))
 		slot_buttons.add_child(button)
+	design_button.text = "DESIGN\nShape, armour, material, paint"
+	design_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	design_button.toggle_mode = true
+	design_button.custom_minimum_size = Vector2(320, 64)
+	design_button.pressed.connect(select_design)
+	slot_buttons.add_child(design_button)
+	design_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	design_panel.hide()
+	%PartsPanel.get_parent().add_child(design_panel)
 	hide()
 
 
@@ -78,6 +89,7 @@ func open() -> void:
 
 
 func close() -> void:
+	Game.save_game()
 	hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	closed.emit()
@@ -89,7 +101,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		close()
 
 
+func select_design() -> void:
+	selected_slot = "design"
+	%PartsPanel.hide()
+	%DetailPanel.hide()
+	design_panel.show()
+	refresh_slot_buttons()
+
+
 func select_slot(slot: String) -> void:
+	if slot == "design":
+		select_design()
+		return
+	%PartsPanel.show()
+	%DetailPanel.show()
+	design_panel.hide()
 	selected_slot = slot
 	slot_title.text = SLOT_LABELS[slot]
 	for child in part_list.get_children():
@@ -127,6 +153,7 @@ func refresh_slot_buttons() -> void:
 		var button: Button = slot_buttons.get_child(i)
 		button.text = "%s\n%s" % [slot.to_upper(), Game.get_part(Game.equipped[slot]).display_name]
 		button.button_pressed = slot == selected_slot
+	design_button.button_pressed = selected_slot == "design"
 
 
 func select_part(part: Part) -> void:

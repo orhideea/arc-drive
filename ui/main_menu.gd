@@ -12,6 +12,7 @@ func _ready() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	$Car.freeze = true
+	$Car.apply_design(Game.car_design)
 	%Continue.disabled = not Game.has_save()
 	%NewGame.pressed.connect(_on_new_game_pressed)
 	%Continue.pressed.connect(_on_continue_pressed)

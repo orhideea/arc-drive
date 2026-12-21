@@ -47,6 +47,7 @@ func _ready() -> void:
 		if car.player_controlled:
 			player_racer = racer
 			car.apply_parts(Game.equipped_parts())
+			car.apply_design(Game.car_design)
 		else:
 			car.engine_power *= rival_skill
 
@@ -131,7 +132,7 @@ func _on_item_used(car: Car, item: String) -> void:
 		if target == player_racer.car:
 			hud.show_message("SHIELD BLOCKED THE EMP", 1.5)
 		return
-	target.stun_time = 1.5
+	target.stun_time = 1.5 * (1.0 - clampf(target.armour, 0.0, 1.0) * 0.6)
 	if target == player_racer.car:
 		hud.show_message("EMP HIT", 1.5, Color(1, 0.3, 0.3))
 	elif car == player_racer.car:

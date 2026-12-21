@@ -44,6 +44,10 @@ var nitro_time := 0.0
 var shield_time := 0.0
 ## While above zero, the engine is knocked out by an EMP.
 var stun_time := 0.0
+## The garage design the car was last built with.
+var current_design := {}
+## From the garage design. Thicker armour shortens EMP hits.
+var armour := 0.0
 ## Set by the race when the car is tucked in behind another one.
 var in_slipstream := false
 
@@ -147,6 +151,60 @@ func use_item() -> void:
 func speed_burst() -> void:
 	apply_central_impulse(global_basis.z * mass * 5.0)
 	boost = minf(boost + 0.25, 1.0)
+
+
+## Shapes, paints and weighs the car from a garage design (see Game.DEFAULT_DESIGN).
+func apply_design(design: Dictionary) -> void:
+	$Body.build(design)
+
+	var paint := StandardMaterial3D.new()
+	paint.albedo_color = design.paint
+	match design.finish:
+		"gloss":
+			paint.roughness = 0.15
+			paint.clearcoat_enabled = true
+		"matte":
+			paint.roughness = 0.8
+		"metallic":
+			paint.metallic = 0.8
+			paint.roughness = 0.3
+	if design.material == "carbon":
+		# Bare carbon weave shows through as a darker, glossier coat.
+		paint.albedo_color = design.paint.darkened(0.45)
+		paint.clearcoat_enabled = true
+	$Body.set_surface_override_material(0, paint)
+
+	# The wing rises with the spoiler setting and disappears at zero.
+	var wing_height := lerpf(0.0, 0.25, design.spoiler)
+	for part in [$Wing, $LeftStrut, $RightStrut]:
+		part.visible = design.spoiler > 0.05
+	$Wing.position.y = 1.0 + wing_height
+	$LeftStrut.scale.y = 1.0 + wing_height * 4.0
+	$RightStrut.scale.y = 1.0 + wing_height * 4.0
+
+	# Take off the last design's weight and grip before adding this one's.
+	if not current_design.is_empty():
+		mass -= design_mass_change(current_design)
+		for wheel in [$FrontLeft, $FrontRight, $RearLeft, $RearRight]:
+			wheel.wheel_friction_slip -= design_grip(current_design)
+	current_design = design.duplicate()
+	mass += design_mass_change(design)
+	for wheel in [$FrontLeft, $FrontRight, $RearLeft, $RearRight]:
+		wheel.wheel_friction_slip += design_grip(design)
+	normal_grip = rear_left.wheel_friction_slip
+	armour = design.armour + (0.3 if design.material == "titanium" else 0.0)
+	set_neon_color(design.neon)
+
+
+## How much heavier or lighter the design makes the car, in kilograms.
+static func design_mass_change(design: Dictionary) -> float:
+	var material_change: float = {"steel": 0.0, "carbon": -180.0, "titanium": -90.0}[design.material]
+	return material_change + design.armour * 350.0
+
+
+## Extra grip from the design: a wider body and a bigger spoiler hold the road better.
+static func design_grip(design: Dictionary) -> float:
+	return (design.width - 0.5) * 0.6 + design.spoiler * 0.8
 
 
 ## Adds the stats of each part to the car.

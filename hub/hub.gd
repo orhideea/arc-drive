@@ -30,6 +30,7 @@ var rook_talks := 0
 
 func _ready() -> void:
 	Messages.clear()
+	$Garage/ProjectCar.apply_design(Game.car_design)
 	for screen in [garage_screen, briefing, terminal, codex_screen]:
 		screen.closed.connect(_on_screen_closed)
 	$Garage/CarOnLift.interacted.connect(open_screen.bind(garage_screen))
@@ -68,6 +69,7 @@ func _on_screen_closed() -> void:
 	$HubHud/Info.show()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	update_credits()
+	$Garage/ProjectCar.apply_design(Game.car_design)
 
 
 func update_credits() -> void:
