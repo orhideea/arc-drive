@@ -16,18 +16,21 @@ extends Node3D
 @export var min_pitch := -1.0
 @export var max_pitch := 0.2
 ## The views the player can switch between with V. Each has a camera distance,
-## a height above the target, how far in front of the target's centre it sits,
-## and whether the target is hidden (for first person).
+## a height above the target, how far in front of and to the left of the target's
+## centre it sits, and whether the target is hidden (for first person).
 const DRIVING_VIEWS := [
-	{"name": "CHASE", "distance": 7.0, "height": 1.6, "forward": 0.0, "hide_target": false},
-	{"name": "CLOSE CHASE", "distance": 4.2, "height": 1.2, "forward": 0.0, "hide_target": false},
-	{"name": "HOOD", "distance": 0.0, "height": 1.05, "forward": 0.6, "hide_target": false},
+	{"name": "CHASE", "distance": 7.0, "height": 1.6, "forward": 0.0, "left": 0.0, "hide_target": false},
+	{"name": "CLOSE CHASE", "distance": 4.2, "height": 1.2, "forward": 0.0, "left": 0.0, "hide_target": false},
+	{"name": "COCKPIT (FIRST PERSON)", "distance": 0.0, "height": 1.08, "forward": 0.05, "left": 0.38, "hide_target": false},
+	{"name": "HOOD", "distance": 0.0, "height": 1.05, "forward": 0.6, "left": 0.0, "hide_target": false},
 ]
 const WALKING_VIEWS := [
-	{"name": "THIRD PERSON", "distance": 4.5, "height": 1.6, "forward": 0.0, "hide_target": false},
-	{"name": "OVER THE SHOULDER", "distance": 2.2, "height": 1.7, "forward": 0.0, "hide_target": false},
-	{"name": "FIRST PERSON", "distance": 0.0, "height": 1.65, "forward": 0.15, "hide_target": true},
+	{"name": "THIRD PERSON", "distance": 4.5, "height": 1.6, "forward": 0.0, "left": 0.0, "hide_target": false},
+	{"name": "OVER THE SHOULDER", "distance": 2.2, "height": 1.7, "forward": 0.0, "left": 0.0, "hide_target": false},
+	{"name": "FIRST PERSON", "distance": 0.0, "height": 1.65, "forward": 0.15, "left": 0.0, "hide_target": true},
 ]
+## The last view picked for driving and for walking, kept between scenes.
+static var saved_view := {"driving": 0, "walking": 0}
 
 var views: Array = DRIVING_VIEWS
 var view_index := 0
@@ -47,6 +50,7 @@ func _ready() -> void:
 	top_level = true
 	view_label.hide()
 	views = DRIVING_VIEWS if follow_target_rotation else WALKING_VIEWS
+	view_index = saved_view[view_kind()]
 	apply_view()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if target:
@@ -59,6 +63,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("camera_view"):
 		view_index = (view_index + 1) % views.size()
+		saved_view[view_kind()] = view_index
 		zoom = 0.0
 		apply_view()
 		show_view_name()
@@ -98,14 +103,23 @@ func _physics_process(delta: float) -> void:
 		time_since_look += delta
 	look_pitch = clamp(look_pitch, min_pitch, max_pitch)
 
-	var offset: Vector3 = get_target_forward() * views[view_index].forward
-	global_position = global_position.lerp(target.global_position + offset, follow_speed * delta)
+	var forward := get_target_forward()
+	var offset: Vector3 = forward * views[view_index].forward + forward.cross(Vector3.DOWN) * views[view_index].left
+	# First person views sit exactly in place. Trailing behind, even slightly, would leave the car or the head.
+	var first_person: bool = views[view_index].distance == 0.0
+	if first_person:
+		global_position = target.global_position + offset
+	else:
+		global_position = global_position.lerp(target.global_position + offset, follow_speed * delta)
 	spring_arm.rotation.x = look_pitch
 
 	if follow_target_rotation:
 		if time_since_look > recenter_delay:
 			look_yaw = lerp_angle(look_yaw, 0.0, turn_speed * delta)
-		follow_yaw = lerp_angle(follow_yaw, yaw_behind(target), turn_speed * delta)
+		if first_person:
+			follow_yaw = yaw_behind(target)
+		else:
+			follow_yaw = lerp_angle(follow_yaw, yaw_behind(target), turn_speed * delta)
 		rotation.y = follow_yaw + look_yaw
 	else:
 		if time_since_look > recenter_delay and target.has_method("get_facing"):
@@ -121,6 +135,10 @@ func apply_view() -> void:
 	spring_arm.position = Vector3(0, view.height, 0)
 	if target:
 		target.visible = not view.hide_target
+
+
+func view_kind() -> String:
+	return "driving" if follow_target_rotation else "walking"
 
 
 func show_view_name() -> void:

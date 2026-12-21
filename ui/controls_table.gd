@@ -12,7 +12,7 @@ const SECTIONS := {
 		["Shift", "Boost"],
 		["F", "Use a pickup"],
 		["R", "Back on the track if stuck"],
-		["V", "Change the camera"],
+		["V", "Change the camera (first person too)"],
 	]],
 	"on_foot": ["ON FOOT", [
 		["W A S D  or  arrows", "Walk"],
@@ -21,7 +21,7 @@ const SECTIONS := {
 		["Space", "Jump"],
 		["Shift", "Dodge"],
 		["Tab", "Codex (who's who, lore)"],
-		["V", "Change the camera"],
+		["V", "Change the camera (first person too)"],
 	]],
 	"fight": ["SUIT FIGHT", [
 		["W A S D", "Move. The suit faces the nearest enemy"],
@@ -30,6 +30,7 @@ const SECTIONS := {
 		["F  or  L", "Parry: tap just before a hit"],
 		["Space", "Dodge when an enemy glows"],
 		["E", "Grab a staggered enemy"],
+		["V", "Change the camera (first person too)"],
 	]],
 	"general": ["ANY TIME", [
 		["Esc  or  II button", "Pause"],

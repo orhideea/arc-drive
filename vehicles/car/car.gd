@@ -85,7 +85,12 @@ func place_details(design: Dictionary) -> void:
 	var sections: Array = $Body.BODY_SECTIONS
 	var nose_stretch := lerpf(0.92, 1.12, design.nose)
 	var width := 0.93 * lerpf(0.92, 1.08, design.width) + lerpf(0.0, 0.07, design.armour)
-	$Details.build(sections[0][0] * nose_stretch, sections[-1][0], width)
+	$Details.build(sections[0][0] * nose_stretch, sections[-1][0], width, design)
+	# The headlight beams follow the lamps.
+	var lamp_height: float = $Details.lamp_height(design)
+	for lamp in [$HeadlightLeft, $HeadlightRight]:
+		lamp.position.y = lamp_height
+		lamp.light_color = $Details.LIGHT_COLOURS[design.light_colour]
 
 
 func _physics_process(delta: float) -> void:
@@ -219,9 +224,6 @@ func speed_burst() -> void:
 
 ## Shapes, paints and weighs the car from a garage design (see Game.DEFAULT_DESIGN).
 func apply_design(design: Dictionary) -> void:
-	$Body.build(design)
-	place_details(design)
-
 	var paint := StandardMaterial3D.new()
 	paint.albedo_color = design.paint
 	match design.finish:
@@ -237,7 +239,9 @@ func apply_design(design: Dictionary) -> void:
 		# Bare carbon weave shows through as a darker, glossier coat.
 		paint.albedo_color = design.paint.darkened(0.45)
 		paint.clearcoat_enabled = true
-	$Body.set_surface_override_material(0, paint)
+	$Body.paint = paint
+	$Body.build(design)
+	place_details(design)
 
 	# The wing rises with the spoiler setting and disappears at zero.
 	var wing_height := lerpf(0.0, 0.25, design.spoiler)

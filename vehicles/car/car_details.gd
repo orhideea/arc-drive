@@ -1,10 +1,20 @@
 extends Node3D
 ## The small things that make the car read as a car: headlamps, tail lights that
 ## brighten under braking, door lines, mirrors, exhaust flames when boosting,
-## and the bubble that shows while a shield pickup is running.
+## the bubble that shows while a shield pickup is running, and the cockpit inside:
+## seats, dashboard and steering wheel, seen through the windows and from the cockpit view.
 ## Rebuilt by the car whenever its design changes, so the parts follow the body's shape.
 
+const LIGHT_COLOURS := {
+	"white": Color(1, 0.95, 0.85),
+	"ice": Color(0.6, 0.85, 1),
+	"amber": Color(1, 0.65, 0.2),
+	"violet": Color(0.75, 0.4, 1),
+}
+
 var headlamp_material := glow_material(Color(1, 0.95, 0.85), 5.0)
+var seat_material := StandardMaterial3D.new()
+var dash_material := glow_material(Color(0, 0.8, 1), 1.5)
 var tail_material := glow_material(Color(1, 0.05, 0.1), 2.0)
 var flame_material := glow_material(Color(0.3, 0.8, 1), 6.0)
 var trim_material := StandardMaterial3D.new()
@@ -19,6 +29,8 @@ var shield: MeshInstance3D
 func _init() -> void:
 	trim_material.albedo_color = Color(0.02, 0.02, 0.03)
 	trim_material.roughness = 0.4
+	seat_material.albedo_color = Color(0.08, 0.08, 0.1)
+	seat_material.roughness = 0.8
 	shield_material.albedo_color = Color(0.2, 0.9, 1, 0.18)
 	shield_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	shield_material.emission_enabled = true
@@ -27,15 +39,26 @@ func _init() -> void:
 	shield_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 
 
+## The headlamps sit low in the bumper or high on the wings, from the design's lights slider.
+static func lamp_height(design: Dictionary) -> float:
+	return lerpf(0.5, 0.72, design.lights)
+
+
 ## `front` and `rear` are the z of the nose and tail, `width` the half width of the body.
-func build(front: float, rear: float, width: float) -> void:
+func build(front: float, rear: float, width: float, design: Dictionary) -> void:
 	for child in get_children():
 		child.free()
 	flames.clear()
+	var light_colour: Color = LIGHT_COLOURS[design.light_colour]
+	headlamp_material.albedo_color = light_colour
+	headlamp_material.emission = light_colour
+	var lamp_y := lamp_height(design)
+	# Higher lamps sit further back, up on the wings.
+	var lamp_z := front - lerpf(0.14, 0.4, design.lights)
 
 	for side: float in [-1.0, 1.0]:
 		# Headlamps: a slim bar on each side of the nose, angled back along the wing.
-		add_box(Vector3(0.38, 0.05, 0.08), Vector3(side * 0.5, 0.56, front - 0.14), headlamp_material, side * 0.35)
+		add_box(Vector3(0.38, 0.05, 0.08), Vector3(side * 0.5, lamp_y, lamp_z), headlamp_material, side * 0.35)
 		# Tail lights across the back.
 		add_box(Vector3(0.55, 0.07, 0.04), Vector3(side * 0.48, 0.74, rear + 0.01), tail_material)
 		# Door lines: a front and back edge, a line along the bottom and a handle.
@@ -61,6 +84,7 @@ func build(front: float, rear: float, width: float) -> void:
 		flames.append(flame)
 	# A lit strip joining the tail lights.
 	add_box(Vector3(0.4, 0.025, 0.03), Vector3(0, 0.74, rear + 0.01), tail_material)
+	build_cockpit(width, design.top == "open")
 
 	shield = MeshInstance3D.new()
 	var bubble := SphereMesh.new()
@@ -85,14 +109,39 @@ func _process(_delta: float) -> void:
 	headlamp_material.emission_energy_multiplier = randf_range(0.0, 2.0) if car.stun_time > 0.0 else 5.0
 
 
-func add_box(size: Vector3, at: Vector3, material: Material, yaw := 0.0) -> void:
+## Two seats, a dashboard with a glowing display, a steering wheel on the left,
+## and door cards so the inside of the doors isn't see-through. An open top gets a roll bar.
+func build_cockpit(width: float, open_top: bool) -> void:
+	for x: float in [-0.38, 0.38]:
+		add_box(Vector3(0.48, 0.12, 0.5), Vector3(x, 0.5, -0.35), seat_material)
+		add_box(Vector3(0.48, 0.55, 0.12), Vector3(x, 0.78, -0.62), seat_material, 0.0, -0.2)
+	add_box(Vector3(1.5, 0.16, 0.35), Vector3(0, 0.84, 0.72), trim_material)
+	add_box(Vector3(0.5, 0.12, 0.02), Vector3(0.36, 0.88, 0.54), dash_material, 0.0, -0.5)
+	var wheel := MeshInstance3D.new()
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.15
+	ring.outer_radius = 0.18
+	wheel.mesh = ring
+	wheel.material_override = trim_material
+	wheel.position = Vector3(0.38, 0.9, 0.42)
+	wheel.rotation.x = PI / 2 - 0.35
+	add_child(wheel)
+	for side: float in [-1.0, 1.0]:
+		add_box(Vector3(0.04, 0.36, 1.4), Vector3(side * (width - 0.06), 0.62, 0.2), seat_material)
+	if open_top:
+		add_box(Vector3(1.2, 0.05, 0.08), Vector3(0, 1.2, -0.85), trim_material)
+		for x: float in [-0.58, 0.58]:
+			add_box(Vector3(0.06, 0.4, 0.06), Vector3(x, 1.0, -0.85), trim_material)
+
+
+func add_box(size: Vector3, at: Vector3, material: Material, yaw := 0.0, pitch := 0.0) -> void:
 	var piece := MeshInstance3D.new()
 	var box := BoxMesh.new()
 	box.size = size
 	piece.mesh = box
 	piece.material_override = material
 	piece.position = at
-	piece.rotation.y = yaw
+	piece.rotation = Vector3(pitch, yaw, 0)
 	add_child(piece)
 
 

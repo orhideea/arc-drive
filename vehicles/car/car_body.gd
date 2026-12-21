@@ -1,7 +1,8 @@
 extends MeshInstance3D
-## Builds the car's smooth body and glass canopy by joining cross-sections from front to back.
+## Builds the car's smooth body and its top by joining cross-sections from front to back.
 ## The garage design changes the shape: a longer, lower nose, a wider body, a lower roof,
-## and thicker armour that bulks the body out.
+## and thicker armour that bulks the body out. The top is a glass canopy, a painted hard
+## top with side windows, or open, and the windows come in several tints.
 
 ## Body sections, front to back: z position, half width, bottom height, top height.
 const BODY_SECTIONS := [
@@ -27,8 +28,19 @@ const CANOPY_SECTIONS := [
 	[-1.85, 0.5, 0.93, 0.93],
 ]
 
+## Window tints: colour (with how see-through it is) and how mirror-like.
+const WINDOW_TINTS := {
+	"smoke": [Color(0.1, 0.11, 0.13, 0.6), 0.6],
+	"dark": [Color(0.02, 0.03, 0.05, 0.92), 1.0],
+	"cyan": [Color(0.0, 0.55, 0.65, 0.5), 0.5],
+	"amber": [Color(0.7, 0.4, 0.0, 0.5), 0.5],
+	"mirror": [Color(0.75, 0.8, 0.85, 0.95), 1.0],
+}
+## Which strips of a canopy ring are the side windows, and which are the roof.
+const SIDE_STRIPS := [0, 1, 4, 5]
+const ROOF_STRIPS := [2, 3]
+
 @export var paint: Material
-@export var glass: Material
 
 
 func _ready() -> void:
@@ -58,10 +70,29 @@ func build(design: Dictionary) -> void:
 			top = maxf(top + roof_offset, section[2] + 0.1)
 		canopy_rings.append(canopy_ring(section[0], section[1] * width_scale, section[2] + armour_bulk * 0.5, top + armour_bulk * 0.5))
 
+	var glass := window_material(design.windows)
 	var array_mesh := ArrayMesh.new()
 	add_surface(array_mesh, body_rings, true, paint)
-	add_surface(array_mesh, canopy_rings, false, glass)
+	match design.top:
+		"canopy":
+			add_surface(array_mesh, canopy_rings, false, glass)
+		"hardtop":
+			add_surface(array_mesh, canopy_rings, false, glass, SIDE_STRIPS)
+			add_surface(array_mesh, canopy_rings, false, paint, ROOF_STRIPS)
+		"open":
+			# Only the windscreen stays.
+			add_surface(array_mesh, canopy_rings.slice(0, 2), false, glass)
 	mesh = array_mesh
+
+
+static func window_material(tint: String) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = WINDOW_TINTS[tint][0]
+	material.metallic = WINDOW_TINTS[tint][1]
+	material.roughness = 0.05
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return material
 
 
 ## A closed loop around the body: up the right side from the bottom centre
@@ -102,15 +133,18 @@ func canopy_ring(z: float, width: float, base: float, top: float) -> PackedVecto
 	return ring
 
 
-func add_surface(array_mesh: ArrayMesh, rings: Array, closed: bool, material: Material) -> void:
+## Joins the rings into a surface. `strips` picks which strips around the ring to fill;
+## leave it empty for all of them.
+func add_surface(array_mesh: ArrayMesh, rings: Array, closed: bool, material: Material, strips := []) -> void:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var ring_size: int = rings[0].size()
-	var segments := ring_size if closed else ring_size - 1
+	if strips.is_empty():
+		strips = range(ring_size if closed else ring_size - 1)
 	for r in rings.size() - 1:
 		var front: PackedVector3Array = rings[r]
 		var back: PackedVector3Array = rings[r + 1]
-		for i in segments:
+		for i: int in strips:
 			var next := (i + 1) % ring_size
 			add_quad(surface, front[i], front[next], back[next], back[i])
 

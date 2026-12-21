@@ -11,11 +11,6 @@ albedo_color = Color(0.3, 0.32, 0.38, 1)
 metallic = 0.5
 roughness = 0.35
 
-[sub_resource type="StandardMaterial3D" id="Material_glass"]
-albedo_color = Color(0.02, 0.03, 0.05, 1)
-metallic = 1.0
-roughness = 0.05
-
 [sub_resource type="StandardMaterial3D" id="Material_tire"]
 albedo_color = Color(0.05, 0.05, 0.05, 1)
 roughness = 0.9
@@ -63,7 +58,6 @@ shape = SubResource("BoxShape3D_body")
 [node name="Body" type="MeshInstance3D" parent="."]
 script = ExtResource("2_body")
 paint = SubResource("Material_paint")
-glass = SubResource("Material_glass")
 
 [node name="Wing" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, -2.05)

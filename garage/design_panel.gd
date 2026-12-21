@@ -13,7 +13,11 @@ const SLIDERS := [
 	["roof", "ROOF", "low", "tall"],
 	["spoiler", "SPOILER", "none", "high"],
 	["armour", "ARMOUR THICKNESS", "thin", "thick"],
+	["lights", "HEADLIGHTS", "low in the bumper", "high on the wings"],
 ]
+const TOPS := ["canopy", "hardtop", "open"]
+const WINDOWS := ["smoke", "dark", "cyan", "amber", "mirror"]
+const LIGHT_COLOURS := ["white", "ice", "amber", "violet"]
 const MATERIALS := ["steel", "carbon", "titanium"]
 const FINISHES := ["gloss", "matte", "metallic"]
 const MATERIAL_NOTES := {
@@ -157,6 +161,9 @@ func make_controls() -> Control:
 
 	column.add_child(make_choice("MATERIAL", MATERIALS, "material"))
 	column.add_child(make_choice("FINISH", FINISHES, "finish"))
+	column.add_child(make_choice("TOP", TOPS, "top"))
+	column.add_child(make_choice("WINDOWS", WINDOWS, "windows"))
+	column.add_child(make_choice("LIGHTS", LIGHT_COLOURS, "light_colour"))
 	column.add_child(make_colour("PAINT", "paint"))
 	column.add_child(make_colour("NEON", "neon"))
 

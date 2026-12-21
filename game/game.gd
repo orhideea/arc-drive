@@ -58,6 +58,10 @@ const DEFAULT_DESIGN := {
 	"paint": Color(0.3, 0.32, 0.38),
 	"finish": "metallic",
 	"neon": Color(0, 0.9, 1),
+	"top": "canopy",
+	"windows": "smoke",
+	"lights": 0.3,
+	"light_colour": "white",
 }
 
 const DEFAULT_SETTINGS := {
