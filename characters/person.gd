@@ -318,6 +318,16 @@ func add_gear(item: String) -> void:
 			attach("lowerarm_r", cylinder(0.02, 0.32), Color(0.75, 0.75, 0.78), Vector3(-0.6, 1.49, -0.07), Vector3(0, 0, PI / 2))
 			attach("hand_r", box(Vector3(0.14, 0.11, 0.12)), Color(0.2, 0.21, 0.23), Vector3(-0.82, 1.43, -0.07))
 			attach("upperarm_r", cylinder(0.008, 0.25), Color(1, 0.15, 0.6), Vector3(-0.3, 1.5, 0.0), Vector3(0, 0, PI / 2), Vector3.ONE, true)
+		"headset":
+			# A pit engineer's headset: a band over the head and a microphone at the mouth.
+			attach("Head", box(Vector3(0.22, 0.03, 0.04)), Color(0.1, 0.1, 0.12), Vector3(0, eye_height + 0.12, 0.0))
+			attach("Head", box(Vector3(0.03, 0.08, 0.08)), Color(0.1, 0.1, 0.12), Vector3(0.11, eye_height - 0.02, 0.0))
+			attach("Head", box(Vector3(0.012, 0.012, 0.12)), Color(0.1, 0.1, 0.12), Vector3(0.09, eye_height - 0.08, 0.07))
+		"prosthetic_arm":
+			# A Helix prosthetic: clean white plates with red-magenta joint lights.
+			attach("lowerarm_r", cylinder(0.055, 0.28), Color(0.95, 0.95, 0.97), Vector3(-0.6, 1.44, -0.07), Vector3(0, 0, PI / 2))
+			attach("lowerarm_r", sphere(0.04), Color(1, 0.15, 0.6), Vector3(-0.45, 1.44, -0.07), Vector3.ZERO, Vector3.ONE, true)
+			attach("hand_r", sphere(0.025), Color(1, 0.15, 0.6), Vector3(-0.76, 1.44, -0.07), Vector3.ZERO, Vector3.ONE, true)
 		"apron":
 			attach("spine_02", box(Vector3(0.3, 0.55, 0.02)), Color(0.85, 0.82, 0.75), Vector3(0, 1.0, 0.13))
 		"backpack":

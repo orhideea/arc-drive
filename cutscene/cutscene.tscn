@@ -3,9 +3,14 @@
 [ext_resource type="Script" path="res://cutscene/cutscene.gd" id="1_script"]
 [ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
 [ext_resource type="Shader" path="res://cutscene/comic.gdshader" id="3_comic"]
+[ext_resource type="Shader" path="res://cutscene/screen.gdshader" id="4_screen"]
 
 [sub_resource type="ShaderMaterial" id="Material_comic"]
 shader = ExtResource("3_comic")
+
+[sub_resource type="ShaderMaterial" id="Material_screen"]
+shader = ExtResource("4_screen")
+shader_parameter/tint = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_frame"]
 bg_color = Color(0, 0, 0, 1)
@@ -109,6 +114,92 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 current = true
 fov = 55.0
+
+[node name="Screen" type="ColorRect" parent="Frame"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("Material_screen")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScreenLabel" type="Label" parent="Frame/Screen"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -520.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 48.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 2
+
+[node name="Card" type="ColorRect" parent="Frame"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CardLine" type="ColorRect" parent="Frame/Card"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 120.0
+offset_top = 70.0
+offset_right = -120.0
+offset_bottom = 73.0
+grow_horizontal = 2
+color = Color(0, 0.9, 1, 1)
+
+[node name="CardText" type="Label" parent="Frame/Card"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "ARC//DRIVE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MapLabels" type="Control" parent="Frame"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Caption" type="PanelContainer" parent="Frame"]
 unique_name_in_owner = true

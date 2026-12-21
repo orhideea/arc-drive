@@ -251,10 +251,11 @@ interactable("MagRailInspect", ".", (-30, 1, 19.5), "Examine mag-rail pillar",
              ["The trains run on Helix Flux. One bad day and the whole line stops mid-air."], codex="Helix Flux", radius=1.5)
 
 # Traffic camera across from the garage
-box("CameraPole", ".", (0.25, 6, 0.25), (4, 3, 16.5), "DarkMetal")
-box("CameraBody", ".", (0.5, 0.4, 0.8), (4, 6, 16.0), "DarkMetal", collide=False)
-box("CameraLens", ".", (0.25, 0.25, 0.05), (4, 6, 15.58), "GlowMagenta", collide=False)
-light("CameraGlow", ".", (4, 6, 15.3), MAGENTA, 1.0, 3)
+for i, x in enumerate((-2, 4, 10)):
+    box(f"CameraPole{i+1}", ".", (0.25, 6, 0.25), (x, 3, 16.5), "DarkMetal")
+    box(f"CameraBody{i+1}", ".", (0.7, 0.5, 1.0), (x, 6, 16.0), "DarkMetal", collide=False)
+    box(f"CameraLens{i+1}", ".", (0.35, 0.35, 0.05), (x, 6, 15.47), "GlowMagenta", collide=False)
+    light(f"CameraGlow{i+1}", ".", (x, 6, 15.3), MAGENTA, 1.0, 3)
 interactable("TrafficCamera", ".", (4, 1, 16.3), "Examine traffic camera",
              ["Red-magenta lens. It follows you as you walk. It's not even pretending anymore."], codex="Overclock", radius=1.3)
 
@@ -307,7 +308,19 @@ GX, GZ0, GZ1, GW, GH = 0, -4, -18, 16, 5.5
 box("Floor", "Garage", (GW, 0.3, 14), (0, 0.15, -11), "Floor")
 box("Ceiling", "Garage", (GW, 0.3, 14), (0, GH, -11), "Concrete", collide=False)
 box("BackWall", "Garage", (GW, GH, 0.4), (0, GH / 2, GZ1), "Concrete")
-box("WestWall", "Garage", (0.4, GH, 14), (-GW / 2, GH / 2, -11), "Concrete")
+# The west wall has the side door to the alley in it, at z -15.6 to -14.4.
+box("WestWallBack", "Garage", (0.4, GH, 2.4), (-GW / 2, GH / 2, -16.8), "Concrete")
+box("WestWallFront", "Garage", (0.4, GH, 10.4), (-GW / 2, GH / 2, -9.2), "Concrete")
+box("WestWallOverDoor", "Garage", (0.4, GH - 2.3, 1.2), (-GW / 2, 2.3 + (GH - 2.3) / 2, -15), "Concrete")
+node("SideDoor", "Node3D", "Garage", {"transform": tf(-GW / 2, 0, -15.6)})
+box("Slab", "Garage/SideDoor", (0.08, 2.3, 1.2), (0, 1.15, 0.6), "DarkMetal")
+interactable("SideDoorLook", "Garage", (-7.3, 1, -15), "Examine the side door",
+             ["The side door to the alley. Rook's the only one who uses it. Rook's the only one with a key."], radius=0.9)
+# The alley pocket behind the side door, lit by one yellow lamp.
+box("SideAlleyFloor", "Garage", (3, 0.3, 5), (-GW / 2 - 1.5, 0.15, -15), "Concrete")
+box("SideAlleyWall", "Garage", (0.4, GH, 5), (-GW / 2 - 3, GH / 2, -15), "Brick")
+box("SideAlleyLampBox", "Garage", (0.25, 0.3, 0.25), (-GW / 2 - 2.7, 3.0, -15), "GlowAmber", collide=False)
+light("AlleyLamp", "Garage", (-GW / 2 - 2.2, 3.0, -15), "Color(1, 0.75, 0.3, 1)", 2.5, 7)
 box("EastWall", "Garage", (0.4, GH, 14), (GW / 2, GH / 2, -11), "Concrete")
 box("FrontWallWest", "Garage", (5, GH, 0.4), (-5.5, GH / 2, GZ0), "Brick")
 box("FrontWallEast", "Garage", (5, GH, 0.4), (5.5, GH / 2, GZ0), "Brick")
@@ -321,6 +334,14 @@ for i, x in enumerate((-4, 4)):
     box(f"CeilingLight{i+1}", "Garage", (3, 0.08, 0.4), (x, GH - 0.2, -11), "GlowWhite", collide=False)
     light(f"Light{i+1}", "Garage", (x, GH - 0.6, -11), "Color(1, 0.9, 0.75, 1)", 3.0, 12)
 light("BackFill", "Garage", (0, 3, -16), "Color(0.6, 0.8, 1, 1)", 1.5, 10)
+box("WorkLampCord", "Garage", (0.02, 2.0, 0.02), (6.6, GH - 1.0, -11), "DarkMetal", collide=False)
+box("WorkLampShade", "Garage", (0.5, 0.2, 0.5), (6.6, GH - 2.1, -11), "Metal", collide=False)
+box("WorkLampBulb", "Garage", (0.2, 0.06, 0.2), (6.6, GH - 2.22, -11), "GlowWhite", collide=False)
+light("WorkLamp", "Garage", (6.6, GH - 2.5, -11), "Color(1, 0.8, 0.55, 1)", 3.0, 7)
+for i in range(9):
+    box(f"Stair{i+1}", "Garage", (1.4, 0.15, 0.45), (7.1, 0.5 + i * 0.58, -13.8 - i * 0.42), "DarkMetal")
+box("StairRail", "Garage", (0.05, 0.05, 4.2), (6.4, 3.4, -15.6), "Metal", collide=False)
+box("RoofHatch", "Garage", (1.3, 0.1, 1.3), (7.1, GH - 0.1, -17.3), "Metal", collide=False)
 
 # Car lift and the car
 box("LiftPlatform", "Garage", (2.4, 0.15, 4.8), (-3, 0.9, -11), "Metal")
@@ -332,9 +353,12 @@ interactable("CarOnLift", "Garage", (-3, 1, -8.2), "Work on the car (garage)",
 
 # Workbench with burnt core casings, the stable core and the sigil plate
 box("Workbench", "Garage", (1.2, 1.0, 4), (7.1, 0.5, -11), "Wood")
-for i in range(6):
-    node(f"BurntCasing{i+1}", "MeshInstance3D", "Garage", {"transform": tf(7.2 + random.uniform(-0.3, 0.3), 1.12, -12.6 + i * 0.35), "mesh": 'SubResource("CasingMesh")'})
-sub("CylinderMesh", "CasingMesh", {"material": 'SubResource("DarkMetal")', "top_radius": "0.1", "bottom_radius": "0.12", "height": "0.24"})
+for row, y in enumerate((2.2, 2.75)):
+    box(f"CasingShelf{row+1}", "Garage", (0.4, 0.05, 4), (7.6, y, -11), "Wood", collide=False)
+    for i in range(20):
+        node(f"BurntCasing{row * 20 + i + 1}", "MeshInstance3D", "Garage", {"transform": tf(7.6, y + 0.12, -12.9 + i * 0.2), "mesh": 'SubResource("CasingMesh")'})
+mat("BurntFlux", "Color(0.16, 0.14, 0.15, 1)", MAGENTA, 0.06, metallic=0.7, rough=0.4)
+sub("CylinderMesh", "CasingMesh", {"material": 'SubResource("BurntFlux")', "top_radius": "0.07", "bottom_radius": "0.08", "height": "0.2"})
 interactable("WorkbenchInspect", "Garage", (6.4, 1, -12), "Examine workbench",
              ["Forty burnt core casings and one that works. Good odds, if you're stubborn."],
              ["KESTREL: I have catalogued the burns. Some are quite artistic."], radius=1.0)
@@ -363,7 +387,7 @@ interactable("ToolWall", "Garage", (-7.0, 1, -11), "Examine tool wall",
 # Terminal and Kestrel's glyph
 box("TerminalDesk", "Garage", (1.6, 0.9, 0.8), (-5.5, 0.45, -16.9), "DarkMetal")
 box("TerminalScreen", "Garage", (1.2, 0.7, 0.05), (-5.5, 1.35, -17.15), "GlowCyan", collide=False)
-label("TerminalText", "Garage", (-5.5, 1.35, -17.1), "KESTREL//TERM", "Color(0.05, 0.1, 0.15, 1)", 0.006)
+label("TerminalText", "Garage", (-5.5, 1.35, -17.1), "KESTREL//TERM", "Color(0.05, 0.1, 0.15, 1)", 0.0022)
 interactable("Terminal", "Garage", (-5.5, 1, -16.2), "Use terminal",
              ["Kestrel lives here. Mostly. Kestrel is starting to live everywhere."],
              ["KESTREL: Please do not put tea on me again."], radius=1.0)
@@ -375,10 +399,18 @@ interactable("Kestrel", "Garage", (-4.2, 1.2, -16.3), "Talk to Kestrel",
              ["KESTREL: Rook says I should have a face. I am thinking about it."], codex="Kestrel", radius=0.8)
 
 # Exosuit under a tarp in the back corner
-box("SuitFrame", "Garage", (0.9, 1.9, 0.7), (5.8, 0.95, -16.9), "DarkMetal")
-box("Tarp", "Garage", (1.1, 1.6, 0.85), (5.8, 1.15, -16.85), "Tarp", collide=False)
-label("SuitStencil", "Garage", (5.8, 1.7, -16.4), "MK I", "Color(0.9, 0.9, 0.9, 1)", 0.01)
-interactable("Exosuit", "Garage", (5.8, 1, -16.0), "Examine the tarp",
+box("SuitFrame", "Garage", (0.9, 1.9, 0.7), (1.5, 0.95, -16.9), "DarkMetal")
+box("Tarp", "Garage", (1.1, 1.6, 0.85), (1.5, 1.15, -16.85), "Tarp", collide=False)
+label("SuitStencil", "Garage", (1.5, 1.7, -16.4), "MK I", "Color(0.9, 0.9, 0.9, 1)", 0.004)
+box("Safe", "Garage", (0.8, 1.0, 0.7), (4.0, 0.8, -17.4), "DarkMetal")
+box("SafeDial", "Garage", (0.15, 0.15, 0.03), (4.0, 0.95, -17.04), "Brass", collide=False)
+interactable("SafeLook", "Garage", (4.0, 1, -16.6), "Examine the safe",
+             ["Marr's old Foundry safe. Fireproof, bombproof, and, Marr swears, Helix-proof."], radius=0.8)
+for i, (x, z, h) in enumerate([(-7.2, -7.6, 3), (-6.4, -7.6, 2)]):
+    for k in range(h):
+        node(f"Tyre{i * 3 + k + 1}", "MeshInstance3D", "Garage", {"transform": tf(x, 0.42 + k * 0.26, z), "mesh": 'SubResource("TyreMesh")'})
+sub("TorusMesh", "TyreMesh", {"material": 'SubResource("DarkMetal")', "inner_radius": "0.2", "outer_radius": "0.38"})
+interactable("Exosuit", "Garage", (1.5, 1, -16.0), "Examine the tarp",
              ["Mark One. Half a suit. The other half is a plan."],
              ["KESTREL: You promised me you would not test it on yourself."], codex="Exosuit Mk I", radius=0.9)
 
@@ -421,6 +453,25 @@ for i, (x, y, z, memory) in enumerate([
     light(f"SnowglobeLight{i+1}", ".", (x, y + 0.3, z), "Color(0.8, 0.9, 1, 1)", 0.6, 2)
     interactable(f"SnowglobeFind{i+1}", ".", (x, y, z), "Pick up snowglobe", [memory], codex=f"Memory {i+1}", radius=0.8)
 sub("SphereMesh", "GlobeMesh", {"material": 'SubResource("Glass")', "radius": "0.12", "height": "0.24"})
+
+# The garage roof, where Jax eats noodles and looks up at the Crown.
+ROOF = GH + 5
+for i, x in enumerate((-5.5, -3.5)):
+    node(f"WaterTank{i+1}", "MeshInstance3D", "Garage", {"transform": tf(x, ROOF + 1.0, -15.5), "mesh": 'SubResource("TankMesh")'})
+sub("CylinderMesh", "TankMesh", {"material": 'SubResource("Metal")', "top_radius": "0.8", "bottom_radius": "0.8", "height": "2"})
+box("DishPole", "Garage", (0.1, 1.2, 0.1), (5, ROOF + 0.6, -14), "Metal", collide=False)
+box("Dish", "Garage", (1.2, 1.2, 0.08), (5, ROOF + 1.3, -14), "Metal", collide=False, yaw=0.7)
+box("RoofHatchTop", "Garage", (1.3, 0.3, 1.3), (6.5, ROOF + 0.15, -17), "DarkMetal", collide=False)
+box("RoofLedge", "Garage", (17, 0.3, 0.3), (0, ROOF + 0.15, GZ0 + 0.1), "Concrete", collide=False)
+
+# Helix's transmitter tower, high above the Kettle. Its red eye can be seen from anywhere on the street.
+node("TransmitterTower", "Node3D", ".", {"transform": tf(-22, 0, -34)})
+box("Mast", "TransmitterTower", (1.2, 44, 1.2), (0, 22, 0), "DarkMetal", collide=False)
+for i, y in enumerate((14, 26, 38)):
+    box(f"Ring{i+1}", "TransmitterTower", (3.2 - i * 0.6, 0.3, 3.2 - i * 0.6), (0, y, 0), "Metal", collide=False)
+box("Platform", "TransmitterTower", (3.5, 0.3, 3.5), (0, 44, 0), "DarkMetal", collide=False)
+box("Beacon", "TransmitterTower", (0.5, 0.5, 0.5), (0, 45, 0), "GlowMagenta", collide=False)
+light("BeaconGlow", "TransmitterTower", (0, 45.5, 0), MAGENTA, 3.0, 20)
 
 # ---------- The alley and the back court ----------
 # Between the karaoke bar and the clinic, a narrow alley leads to a walled court behind the buildings.

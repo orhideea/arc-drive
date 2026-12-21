@@ -1,11 +1,19 @@
 extends Control
 ## Plays the current story cutscene as comic panels.
-## Each panel is a shot of Kettle Street or the garage with captions and speech under it.
+## Each panel is a shot of a set (Kettle Street and the garage, the Kettle Circuit, or the
+## Helix ad's kitchen) with people, props and lighting placed by the cutscene data.
 ## Click, Space, E or the right arrow shows the next line. Right click, Backspace or the
 ## left arrow goes back a line. Esc twice, or the SKIP button, skips the cutscene.
 
 const CUTSCENES_PATH := "res://story/cutscenes.json"
-const SET_SCENE := "res://hub/hub.tscn"
+const Props := preload("res://cutscene/cutscene_props.gd")
+const SETS := {
+	"street": "res://hub/hub.tscn",
+	"circuit": "res://levels/circuit/circuit.tscn",
+}
+## Nodes that belong to gameplay, not to the film set.
+const NOT_ON_SET := ["Player", "HubHud", "ChaseCamera", "Garage/Rook", "ObjectiveMarker",
+		"RaceHud", "Race", "Overclock", "Pickups", "BoostPads", "Cars"]
 
 ## The people who can be put on set, by the name the cutscene data uses.
 const ACTORS := {
@@ -16,19 +24,35 @@ const ACTORS := {
 	"vey": preload("res://characters/vey.tscn"),
 	"trooper": preload("res://characters/trooper.tscn"),
 	"hex": preload("res://characters/hex.tscn"),
+	"sol": preload("res://characters/sol.tscn"),
+	"corin": preload("res://characters/corin.tscn"),
+	"nova": preload("res://characters/nova.tscn"),
+	"exec": preload("res://characters/helix_exec.tscn"),
+	"father": preload("res://characters/ad_father.tscn"),
+	"mother": preload("res://characters/ad_mother.tscn"),
+	"child": preload("res://characters/ad_child.tscn"),
 }
-const OVERCLOCK_SCREEN := Color(1, 0.1, 0.5)
+const OVERCLOCK_COLOR := Color(1, 0.1, 0.5)
+const KESTREL_COLOR := Color(0, 0.9, 1)
 const SPEAKER_COLORS := {
-	"KESTREL": Color(0, 0.9, 1),
+	"KESTREL": KESTREL_COLOR,
 	"OVERCLOCK": Color(1, 0.15, 0.7),
 	"MESSAGE": Color(1, 0.15, 0.7),
 	"JAX": Color(1, 0.75, 0.3),
 	"ROOK": Color(0.5, 1, 0.5),
 	"MARR": Color(0.8, 0.7, 1),
+	"DR.": Color(0.8, 0.7, 1),
 	"VEY": Color(1, 0.35, 0.3),
+	"CORSO": Color(1, 0.35, 0.3),
 	"NOVA": Color(1, 0.4, 0.7),
 	"HEX": Color(1, 0.15, 0.5),
+	"SOL": Color(1, 0.8, 0.35),
+	"CORIN": Color(1, 0.85, 0.5),
+	"NARRATOR": Color(0.9, 0.95, 1),
+	"TROOPER": Color(1, 0.35, 0.3),
 }
+## Lines shown in the yellow caption box at the top of the panel instead of as speech.
+const CAPTION_SPEAKERS := ["CAPTION", "ON-SCREEN", "BIG SCREEN", "SMALL PRINT"]
 
 var panels: Array = []
 var panel_index := -1
@@ -36,9 +60,11 @@ var lines: Array = []
 var line_index := 0
 var wants_skip := false
 var camera_tween: Tween
-## Garage lights that go dark when a panel says the power is out.
-var garage_lights: Array[Node] = []
-var terminal_material: StandardMaterial3D
+var sets := {}
+var current_set: Node3D
+## Things a panel changed on the street set, put back before the next panel.
+var hidden_nodes: Array[Node3D] = []
+var materials := {}
 
 @onready var camera: Camera3D = %Camera
 @onready var set_root: Node3D = %Set
@@ -46,31 +72,54 @@ var terminal_material: StandardMaterial3D
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	build_set()
 	var cutscenes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CUTSCENES_PATH))
 	var cutscene: Dictionary = cutscenes[Game.current_step().id]
 	%Title.text = cutscene.title.to_upper()
 	panels = cutscene.panels
+	# Build every set this cutscene needs now, so changing panels never stalls.
+	for panel in panels:
+		var set_name: String = panel.get("set", "street")
+		if not sets.has(set_name):
+			sets[set_name] = build_set(set_name)
 	%Back.pressed.connect(go_back)
 	%Next.pressed.connect(advance)
 	%Skip.pressed.connect(finish)
 	open_panel(0, 0)
 
 
-## Uses Kettle Street as the film set, without the player, HUD, hub script or
-## Rook at his bench: the people in each panel are placed by the cutscene.
-func build_set() -> void:
-	var street: Node3D = load(SET_SCENE).instantiate()
-	street.set_script(null)
-	for node_name in ["Player", "HubHud", "ChaseCamera", "Garage/Rook"]:
-		street.get_node(node_name).free()
-	set_root.add_child(street)
-	for light in street.get_node("Garage").find_children("*", "OmniLight3D"):
-		if light.name != "CoreLight" and light.name != "GlyphLight":
-			garage_lights.append(light)
-	terminal_material = StandardMaterial3D.new()
-	terminal_material.emission_enabled = true
-	street.get_node("Garage/TerminalScreen").material_override = terminal_material
+func _process(_delta: float) -> void:
+	var time := Time.get_ticks_msec() / 1000.0
+	for light in get_tree().get_nodes_in_group("flicker"):
+		light.light_energy = randf_range(4.0, 8.0)
+	for light in get_tree().get_nodes_in_group("wave"):
+		light.light_energy = maxf(0.0, sin((time - light.get_meta("delay")) * 4.0)) * 4.0
+
+
+## Loads a level to use as a film set, without its player, HUD or game scripts.
+## "studio" is the empty white room used for the Helix ad.
+func build_set(set_name: String) -> Node3D:
+	if set_name == "studio":
+		return Node3D.new()
+	var level: Node3D = load(SETS[set_name]).instantiate()
+	level.set_script(null)
+	for path in NOT_ON_SET:
+		if level.has_node(path):
+			level.get_node(path).free()
+	if set_name == "street":
+		materials.terminal = override_material(level.get_node("Garage/TerminalScreen"))
+		materials.core = override_material(level.get_node("Garage/StableCore"))
+		for i in 3:
+			materials["lens%d" % i] = override_material(level.get_node("CameraLens%d" % (i + 1)))
+	return level
+
+
+## Gives a mesh its own glowing material, so changing it doesn't change the level for gameplay.
+func override_material(mesh: MeshInstance3D) -> StandardMaterial3D:
+	var result := StandardMaterial3D.new()
+	result.emission_enabled = true
+	result.emission_energy_multiplier = 3.0
+	mesh.material_override = result
+	return result
 
 
 func open_panel(index: int, first_line: int) -> void:
@@ -81,16 +130,86 @@ func open_panel(index: int, first_line: int) -> void:
 	%Page.text = "%d / %d" % [panel_index + 1, panels.size()]
 	%Sound.text = panel.sfx.to_upper()
 	%Place.text = panel.place
+	use_set(panel.get("set", "street"))
+	if panel.get("set", "street") == "street":
+		dress_street(panel)
 	show_shot(panel.camera)
 	stage_cast(panel.cast)
+	place_props(panel.get("props", []))
+	set_mood(panel.get("mood", ""))
 	show_tags(panel.tags)
-	for light in garage_lights:
-		light.visible = panel.get("lights", "on") == "on"
-	var screen_color := OVERCLOCK_SCREEN if panel.get("screen", "") == "overclock" else Color(0, 0.9, 1)
-	terminal_material.albedo_color = screen_color
-	terminal_material.emission = screen_color
-	terminal_material.emission_energy_multiplier = 3.0
+	show_map_labels(panel)
+	%Screen.visible = panel.has("overlay")
+	%ScreenLabel.text = {"tv": "HELIX  ●  NEON HARBOR 1", "cctv": "●  REC    KETTLE ST 114    02:47:13"}.get(panel.get("overlay", ""), "")
+	%Screen.material.set_shader_parameter("tint", Color(1, 0.2, 0.55, 0.25) if panel.get("overlay") == "cctv" else Color(1, 1, 1, 0.0))
 	show_line()
+	if panel.has("auto"):
+		await get_tree().create_timer(panel.auto).timeout
+		if panel_index == index and is_inside_tree():
+			advance()
+
+
+func use_set(set_name: String) -> void:
+	var wanted: Node3D = sets[set_name]
+	if current_set == wanted:
+		return
+	if current_set:
+		set_root.remove_child(current_set)
+	set_root.add_child(wanted)
+	current_set = wanted
+
+
+## The garage and street change from panel to panel: lights, doors, the core,
+## the terminal and the cameras across the road.
+func dress_street(panel: Dictionary) -> void:
+	for node in hidden_nodes:
+		node.show()
+	hidden_nodes.clear()
+	for path in panel.get("hide", []):
+		var node: Node3D = current_set.get_node(path)
+		node.hide()
+		hidden_nodes.append(node)
+
+	# "on": everything. "lamp": the work lamp only. "off": the garage is dark.
+	# "blackout": the whole street has lost power.
+	var lights: String = panel.get("lights", "on")
+	for light in current_set.find_children("*", "Light3D"):
+		var keep := light.name in ["CoreLight", "GlyphLight", "BeaconGlow"] or light.name.begins_with("CameraGlow")
+		var in_garage := current_set.get_node("Garage").is_ancestor_of(light)
+		match lights:
+			"on":
+				light.visible = true
+			"lamp":
+				light.visible = keep or light.name in ["WorkLamp", "AlleyLamp"] or not in_garage
+			"off":
+				light.visible = keep or not in_garage
+			"blackout":
+				light.visible = keep
+
+	current_set.get_node("Garage/SideDoor").rotation_degrees.y = 100.0 if panel.get("door", "") == "open" else 0.0
+
+	var core: String = panel.get("core", "on")
+	var core_light: OmniLight3D = current_set.get_node("Garage/CoreLight")
+	core_light.visible = core != "dark"
+	core_light.light_energy = 8.0 if core == "bright" else 2.0
+	core_light.omni_range = 12.0 if core == "bright" else 5.0
+	set_glow(materials.core, Color(0.6, 0.62, 0.66) if core == "dark" else KESTREL_COLOR, 0.0 if core == "dark" else 4.0)
+
+	var screen: String = panel.get("screen", "")
+	var screen_color := OVERCLOCK_COLOR if screen == "overclock" else KESTREL_COLOR
+	set_glow(materials.terminal, Color.BLACK if screen == "off" else screen_color, 0.0 if screen == "off" else 1.5)
+	current_set.get_node("Garage/TerminalText").text = panel.get("screen_text", "KESTREL//TERM")
+
+	var lens_color := Color.WHITE if panel.get("cameras", "") == "white" else OVERCLOCK_COLOR
+	for i in 3:
+		set_glow(materials["lens%d" % i], lens_color, 3.0)
+		current_set.get_node("CameraGlow%d" % (i + 1)).light_color = lens_color
+
+
+func set_glow(glow: StandardMaterial3D, color: Color, energy: float) -> void:
+	glow.albedo_color = color
+	glow.emission = color
+	glow.emission_energy_multiplier = energy
 
 
 func should_show_line(line: Dictionary) -> bool:
@@ -106,9 +225,10 @@ func should_show_line(line: Dictionary) -> bool:
 	return true
 
 
-## Points the camera from `shot[0]` at `shot[1]`. A panel with no shot is a plain black card.
+## Points the camera from `shot[0]` at `shot[1]`. A panel with no shot is a black title card.
 func show_shot(shot) -> void:
 	%View.visible = shot != null
+	%Card.visible = shot == null
 	if shot == null:
 		return
 	var start := array_to_vector(shot[0])
@@ -136,19 +256,73 @@ func stage_cast(cast: Array) -> void:
 		person.position = array_to_vector(info.at)
 		var look := Vector3(info.look[0], person.position.y, info.look[1])
 		# People face -Z, so looking_at turns them towards the point.
-		person.basis = Basis.looking_at(look - person.position)
+		person.basis = Basis.looking_at(look - person.position).scaled(Vector3.ONE * info.get("scale", 1.0))
 		if info.has("label"):
 			var label := Label3D.new()
 			label.text = info.label
 			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 			label.no_depth_test = true
 			label.fixed_size = true
-			label.pixel_size = 0.0012
-			label.font_size = 28
-			label.outline_size = 8
+			label.pixel_size = 0.0016
+			label.font_size = 32
+			label.outline_size = 10
 			label.modulate = SPEAKER_COLORS.get(info.label.get_slice(" ", 0), Color.WHITE)
-			label.position = Vector3(0, 2.1, 0)
+			label.position = Vector3(0, 2.15, 0)
 			person.add_child(label)
+
+
+func place_props(props: Array) -> void:
+	for info in props:
+		%Actors.add_child(Props.make(info))
+
+
+## Lighting for the panel's mood, over the set's own lighting.
+func set_mood(mood: String) -> void:
+	camera.environment = null
+	if mood == "":
+		return
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_SKY
+	environment.sky = Sky.new()
+	var sky := ProceduralSkyMaterial.new()
+	environment.sky.sky_material = sky
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	environment.glow_enabled = true
+	environment.fog_enabled = true
+	environment.fog_density = 0.004
+	match mood:
+		"day":
+			# The Helix ad: perfect soft daylight.
+			sky.sky_top_color = Color(0.35, 0.6, 0.95)
+			sky.sky_horizon_color = Color(0.85, 0.9, 1)
+			environment.ambient_light_color = Color(0.9, 0.92, 1)
+			environment.ambient_light_energy = 0.5
+			environment.fog_light_color = Color(0.85, 0.9, 1)
+			environment.fog_density = 0.002
+			%Actors.add_child(Props.make({"kind": "sun", "at": [0, 0, 0]}))
+		"red":
+			# Overclock takes over: everything turns red-magenta.
+			sky.sky_top_color = Color(0.1, 0.0, 0.05)
+			sky.sky_horizon_color = Color(0.5, 0.02, 0.2)
+			environment.ambient_light_color = Color(1, 0.1, 0.5)
+			environment.ambient_light_energy = 1.5
+			environment.fog_light_color = Color(0.5, 0.02, 0.2)
+			environment.fog_density = 0.01
+		"fire":
+			sky.sky_top_color = Color(0.05, 0.02, 0.02)
+			sky.sky_horizon_color = Color(0.6, 0.2, 0.05)
+			environment.ambient_light_color = Color(1, 0.5, 0.2)
+			environment.ambient_light_energy = 0.6
+			environment.fog_light_color = Color(0.4, 0.15, 0.05)
+			environment.fog_density = 0.012
+		"dawn":
+			sky.sky_top_color = Color(0.3, 0.35, 0.5)
+			sky.sky_horizon_color = Color(0.85, 0.6, 0.55)
+			environment.ambient_light_color = Color(0.7, 0.72, 0.85)
+			environment.ambient_light_energy = 1.0
+			environment.fog_light_color = Color(0.6, 0.6, 0.7)
+	camera.environment = environment
 
 
 ## Name cards in the top right corner of the panel: who someone is, the first time we see them.
@@ -158,12 +332,29 @@ func show_tags(tags: Array) -> void:
 	for tag in tags:
 		var card := Label.new()
 		card.text = "%s\n%s" % [tag.name, tag.role] if tag.role != "" else tag.name
-		card.add_theme_font_size_override("font_size", 18)
-		card.add_theme_color_override("font_color", Color.WHITE)
+		card.add_theme_font_size_override("font_size", 20)
+		card.add_theme_color_override("font_color", SPEAKER_COLORS.get(tag.name.get_slice(" ", 0), Color.WHITE))
 		card.add_theme_color_override("font_outline_color", Color.BLACK)
 		card.add_theme_constant_override("outline_size", 8)
 		card.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		%Tags.add_child(card)
+
+
+## Map labels drawn over the panel, such as which half of the city is which.
+func show_map_labels(panel: Dictionary) -> void:
+	for label in %MapLabels.get_children():
+		label.free()
+	var texts: Array = panel.get("map_labels", [])
+	var spots: Array = panel.get("label_at", [])
+	for i in mini(texts.size(), spots.size()):
+		var label := Label.new()
+		label.text = "▸ " + texts[i]
+		label.add_theme_font_size_override("font_size", 26)
+		label.add_theme_color_override("font_color", Color(1, 0.9, 0.6))
+		label.add_theme_color_override("font_outline_color", Color.BLACK)
+		label.add_theme_constant_override("outline_size", 10)
+		label.position = Vector2(spots[i][0], spots[i][1]) * %MapLabels.size
+		%MapLabels.add_child(label)
 
 
 static func array_to_vector(values: Array) -> Vector3:
@@ -174,11 +365,18 @@ func show_line() -> void:
 	%Caption.hide()
 	%Speech.hide()
 	%Back.disabled = panel_index == 0 and line_index == 0
+	# A title card shows all its words at once.
+	if %Card.visible:
+		var words := PackedStringArray()
+		for line in lines:
+			words.append(line.text)
+		%CardText.text = "\n".join(words)
+		return
 	if lines.is_empty():
 		return
 	var speaker: String = lines[line_index].speaker
 	var words: String = lines[line_index].text
-	if speaker == "CAPTION" or speaker == "ON-SCREEN TEXT":
+	if speaker in CAPTION_SPEAKERS:
 		%Caption.show()
 		%CaptionText.text = words
 	else:
@@ -191,7 +389,7 @@ func show_line() -> void:
 func advance() -> void:
 	wants_skip = false
 	%Hint.text = ""
-	if line_index + 1 < lines.size():
+	if line_index + 1 < lines.size() and not %Card.visible:
 		line_index += 1
 		show_line()
 	elif panel_index + 1 < panels.size():
@@ -203,7 +401,7 @@ func advance() -> void:
 func go_back() -> void:
 	wants_skip = false
 	%Hint.text = ""
-	if line_index > 0:
+	if line_index > 0 and not %Card.visible:
 		line_index -= 1
 		show_line()
 	elif panel_index > 0:

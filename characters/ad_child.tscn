@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/person.gd" id="1_person"]
+
+[node name="AdChild" type="Node3D"]
+script = ExtResource("1_person")
+hair = "short"
+skin_color = Color(0.8, 0.62, 0.5, 1)
+hand_color = Color(0.8, 0.62, 0.5, 1)
+top_color = Color(1, 0.75, 0.2, 1)
+sleeve_color = Color(1, 0.75, 0.2, 1)
+bottom_color = Color(0.3, 0.4, 0.6, 1)
+seam_color = Color(1, 1, 1, 1)
+hair_color = Color(0.3, 0.2, 0.1, 1)
+idle_animation = "Celebration"

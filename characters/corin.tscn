@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/person.gd" id="1_person"]
+
+[node name="Corin" type="Node3D"]
+script = ExtResource("1_person")
+hair = "helmet"
+gear = PackedStringArray("visor")
+skin_color = Color(0.8, 0.62, 0.5, 1)
+hand_color = Color(0.12, 0.1, 0.08, 1)
+top_color = Color(0.75, 0.55, 0.15, 1)
+sleeve_color = Color(0.1, 0.1, 0.12, 1)
+bottom_color = Color(0.75, 0.55, 0.15, 1)
+seam_color = Color(1, 0.8, 0.3, 1)
+hair_color = Color(0.85, 0.65, 0.2, 1)
