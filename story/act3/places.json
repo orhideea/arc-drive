@@ -7,7 +7,7 @@
    "at": [
     38,
     0.15,
-    -4.25
+    -3.95
    ],
    "color": "#2a2c30",
    "sign": "KETTLE & 9TH  ->",
@@ -1272,17 +1272,20 @@
     "id": "dex",
     "scene": "dex",
     "at": [
-     11.9,
-     1.0,
+     11.1,
+     0.5,
      6
     ],
-    "yaw": -90,
-    "pose": "GroundSit_Idle",
+    "yaw": 90,
+    "pose": "Sitting_Idle",
     "after_flag": "helped_dex",
     "talk": [
      "DEX: Jax! Brother! Left hook! Tell the robot left hook!",
      "DEX: The leg? The leg's fine. The leg's a brace now. Go fight."
-    ]
+    ],
+    "set": {
+     "bring_chair": false
+    }
    }
   ],
   "looks": [

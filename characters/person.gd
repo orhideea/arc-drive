@@ -38,6 +38,15 @@ const FEMALE_HEAD_OFFSET := Vector3(0, -0.05, 0.0065)
 const FEMALE_HAIR := ["Hair_BuzzedFemale", "Hair_Buns", "Hair_Long"]
 const ANIMATION_FILES := ["res://assets/characters/UAL1.glb", "res://assets/characters/UAL2.glb"]
 const CLOTHES_SHADER := preload("res://characters/person.gdshader")
+const RelaxedLegs := preload("res://characters/relaxed_legs.gd")
+## Standing idles that get their feet brought in under the hips (see relaxed_legs.gd).
+const RELAXED_IDLES := ["Idle", "Idle_LookAround", "Idle_Talking", "Idle_FoldArms", "Idle_TalkingPhone",
+		"Idle_Lantern", "Idle_Torch"]
+## How fast each moving animation carries the body when played at normal speed, in metres
+## a second, so the feet keep pace with the ground instead of sliding.
+const WALK_SPEED := 0.95
+const JOG_SPEED := 5.0
+const SPRINT_SPEED := 7.0
 
 ## Body parts, stored in each vertex's colour so the clothes shader knows what to paint.
 const REGION_SKIN := 0
@@ -136,6 +145,9 @@ const REGION_COUNT := 8.0
 @export var idle_animation := "Idle"
 ## Gives the person a body that others bump into. Off for the player, who has their own.
 @export var solid := false
+## Seated poses ("Sitting_...") put a chair under the person. Turn this off for someone
+## who sits on something already there, such as a stool or a crate.
+@export var bring_chair := true
 
 static var painted_meshes := {}
 static var animation_libraries: Array[AnimationLibrary] = []
@@ -145,6 +157,8 @@ var skeleton: Skeleton3D
 var animation_player: AnimationPlayer
 var is_acting := false
 var current_loop := ""
+var relaxed_legs: SkeletonModifier3D
+var chair: Node3D
 
 
 func _ready() -> void:
@@ -491,6 +505,9 @@ func set_up_animations() -> void:
 	animation_player.add_animation_library("", animation_libraries[0])
 	animation_player.add_animation_library("more", animation_libraries[1])
 	animation_player.animation_finished.connect(_on_animation_finished)
+	relaxed_legs = RelaxedLegs.new()
+	relaxed_legs.influence = 0.0
+	skeleton.add_child(relaxed_legs)
 	current_loop = ""
 	play_loop(idle_animation)
 
@@ -502,6 +519,10 @@ func play_loop(animation_name: String, blend := 0.2, speed := 1.0) -> void:
 	if animation_name != current_loop:
 		current_loop = animation_name
 		animation_player.play(get_animation_path(animation_name), blend)
+		var relaxed := 1.0 if animation_name in RELAXED_IDLES else 0.0
+		create_tween().tween_property(relaxed_legs, "influence", relaxed, blend)
+		# Wait for the position, which is often set just after the person is added.
+		update_chair.call_deferred()
 	animation_player.speed_scale = speed
 
 
@@ -511,6 +532,7 @@ func play_action(animation_name: String, blend := 0.1, speed := 1.0) -> void:
 		return
 	is_acting = true
 	current_loop = ""
+	relaxed_legs.influence = 0.0
 	animation_player.play(get_animation_path(animation_name), blend)
 	animation_player.speed_scale = speed
 
@@ -532,11 +554,11 @@ func animate(speed: float, on_floor: bool, _delta: float) -> void:
 	elif speed < 0.4:
 		play_loop(idle_animation)
 	elif speed < 2.5:
-		play_loop("Walk", 0.2, speed / 1.6)
+		play_loop("Walk", 0.2, speed / WALK_SPEED)
 	elif speed < 6.0:
-		play_loop("Jog_Fwd", 0.2, speed / 4.0)
+		play_loop("Jog_Fwd", 0.2, speed / JOG_SPEED)
 	else:
-		play_loop("Sprint", 0.2, speed / 7.0)
+		play_loop("Sprint", 0.2, speed / SPRINT_SPEED)
 
 
 ## A punch for a light attack, a hook or uppercut for a heavy one.
@@ -549,6 +571,19 @@ func swing(use_right_arm: bool, heavy: bool) -> void:
 
 func guard() -> void:
 	play_action("Idle_Shield_Break", 0.05, 2.0)
+
+
+## A chair under anyone in a seated pose. Someone placed higher than half a metre
+## is sitting up on something already, such as a bench, so gets no chair.
+func update_chair() -> void:
+	var seated := current_loop.begins_with("Sitting") and bring_chair and position.y < 0.5
+	if seated and not chair:
+		chair = Furniture.make("chair", 0.9, Color(0.45, 0.42, 0.4))
+		# The seat goes under the hips, which sit a third of a metre behind the feet.
+		chair.position = Vector3(0, 0, 0.3)
+		add_child(chair)
+	if chair:
+		chair.visible = seated
 
 
 ## For cutscenes and NPCs: stands still in a pose such as "Idle_Talking" or "Sitting_Idle".

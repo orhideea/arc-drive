@@ -11,7 +11,8 @@
    ],
    "color": "#5a3318",
    "sign": "",
-   "prompt": "Sit down at Auntie Shu's"
+   "prompt": "Sit down at Auntie Shu's",
+   "seat": true
   },
   "open": {
    "steps": [
@@ -291,9 +292,9 @@
     "id": "rook",
     "scene": "rook",
     "at": [
-     2.4,
+     2.9,
      0,
-     -0.4
+     -0.2
     ],
     "yaw": 200,
     "pose": "Idle_Talking",
@@ -310,11 +311,11 @@
     "scene": "puppet",
     "at": [
      -1.0,
-     0,
+     0.14,
      -1.2
     ],
     "yaw": 0,
-    "pose": "Idle",
+    "pose": "Sitting_Idle",
     "steps": [
      "noodle_stall"
     ],
@@ -323,7 +324,8 @@
      "accent_color": "#30a0ff",
      "tattoo_color": "#30a0ff",
      "top_color": "#4a5a40",
-     "sleeve_color": "#4a5a40"
+     "sleeve_color": "#4a5a40",
+     "bring_chair": false
     },
     "talk": [
      "CUSTOMER: ...and I said, that's not a fault, that's a truck."
@@ -2124,14 +2126,17 @@
     "scene": "marr",
     "at": [
      0,
-     0.5,
-     -4.2
+     0.04,
+     -4.65
     ],
     "yaw": 0,
-    "pose": "GroundSit_Idle",
+    "pose": "Sitting_Idle",
     "talk": [
      "MARR: Look around, if you want. You will anyway."
-    ]
+    ],
+    "set": {
+     "bring_chair": false
+    }
    }
   ],
   "looks": [
