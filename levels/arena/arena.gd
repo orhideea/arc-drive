@@ -1,6 +1,6 @@
 extends Node3D
 ## Mission 3, "Ambush at the Garage": Jax in the Mark One suit holds the garage
-## against three waves of Helix Retrieval, then Corso Vey.
+## against three waves of Warden robots from Helix Retrieval, then Corso Vey.
 ## The fight takes place on the Kettle Street set, loaded without its street-life scripts.
 
 const STREET := preload("res://hub/hub.tscn")
@@ -14,19 +14,20 @@ const ATTACK_TOKENS := 2
 const WAVES := [
 	{
 		"enemies": ["trooper", "trooper", "trooper", "trooper", "trooper"],
-		"objective": "Fight off the Retrieval squad (wave 1 of 3)",
+		"objective": "Fight off the Warden units (wave 1 of 3)",
 		"lines": ["VEY: Core. Then whatever's in the way.",
-				"KESTREL: Five of them. Your left knee joint is held on with tape. Please remember that."],
+				"KESTREL: Five Wardens. Nobody inside them, so don't hold back.",
+				"KESTREL: Your left knee joint is held on with tape. Please remember that."],
 	},
 	{
 		"enemies": ["trooper", "trooper", "trooper", "trooper"],
-		"objective": "More troopers through the shutter (wave 2 of 3)",
+		"objective": "More Wardens through the shutter (wave 2 of 3)",
 		"lines": ["VEY: It's one kid in a scrap suit. Why are you on the floor?",
 				"ROOK: Knees, Spark! Go for the knees!"],
 	},
 	{
 		"enemies": ["shock", "shock", "shock", "trooper", "trooper"],
-		"objective": "Shock troopers inbound (wave 3 of 3)",
+		"objective": "Shock Wardens inbound (wave 3 of 3)",
 		"lines": ["VEY: Rifles. Keep your distance. Cook it out of that suit.",
 				"KESTREL: Charged shots. When they glow, move."],
 	},
@@ -84,7 +85,7 @@ func _ready() -> void:
 	hud.retry_pressed.connect(get_tree().reload_current_scene)
 	hud.continue_pressed.connect(Game.complete_step)
 
-	hud.show_message("AMBUSH AT THE GARAGE\nHold the garage. Protect the core.", 3.0)
+	hud.show_message("AMBUSH AT THE GARAGE\nHelix sent Corso Vey and his Warden robots for the core.\nHold the garage.", 4.0)
 	Messages.show_tip("fight_move", "[W] [A] [S] [D] to move. [Left mouse] or [J] for a light attack.")
 	await get_tree().create_timer(2.5).timeout
 	next_wave()

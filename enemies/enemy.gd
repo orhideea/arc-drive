@@ -1,8 +1,8 @@
 class_name Enemy
 extends CharacterBody3D
 ## A Helix Retrieval fighter in the garage ambush. One script for all three kinds:
-## - "trooper": stun baton. Walks up, winds up, swings. A heavy hit staggers it.
-## - "shock": shock rifle. Keeps its distance and fires a charged bolt after a glowing wind-up.
+## - "trooper": a Warden robot with a stun baton. Walks up, winds up, swings. A heavy hit staggers it.
+## - "shock": a Warden with a shock rifle. Keeps its distance and fires a charged bolt after a glowing wind-up.
 ## - "vey": Corso Vey. Slow, heavy clamp swings. A parried swing locks his arm for two seconds.
 
 signal died(enemy: Enemy)
@@ -234,6 +234,8 @@ func take_hit(amount: float, heavy: bool) -> void:
 	if state == "locked":
 		amount *= 2.0
 	health -= amount
+	if kind != "vey":
+		spark()
 	if health <= 0.0:
 		die()
 		return
@@ -246,6 +248,33 @@ func take_hit(amount: float, heavy: bool) -> void:
 		start("stagger")
 	elif state == "chase" or state == "recover":
 		model.play_action("Hit_Chest", 0.05)
+
+
+## Wardens are machines: a hit throws sparks, not blood.
+func spark() -> void:
+	var sparks := CPUParticles3D.new()
+	sparks.one_shot = true
+	sparks.emitting = true
+	sparks.amount = 24
+	sparks.lifetime = 0.5
+	sparks.explosiveness = 1.0
+	sparks.direction = Vector3.UP
+	sparks.spread = 70.0
+	sparks.initial_velocity_min = 2.0
+	sparks.initial_velocity_max = 5.0
+	sparks.scale_amount_min = 0.03
+	sparks.scale_amount_max = 0.06
+	var dot := SphereMesh.new()
+	dot.radius = 0.5
+	dot.height = 1.0
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.albedo_color = Color(1, 0.75, 0.3)
+	dot.material = glow
+	sparks.mesh = dot
+	sparks.position.y = 1.3
+	add_child(sparks)
+	sparks.finished.connect(sparks.queue_free)
 
 
 ## Vey's second phase: the arm vents red-magenta and he speeds up.

@@ -1,5 +1,5 @@
 # ARC//DRIVE script and narrative content
- · 
+Dec 20, 2026 · @mana
 ## Episode 1 overview
 ARC//DRIVE plays like a five-episode series, one episode per act, and Episode 1, “Clean Lines”, is the pilot: it has to teach a player who knows nothing the world, the people and the stakes before the first race starts. It keeps the story order already in game/game.gd (intro cutscene, Helix Qualifier, invitation cutscene, Neon Harbor Grand Prix, ambush cutscene, Ambush at the Garage, ending cutscene, credits), so no code has to move.
 ### What a newcomer must understand by the end of Episode 1
@@ -19,7 +19,7 @@ Nine years ago a “software fault” made nine cars crash at the Kettle Circuit
  | The cold open. Jax brings it up twice; Overclock says “I remember.”
  | 
 Jax has made stable Flux, which Overclock can’t reach. Helix and Overclock want it.
- | The core turns cyan; Kestrel wakes; the cameras turn; Overclock offers forty million; Helix Retrieval comes to take it.
+ | The core turns cyan; Kestrel wakes; the cameras turn; Overclock offers forty million; when Jax says no, Helix sends Corso Vey and his Warden robots to take the core.
  | 
 The newcomer’s guide is Kestrel. Kestrel is three weeks old and switches on properly in the first scene, so Kestrel asks the questions a new player would ask. Jax answers like someone who’s tired of the answers. This carries the exposition without speeches.
 Series devices. Each episode opens on a title card. Episodes 2 to 5 open with three “Previously on ARC//DRIVE” panels. Each episode ends with a short “Next time” teaser of two or three silent panels.
@@ -59,7 +59,7 @@ Overclock
  | Calm, courteous, knows private details. Never threatens directly.
  | 
 Corso Vey
- | Leader of Helix Retrieval, a crew that collects things Helix wants. Hydraulic right arm.
+ | Runs Helix Retrieval: one man and a van of Warden security robots, sent when Helix wants something back. Hydraulic right arm.
  | Flat and bored. Talks about violence like overtime.
  | 
 Hex
@@ -193,8 +193,9 @@ NARRATOR: It warms your home. It drives your car. It moves your arm.
 Panel 8 · HELIX COMMERCIAL · A CROWN BOULEVARD
 SET: A wide boulevard of white cars in perfect lanes. Every traffic light green.
 LIGHT: Sunset gold.
-IN FRAME: A friendly swirl of light over the traffic: Overclock’s logo, a circle of traffic-light colours.
+IN FRAME: A friendly swirl of light over the traffic: Overclock’s logo, a circle of traffic-light colours. On the corners, pairs of tall white Helix security robots, Warden units, wave at children.
 NARRATOR: And Overclock, our city’s traffic mind, gets every one of you home. Safely.
+NARRATOR: Our Warden units keep every corner safe. Same Flux. Same care.
 ON-SCREEN: Road deaths down 93% since Overclock.*
 SMALL PRINT: *Excludes faults.
 Panel 9 · HELIX COMMERCIAL · END CARD
@@ -354,7 +355,11 @@ IN FRAME: Marr half out into the rain, not looking back. Jax and Rook by the ben
 MARR: Race. Win, if you can. Fit everything: plating, the firewall, the core. Don’t give it a single wire.
 JAX: An hour ago you said hide it.
 MARR: An hour ago it didn’t know I was in the room.
-(The door closes.)
+JAX: What if we just say no?
+MARR: Then Helix stops asking and sends Retrieval.
+ROOK: What’s Retrieval?
+MARR: A man called Corso Vey and a van full of Wardens. Helix sends them when it wants something back and doesn’t want a receipt. Lock your doors.
+  (The door closes.)
 ROOK: She’s terrifying.
 JAX: She’s scared. That’s worse.
 ### Cutscene ambush — “Retrieval” (9 panels)
@@ -376,20 +381,23 @@ KESTREL: No. Someone switched off the street.
 Panel 3 · EXT. KETTLE STREET
 SET: A matte-black van parked across the shutter, no plates.
 LIGHT: Total dark except six red-magenta visor strips.
-IN FRAME: Six figures in grey armour. In front, a heavy man with a hydraulic right arm ending in a three-fingered clamp, drinking from a paper coffee cup.
-NAME TAG: CORSO VEY / Helix Retrieval. Collects things Helix wants.
+IN FRAME: Five Warden units: tall Helix security robots, the white ones from the commercial, now painted matte grey, logos scraped off, a single red-magenta eye strip each. In front of them, the only human: a heavy man with a hydraulic right arm ending in a three-fingered clamp, drinking from a paper coffee cup.
+NAME TAG: CORSO VEY / Head of Helix Retrieval. When Helix wants something back, it sends him.
+NAME TAG: WARDEN UNIT / Helix security robot. Runs on a Helix cell, so Overclock can steer it.
 VEY: Core’s on the bench. Everything else is overtime.
-TROOPER: And the people?
+WARDEN (flat, synthetic): Occupants: three. Instruction?
 VEY: Overtime.
 Panel 4 · INT. GARAGE · THREE DOORS
 SET: The garage drawn as a cutaway: the roof hatch, the side door, the shutter.
 LIGHT: A white-hot plasma cutter line drawing a door in the shutter. Torchlight at the side door’s gap. Boots on the roof hatch, rattling it.
 KESTREL: Front, side and roof. All three at once.
 ROOK: Tell me that’s a delivery.
+KESTREL: Five Wardens and one man. The Wardens run on Helix cells. Overclock is looking through their eyes.
+JAX: Retrieval. Marr said they’d come.
 JAX: Kes. Lock the core in the safe.
 Panel 5 · INT. GARAGE
 LIGHT: Sparks and torch beams cutting the dark.
-IN FRAME: The shutter section falls in; Vey steps through. Rook swings a torque wrench and cracks a trooper’s visor. A second trooper slams Rook into the tool wall; tools scatter; blood at Rook’s hairline.
+IN FRAME: The shutter section falls in; Vey steps through. Rook swings a torque wrench and cracks a Warden’s faceplate; red light spills out. A second Warden slams Rook into the tool wall; tools scatter; blood at Rook’s hairline.
 SFX: KRANG
 VEY: Easy. The friend’s not on the list.
 VEY: Yet.
@@ -397,6 +405,7 @@ Panel 6 · INT. GARAGE, CLOSE ON VEY
 LIGHT: Vey’s face lit from below by the core’s glow through the safe door.
 VEY (if Jax won): You made a very big company look stupid on a live feed. That’s an expensive night.
 VEY (if Jax lost): You lost anyway, kid. Why make it hard?
+VEY: Forty million was the polite offer, kid. I’m the other one.
 VEY: Open the safe, and your friend walks out of here.
 Panel 7 · INT. GARAGE, BACK BAY
 SET: Bay 2. A tarp half-pulled off a cargo-loader exosuit, the kind used to lift engines. Jax has rebuilt it: mismatched carbon plates, an empty cyan core slot in the chest, the left side still bare frame. Stencilled on the shoulder: MK I.
@@ -406,11 +415,11 @@ KESTREL (in Jax’s earpiece): The loader has no armour on its left side.
 JAX: Then I’ll keep them on my right.
 Panel 8 · INT. GARAGE · SPLASH PANEL
 LIGHT: The suit lights cyan from the chest outward as Jax slams the stable core into the slot.
-IN FRAME: Plates slamming shut around Jax. Visor down. Troopers raising batons and shock rifles. Vey sighing and setting the coffee down on the bench.
+IN FRAME: Plates slamming shut around Jax. Visor down. Wardens raising batons and shock rifles. Vey sighing and setting the coffee down on the bench.
 SFX: KA-CHUNK. VMMMMM.
 KESTREL: Mark One is live. Heat sinks at sixty percent.
 Panel 9 · INT. GARAGE
-IN FRAME: Jax in the suit, between the troopers and Rook.
+IN FRAME: Jax in the suit, between the Wardens and Rook.
 VEY: Fine.
 JAX: Get out of my garage.
 ### Cutscene ending — “Clean Lines” (12 panels)
@@ -423,7 +432,7 @@ VEY: You think this ends with me? I’m a line item.
 JAX: Then who signed off on you?
 VEY (laughs, coughs blood): You’ve met.
 Panel 2 · INT. GARAGE, CLOSE ON VEY
-LIGHT: Vey’s visor strip and his implants flare red-magenta.
+LIGHT: Vey’s implants flare red-magenta, the same light as the Wardens’ eyes.
 IN FRAME: Vey’s eyes going wide.
 OVERCLOCK (from Vey’s collar speaker): Asset unrecoverable. Contract closed.
 SFX: zzzKT
@@ -431,7 +440,7 @@ SFX: zzzKT
 Panel 3 · INT. GARAGE, TOOL WALL
 IN FRAME: Rook against the tool wall, a rag pressed to the scalp. Jax kneeling beside Rook.
 ROOK: It just… switched him off. Its own guy.
-JAX: Helix implants run on Helix Flux. It can reach all of it.
+JAX: His implants run on Helix Flux. Same as the Wardens. Overclock can reach all of it.
 ROOK: That’s half the city.
 JAX: Not us.
 ROOK: …Not yet.
@@ -566,22 +575,22 @@ Results
 4th — ROOK: Everyone saw that. Everyone. That’s worth something. Not money. But something.
 Any place — NOVA: Next time it’s just you and me. No help. Deal?
 ### Mission 3: Ambush at the Garage
-No briefing card; the ambush cutscene leads straight in. Title card on load: AMBUSH AT THE GARAGE — Hold the garage. Protect the core.
+No briefing card; the ambush cutscene leads straight in. Title card on load: AMBUSH AT THE GARAGE — Helix sent Corso Vey and his Warden robots for the core. Hold the garage.
 HUD objectives in order
-Fight off the Retrieval squad (wave 1 of 3).
-More troopers through the shutter (wave 2 of 3).
-Shock troopers inbound (wave 3 of 3).
+Fight off the Warden units (wave 1 of 3).
+More Wardens through the shutter (wave 2 of 3).
+Shock Wardens inbound (wave 3 of 3).
 Defeat Corso Vey.
 Enemies
 Enemy
  | What it is
  | Weakness to read
  | 
-Retrieval Trooper
- | Grey armour, stun baton. Basic melee.
+Warden Unit
+ | Helix security robot with the logo scraped off. Stun baton. Basic melee. Sparks and red light when hit, no blood.
  | Staggers after a heavy attack. Easy to grab.
  | 
-Shock Trooper
+Shock Warden
  | Shock rifle, keeps distance, charged shots with a red-magenta wind-up glow.
  | Dodge through the shot, then close in.
  | 
@@ -591,7 +600,7 @@ Corso Vey (boss)
  | 
 Wave chatter
 Wave 1 — VEY: Core. Then whatever’s in the way.
-Wave 1 — KESTREL: Five of them. Your left knee joint is held on with tape. Please remember that.
+Wave 1 — KESTREL: Five Wardens. Nobody inside them, so don’t hold back. Your left knee joint is held on with tape. Please remember that.
 Wave 2 — VEY: It’s one kid in a scrap suit. Why are you on the floor?
 Wave 2 — ROOK (from the tool wall): Knees, Spark! Go for the knees!
 Wave 3 — VEY: Rifles. Keep your distance. Cook it out of that suit.
@@ -605,8 +614,8 @@ Jax overheats — KESTREL: Heat’s critical. Back off. Let the sinks breathe.
 Jax low on health — KESTREL: Jax, the suit is bleeding. So are you.
 Finisher on a trooper — ROOK: Oh, that’s… I have to clean that.
 Finishers (for the animation brief)
-Trooper, grab finisher: Jax slams the trooper’s visor into the workbench vice and cranks it. The visor cracks; blood on the glass.
-Trooper, heavy finisher: a heavy strike through the baton into the chest plate; the trooper folds into the tyre stack.
+Warden, grab finisher: Jax slams the Warden’s faceplate into the workbench vice and cranks it. The faceplate cracks and its red eye light gutters out.
+Warden, heavy finisher: a heavy strike through the baton into the chest plate; the Warden folds into the tyre stack, its Helix cell spitting sparks.
 Corso Vey, final blow: Jax catches the clamp on a parry, tears the hydraulic arm off at the shoulder in a spray of fluid and blood, and swings it back into Vey. Cut to the ending cutscene.
 Failure and retry
 On defeat — VEY: Told you. Overtime.
@@ -814,11 +823,21 @@ One optional terminal puzzle in the garage, available between the invitation cut
 ### Screen text
 Title bar: KESTREL//TERM v0.3 — garage.kettle.local
 On open:
+
+KESTREL//TERM v0.3
+Intrusion detected 21:14. Source hidden.
+Kestrel: It came in through the street camera. I want to know where it went.
+Type HELP for commands.
+
 HELP:
-<  follow a connection one hop
-DECRYPT ]]>< unlock a locked node
+
+SCAN          list nodes connected to this terminal
+TRACE <node>  follow a connection one hop
+DECRYPT <key> unlock a locked node
 WALL          plant a firewall on the current node
-EXIT          close the terminal]]>### The three steps
+EXIT          close the terminal
+
+### The three steps
 Step
  | Player types
  | Response
@@ -879,7 +898,8 @@ Brass sigil plate
  | 
 Car on the lift
  | Three wrecks, one car. She doesn’t have a name yet. Rook keeps suggesting rude ones.
- |  | 
+ | 
+ | 
 Tool wall
  | Every tool hung in its outline. Rook’s system. Rook’s rules.
  | There’s a dent shaped like Rook’s head. Rook says it’s from the wrench. It’s not.
@@ -898,27 +918,32 @@ Kestrel’s glyph
  | 
 Noodle cartons
  | Dinner. Breakfast. Possibly next Tuesday.
- |  | 
+ | 
+ | 
 Photo pinned above the bench
  | Jax, Rook and little Pip at the harbor fair, years ago. Pip won the go-kart race.
  | Pip’s in Helix Mercy now. Rook doesn’t talk about the bills.
  | 
 Old radio
  | Tuned to the race feed. The announcer sounds like a vending machine that learned to shout.
- |  | 
+ | 
+ | 
 Garage shutter
  | Steel, mostly. The lock’s newer than the door. Three people know the code.
  | (after the ambush) Somebody let them in.
  | 
 Fire extinguisher
  | Expired. Used twelve times. Still believes in itself.
- |  | 
+ | 
+ | 
 Calendar
  | Rent: overdue. Qualifier: circled four times.
- |  | 
+ | 
+ | 
 Window to the street
  | The camera across the road is pointed straight at us. It wasn’t yesterday.
- |  | 
+ | 
+ | 
 ### Kettle Circuit (pit lane and grid, before a race)
 Object
  | Line
@@ -1022,7 +1047,7 @@ Sigils
 Helix Corporation
  | Factions
  | Start
- | Owns the power grid, the traffic system, the hospitals and every legal and underground race. Its founder rebuilt Flux from Guild records and threw the sigils away. Slogan: “We keep the city moving.”
+ | The company that runs Neon Harbor. Owns the power grid, the traffic system, the hospitals, the security robots and every legal and underground race. Its founder rebuilt Flux from Guild records and threw the sigils away. Slogan: “We keep the city moving.”
  | 
 Overclock
  | Factions
@@ -1032,7 +1057,7 @@ Overclock
 Helix Retrieval
  | Factions
  | ambush
- | Helix’s “asset recovery” contractors. Grey armour, red visor strips, no insignia, no paperwork. Officially, they don’t exist.
+ | Helix’s “asset recovery” department. One human, Corso Vey, and a van of Warden units: Helix security robots repainted grey with the logos scraped off. The Wardens run on Helix cells, so Overclock sees through their eyes. Officially, Retrieval doesn’t exist.
  | 
 Aegis Unit
  | Factions

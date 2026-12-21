@@ -51,7 +51,7 @@
   "title": "Helix Corporation",
   "category": "Factions",
   "unlocks": "Start",
-  "text": "Owns the power grid, the traffic system, the hospitals and every legal and underground race. Its founder rebuilt Flux from Guild records and threw the sigils away. Slogan: \"We keep the city moving.\""
+  "text": "The company that runs Neon Harbor. Owns the power grid, the traffic system, the hospitals, the security robots and every legal and underground race. Its founder rebuilt Flux from Guild records and threw the sigils away. Slogan: \"We keep the city moving.\""
  },
  {
   "title": "Overclock",
@@ -63,7 +63,7 @@
   "title": "Helix Retrieval",
   "category": "Factions",
   "unlocks": "ambush",
-  "text": "Helix's \"asset recovery\" contractors. Grey armour, red visor strips, no insignia, no paperwork. Officially, they don't exist."
+  "text": "Helix's \"asset recovery\" department. One human, Corso Vey, and a van of Warden units: Helix security robots repainted grey with the logos scraped off. The Wardens run on Helix cells, so Overclock sees through their eyes. Officially, Retrieval doesn't exist."
  },
  {
   "title": "Aegis Unit",

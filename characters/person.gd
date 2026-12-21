@@ -4,11 +4,31 @@ extends Node3D
 ## A person in Neon Harbor: an animated body with clothes, hair and gear.
 ## Everyone in the game uses this, from Jax to the people on the street. It faces -Z.
 ##
-## The body and animations are Quaternius's Universal Animation Library (CC0).
-## Clothes are colours per body part, and the seams between body parts glow like a suit's piping.
+## The bodies, faces and hair are Quaternius's Universal Base Characters, and the animations
+## his Universal Animation Library (both CC0). Clothes are colours per body part, and the seams
+## between body parts glow like a suit's piping.
 
-const MALE_BODY := "res://assets/characters/UAL1.glb"
-const FEMALE_BODY := "res://assets/characters/Mannequin_F.glb"
+const MALE_BODY := "res://assets/characters/ubc/Superhero_Male_FullBody.gltf"
+const FEMALE_BODY := "res://assets/characters/ubc/Superhero_Female_FullBody.gltf"
+const SKIN_TEXTURES := {
+	false: preload("res://assets/characters/ubc/T_Superhero_Male_Light.png"),
+	true: preload("res://assets/characters/ubc/T_Superhero_Female_Light.png"),
+}
+const SKIN_NORMALS := {
+	false: preload("res://assets/characters/ubc/T_Superhero_Male_Normal.png"),
+	true: preload("res://assets/characters/ubc/T_Superhero_Female_Normal.png"),
+}
+const HAIR_FOLDER := "res://assets/characters/ubc/hair/%s.gltf"
+## Which hair model each style uses, for a man and for a woman.
+const HAIR_MODELS := {
+	"short": ["Hair_SimpleParted", "Hair_BuzzedFemale"],
+	"spiky": ["Hair_Buzzed", "Hair_BuzzedFemale"],
+	"bun": ["Hair_Buns", "Hair_Buns"],
+	"long": ["Hair_Long", "Hair_Long"],
+}
+## The hair models were made on one body or the other. The female head sits this much lower.
+const FEMALE_HEAD_OFFSET := Vector3(0, -0.05, 0.0065)
+const FEMALE_HAIR := ["Hair_BuzzedFemale", "Hair_Buns", "Hair_Long"]
 const ANIMATION_FILES := ["res://assets/characters/UAL1.glb", "res://assets/characters/UAL2.glb"]
 const CLOTHES_SHADER := preload("res://characters/person.gdshader")
 
@@ -64,7 +84,8 @@ const REGION_COUNT := 8.0
 	set(value):
 		hair_color = value
 		rebuild()
-## Any of: goggles, glasses, coat, visor, hydraulic_arm, shoulder_pads, apron, backpack.
+## Any of: goggles, glasses, coat, visor, hydraulic_arm, shoulder_pads, apron, backpack,
+## headset, prosthetic_arm, chest_plate.
 @export var gear: PackedStringArray = []:
 	set(value):
 		gear = value
@@ -115,8 +136,6 @@ func rebuild() -> void:
 	add_child(body)
 	skeleton = body.find_children("*", "Skeleton3D")[0]
 	dress()
-	if hair != "helmet":
-		add_face()
 	add_hair()
 	for item in gear:
 		add_gear(item)
@@ -124,11 +143,21 @@ func rebuild() -> void:
 
 
 func dress() -> void:
-	var mesh_instance: MeshInstance3D = skeleton.find_children("*", "MeshInstance3D")[0]
+	var mesh_instance: MeshInstance3D
+	for part: MeshInstance3D in skeleton.find_children("*", "MeshInstance3D"):
+		if part.name.to_lower().begins_with("superhero"):
+			mesh_instance = part
+		elif part.name == "Eyebrows":
+			var brows: StandardMaterial3D = part.mesh.surface_get_material(0).duplicate()
+			brows.albedo_color = hair_color.lightened(0.2)
+			part.set_surface_override_material(0, brows)
 	mesh_instance.mesh = get_painted_mesh(mesh_instance)
 
 	var clothes := ShaderMaterial.new()
 	clothes.shader = CLOTHES_SHADER
+	clothes.set_shader_parameter("skin_texture", SKIN_TEXTURES[female])
+	clothes.set_shader_parameter("skin_normal", SKIN_NORMALS[female])
+	clothes.set_shader_parameter("seam_color", seam_color)
 	clothes.set_shader_parameter("skin_color", skin_color)
 	clothes.set_shader_parameter("top_color", top_color)
 	clothes.set_shader_parameter("sleeve_color", sleeve_color)
@@ -136,15 +165,6 @@ func dress() -> void:
 	clothes.set_shader_parameter("bottom_color", bottom_color)
 	clothes.set_shader_parameter("shoe_color", shoe_color)
 	mesh_instance.set_surface_override_material(0, clothes)
-
-	var seams := StandardMaterial3D.new()
-	seams.albedo_color = seam_color.darkened(0.4) if seam_color != Color.BLACK else Color(0.05, 0.05, 0.06)
-	seams.roughness = 0.4
-	if seam_color != Color.BLACK:
-		seams.emission_enabled = true
-		seams.emission = seam_color
-		seams.emission_energy_multiplier = 2.5
-	mesh_instance.set_surface_override_material(1, seams)
 
 
 ## Copies the body mesh with each vertex coloured by the body part it moves with.
@@ -159,7 +179,9 @@ func get_painted_mesh(mesh_instance: MeshInstance3D) -> ArrayMesh:
 		var arrays := source.surface_get_arrays(surface)
 		if surface == 0:
 			arrays[Mesh.ARRAY_COLOR] = get_region_colors(arrays, mesh_instance.skin)
-		painted.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		# Keep the source's layout (such as eight bone weights per vertex), without its compression.
+		var flags := source.surface_get_format(surface) & ~Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES
+		painted.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, flags)
 		painted.surface_set_name(surface, source.surface_get_name(surface))
 	painted_meshes[key] = painted
 	return painted
@@ -246,61 +268,58 @@ func cylinder(radius: float, height: float) -> CylinderMesh:
 	return mesh
 
 
-## Eyes, brows and a mouth, so people can be told apart and read in close-ups.
-func add_face() -> void:
-	var eye_height := 1.705 if not female else 1.695
-	# The female head sits a little further forward.
-	var face := 0.0 if not female else 0.016
-	for side in [-1.0, 1.0]:
-		attach("Head", sphere(0.016), Color(0.92, 0.92, 0.9), Vector3(side * 0.034, eye_height, 0.093 + face))
-		attach("Head", sphere(0.009), Color(0.12, 0.08, 0.06), Vector3(side * 0.034, eye_height, 0.106 + face))
-		attach("Head", box(Vector3(0.035, 0.008, 0.012)), hair_color, Vector3(side * 0.036, eye_height + 0.028, 0.1 + face),
-				Vector3(0, 0, side * -0.15))
-	attach("Head", box(Vector3(0.04, 0.007, 0.01)), skin_color.darkened(0.45), Vector3(0, eye_height - 0.085, 0.098 + face))
-
-
 func add_hair() -> void:
-	var top := 1.70 if not female else 1.685
+	var top := 1.70 if not female else 1.65
 	match hair:
-		"short":
-			attach("Head", sphere(0.1), hair_color, Vector3(0, top + 0.035, -0.015), Vector3.ZERO, Vector3(1.02, 0.8, 1.12))
-			attach("Head", sphere(0.09), hair_color, Vector3(0, top - 0.03, -0.045), Vector3.ZERO, Vector3(1.05, 1.0, 0.9))
-		"spiky":
-			attach("Head", sphere(0.1), hair_color, Vector3(0, top + 0.035, -0.015), Vector3.ZERO, Vector3(1.02, 0.8, 1.12))
-			attach("Head", sphere(0.09), hair_color, Vector3(0, top - 0.03, -0.045), Vector3.ZERO, Vector3(1.05, 1.0, 0.9))
-			for i in 5:
-				var angle := (i - 2) * 0.35
-				attach("Head", cylinder(0.025, 0.12), hair_color, Vector3(sin(angle) * 0.05, top + 0.1, 0.03 - absf(angle) * 0.04),
-						Vector3(-0.5, 0, -angle), Vector3(1.0, 1.0, 0.6))
-		"bun":
-			attach("Head", sphere(0.1), hair_color, Vector3(0, top + 0.025, -0.012), Vector3.ZERO, Vector3(1.0, 0.75, 1.12))
-			attach("Head", sphere(0.05), hair_color, Vector3(0, top + 0.07, -0.1))
-		"long":
-			attach("Head", sphere(0.1), hair_color, Vector3(0, top + 0.025, -0.012), Vector3.ZERO, Vector3(1.05, 0.8, 1.15))
-			attach("Head", box(Vector3(0.18, 0.28, 0.06)), hair_color, Vector3(0, top - 0.12, -0.08))
 		"beanie":
-			attach("Head", sphere(0.105), hair_color, Vector3(0, top + 0.045, -0.01), Vector3.ZERO, Vector3(1.0, 0.85, 1.1))
-			attach("Head", cylinder(0.104, 0.035), hair_color.darkened(0.2), Vector3(0, top - 0.005, -0.01))
+			attach("Head", sphere(0.105), hair_color, Vector3(0, top + 0.045, -0.03), Vector3.ZERO, Vector3(1.0, 0.85, 1.1))
+			attach("Head", cylinder(0.104, 0.035), hair_color.darkened(0.2), Vector3(0, top - 0.005, -0.03))
 		"helmet":
-			attach("Head", sphere(0.125), hair_color, Vector3(0, top - 0.005, 0.0), Vector3.ZERO, Vector3(1.0, 1.05, 1.1))
-			attach("Head", box(Vector3(0.2, 0.035, 0.02)), seam_color, Vector3(0, top - 0.01, 0.13), Vector3.ZERO, Vector3.ONE, true)
+			attach("Head", sphere(0.125), hair_color, Vector3(0, top - 0.005, -0.02), Vector3.ZERO, Vector3(1.0, 1.05, 1.1))
+			attach("Head", box(Vector3(0.2, 0.035, 0.02)), seam_color, Vector3(0, top - 0.01, 0.11), Vector3.ZERO, Vector3.ONE, true)
+		"none":
+			pass
+		_:
+			add_hair_model(HAIR_MODELS[hair][1 if female else 0])
+
+
+## Puts one of the hair models on the head, coloured with hair_color.
+func add_hair_model(model_name: String) -> void:
+	var offset := Vector3.ZERO
+	var made_for_female := model_name in FEMALE_HAIR
+	if female and not made_for_female:
+		offset = FEMALE_HEAD_OFFSET
+	elif made_for_female and not female:
+		offset = -FEMALE_HEAD_OFFSET
+	var bone := skeleton.find_bone("Head")
+	var attachment := BoneAttachment3D.new()
+	attachment.bone_idx = bone
+	skeleton.add_child(attachment)
+	var model: Node3D = load(HAIR_FOLDER % model_name).instantiate()
+	var bone_on_body := skeleton.transform * skeleton.get_bone_global_rest(bone)
+	model.transform = bone_on_body.affine_inverse() * Transform3D(Basis.IDENTITY, offset) * model.transform
+	attachment.add_child(model)
+	for part: MeshInstance3D in model.find_children("*", "MeshInstance3D"):
+		var material: StandardMaterial3D = part.mesh.surface_get_material(0).duplicate()
+		material.albedo_color = hair_color.lightened(0.35)
+		part.set_surface_override_material(0, material)
 
 
 func add_gear(item: String) -> void:
-	var eye_height := 1.70 if not female else 1.69
+	var eye_height := 1.70 if not female else 1.655
 	match item:
 		"goggles":
 			# Pushed up on the forehead, the way Jax wears them in the workshop.
-			attach("Head", box(Vector3(0.21, 0.025, 0.04)), Color(0.15, 0.12, 0.1), Vector3(0, eye_height + 0.085, 0.05))
+			attach("Head", box(Vector3(0.21, 0.025, 0.04)), Color(0.15, 0.12, 0.1), Vector3(0, eye_height + 0.085, 0.03))
 			for side in [-1.0, 1.0]:
-				attach("Head", cylinder(0.028, 0.03), Color(1, 0.6, 0.15), Vector3(side * 0.045, eye_height + 0.09, 0.085),
+				attach("Head", cylinder(0.028, 0.03), Color(1, 0.6, 0.15), Vector3(side * 0.045, eye_height + 0.09, 0.065),
 						Vector3(PI / 2, 0, 0), Vector3.ONE, true)
 		"glasses":
 			for side in [-1.0, 1.0]:
-				attach("Head", cylinder(0.022, 0.008), Color(0.7, 0.75, 0.8), Vector3(side * 0.034, eye_height + 0.005, 0.118 + (0.016 if female else 0.0)),
+				attach("Head", cylinder(0.022, 0.008), Color(0.7, 0.75, 0.8), Vector3(side * 0.034, eye_height + 0.005, 0.095),
 						Vector3(PI / 2, 0, 0))
 		"visor":
-			attach("Head", box(Vector3(0.2, 0.035, 0.03)), seam_color, Vector3(0, eye_height - 0.02, 0.105), Vector3.ZERO, Vector3.ONE, true)
+			attach("Head", box(Vector3(0.2, 0.035, 0.03)), seam_color, Vector3(0, eye_height - 0.01, 0.085), Vector3.ZERO, Vector3.ONE, true)
 		"coat":
 			# A long coat: a flared skirt from the waist down to the knees.
 			var skirt := CylinderMesh.new()
@@ -322,12 +341,16 @@ func add_gear(item: String) -> void:
 			# A pit engineer's headset: a band over the head and a microphone at the mouth.
 			attach("Head", box(Vector3(0.22, 0.03, 0.04)), Color(0.1, 0.1, 0.12), Vector3(0, eye_height + 0.12, 0.0))
 			attach("Head", box(Vector3(0.03, 0.08, 0.08)), Color(0.1, 0.1, 0.12), Vector3(0.11, eye_height - 0.02, 0.0))
-			attach("Head", box(Vector3(0.012, 0.012, 0.12)), Color(0.1, 0.1, 0.12), Vector3(0.09, eye_height - 0.08, 0.07))
+			attach("Head", box(Vector3(0.012, 0.012, 0.12)), Color(0.1, 0.1, 0.12), Vector3(0.09, eye_height - 0.08, 0.05))
 		"prosthetic_arm":
 			# A Helix prosthetic: clean white plates with red-magenta joint lights.
 			attach("lowerarm_r", cylinder(0.055, 0.28), Color(0.95, 0.95, 0.97), Vector3(-0.6, 1.44, -0.07), Vector3(0, 0, PI / 2))
 			attach("lowerarm_r", sphere(0.04), Color(1, 0.15, 0.6), Vector3(-0.45, 1.44, -0.07), Vector3.ZERO, Vector3.ONE, true)
 			attach("hand_r", sphere(0.025), Color(1, 0.15, 0.6), Vector3(-0.76, 1.44, -0.07), Vector3.ZERO, Vector3.ONE, true)
+		"chest_plate":
+			# A Warden robot's armoured chest, with its Helix cell glowing in the middle.
+			attach("spine_03", box(Vector3(0.36, 0.3, 0.12)), top_color.lightened(0.1), Vector3(0, 1.32, 0.09))
+			attach("spine_03", cylinder(0.04, 0.02), seam_color, Vector3(0, 1.32, 0.155), Vector3(PI / 2, 0, 0), Vector3.ONE, true)
 		"apron":
 			attach("spine_02", box(Vector3(0.3, 0.55, 0.02)), Color(0.85, 0.82, 0.75), Vector3(0, 1.0, 0.13))
 		"backpack":

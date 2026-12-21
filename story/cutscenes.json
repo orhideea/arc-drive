@@ -743,7 +743,7 @@
     "notes": [
      "SET: A wide boulevard of white cars in perfect lanes. Every traffic light green.",
      "LIGHT: Sunset gold.",
-     "IN FRAME: A friendly swirl of light over the traffic: Overclock’s logo, a circle of traffic-light colours."
+     "IN FRAME: A friendly swirl of light over the traffic: Overclock’s logo, a circle of traffic-light colours. On the corners, pairs of tall white Helix security robots, Warden units, wave at children."
     ],
     "sfx": "",
     "tags": [],
@@ -751,6 +751,10 @@
      {
       "speaker": "NARRATOR",
       "text": "And Overclock, our city’s traffic mind, gets every one of you home. Safely."
+     },
+     {
+      "speaker": "NARRATOR",
+      "text": "Our Warden units keep every corner safe. Same Flux. Same care."
      },
      {
       "speaker": "ON-SCREEN",
@@ -775,9 +779,62 @@
       -2
      ]
     ],
-    "cast": [],
     "mood": "day",
     "overlay": "tv",
+    "cast": [
+     {
+      "who": "warden_white",
+      "at": [
+       24,
+       0,
+       8.6
+      ],
+      "look": [
+       24,
+       0
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "warden_white",
+      "at": [
+       25.2,
+       0,
+       8.6
+      ],
+      "look": [
+       25.2,
+       0
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "warden_white",
+      "at": [
+       44,
+       0,
+       8.6
+      ],
+      "look": [
+       44,
+       0
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "warden_white",
+      "at": [
+       45.2,
+       0,
+       8.6
+      ],
+      "look": [
+       45.2,
+       0
+      ],
+      "pose": "Idle"
+     }
+    ],
     "props": [
      {
       "kind": "car",
@@ -2669,6 +2726,22 @@
       "text": "An hour ago it didn’t know I was in the room."
      },
      {
+      "speaker": "JAX",
+      "text": "What if we just say no?"
+     },
+     {
+      "speaker": "MARR",
+      "text": "Then Helix stops asking and sends Retrieval."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "What’s Retrieval?"
+     },
+     {
+      "speaker": "MARR",
+      "text": "A man called Corso Vey and a van full of Wardens. Helix sends them when it wants something back and doesn’t want a receipt. Lock your doors."
+     },
+     {
       "speaker": "CAPTION",
       "text": "The door closes."
      },
@@ -2934,13 +3007,17 @@
     "notes": [
      "SET: A matte-black van parked across the shutter, no plates.",
      "LIGHT: Total dark except six red-magenta visor strips.",
-     "IN FRAME: Six figures in grey armour. In front, a heavy man with a hydraulic right arm ending in a three-fingered clamp, drinking from a paper coffee cup."
+     "IN FRAME: Five Warden units: tall Helix security robots, the white ones from the commercial, now painted matte grey, logos scraped off, a single red-magenta eye strip each. In front of them, the only human: a heavy man with a hydraulic right arm ending in a three-fingered clamp, drinking from a paper coffee cup."
     ],
     "sfx": "",
     "tags": [
      {
       "name": "CORSO VEY",
-      "role": "Helix Retrieval. Collects things Helix wants."
+      "role": "Head of Helix Retrieval. When Helix wants something back, it sends him."
+     },
+     {
+      "name": "WARDEN UNIT",
+      "role": "Helix security robot. Runs on a Helix cell, so Overclock can steer it."
      }
     ],
     "lines": [
@@ -2949,8 +3026,8 @@
       "text": "Core’s on the bench. Everything else is overtime."
      },
      {
-      "speaker": "TROOPER",
-      "text": "And the people?"
+      "speaker": "WARDEN (flat, synthetic)",
+      "text": "Occupants: three. Instruction?"
      },
      {
       "speaker": "VEY",
@@ -3000,7 +3077,8 @@
        0,
        -4
       ],
-      "pose": "Pistol_Idle"
+      "pose": "Pistol_Idle",
+      "label": "WARDEN UNIT"
      },
      {
       "who": "trooper",
@@ -3105,6 +3183,14 @@
       "text": "Tell me that’s a delivery."
      },
      {
+      "speaker": "KESTREL",
+      "text": "Five Wardens and one man. The Wardens run on Helix cells. Overclock is looking through their eyes."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Retrieval. Marr said they’d come."
+     },
+     {
       "speaker": "JAX",
       "text": "Kes. Lock the core in the safe."
      }
@@ -3202,7 +3288,7 @@
     "place": "GARAGE",
     "notes": [
      "LIGHT: Sparks and torch beams cutting the dark.",
-     "IN FRAME: The shutter section falls in; Vey steps through. Rook swings a torque wrench and cracks a trooper’s visor. A second trooper slams Rook into the tool wall; tools scatter; blood at Rook’s hairline."
+     "IN FRAME: The shutter section falls in; Vey steps through. Rook swings a torque wrench and cracks a Warden’s faceplate; red light spills out. A second Warden slams Rook into the tool wall; tools scatter; blood at Rook’s hairline."
     ],
     "sfx": "KRANG",
     "tags": [],
@@ -3327,6 +3413,10 @@
       "speaker": "VEY",
       "text": "You lost anyway, kid. Why make it hard?",
       "if": "lost"
+     },
+     {
+      "speaker": "VEY",
+      "text": "Forty million was the polite offer, kid. I’m the other one."
      },
      {
       "speaker": "VEY",
@@ -3463,7 +3553,7 @@
     "place": "GARAGE",
     "notes": [
      "LIGHT: The suit lights cyan from the chest outward as Jax slams the stable core into the slot.",
-     "IN FRAME: Plates slamming shut around Jax. Visor down. Troopers raising batons and shock rifles. Vey sighing and setting the coffee down on the bench."
+     "IN FRAME: Plates slamming shut around Jax. Visor down. Wardens raising batons and shock rifles. Vey sighing and setting the coffee down on the bench."
     ],
     "sfx": "KA-CHUNK. VMMMMM.",
     "tags": [],
@@ -3576,7 +3666,7 @@
    {
     "place": "GARAGE",
     "notes": [
-     "IN FRAME: Jax in the suit, between the troopers and Rook."
+     "IN FRAME: Jax in the suit, between the Wardens and Rook."
     ],
     "sfx": "",
     "tags": [],
@@ -3799,7 +3889,7 @@
    {
     "place": "GARAGE",
     "notes": [
-     "LIGHT: Vey’s visor strip and his implants flare red-magenta.",
+     "LIGHT: Vey’s implants flare red-magenta, the same light as the Wardens’ eyes.",
      "IN FRAME: Vey’s eyes going wide."
     ],
     "sfx": "zzzKT",
@@ -3874,7 +3964,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "Helix implants run on Helix Flux. It can reach all of it."
+      "text": "His implants run on Helix Flux. Same as the Wardens. Overclock can reach all of it."
      },
      {
       "speaker": "ROOK",

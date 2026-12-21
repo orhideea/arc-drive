@@ -57,7 +57,8 @@ STAGING = {
   dict(set="studio", camera=[[0.9, 1.5, 2.2], [0.9, 1.25, -1.4]], mood="day", overlay="tv",
        cast=[at("father", 0.2, -1.4, (0.5, 3), "Celebration", 0), at("mother", 1.4, -1.6, (0.5, 3), "Idle_Talking", 0), at("child", 0.9, -0.6, (0.2, -1.4), "Celebration", 0, 0.6)],
        props=[{"kind": "kitchen", "at": [0, 0, 0]}]),
-  dict(set="circuit", camera=[[10, 9, 14], [50, 3, -2]], cast=[], mood="day", overlay="tv",
+  dict(set="circuit", camera=[[10, 9, 14], [50, 3, -2]], mood="day", overlay="tv",
+       cast=[at("warden_white", x, 8.6, (x, 0), "Idle", 0) for x in (24, 25.2, 44, 45.2)],
        props=[car(12 + i * 11, 0.6, lane, paint=WHITE, neon="#ffffff") for i in range(7) for lane in (-6, -2, 2, 6)] + [{"kind": "logo", "at": [46, 11, -4], "yaw": -20}]),
   dict(set="studio", camera=[[1.4, 1.7, 2.6], [1.6, 1.8, -3]], mood="day", overlay="tv",
        cast=[at("father", 0.6, -1.2, (1, 3), "Celebration", 0), at("mother", 1.8, -1.3, (1, 3), "Celebration", 0), at("child", 1.2, -0.6, (1, 3), "Celebration", 0, 0.6)],
@@ -166,7 +167,7 @@ STAGING = {
  ],
 }
 
-TAG_ACTORS = {"JAX VARELA": "jax", "ROOK": "rook", "DR. ILSE MARR": "marr", "CORSO VEY": "vey", "HEX": "hex",
+TAG_ACTORS = {"JAX VARELA": "jax", "ROOK": "rook", "DR. ILSE MARR": "marr", "CORSO VEY": "vey", "HEX": "hex", "WARDEN UNIT": "trooper",
               "SOL VARELA": "sol", "CORIN ASHE": "corin", "NOVA": "nova"}
 CAPTION_KINDS = ("CAPTION", "ON-SCREEN", "BIG SCREEN", "SMALL PRINT", "TITLE", "SUBTITLE")
 
@@ -244,8 +245,10 @@ for block in re.split(r"^### Cutscene ", script, flags=re.M)[1:]:
         panel.update(stage)
         for tag in panel["tags"]:
             for actor in panel["cast"]:
+                # Only the first matching actor is labelled, so a crowd of Wardens gets one tag.
                 if TAG_ACTORS.get(tag["name"]) == actor["who"].replace("_suit", ""):
                     actor["label"] = tag["name"]
+                    break
     cutscenes[cid] = {"title": title, "panels": panels}
 
 out = "/Users/floaredecolt/Projects/arc-drive/story/cutscenes.json"
