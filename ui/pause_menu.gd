@@ -4,10 +4,13 @@ extends CanvasLayer
 
 var mouse_mode_before_pause := Input.MOUSE_MODE_CAPTURED
 var confirm_action := Callable()
+## A pause button in the top right corner, for players who don't know about Esc.
+var pause_button: Button
 
 
 func _ready() -> void:
 	hide()
+	add_pause_button()
 	%Resume.pressed.connect(resume)
 	%Restart.pressed.connect(ask.bind("Restart this event?", "RESTART", restart_event))
 	%Settings.pressed.connect(open_settings)
@@ -16,6 +19,29 @@ func _ready() -> void:
 	%Confirm.pressed.connect(func() -> void: confirm_action.call())
 	%Cancel.pressed.connect(show_buttons)
 	$SettingsScreen.closed.connect(show_buttons)
+
+
+func add_pause_button() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 40
+	pause_button = Button.new()
+	pause_button.text = "II"
+	pause_button.tooltip_text = "Pause (Esc)"
+	pause_button.theme = preload("res://ui/theme.tres")
+	pause_button.add_theme_font_size_override("font_size", 26)
+	pause_button.focus_mode = Control.FOCUS_NONE
+	pause_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	pause_button.offset_left = -80.0
+	pause_button.offset_top = 20.0
+	pause_button.offset_right = -24.0
+	pause_button.offset_bottom = 76.0
+	pause_button.pressed.connect(pause)
+	layer.add_child(pause_button)
+	get_tree().root.add_child.call_deferred(layer)
+
+
+func _process(_delta: float) -> void:
+	pause_button.visible = can_pause() and not get_tree().paused
 
 
 func can_pause() -> bool:

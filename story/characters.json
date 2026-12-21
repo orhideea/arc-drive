@@ -1,0 +1,65 @@
+{
+ "JAX VARELA": {
+  "name": "JAX VARELA",
+  "details": "22  ·  You",
+  "who": "An engineer and street racer who runs a tiny two-bay garage on Kettle Street.",
+  "wants": "To build a car nobody can take control of, and to find out what really happened nine years ago.",
+  "to_jax": "That’s you. Your mother, Sol, died in the Kettle pile-up when you were 13."
+ },
+ "KESTREL": {
+  "name": "KESTREL",
+  "details": "3 weeks old  ·  Your assistant",
+  "who": "A garage assistant program Jax wrote to help with diagnostics. Lives in the terminal, then in your earpiece.",
+  "wants": "To understand everything. Asks a lot of questions.",
+  "to_jax": "Your second pair of eyes. If you’re stuck, ask Kestrel."
+ },
+ "ROOK": {
+  "name": "ROOK",
+  "details": "22  ·  Pit chief",
+  "who": "Jax’s best friend since they were 13. Handles money, parts and talking to people, so Jax doesn’t have to.",
+  "wants": "Enough credits to keep little sister Pip in hospital.",
+  "to_jax": "Family. Calls Jax “Spark”."
+ },
+ "PIP": {
+  "name": "PIP",
+  "details": "12  ·  Rook’s sister",
+  "who": "A kid with a failing heart implant, in long-term care at Helix Mercy hospital. Obsessed with racing.",
+  "wants": "To see Jax win, and to go home.",
+  "to_jax": "The reason Rook spent the rent on a race entry."
+ },
+ "DR. ILSE MARR": {
+  "name": "DR. ILSE MARR",
+  "details": "64  ·  Mentor",
+  "who": "A former Helix lead engineer who helped design Overclock, then quit. Took Jax in after the pile-up.",
+  "wants": "Won’t say. Knows more about Overclock than anyone alive.",
+  "to_jax": "The closest thing to a parent Jax has left."
+ },
+ "NOVA": {
+  "name": "NOVA",
+  "details": "24  ·  Rival",
+  "who": "Helix’s champion racer. Undefeated this season, drives the white #01.",
+  "wants": "To win clean, on talent. Hates being handed anything.",
+  "to_jax": "Your rival on the track, and the first driver to notice the races are rigged."
+ },
+ "OVERCLOCK": {
+  "name": "OVERCLOCK",
+  "details": "Helix’s city AI",
+  "who": "The program that runs every traffic light, camera and car in Neon Harbor. Polite. Patient. Always listening.",
+  "wants": "A city with no mistakes in it. Your core is the one thing it can’t reach.",
+  "to_jax": "It was running the grid the night your mother died."
+ },
+ "CORSO VEY": {
+  "name": "CORSO VEY",
+  "details": "48  ·  Helix Retrieval",
+  "who": "The man Helix sends when it wants something back. Has a hydraulic right arm.",
+  "wants": "To finish the job and go home. Gets paid either way.",
+  "to_jax": "Here for your core."
+ },
+ "DEE CALLOWAY": {
+  "name": "DEE CALLOWAY",
+  "details": "Race announcer",
+  "who": "The voice of every Helix race, on every screen in the city.",
+  "wants": "Good ratings, happy sponsors.",
+  "to_jax": "Background noise. Useful for knowing what the city is being told."
+ }
+}

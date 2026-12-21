@@ -328,10 +328,17 @@ func set_mood(mood: String) -> void:
 
 
 ## Name cards in the top right corner of the panel: who someone is, the first time we see them.
+## Name tags: a character card the first time a main character appears,
+## or a small label in the corner for everyone else.
 func show_tags(tags: Array) -> void:
 	for card in %Tags.get_children():
 		card.free()
 	for tag in tags:
+		if CharacterCard.has_card(tag.name):
+			var character_card := CharacterCard.show_once(self, tag.name)
+			if character_card:
+				await character_card.closed
+			continue
 		var card := Label.new()
 		card.text = "%s\n%s" % [tag.name, tag.role] if tag.role != "" else tag.name
 		card.add_theme_font_size_override("font_size", 20)

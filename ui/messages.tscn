@@ -43,12 +43,13 @@ layout_mode = 2
 
 [node name="Speaker" type="Label" parent="Subtitle/Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 22
 text = "KESTREL"
 
 [node name="Text" type="Label" parent="Subtitle/Rows"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_font_sizes/font_size = 26
 text = "Hello."
 autowrap_mode = 3
 
