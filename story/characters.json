@@ -89,5 +89,33 @@
   "who": "A tall killer that is mostly machine. Only the jaw, throat and part of the brain are human. Has a faded “9” on one shoulder.",
   "wants": "Says it wants to “see what you do with your hands”.",
   "to_jax": "Sent by Overclock. It says it “used to race”."
+ },
+ "ADRIAN SOLENNE": {
+  "name": "ADRIAN SOLENNE",
+  "details": "46  ·  CEO of Helix",
+  "who": "The face of Helix, on every screen in the city. Calm, kind-eyed, always reasonable.",
+  "wants": "A city that runs perfectly, and a company that is never to blame.",
+  "to_jax": "He thinks he owns Overclock. He thanks “the citizen in the exosuit” on live TV."
+ },
+ "MOXIE CALDER": {
+  "name": "MOXIE CALDER",
+  "details": "58  ·  Runs the Pit",
+  "who": "Former pit-fight champion who now runs robot fights and drone battles in a Guild casting hall underground.",
+  "wants": "A good fight. Money second.",
+  "to_jax": "Pays in parts Helix won’t sell you."
+ },
+ "BROTHER AUREL": {
+  "name": "BROTHER AUREL",
+  "details": "81  ·  Keeper of the Foundry ruins",
+  "who": "The last guard of the Guild’s sealed forges. He was twenty on Cinder Night and saw it happen.",
+  "wants": "For someone to finally use what’s behind the door.",
+  "to_jax": "The only person alive who knows how the Guild worked."
+ },
+ "KESTREL, DRONE BODY": {
+  "name": "KESTREL, DRONE BODY",
+  "details": "Your assistant, now with wings",
+  "who": "Kestrel, in a small combat drone Jax built. Same voice, slightly giddy.",
+  "wants": "More bodies. A team.",
+  "to_jax": "Flies beside you in fights and races from now on."
  }
 }

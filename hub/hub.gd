@@ -176,7 +176,7 @@ func greet(step: Dictionary) -> void:
 			Messages.say("KESTREL: I found where it got into my terminal. If you want, we can trace it back.")
 			Messages.say("KESTREL: The stable core is on the parts list now. Marr said to fit everything.")
 		var step_id:
-			for line: String in STEP_GREETINGS.get(step_id, []):
+			for line: String in STEP_GREETINGS.get(step_id, step.get("greeting", [])):
 				Messages.say(line)
 
 
@@ -364,7 +364,7 @@ func _on_rook_talk() -> void:
 	rook_talks += 1
 	Game.set_flag("talked_rook_" + step_id)
 	update_goal()
-	var lines: Array = ROOK_LINES.get(step_id, ["ROOK: Spark."])
+	var lines: Array = ROOK_LINES.get(step_id, Game.current_step().get("rook", ["ROOK: Spark."]))
 	if rook_talks > 1:
 		lines = ROOK_LATER_LINES.get(step_id, lines)
 	Messages.play_conversation(lines)

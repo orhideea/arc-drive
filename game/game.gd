@@ -19,7 +19,9 @@ const CREDITS := "res://ui/credits.tscn"
 ## (flag, where the marker points, what the HUD says), and the step ends once "done_flag" is set.
 ## A step with "only_if" is skipped unless that flag is set.
 ## "gives" and "takes" hand over or take away a part when the step is done, and "sets" sets a flag.
-const STORY := [
+## "greeting" and "rook" are what Kestrel says back in the garage and what Rook says when asked.
+## Acts 1 and 2 are here; later acts are in story/act3/steps.gd and so on.
+const ACTS_1_AND_2 := [
 	{"kind": "cutscene", "id": "intro"},
 	{
 		"kind": "race", "id": "qualifier", "laps": 2, "rival_skill": 0.9, "rigged": false,
@@ -136,6 +138,7 @@ const STORY := [
 	{"kind": "cutscene", "id": "a2_end"},
 	{"kind": "credits"},
 ]
+var STORY: Array = ACTS_1_AND_2 + preload("res://story/act3/steps.gd").STEPS + preload("res://story/act4/steps.gd").STEPS + preload("res://story/act5/steps.gd").STEPS
 
 ## Credits paid for each finishing place, first place first.
 const RACE_PRIZES := [1500, 900, 500, 200]
@@ -394,7 +397,7 @@ func unlock_story_codex(story_id: String) -> void:
 
 
 func load_codex() -> Array:
-	return JSON.parse_string(FileAccess.get_file_as_string("res://story/codex.json"))
+	return StoryData.load_file("codex.json")
 
 
 func get_part(id: String) -> Part:

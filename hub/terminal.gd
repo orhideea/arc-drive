@@ -6,7 +6,6 @@ extends Control
 
 signal closed
 
-const PUZZLES_PATH := "res://story/puzzles.json"
 const KESTREL_COLOR := "#33e5ff"
 const OVERCLOCK_COLOR := "#ff4088"
 const MISSES_BEFORE_OFFER := 3
@@ -30,7 +29,7 @@ func _ready() -> void:
 
 
 func open() -> void:
-	puzzle = JSON.parse_string(FileAccess.get_file_as_string(PUZZLES_PATH))[puzzle_id]
+	puzzle = StoryData.load_file("puzzles.json")[puzzle_id]
 	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	output.clear()

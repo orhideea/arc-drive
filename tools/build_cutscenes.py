@@ -1,6 +1,7 @@
 # Turns each act's script (exported from the script doc as Markdown) into story/cutscenes.json,
 # adding the set, camera, cast, props and lighting for each panel and video shot.
 # Run: python3 tools/build_cutscenes.py story/act1_script.md story/act2_script.md
+# (Acts 3 to 5: see the note above the last part of this file.)
 import json, re, sys
 
 
@@ -476,6 +477,14 @@ def label_actors(panel):
                 break
 
 
+# Acts 3 to 5 each keep their staging in tools/staging/actN.py, which adds to STAGING and
+# VIDEO_STAGING using the helpers above, and defines assemble(cutscenes, videos) to put the
+# videos in place. Their cutscenes go to story/actN/cutscenes.json.
+# Run: python3 tools/build_cutscenes.py story/act3_script.md
+later_act = re.search(r"act([3-9])_script", sys.argv[1])
+if later_act:
+    exec(open("tools/staging/act%s.py" % later_act.group(1)).read())
+
 videos = {}
 cutscenes = {}
 for path in sys.argv[1:]:
@@ -487,12 +496,15 @@ for path in sys.argv[1:]:
             cid = heading.split(" ")[1].strip("`")
             cutscenes[cid] = {"title": title.group(1), "panels": parse_cutscene(cid, body)}
 
-# Videos replace some panels: in the intro, panels 1 to 9 and 11 to 15.
-intro = cutscenes["intro"]["panels"]
-cutscenes["intro"]["panels"] = videos["Neon Harbor"] + intro[9:10] + videos["First Light"] + intro[15:]
-cutscenes["a2_static"]["panels"] = videos["Previously on ARC//DRIVE"] + [EPISODE_TITLE(2, "Glitch")] + cutscenes["a2_static"]["panels"]
-cutscenes["crucible"] = {"title": "The Crucible", "panels": videos["The Crucible"]}
-
-out = "/Users/floaredecolt/Projects/arc-drive/story/cutscenes.json"
+if later_act:
+    assemble(cutscenes, videos)
+    out = "story/act%s/cutscenes.json" % later_act.group(1)
+else:
+    # Videos replace some panels: in the intro, panels 1 to 9 and 11 to 15.
+    intro = cutscenes["intro"]["panels"]
+    cutscenes["intro"]["panels"] = videos["Neon Harbor"] + intro[9:10] + videos["First Light"] + intro[15:]
+    cutscenes["a2_static"]["panels"] = videos["Previously on ARC//DRIVE"] + [EPISODE_TITLE(2, "Glitch")] + cutscenes["a2_static"]["panels"]
+    cutscenes["crucible"] = {"title": "The Crucible", "panels": videos["The Crucible"]}
+    out = "story/cutscenes.json"
 json.dump(cutscenes, open(out, "w"), indent=1, ensure_ascii=False)
 print({k: len(v["panels"]) for k, v in cutscenes.items()})

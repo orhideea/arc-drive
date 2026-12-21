@@ -5,7 +5,6 @@ extends Control
 ## Click, Space, E or the right arrow shows the next line. Right click, Backspace or the
 ## left arrow goes back a line. Esc twice, or the SKIP button, skips the cutscene.
 
-const CUTSCENES_PATH := "res://story/cutscenes.json"
 const Props := preload("res://cutscene/cutscene_props.gd")
 const SETS := {
 	"street": "res://hub/hub.tscn",
@@ -86,7 +85,7 @@ var materials := {}
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var cutscenes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CUTSCENES_PATH))
+	var cutscenes: Dictionary = StoryData.load_file("cutscenes.json")
 	var cutscene: Dictionary = cutscenes[Game.current_step().id]
 	%Title.text = cutscene.title.to_upper()
 	panels = cutscene.panels

@@ -6,7 +6,6 @@ extends Node3D
 ## way back to Kettle Street. Every act's places use this one scene, so a new place is
 ## new data, not new code.
 
-const PLACES_PATH := "res://story/places.json"
 const CHARACTER_FOLDER := "res://characters/%s.tscn"
 const PROPS := preload("res://cutscene/cutscene_props.gd")
 const NIGHT := preload("res://levels/night_environment.tres")
@@ -22,7 +21,7 @@ var scenes_waiting: Array = []
 
 ## Every place, by id.
 static func load_places() -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string(PLACES_PATH))
+	return StoryData.load_file("places.json")
 
 
 ## Whether a place can be visited at this point in the story: during a race, during

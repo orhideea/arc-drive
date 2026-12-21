@@ -24,7 +24,7 @@ static var all_cards := {}
 
 static func load_cards() -> Dictionary:
 	if all_cards.is_empty():
-		all_cards = JSON.parse_string(FileAccess.get_file_as_string("res://story/characters.json"))
+		all_cards = StoryData.load_file("characters.json")
 	return all_cards
 
 
