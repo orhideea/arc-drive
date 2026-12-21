@@ -22,10 +22,8 @@ func add_choice(id: String, label: String, open := true, note := "") -> void:
 
 
 func pick(id: String) -> void:
-	get_tree().paused = false
 	chosen.emit(id)
-	closed.emit()
-	queue_free()
+	dismiss()
 
 
 # Buttons are clicked, so unlike other cards a click anywhere doesn't close this one. Esc backs out.

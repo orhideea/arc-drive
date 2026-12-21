@@ -12,7 +12,7 @@ const SECTIONS := {
 		["Shift", "Boost"],
 		["F", "Use a pickup"],
 		["R", "Back on the track if stuck"],
-		["V", "Change the camera (first person too)"],
+		["V  or  middle mouse", "Change the camera (first person too)"],
 	]],
 	"on_foot": ["ON FOOT", [
 		["W A S D  or  arrows", "Walk"],
@@ -22,7 +22,7 @@ const SECTIONS := {
 		["Shift", "Dodge"],
 		["Tab", "Codex (who's who, lore)"],
 		["C", "Case board (during an investigation)"],
-		["V", "Change the camera (first person too)"],
+		["V  or  middle mouse", "Change the camera (first person too)"],
 	]],
 	"fight": ["SUIT FIGHT", [
 		["W A S D", "Move. The suit faces the nearest enemy"],
@@ -31,11 +31,13 @@ const SECTIONS := {
 		["F  or  L", "Parry: tap just before a hit"],
 		["Space", "Dodge when an enemy glows"],
 		["E", "Grab a staggered enemy"],
-		["V", "Change the camera (first person too)"],
+		["V  or  middle mouse", "Change the camera (first person too)"],
 	]],
 	"general": ["ANY TIME", [
 		["Esc  or  II button", "Pause"],
 		["Mouse wheel", "Zoom the camera"],
+		["V  or  VIEW button", "Change the camera"],
+		["Hold Alt", "Free the mouse pointer to click buttons"],
 	]],
 }
 const KEY_COLOR := Color(0, 0.9, 1)

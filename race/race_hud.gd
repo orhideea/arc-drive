@@ -104,6 +104,8 @@ func show_results(standings: String, reward: String) -> void:
 	results_label.text = standings
 	reward_label.text = reward
 	results_panel.show()
+	# The results have buttons, so the player needs the pointer back.
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	continue_button.grab_focus()
 
 

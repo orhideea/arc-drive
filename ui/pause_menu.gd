@@ -6,6 +6,8 @@ var mouse_mode_before_pause := Input.MOUSE_MODE_CAPTURED
 var confirm_action := Callable()
 ## A pause button in the top right corner, for players who don't know about Esc.
 var pause_button: Button
+## Next to it, a button that changes the camera view, for players who don't know about V.
+var view_button: Button
 
 
 func _ready() -> void:
@@ -38,16 +40,34 @@ func add_pause_button() -> void:
 	pause_button.offset_bottom = 76.0
 	pause_button.pressed.connect(pause)
 	layer.add_child(pause_button)
+	view_button = Button.new()
+	view_button.text = "VIEW"
+	view_button.tooltip_text = "Change the camera (V or middle mouse)"
+	view_button.theme = pause_button.theme
+	view_button.add_theme_font_size_override("font_size", 22)
+	view_button.focus_mode = Control.FOCUS_NONE
+	view_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	view_button.offset_left = -190.0
+	view_button.offset_top = 20.0
+	view_button.offset_right = -92.0
+	view_button.offset_bottom = 76.0
+	view_button.pressed.connect(change_view)
+	layer.add_child(view_button)
 	get_tree().root.add_child.call_deferred(layer)
 
 
 func _process(_delta: float) -> void:
 	pause_button.visible = can_pause() and not get_tree().paused
+	view_button.visible = pause_button.visible
 
 
 func can_pause() -> bool:
 	var scene := get_tree().current_scene
 	return scene != null and scene.scene_file_path in [Game.HUB, Game.RACE, Game.FIGHT, Game.SUIT_TEST, Game.PLACE]
+
+
+func change_view() -> void:
+	get_tree().call_group("chase_camera", "next_view")
 
 
 func _unhandled_input(event: InputEvent) -> void:

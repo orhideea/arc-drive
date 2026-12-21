@@ -9,6 +9,8 @@ extends Node
 @export var look_ahead := 10.0
 
 var stuck_time := 0.0
+## Set once the rival has done its laps. It brakes to a stop instead of racing on.
+var finished := false
 ## In races where ramming is allowed, the car this driver tries to hit from the side.
 var ram_target: Car
 
@@ -22,6 +24,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not race_line:
+		return
+	if finished:
+		coast_to_stop()
 		return
 
 	var offset := race_line.curve.get_closest_offset(race_line.to_local(car.global_position))
@@ -51,6 +56,22 @@ func _physics_process(delta: float) -> void:
 	if stuck_time > 3.0:
 		car.reset()
 		stuck_time = 0.0
+
+
+## Called when the rival crosses the line after its last lap.
+func finish() -> void:
+	finished = true
+	ram_target = null
+	car.wants_boost = false
+	car.handbrake = false
+
+
+## Brakes to a standstill while keeping the wheels straight on the track.
+func coast_to_stop() -> void:
+	var offset := race_line.curve.get_closest_offset(race_line.to_local(car.global_position))
+	var steer_angle := angle_to_track(offset + look_ahead)
+	car.steer_input = clampf(steer_angle * 2.5, -1.0, 1.0)
+	car.throttle = -1.0 if car.get_speed() > 1.6 else 0.0
 
 
 ## The angle from the car's nose to a point on the race line, `distance` metres along it.

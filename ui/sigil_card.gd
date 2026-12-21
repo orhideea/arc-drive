@@ -174,11 +174,8 @@ func succeed() -> void:
 
 
 func close(traced: bool) -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	get_tree().paused = false
 	finished.emit(traced)
-	closed.emit()
-	queue_free()
+	dismiss()
 
 
 # Clicks trace on the pad instead of closing the card, as on other cards. Esc steps back.

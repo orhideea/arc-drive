@@ -164,10 +164,14 @@ func open_panel(index: int, first_line: int) -> void:
 	lines = panel.lines.filter(should_show_line)
 	line_index = clampi(first_line, 0, maxi(lines.size() - 1, 0))
 	%Page.text = "%d / %d" % [panel_index + 1, panels.size()]
-	if panel.get("video", false):
+	# A video shows only its subtitles and title cards, with no labels on the picture.
+	var is_video: bool = panel.get("video", false)
+	if is_video:
 		%Page.text += "   ▶ plays by itself, click to go faster"
 	%Sound.text = panel.sfx.to_upper()
+	%Sound.visible = not is_video
 	%Place.text = panel.place
+	%Place.visible = not is_video
 	use_set(panel.get("set", "street"))
 	if panel.get("set", "street") == "street":
 		dress_street(panel)
@@ -175,9 +179,10 @@ func open_panel(index: int, first_line: int) -> void:
 	stage_cast(panel.cast)
 	place_props(panel.get("props", []))
 	set_mood(panel.get("mood", ""))
-	show_tags(panel.tags)
-	show_map_labels(panel)
+	show_tags(panel.tags, is_video)
+	show_map_labels(panel, is_video)
 	%Screen.visible = panel.has("overlay")
+	%ScreenLabel.visible = not is_video
 	%ScreenLabel.text = {"tv": "HELIX  ●  NEON HARBOR 1", "cctv": "●  REC    KETTLE ST 114    02:47:13"}.get(panel.get("overlay", ""), "")
 	%Screen.material.set_shader_parameter("tint", Color(1, 0.2, 0.55, 0.25) if panel.get("overlay") == "cctv" else Color(1, 1, 1, 0.0))
 	show_line()
@@ -380,7 +385,7 @@ func set_mood(mood: String) -> void:
 ## Name cards in the top right corner of the panel: who someone is, the first time we see them.
 ## Name tags: a character card the first time a main character appears,
 ## or a small label in the corner for everyone else.
-func show_tags(tags: Array) -> void:
+func show_tags(tags: Array, is_video: bool) -> void:
 	for card in %Tags.get_children():
 		card.free()
 	for tag in tags:
@@ -388,6 +393,8 @@ func show_tags(tags: Array) -> void:
 			var character_card := CharacterCard.show_once(self, tag.name)
 			if character_card:
 				await character_card.closed
+			continue
+		if is_video:
 			continue
 		var card := Label.new()
 		card.text = "%s\n%s" % [tag.name, tag.role] if tag.role != "" else tag.name
@@ -400,9 +407,11 @@ func show_tags(tags: Array) -> void:
 
 
 ## Map labels drawn over the panel, such as which half of the city is which.
-func show_map_labels(panel: Dictionary) -> void:
+func show_map_labels(panel: Dictionary, is_video: bool) -> void:
 	for label in %MapLabels.get_children():
 		label.free()
+	if is_video:
+		return
 	var texts: Array = panel.get("map_labels", [])
 	var spots: Array = panel.get("label_at", [])
 	for i in mini(texts.size(), spots.size()):

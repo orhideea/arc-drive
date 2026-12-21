@@ -53,9 +53,14 @@ modulate = Color(0.4, 0.9, 1, 1)
 theme_override_font_sizes/font_size = 20
 text = "Subtitle"
 
-[node name="Body" type="Label" parent="Card/Rows"]
+[node name="BodyScroll" type="ScrollContainer" parent="Card/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Body" type="Label" parent="Card/Rows/BodyScroll"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Body"
 autowrap_mode = 3
 

@@ -34,73 +34,78 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 48
 theme_override_constants/margin_bottom = 32
 
-[node name="Rows" type="VBoxContainer" parent="Margin"]
+[node name="Scroll" type="ScrollContainer" parent="Margin"]
 layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 20
 
-[node name="Header" type="HBoxContainer" parent="Margin/Rows"]
+[node name="Header" type="HBoxContainer" parent="Margin/Scroll/Rows"]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Margin/Rows/Header"]
+[node name="Title" type="Label" parent="Margin/Scroll/Rows/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 40
 text = "GARAGE"
 
-[node name="Credits" type="Label" parent="Margin/Rows/Header"]
+[node name="Credits" type="Label" parent="Margin/Scroll/Rows/Header"]
 unique_name_in_owner = true
 layout_mode = 2
 modulate = Color(1, 0.75, 0.25, 1)
 theme_override_font_sizes/font_size = 32
 text = "0 CREDITS"
 
-[node name="Columns" type="HBoxContainer" parent="Margin/Rows"]
+[node name="Columns" type="HBoxContainer" parent="Margin/Scroll/Rows"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 24
 
-[node name="SlotButtons" type="VBoxContainer" parent="Margin/Rows/Columns"]
+[node name="SlotButtons" type="VBoxContainer" parent="Margin/Scroll/Rows/Columns"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="PartsPanel" type="PanelContainer" parent="Margin/Rows/Columns"]
+[node name="PartsPanel" type="PanelContainer" parent="Margin/Scroll/Rows/Columns"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Rows" type="VBoxContainer" parent="Margin/Rows/Columns/PartsPanel"]
+[node name="Rows" type="VBoxContainer" parent="Margin/Scroll/Rows/Columns/PartsPanel"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="SlotTitle" type="Label" parent="Margin/Rows/Columns/PartsPanel/Rows"]
+[node name="SlotTitle" type="Label" parent="Margin/Scroll/Rows/Columns/PartsPanel/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 modulate = Color(0.4, 0.9, 1, 1)
 theme_override_font_sizes/font_size = 20
 text = "CORE"
 
-[node name="PartList" type="VBoxContainer" parent="Margin/Rows/Columns/PartsPanel/Rows"]
+[node name="PartList" type="VBoxContainer" parent="Margin/Scroll/Rows/Columns/PartsPanel/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="DetailPanel" type="PanelContainer" parent="Margin/Rows/Columns"]
+[node name="DetailPanel" type="PanelContainer" parent="Margin/Scroll/Rows/Columns"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Rows" type="VBoxContainer" parent="Margin/Rows/Columns/DetailPanel"]
+[node name="Rows" type="VBoxContainer" parent="Margin/Scroll/Rows/Columns/DetailPanel"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="PartName" type="Label" parent="Margin/Rows/Columns/DetailPanel/Rows"]
+[node name="PartName" type="Label" parent="Margin/Scroll/Rows/Columns/DetailPanel/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Part"
 
-[node name="PartDescription" type="Label" parent="Margin/Rows/Columns/DetailPanel/Rows"]
+[node name="PartDescription" type="Label" parent="Margin/Scroll/Rows/Columns/DetailPanel/Rows"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
@@ -108,11 +113,11 @@ theme_override_font_sizes/font_size = 20
 text = "Description"
 autowrap_mode = 3
 
-[node name="StatRows" type="VBoxContainer" parent="Margin/Rows/Columns/DetailPanel/Rows"]
+[node name="StatRows" type="VBoxContainer" parent="Margin/Scroll/Rows/Columns/DetailPanel/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="PartFlavour" type="Label" parent="Margin/Rows/Columns/DetailPanel/Rows"]
+[node name="PartFlavour" type="Label" parent="Margin/Scroll/Rows/Columns/DetailPanel/Rows"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
@@ -121,27 +126,27 @@ theme_override_font_sizes/font_size = 18
 text = "Flavour"
 autowrap_mode = 3
 
-[node name="Action" type="Button" parent="Margin/Rows/Columns/DetailPanel/Rows"]
+[node name="Action" type="Button" parent="Margin/Scroll/Rows/Columns/DetailPanel/Rows"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "FIT"
 
-[node name="Footer" type="HBoxContainer" parent="Margin/Rows"]
+[node name="Footer" type="HBoxContainer" parent="Margin/Scroll/Rows"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Back" type="Button" parent="Margin/Rows/Footer"]
+[node name="Back" type="Button" parent="Margin/Scroll/Rows/Footer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 56)
 layout_mode = 2
 text = "BACK"
 
-[node name="Spacer" type="Control" parent="Margin/Rows/Footer"]
+[node name="Spacer" type="Control" parent="Margin/Scroll/Rows/Footer"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="NextEvent" type="Button" parent="Margin/Rows/Footer"]
+[node name="NextEvent" type="Button" parent="Margin/Scroll/Rows/Footer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2

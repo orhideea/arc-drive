@@ -144,6 +144,8 @@ func update_racer(racer: Racer) -> void:
 		racer.finish_time = race_time
 		if racer == player_racer:
 			finish_race()
+		else:
+			racer.car.get_node("RivalDriver").finish()
 
 
 ## Offers a reset when the player's car is upside down, stopped against something

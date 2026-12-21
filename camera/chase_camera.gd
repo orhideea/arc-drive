@@ -15,7 +15,7 @@ extends Node3D
 @export var follow_facing_always := false
 @export var min_pitch := -1.0
 @export var max_pitch := 0.2
-## The views the player can switch between with V. Each has a camera distance,
+## The views the player can switch between with V, the middle mouse button or the VIEW button. Each has a camera distance,
 ## a height above the target, how far in front of and to the left of the target's
 ## centre it sits, and whether the target is hidden (for first person).
 const DRIVING_VIEWS := [
@@ -53,6 +53,7 @@ func _ready() -> void:
 	view_index = saved_view[view_kind()]
 	apply_view()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	add_to_group("chase_camera")
 	if target:
 		global_position = target.global_position
 		follow_yaw = yaw_behind(target)
@@ -62,11 +63,17 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("camera_view"):
-		view_index = (view_index + 1) % views.size()
-		saved_view[view_kind()] = view_index
-		zoom = 0.0
-		apply_view()
-		show_view_name()
+		next_view()
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_MIDDLE:
+		next_view()
+		return
+	# Holding Alt lets go of the mouse so the player can click the buttons on screen.
+	if event is InputEventKey and event.keycode == KEY_ALT and not event.echo:
+		if event.pressed:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		elif not get_tree().paused:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		return
 	if event is InputEventMouseButton and event.pressed and views[view_index].distance > 0.0:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
@@ -127,6 +134,15 @@ func _physics_process(delta: float) -> void:
 			if moving or follow_facing_always:
 				look_yaw = lerp_angle(look_yaw, yaw_along(target.get_facing()), turn_speed * 0.6 * delta)
 		rotation.y = look_yaw
+
+
+## Switches to the next camera view.
+func next_view() -> void:
+	view_index = (view_index + 1) % views.size()
+	saved_view[view_kind()] = view_index
+	zoom = 0.0
+	apply_view()
+	show_view_name()
 
 
 func apply_view() -> void:

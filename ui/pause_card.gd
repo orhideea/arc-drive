@@ -6,10 +6,13 @@ extends CanvasLayer
 signal closed
 
 const THEME := preload("res://ui/theme.tres")
+## Text wraps at this width unless the card holds something wider.
+const TEXT_WIDTH := 700.0
 
 var opened_time := 0.0
 ## The card's contents go in here.
 var rows: VBoxContainer
+var mouse_mode_before := Input.MOUSE_MODE_VISIBLE
 
 
 func _init() -> void:
@@ -27,7 +30,11 @@ func _init() -> void:
 	center.add_child(panel)
 	rows = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 20)
-	panel.add_child(rows)
+	# Long cards scroll inside this instead of growing past the screen.
+	var scroll := FitScroll.new()
+	panel.add_child(scroll)
+	rows.custom_minimum_size.x = TEXT_WIDTH
+	scroll.add_child(rows)
 
 
 ## Adds a line of text to the card.
@@ -47,6 +54,17 @@ func add_continue_hint(text := "Press E, Enter or click to continue.") -> void:
 
 func _ready() -> void:
 	get_tree().paused = true
+	# Menus need a pointer. The mouse goes back to how it was when the card closes.
+	mouse_mode_before = Input.mouse_mode
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+## Closes the card: gives the mouse back as it was, unpauses and tells whoever opened it.
+func dismiss() -> void:
+	Input.mouse_mode = mouse_mode_before
+	get_tree().paused = false
+	closed.emit()
+	queue_free()
 
 
 func _process(delta: float) -> void:
@@ -58,9 +76,7 @@ func _input(event: InputEvent) -> void:
 	if opened_time < 0.6:
 		return
 	var pressed_key := event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")
-	var clicked: bool = event is InputEventMouseButton and event.pressed
+	var clicked: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
 	if pressed_key or clicked:
 		get_viewport().set_input_as_handled()
-		get_tree().paused = false
-		closed.emit()
-		queue_free()
+		dismiss()

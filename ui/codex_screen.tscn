@@ -35,57 +35,62 @@ theme_override_constants/margin_top = 48
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 48
 
-[node name="Rows" type="VBoxContainer" parent="Margin"]
+[node name="Scroll" type="ScrollContainer" parent="Margin"]
 layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 16
 
-[node name="Header" type="HBoxContainer" parent="Margin/Rows"]
+[node name="Header" type="HBoxContainer" parent="Margin/Scroll/Rows"]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Margin/Rows/Header"]
+[node name="Title" type="Label" parent="Margin/Scroll/Rows/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 40
 text = "CODEX"
 
-[node name="Count" type="Label" parent="Margin/Rows/Header"]
+[node name="Count" type="Label" parent="Margin/Scroll/Rows/Header"]
 unique_name_in_owner = true
 layout_mode = 2
 modulate = Color(0.4, 0.9, 1, 1)
 text = "0 / 0 found"
 
-[node name="Columns" type="HBoxContainer" parent="Margin/Rows"]
+[node name="Columns" type="HBoxContainer" parent="Margin/Scroll/Rows"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 24
 
-[node name="List" type="ItemList" parent="Margin/Rows/Columns"]
+[node name="List" type="ItemList" parent="Margin/Scroll/Rows/Columns"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 
-[node name="Entry" type="PanelContainer" parent="Margin/Rows/Columns"]
+[node name="Entry" type="PanelContainer" parent="Margin/Scroll/Rows/Columns"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Rows" type="VBoxContainer" parent="Margin/Rows/Columns/Entry"]
+[node name="Rows" type="VBoxContainer" parent="Margin/Scroll/Rows/Columns/Entry"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="EntryTitle" type="Label" parent="Margin/Rows/Columns/Entry/Rows"]
+[node name="EntryTitle" type="Label" parent="Margin/Scroll/Rows/Columns/Entry/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "CODEX"
 
-[node name="EntryText" type="Label" parent="Margin/Rows/Columns/Entry/Rows"]
+[node name="EntryText" type="Label" parent="Margin/Scroll/Rows/Columns/Entry/Rows"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 autowrap_mode = 3
 
-[node name="Back" type="Button" parent="Margin/Rows"]
+[node name="Back" type="Button" parent="Margin/Scroll/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0

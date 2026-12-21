@@ -177,6 +177,4 @@ func infuse(result: String) -> void:
 
 
 func close() -> void:
-	get_tree().paused = false
-	closed.emit()
-	queue_free()
+	dismiss()
