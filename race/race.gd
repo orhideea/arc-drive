@@ -46,6 +46,7 @@ func _ready() -> void:
 		car.item_used.connect(_on_item_used)
 		car.item_picked.connect(_on_item_picked)
 		car.boosted.connect(_on_boosted)
+		car.start_engine_sound()
 		if car.player_controlled:
 			player_racer = racer
 			car.apply_parts(Game.equipped_parts())
@@ -63,6 +64,7 @@ func _physics_process(delta: float) -> void:
 		countdown -= delta
 		if ceili(countdown) != shown_number:
 			hud.show_message(str(ceili(countdown)))
+			Sound.play("countdown", -4.0)
 		if countdown <= 0.0:
 			start_race()
 		return
@@ -86,6 +88,7 @@ func start_race() -> void:
 	for racer in racers:
 		racer.car.can_drive = true
 	hud.show_message("GO!", 1.0)
+	Sound.play("countdown_go", -4.0)
 	started.emit()
 
 
@@ -129,17 +132,20 @@ const ITEM_HELP := {
 func _on_item_picked(car: Car, item: String) -> void:
 	if car == player_racer.car:
 		hud.show_message(ITEM_HELP[item], 2.0, Color(1, 0.75, 0.2))
+		Sound.play("pickup", -4.0)
 
 
 func _on_boosted(car: Car) -> void:
 	if car == player_racer.car:
 		hud.show_message("BOOST", 0.6, Color(0.3, 0.9, 1))
+		Sound.play("boost", -4.0, 1.2)
 
 
 ## Pickups that reach other cars. Nitro and shield work on the car itself.
 func _on_item_used(car: Car, item: String) -> void:
 	if car == player_racer.car and item != "EMP":
 		hud.show_message("%s!" % item, 1.0, Color(1, 0.75, 0.2))
+		Sound.play("item_use", -4.0)
 	if item != "EMP":
 		return
 	# The EMP knocks out the engine of the nearest car ahead, within 60 metres.
@@ -159,6 +165,7 @@ func _on_item_used(car: Car, item: String) -> void:
 	target.stun_time = 1.5 * (1.0 - clampf(target.armour, 0.0, 1.0) * 0.6)
 	if target == player_racer.car:
 		hud.show_message("EMP HIT", 1.5, Color(1, 0.3, 0.3))
+		Sound.play("glitch", -2.0)
 	elif car == player_racer.car:
 		hud.show_message("EMP HIT %s" % target.name.to_upper(), 1.5)
 

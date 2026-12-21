@@ -54,6 +54,7 @@ func show_progress(fraction: float) -> void:
 
 func glitch(duration: float) -> void:
 	glitch_time_left = duration
+	Sound.play("glitch", -6.0)
 
 
 func show_speed(kmh: float, boost: float) -> void:

@@ -170,6 +170,8 @@ func start(new_state: String) -> void:
 	match new_state:
 		"windup":
 			model.play_action(windup_animation(), 0.1, 0.6 / windup_time)
+			if kind == "shock":
+				Sound.play_at("shock_charge", global_position, -6.0)
 		"stagger":
 			model.play_action("Hit_Knockback", 0.1)
 		"locked":
@@ -190,6 +192,7 @@ func strike(distance: float) -> void:
 	start("recover")
 	if kind == "shock":
 		model.play_action("Pistol_Shoot", 0.05)
+		Sound.play_at("shock_fire", global_position, -2.0)
 		var bolt := BOLT.new()
 		bolt.target = player
 		bolt.damage = damage
@@ -260,6 +263,7 @@ func die() -> void:
 	state = "dead"
 	collision_layer = 0
 	model.play_action("Death01", 0.1)
+	Sound.play_at("enemy_down", global_position, -2.0, 0.8 if kind == "vey" else 1.0)
 	died.emit(self)
 	await get_tree().create_timer(4.0).timeout
 	queue_free()

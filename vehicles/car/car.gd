@@ -62,6 +62,8 @@ var current_design := {}
 var armour := 0.0
 ## Set by the race when the car is tucked in behind another one.
 var in_slipstream := false
+## The engine's hum, started by the race. Its pitch rises with speed.
+var engine_sound: AudioStreamPlayer3D
 
 @onready var rear_left: VehicleWheel3D = $RearLeft
 @onready var rear_right: VehicleWheel3D = $RearRight
@@ -104,7 +106,10 @@ func _physics_process(delta: float) -> void:
 		handbrake = true
 		wants_boost = false
 
+	var was_boosting := is_boosting
 	is_boosting = wants_boost and throttle > 0.0 and boost > 0.0
+	if is_boosting and not was_boosting and player_controlled:
+		Sound.play("boost", -8.0)
 	if is_boosting:
 		boost = maxf(boost - boost_drain * delta, 0.0)
 	else:
@@ -135,6 +140,23 @@ func _physics_process(delta: float) -> void:
 	rear_right.brake = handbrake_power if handbrake else (brake_power if braking else 0.0)
 	rear_left.wheel_friction_slip = drift_grip if handbrake else normal_grip
 	rear_right.wheel_friction_slip = drift_grip if handbrake else normal_grip
+
+	if engine_sound:
+		var revs := clampf(get_speed() / (high_speed * 2.0), 0.0, 1.0)
+		engine_sound.pitch_scale = 0.7 + revs * 1.6 + (0.15 if is_boosting else 0.0)
+
+
+func start_engine_sound() -> void:
+	var stream: AudioStreamWAV = preload("res://audio/sfx/engine.wav")
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_end = int(stream.get_length() * stream.mix_rate)
+	engine_sound = AudioStreamPlayer3D.new()
+	engine_sound.stream = stream
+	engine_sound.bus = "Effects"
+	engine_sound.volume_db = -4.0 if player_controlled else -10.0
+	engine_sound.unit_size = 12.0
+	add_child(engine_sound)
+	engine_sound.play()
 
 
 func read_player_input() -> void:

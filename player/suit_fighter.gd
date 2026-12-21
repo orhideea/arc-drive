@@ -70,13 +70,15 @@ func attack(heavy: bool) -> void:
 		add_heat(HEAVY_HEAT)
 		# The heavy blow lands partway through the swing.
 		await get_tree().create_timer(0.3).timeout
-		hit_in_front(HEAVY_DAMAGE, true, 2.4)
+		if hit_in_front(HEAVY_DAMAGE, true, 2.4):
+			Sound.play_at("heavy_hit", player.global_position, 0.0, randf_range(0.9, 1.1))
 	else:
 		attack_cooldown = 0.32
 		light_combo += 1
 		player.model.play_action("Punch_Jab" if light_combo % 2 else "Punch_Cross", 0.05, 1.6)
 		add_heat(LIGHT_HEAT)
 		if hit_in_front(LIGHT_DAMAGE, false, 2.0):
+			Sound.play_at("punch", player.global_position, -2.0, randf_range(0.9, 1.2))
 			light_hits += 1
 			if light_hits == 3:
 				Messages.show_tip("fight_heavy", "[Right mouse] or [K] for a heavy attack. Heavies stagger troopers.")
@@ -106,6 +108,7 @@ func grab() -> void:
 	time_since_attack = 0.0
 	attack_cooldown = 0.9
 	target.take_hit(GRAB_DAMAGE, true)
+	Sound.play_at("heavy_hit", player.global_position, 2.0, 0.8)
 	finisher_done.emit()
 
 
@@ -135,6 +138,7 @@ func add_heat(amount: float) -> void:
 		heat = MAX_HEAT * 0.6
 		player.can_move = false
 		player.model.play_action("Idle_Tired", 0.1)
+		Sound.play("overheat", -4.0)
 		Messages.say("KESTREL: Heat's critical. Back off. Let the sinks breathe.")
 	heat_changed.emit(heat, overheated_time > 0.0)
 
@@ -146,10 +150,12 @@ func take_hit(amount: float, attacker: Node3D) -> void:
 	var close := attacker.global_position.distance_to(player.global_position) < 3.5
 	if parry_time > 0.0 and close and attacker is Enemy:
 		attacker.parried()
+		Sound.play_at("parry", player.global_position, 0.0)
 		player.model.play_action("Sword_Block", 0.02, 2.0)
 		Messages.show_tip("fight_parried", "Parried! A parried enemy is open. Hit it, or [F] to grab a trooper.")
 		return
 	health = maxf(0.0, health - amount)
+	Sound.play_at("punch", player.global_position, 0.0, 0.7)
 	player.model.play_action("Hit_Chest", 0.05, 1.4)
 	health_changed.emit(health, MAX_HEALTH)
 	if health <= 0.0:

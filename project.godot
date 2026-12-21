@@ -21,6 +21,7 @@ Game="*res://game/game.gd"
 Messages="*res://ui/messages.tscn"
 Loading="*res://ui/loading.tscn"
 PauseMenu="*res://ui/pause_menu.tscn"
+Sound="*res://game/sound.gd"
 
 [display]
 

@@ -7,6 +7,7 @@ const ROOK_LINES := {
 		"ROOK: Qualifier's tonight, Spark. Top three gets us a Grand Prix seat.",
 		"ROOK: Car's on the lift whenever you want to fit parts. Event board's by the door.",
 		"ROOK: And don't wreck her. I can't afford a bumper.",
+		"ROOK: When you're ready, the board by the door says NEXT EVENT. Hit E on it and we go racing.",
 	],
 	"grand_prix": [
 		"ROOK: Marr said fit everything. Plating, firewall, the core. I say fit the core and pray.",
@@ -39,7 +40,9 @@ const FIRST_VISIT_LINES := [
 	"KESTREL: Hello, Jax. This is your garage on Kettle Street, under the old overpass.",
 	"KESTREL: Everything in Neon Harbor runs on Flux: liquid light. Helix sells it, and Overclock runs the roads with it.",
 	"KESTREL: Our core is different. It is stable. That is why the cameras are watching.",
+	"KESTREL: Tonight is your first Helix race, the Qualifier. Finish in the top three and the Grand Prix wants you.",
 	"KESTREL: Rook is by the car. The yellow marker shows what to do next. Anything that glows when you get close can be looked at with E.",
+	"KESTREL: When you want to race, use the glowing NEXT EVENT board by the door, or NEXT EVENT on the car's parts screen.",
 ]
 
 var rook_talks := 0
