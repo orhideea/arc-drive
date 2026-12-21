@@ -18,11 +18,13 @@ const ALL_PARTS := [
 	"light_plating", "iron_plating", "sigil_plating", "undertow_plating", "iron_undertow_plating",
 	"no_module", "drift_stabilizer", "nitro_injector", "volt_firewall", "volt_jammer", "pit_scanner",
 	"pit_brawler_frame", "purge_sigil",
+	"mark3_shell", "mercy_pulse", "squad_uplink", "ghost_wing", "aether_shard",
 ]
 ## Parts the shop never sells. They come from the story instead.
 const STORY_PARTS := [
 	"stable_core", "ember_titanium_frame", "volt_titanium_frame", "undertow_plating", "iron_undertow_plating", "volt_jammer", "pit_scanner",
 	"pit_brawler_frame", "purge_sigil",
+	"mark3_shell", "mercy_pulse", "squad_uplink", "aether_shard",
 ]
 const PURCHASE_QUIPS := [
 	"KESTREL: Installed. I gave it a name. I will not tell you the name.",

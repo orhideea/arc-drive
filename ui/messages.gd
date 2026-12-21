@@ -22,6 +22,8 @@ const SPEAKER_COLORS := {
 	"MOTH": Color(1, 0.65, 0.3),
 	"MOXIE": Color(1, 0.55, 0.2),
 	"AUREL": Color(1, 0.8, 0.45),
+	"AUNTIE": Color(1, 0.6, 0.35),
+	"PUPPETS": Color(1, 0.2, 0.6),
 	"SOLENNE": Color(0.95, 0.95, 1),
 }
 const THOUGHT_COLOR := Color(0.75, 0.8, 0.85)

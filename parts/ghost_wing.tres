@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "ghost_wing"
+display_name = "Ghost Wing"
+slot = "frame"
+description = "A stealth body built for Kestrel's scouts. Hard to see, easy to break."
+flavour = "Kade sold it to us at cost. Kade has never sold anything at cost."
+price = 2600
+mass = -180.0
+grip = 0.3
+shielding = 0.2

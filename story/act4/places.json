@@ -1,0 +1,2833 @@
+{
+ "noodle_stall": {
+  "name": "AUNTIE SHU'S",
+  "subtitle": "Under the overpass, 11:02 p.m.",
+  "reach": "door",
+  "door": {
+   "at": [
+    -17.2,
+    0.15,
+    16.2
+   ],
+   "color": "#5a3318",
+   "sign": "",
+   "prompt": "Sit down at Auntie Shu's"
+  },
+  "open": {
+   "steps": [
+    "noodle_stall",
+    "to_mercy"
+   ]
+  },
+  "closed_note": "Auntie Shu has the shutters down.",
+  "size": [
+   12,
+   0,
+   10
+  ],
+  "outdoor": true,
+  "floor": "#2a2624",
+  "ambient": [
+   "#ffb070",
+   0.5
+  ],
+  "lights": [
+   {
+    "at": [
+     0,
+     2.4,
+     -1.6
+    ],
+    "color": "#ffb050",
+    "energy": 3.0,
+    "range": 7
+   },
+   {
+    "at": [
+     -4,
+     4,
+     2
+    ],
+    "color": "#ff40a0",
+    "energy": 1.5,
+    "range": 8
+   },
+   {
+    "at": [
+     4,
+     4,
+     2
+    ],
+    "color": "#30d0ff",
+    "energy": 1.5,
+    "range": 8
+   }
+  ],
+  "spawn": [
+   0,
+   0,
+   3.5
+  ],
+  "facing": 0,
+  "props": [
+   {
+    "box": [
+     6,
+     1.1,
+     1
+    ],
+    "at": [
+     0,
+     0.55,
+     -2
+    ],
+    "color": "#6a4428"
+   },
+   {
+    "box": [
+     6.2,
+     0.06,
+     1.2
+    ],
+    "at": [
+     0,
+     1.13,
+     -2
+    ],
+    "color": "#d8c8a8",
+    "solid": false
+   },
+   {
+    "box": [
+     7,
+     0.15,
+     3
+    ],
+    "at": [
+     0,
+     2.8,
+     -2.5
+    ],
+    "color": "#ffb040",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "box": [
+     1.2,
+     0.5,
+     0.7
+    ],
+    "at": [
+     -1.8,
+     1.4,
+     -2.3
+    ],
+    "color": "#e8e4dc",
+    "solid": false
+   },
+   {
+    "box": [
+     1.2,
+     0.7,
+     0.08
+    ],
+    "at": [
+     -2.5,
+     2.2,
+     -3.4
+    ],
+    "color": "#9ab8ff",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "box": [
+     0.5,
+     0.5,
+     0.05
+    ],
+    "at": [
+     2.5,
+     2.2,
+     -3.4
+    ],
+    "color": "#f0e8d0",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "grid": [
+     0.4,
+     0.6,
+     0.4
+    ],
+    "from": [
+     -2,
+     0.3,
+     -0.9
+    ],
+    "step": [
+     1,
+     0,
+     0
+    ],
+    "count": [
+     5,
+     1
+    ],
+    "color": "#8a5a30"
+   },
+   {
+    "box": [
+     1.2,
+     6,
+     1.2
+    ],
+    "at": [
+     -5.5,
+     3,
+     -4
+    ],
+    "color": "#3a3a3e"
+   },
+   {
+    "box": [
+     1.2,
+     6,
+     1.2
+    ],
+    "at": [
+     5.5,
+     3,
+     -4
+    ],
+    "color": "#3a3a3e"
+   },
+   {
+    "box": [
+     12,
+     0.8,
+     3
+    ],
+    "at": [
+     0,
+     6.2,
+     -3.5
+    ],
+    "color": "#2a2a2e",
+    "solid": false
+   }
+  ],
+  "signs": [
+   {
+    "text": "AUNTIE SHU'S",
+    "at": [
+     0,
+     3.3,
+     -1.0
+    ],
+    "size": 0.012,
+    "color": "#ffd080"
+   },
+   {
+    "text": "11:02",
+    "at": [
+     2.5,
+     2.2,
+     -3.35
+    ],
+    "size": 0.006,
+    "color": "#202020"
+   },
+   {
+    "text": "HELIX HEART\nAlways watched. Always safe.",
+    "at": [
+     -2.5,
+     2.2,
+     -3.33
+    ],
+    "size": 0.0035,
+    "color": "#ff1a8c"
+   }
+  ],
+  "people": [
+   {
+    "id": "auntie_shu",
+    "scene": "auntie_shu",
+    "at": [
+     0,
+     0,
+     -2.9
+    ],
+    "yaw": 180,
+    "pose": "Idle_Talking",
+    "steps": [
+     "noodle_stall"
+    ],
+    "talk": [
+     "AUNTIE SHU: Two for the racer, one for the friend, and nothing for the floating thing. It doesn't eat. I checked."
+    ]
+   },
+   {
+    "id": "auntie_shu",
+    "scene": "auntie_shu",
+    "at": [
+     1.8,
+     0,
+     -2.9
+    ],
+    "yaw": 180,
+    "pose": "Crouch_Idle",
+    "steps": [
+     "to_mercy"
+    ],
+    "talk": [
+     "AUNTIE SHU: My husband has a Helix knee. He just walked away from me, Jax. He has a bad knee. He doesn't walk anywhere.",
+     "AUNTIE SHU: Go. Go and get Rook's sister. I have a frying pan. I'm fine."
+    ]
+   },
+   {
+    "id": "rook",
+    "scene": "rook",
+    "at": [
+     2.4,
+     0,
+     -0.4
+    ],
+    "yaw": 200,
+    "pose": "Idle_Talking",
+    "steps": [
+     "noodle_stall"
+    ],
+    "talk": [
+     "ROOK: I'm seeing Pip tomorrow. The new heart program's working. Her colour's back.",
+     "ROOK: Helix finally did one thing right."
+    ]
+   },
+   {
+    "id": "customer",
+    "scene": "puppet",
+    "at": [
+     -1.0,
+     0,
+     -1.2
+    ],
+    "yaw": 0,
+    "pose": "Idle",
+    "steps": [
+     "noodle_stall"
+    ],
+    "set": {
+     "seam_color": "#30a0ff",
+     "accent_color": "#30a0ff",
+     "tattoo_color": "#30a0ff",
+     "top_color": "#4a5a40",
+     "sleeve_color": "#4a5a40"
+    },
+    "talk": [
+     "CUSTOMER: ...and I said, that's not a fault, that's a truck."
+    ]
+   }
+  ],
+  "looks": [
+   {
+    "at": [
+     -2.5,
+     2.0,
+     -2.9
+    ],
+    "prompt": "Look at the TV",
+    "lines": [
+     "A Helix ad for the new heart program. A girl laughing on a swing.",
+     "\"Your heart, on our network. Always watched. Always safe.\""
+    ],
+    "steps": [
+     "noodle_stall"
+    ]
+   },
+   {
+    "at": [
+     -1.0,
+     1.2,
+     -0.6
+    ],
+    "prompt": "Look at the man two stools down",
+    "lines": [
+     "A Helix pain-blocker patch on his neck, glowing a faint, normal blue.",
+     "KESTREL: About one person in three has a Helix implant. That's normal now."
+    ],
+    "steps": [
+     "noodle_stall"
+    ]
+   },
+   {
+    "at": [
+     2.5,
+     2.0,
+     -2.9
+    ],
+    "prompt": "Look at the clock",
+    "lines": [
+     "11:04. Auntie Shu keeps it four minutes fast so people go home."
+    ]
+   },
+   {
+    "at": [
+     0.6,
+     1.1,
+     -1.4
+    ],
+    "prompt": "Finish your noodles",
+    "lines": [
+     "You drink the last of the broth. Rook steals your egg. Kestrel pretends not to watch.",
+     "The clock over the counter clicks over. 11:11."
+    ],
+    "steps": [
+     "noodle_stall"
+    ],
+    "flag": "finished_noodles"
+   }
+  ],
+  "scenes": [
+   {
+    "flag": "at_noodle_stall",
+    "at": [
+     0,
+     0,
+     3.5
+    ],
+    "radius": 2.5,
+    "steps": [
+     "noodle_stall"
+    ],
+    "lines": [
+     "KESTREL: Eleven-oh-two. Rook says this is the best broth in the city. I can't taste. I'm taking it on trust.",
+     "ROOK: Sit down, Spark. Eat something that didn't come out of a vending machine."
+    ]
+   }
+  ],
+  "exit": {
+   "at": [
+    0,
+    1,
+    4.6
+   ],
+   "prompt": "Back out to Kettle Street",
+   "to": "street",
+   "spot": "door:noodle_stall"
+  },
+  "next": "Finish your noodles."
+ },
+ "mercy_entrance": {
+  "name": "HELIX MERCY",
+  "subtitle": "The entrance, 11:20 p.m.",
+  "reach": "train",
+  "stop": "Helix Mercy",
+  "open": {
+   "steps": [
+    "to_mercy"
+   ]
+  },
+  "closed_note": "",
+  "size": [
+   24,
+   0,
+   26
+  ],
+  "outdoor": true,
+  "floor": "#33363c",
+  "ambient": [
+   "#ff4080",
+   0.5
+  ],
+  "lights": [
+   {
+    "at": [
+     0,
+     5,
+     -9
+    ],
+    "color": "#ff2050",
+    "energy": 3.0,
+    "range": 14
+   },
+   {
+    "at": [
+     -8,
+     3,
+     4
+    ],
+    "color": "#ff2a8a",
+    "energy": 1.5,
+    "range": 8
+   },
+   {
+    "at": [
+     8,
+     3,
+     4
+    ],
+    "color": "#30d0ff",
+    "energy": 1.2,
+    "range": 8
+   }
+  ],
+  "spawn": [
+   0,
+   0,
+   10
+  ],
+  "facing": 0,
+  "props": [
+   {
+    "box": [
+     22,
+     10,
+     1
+    ],
+    "at": [
+     0,
+     5,
+     -12
+    ],
+    "color": "#e8ecf0"
+   },
+   {
+    "box": [
+     5,
+     3,
+     0.1
+    ],
+    "at": [
+     0,
+     1.5,
+     -11.45
+    ],
+    "color": "#ff1a8c",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "grid": [
+     1.6,
+     1.2,
+     0.1
+    ],
+    "from": [
+     -9,
+     5,
+     -11.45
+    ],
+    "step": [
+     3,
+     2.4,
+     0
+    ],
+    "count": [
+     7,
+     2
+    ],
+    "color": "#ff4080",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "box": [
+     0.6,
+     1.2,
+     4
+    ],
+    "at": [
+     -6,
+     0.6,
+     2
+    ],
+    "color": "#55585e"
+   },
+   {
+    "box": [
+     0.6,
+     1.2,
+     4
+    ],
+    "at": [
+     6,
+     0.6,
+     2
+    ],
+    "color": "#55585e"
+   },
+   {
+    "car": true,
+    "at": [
+     -8,
+     -0.04,
+     6
+    ],
+    "yaw": 30,
+    "paint": "#f4f4f6",
+    "neon": "#ff1a8c"
+   }
+  ],
+  "signs": [
+   {
+    "text": "HELIX MERCY",
+    "at": [
+     0,
+     8,
+     -11.4
+    ],
+    "size": 0.03,
+    "color": "#ff1a8c"
+   },
+   {
+    "text": "A&E  ·  ENTRANCE",
+    "at": [
+     0,
+     3.4,
+     -11.4
+    ],
+    "size": 0.008,
+    "color": "#ffffff"
+   }
+  ],
+  "people": [
+   {
+    "id": "rook",
+    "scene": "rook",
+    "at": [
+     1.6,
+     0,
+     7.5
+    ],
+    "yaw": 180,
+    "pose": "Idle_LookAround",
+    "talk": [
+     "ROOK: Ninth floor. Ninth. Why is it always the ninth floor?"
+    ]
+   },
+   {
+    "id": "puppet",
+    "scene": "puppet",
+    "at": [
+     -4,
+     0,
+     -6
+    ],
+    "yaw": 160,
+    "pose": "Walk",
+    "talk": [
+     "PUPPETS: Good evening, Jax. We are going to the Tower. You can come."
+    ],
+    "set": {
+     "top_color": "#e8f6ff",
+     "sleeve_color": "#e8f6ff"
+    }
+   },
+   {
+    "id": "puppet",
+    "scene": "puppet",
+    "at": [
+     -1.5,
+     0,
+     -4
+    ],
+    "yaw": 160,
+    "pose": "Walk",
+    "talk": [
+     "PUPPETS: Good evening, Jax. We are going to the Tower. You can come."
+    ],
+    "set": {
+     "top_color": "#ffffff",
+     "sleeve_color": "#ffffff"
+    }
+   },
+   {
+    "id": "puppet",
+    "scene": "puppet",
+    "at": [
+     3,
+     0,
+     -5
+    ],
+    "yaw": 160,
+    "pose": "Walk",
+    "talk": [
+     "PUPPETS: Good evening, Jax. We are going to the Tower. You can come."
+    ],
+    "set": {
+     "top_color": "#9ad0e0",
+     "sleeve_color": "#9ad0e0"
+    }
+   },
+   {
+    "id": "puppet",
+    "scene": "puppet",
+    "at": [
+     5,
+     0,
+     -2
+    ],
+    "yaw": 160,
+    "pose": "Walk",
+    "talk": [
+     "PUPPETS: Good evening, Jax. We are going to the Tower. You can come."
+    ],
+    "set": {
+     "top_color": "#e8f6ff",
+     "sleeve_color": "#e8f6ff"
+    }
+   },
+   {
+    "id": "puppet",
+    "scene": "puppet",
+    "at": [
+     -6,
+     0,
+     -1
+    ],
+    "yaw": 160,
+    "pose": "Walk",
+    "talk": [
+     "PUPPETS: Good evening, Jax. We are going to the Tower. You can come."
+    ],
+    "set": {
+     "top_color": "#ffffff",
+     "sleeve_color": "#ffffff"
+    }
+   }
+  ],
+  "scenes": [
+   {
+    "flag": "at_mercy",
+    "at": [
+     0,
+     0,
+     -8
+    ],
+    "radius": 3.5,
+    "lines": [
+     "ROOK: Doctors. Nurses. Walking out like it's a fire drill.",
+     "KESTREL: The lifts are dead. Stairwells at both ends. Pip is on nine.",
+     "ROOK: Then we take the stairs. Come on."
+    ]
+   }
+  ],
+  "looks": [
+   {
+    "at": [
+     0,
+     1.2,
+     -10.8
+    ],
+    "prompt": "Look at the doors",
+    "lines": [
+     "The doors are wedged open. Nobody is closing them. Nobody is coming in."
+    ]
+   }
+  ],
+  "exit": {
+   "at": [
+    0,
+    1,
+    12
+   ],
+   "prompt": "Mag-rail back to Kettle Street",
+   "to": "street",
+   "spot": "station"
+  },
+  "next": "Get into Helix Mercy. Find Pip."
+ },
+ "mercy_infected": {
+  "name": "HELIX MERCY",
+  "subtitle": "Floor 9",
+  "reach": "none",
+  "size": [
+   10,
+   3.2,
+   40
+  ],
+  "floor": "#c9cfd6",
+  "walls": "#dfe4ea",
+  "ambient": [
+   "#ff7090",
+   0.55
+  ],
+  "lights": [
+   {
+    "at": [
+     0,
+     3,
+     15
+    ],
+    "color": "#ff3050",
+    "energy": 2.0,
+    "range": 10
+   },
+   {
+    "at": [
+     0,
+     3,
+     5
+    ],
+    "color": "#ff3050",
+    "energy": 2.0,
+    "range": 10
+   },
+   {
+    "at": [
+     0,
+     3,
+     -5
+    ],
+    "color": "#ff3050",
+    "energy": 2.0,
+    "range": 10
+   },
+   {
+    "at": [
+     0,
+     3,
+     -16
+    ],
+    "color": "#ff1a8c",
+    "energy": 2.5,
+    "range": 9
+   }
+  ],
+  "spawn": [
+   0,
+   0,
+   17
+  ],
+  "facing": 0,
+  "props": [
+   {
+    "box": [
+     3,
+     1.1,
+     0.8
+    ],
+    "at": [
+     -3,
+     0.55,
+     12
+    ],
+    "color": "#ffffff"
+   },
+   {
+    "box": [
+     1.0,
+     0.6,
+     0.06
+    ],
+    "at": [
+     -3,
+     1.5,
+     12.2
+    ],
+    "color": "#ff1a8c",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "grid": [
+     1.1,
+     0.6,
+     2.0
+    ],
+    "from": [
+     -4.3,
+     0.3,
+     4
+    ],
+    "step": [
+     0,
+     0,
+     -6
+    ],
+    "count": [
+     1,
+     3
+    ],
+    "color": "#f4f6fa"
+   },
+   {
+    "grid": [
+     1.1,
+     0.6,
+     2.0
+    ],
+    "from": [
+     4.3,
+     0.3,
+     1
+    ],
+    "step": [
+     0,
+     0,
+     -6
+    ],
+    "count": [
+     1,
+     2
+    ],
+    "color": "#f4f6fa"
+   },
+   {
+    "grid": [
+     0.05,
+     1.8,
+     0.05
+    ],
+    "from": [
+     -3.5,
+     0.9,
+     5
+    ],
+    "step": [
+     0,
+     0,
+     -6
+    ],
+    "count": [
+     1,
+     3
+    ],
+    "color": "#b0b8c0",
+    "solid": false
+   },
+   {
+    "grid": [
+     3.6,
+     0.08,
+     0.05
+    ],
+    "from": [
+     -3.2,
+     3.1,
+     18
+    ],
+    "step": [
+     0,
+     0,
+     -8
+    ],
+    "count": [
+     1,
+     5
+    ],
+    "color": "#ff2040",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "box": [
+     3.5,
+     3.2,
+     0.3
+    ],
+    "at": [
+     -3.25,
+     1.6,
+     -12
+    ],
+    "color": "#eef1f5"
+   },
+   {
+    "box": [
+     3.5,
+     3.2,
+     0.3
+    ],
+    "at": [
+     3.25,
+     1.6,
+     -12
+    ],
+    "color": "#eef1f5"
+   },
+   {
+    "box": [
+     1.1,
+     0.6,
+     2.1
+    ],
+    "at": [
+     2.8,
+     0.3,
+     -17
+    ],
+    "color": "#ffffff"
+   }
+  ],
+  "signs": [
+   {
+    "text": "ALL PATIENTS: REMAIN CALM.\nWE ARE WITH YOU.",
+    "at": [
+     -3,
+     1.5,
+     12.25
+    ],
+    "size": 0.0025,
+    "color": "#ffffff"
+   },
+   {
+    "text": "(9)",
+    "at": [
+     0,
+     2.4,
+     19.85
+    ],
+    "size": 0.02,
+    "color": "#ff2040",
+    "yaw": 180
+   },
+   {
+    "text": "HELIX HEART  ·  ~~Always watched~~",
+    "at": [
+     4.9,
+     1.9,
+     8
+    ],
+    "size": 0.004,
+    "color": "#ff1a8c",
+    "yaw": -90
+   },
+   {
+    "text": "PIP.  KNOCK.  NO CLOWNS.\nNO ROBOTS EITHER",
+    "at": [
+     -3.25,
+     2.3,
+     -11.83
+    ],
+    "size": 0.004,
+    "color": "#2a6ab0"
+   },
+   {
+    "text": "PIP, 14, FUTURE CHAMPION",
+    "at": [
+     0,
+     2.0,
+     -19.85
+    ],
+    "size": 0.005,
+    "color": "#e05a20"
+   }
+  ]
+ },
+ "circuit_streets": {
+  "name": "THE CIRCUIT",
+  "subtitle": "Crown-edge avenues",
+  "reach": "none",
+  "size": [
+   40,
+   0,
+   40
+  ],
+  "outdoor": true,
+  "floor": "#2a2d33",
+  "ambient": [
+   "#c06080",
+   0.45
+  ],
+  "lights": [
+   {
+    "at": [
+     -10,
+     4,
+     0
+    ],
+    "color": "#ff7030",
+    "energy": 3.0,
+    "range": 12
+   },
+   {
+    "at": [
+     10,
+     4,
+     -6
+    ],
+    "color": "#ff7030",
+    "energy": 2.5,
+    "range": 12
+   },
+   {
+    "at": [
+     0,
+     6,
+     10
+    ],
+    "color": "#30d0ff",
+    "energy": 1.5,
+    "range": 14
+   }
+  ],
+  "spawn": [
+   0,
+   0,
+   14
+  ],
+  "facing": 0,
+  "props": [
+   {
+    "box": [
+     2,
+     8,
+     36
+    ],
+    "at": [
+     -19,
+     4,
+     0
+    ],
+    "color": "#20242c"
+   },
+   {
+    "box": [
+     2,
+     8,
+     36
+    ],
+    "at": [
+     19,
+     4,
+     0
+    ],
+    "color": "#20242c"
+   },
+   {
+    "grid": [
+     0.1,
+     3,
+     5
+    ],
+    "from": [
+     -17.95,
+     1.6,
+     -14
+    ],
+    "step": [
+     0,
+     0,
+     7
+    ],
+    "count": [
+     1,
+     5
+    ],
+    "color": "#60c0ff",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "grid": [
+     0.1,
+     3,
+     5
+    ],
+    "from": [
+     17.95,
+     1.6,
+     -14
+    ],
+    "step": [
+     0,
+     0,
+     7
+    ],
+    "count": [
+     1,
+     5
+    ],
+    "color": "#ff60c0",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "car": true,
+    "at": [
+     -6,
+     -0.04,
+     -4
+    ],
+    "yaw": 70,
+    "paint": "#9a2b2b",
+    "neon": "#ff1a8c"
+   },
+   {
+    "car": true,
+    "at": [
+     -2,
+     -0.04,
+     -6
+    ],
+    "yaw": 100,
+    "paint": "#3b3b3f",
+    "neon": "#ff1a8c"
+   },
+   {
+    "car": true,
+    "at": [
+     4,
+     -0.04,
+     -5
+    ],
+    "yaw": 80,
+    "paint": "#2b4f9a",
+    "neon": "#ff1a8c"
+   },
+   {
+    "car": true,
+    "at": [
+     9,
+     -0.04,
+     6
+    ],
+    "yaw": -20,
+    "paint": "#f4f4f6",
+    "neon": "#ff1a8c"
+   },
+   {
+    "car": true,
+    "at": [
+     -11,
+     -0.04,
+     8
+    ],
+    "yaw": 15,
+    "paint": "#5d2b8a",
+    "neon": "#ff1a8c"
+   }
+  ],
+  "signs": [
+   {
+    "text": "CIRCUIT DISTRICT",
+    "at": [
+     0,
+     7,
+     -19.5
+    ],
+    "size": 0.03,
+    "color": "#ffffff"
+   }
+  ]
+ },
+ "pit_underground": {
+  "name": "THE UNDERGROUND",
+  "subtitle": "The Pit",
+  "reach": "none",
+  "size": [
+   36,
+   7,
+   36
+  ],
+  "floor": "#24201e",
+  "walls": "#2e2a28",
+  "ambient": [
+   "#8090c0",
+   0.4
+  ],
+  "lights": [
+   {
+    "at": [
+     -10,
+     6,
+     -10
+    ],
+    "color": "#ffffff",
+    "energy": 3.0,
+    "range": 14
+   },
+   {
+    "at": [
+     10,
+     6,
+     10
+    ],
+    "color": "#ffffff",
+    "energy": 3.0,
+    "range": 14
+   },
+   {
+    "at": [
+     0,
+     5,
+     0
+    ],
+    "color": "#ff1a8c",
+    "energy": 1.5,
+    "range": 12
+   }
+  ],
+  "spawn": [
+   0,
+   0,
+   14
+  ],
+  "facing": 0,
+  "props": [
+   {
+    "box": [
+     30,
+     1.2,
+     0.6
+    ],
+    "at": [
+     0,
+     0.6,
+     -16
+    ],
+    "color": "#5a4a3a"
+   },
+   {
+    "box": [
+     8,
+     1.0,
+     1.0
+    ],
+    "at": [
+     -10,
+     0.5,
+     4
+    ],
+    "color": "#4a4038"
+   },
+   {
+    "box": [
+     8,
+     1.0,
+     1.0
+    ],
+    "at": [
+     10,
+     0.5,
+     -4
+    ],
+    "color": "#4a4038"
+   },
+   {
+    "grid": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "from": [
+     -15,
+     6.5,
+     -15
+    ],
+    "step": [
+     6,
+     0,
+     6
+    ],
+    "count": [
+     6,
+     6
+    ],
+    "color": "#ffffff",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "car": true,
+    "at": [
+     -12,
+     -0.04,
+     -10
+    ],
+    "yaw": 45,
+    "paint": "#3b3b3f",
+    "neon": "#00e5ff"
+   },
+   {
+    "car": true,
+    "at": [
+     12,
+     -0.04,
+     10
+    ],
+    "yaw": 200,
+    "paint": "#8a7a2b",
+    "neon": "#00e5ff"
+   }
+  ],
+  "signs": [
+   {
+    "text": "THE PIT",
+    "at": [
+     0,
+     5,
+     -17.8
+    ],
+    "size": 0.03,
+    "color": "#ffb040"
+   },
+   {
+    "text": "NOBODY HIJACKS MY PIT TWICE  -M",
+    "at": [
+     0,
+     3.5,
+     -17.8
+    ],
+    "size": 0.008,
+    "color": "#ffffff"
+   }
+  ]
+ },
+ "sky_bridge": {
+  "name": "SKY LANES",
+  "subtitle": "The bridges, 300 m up",
+  "reach": "none",
+  "size": [
+   16,
+   0,
+   40
+  ],
+  "outdoor": true,
+  "floor": "#3a3f48",
+  "ambient": [
+   "#7080c0",
+   0.5
+  ],
+  "lights": [
+   {
+    "at": [
+     0,
+     5,
+     12
+    ],
+    "color": "#30d0ff",
+    "energy": 2.0,
+    "range": 12
+   },
+   {
+    "at": [
+     0,
+     5,
+     0
+    ],
+    "color": "#30d0ff",
+    "energy": 2.0,
+    "range": 12
+   },
+   {
+    "at": [
+     0,
+     5,
+     -12
+    ],
+    "color": "#30d0ff",
+    "energy": 2.0,
+    "range": 12
+   }
+  ],
+  "spawn": [
+   0,
+   0,
+   15
+  ],
+  "facing": 0,
+  "props": [
+   {
+    "box": [
+     0.3,
+     1.0,
+     40
+    ],
+    "at": [
+     -7.9,
+     0.5,
+     0
+    ],
+    "color": "#8090a0"
+   },
+   {
+    "box": [
+     0.3,
+     1.0,
+     40
+    ],
+    "at": [
+     7.9,
+     0.5,
+     0
+    ],
+    "color": "#8090a0"
+   },
+   {
+    "grid": [
+     0.2,
+     0.1,
+     40
+    ],
+    "from": [
+     -7.9,
+     1.05,
+     0
+    ],
+    "step": [
+     15.8,
+     0,
+     0
+    ],
+    "count": [
+     2,
+     1
+    ],
+    "color": "#30d0ff",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "car": true,
+    "at": [
+     3,
+     -0.04,
+     -6
+    ],
+    "yaw": 10,
+    "paint": "#2b8a5d",
+    "neon": "#ff1a8c"
+   }
+  ],
+  "signs": [
+   {
+    "text": "SKY LANES  ·  SPIRAL",
+    "at": [
+     0,
+     4,
+     -19.5
+    ],
+    "size": 0.02,
+    "color": "#30d0ff"
+   }
+  ]
+ },
+ "cemetery_act4": {
+  "name": "KETTLE CEMETERY",
+  "subtitle": "Rain, and candles someone keeps lighting",
+  "reach": "train",
+  "stop": "Kettle Cemetery",
+  "open": {
+   "steps": [
+    "to_old_lab"
+   ]
+  },
+  "closed_note": "",
+  "size": [
+   24,
+   0,
+   30
+  ],
+  "outdoor": true,
+  "floor": "#2a2e2a",
+  "ambient": [
+   "#8a93a8",
+   0.45
+  ],
+  "lights": [
+   {
+    "at": [
+     -2,
+     2.2,
+     8
+    ],
+    "color": "#ffb050",
+    "energy": 1.5,
+    "range": 7
+   },
+   {
+    "at": [
+     2,
+     2.2,
+     -2
+    ],
+    "color": "#ffb050",
+    "energy": 1.5,
+    "range": 7
+   },
+   {
+    "at": [
+     -1,
+     2.2,
+     -8
+    ],
+    "color": "#ffb050",
+    "energy": 1.8,
+    "range": 8
+   },
+   {
+    "at": [
+     0,
+     30,
+     -70
+    ],
+    "color": "#ffffff",
+    "energy": 6.0,
+    "range": 80
+   },
+   {
+    "at": [
+     0,
+     -4,
+     60
+    ],
+    "color": "#ffa040",
+    "energy": 5.0,
+    "range": 70
+   }
+  ],
+  "spawn": [
+   0,
+   0,
+   13
+  ],
+  "facing": 0,
+  "props": [
+   {
+    "box": [
+     0.6,
+     3,
+     0.6
+    ],
+    "at": [
+     -1.8,
+     1.5,
+     14
+    ],
+    "color": "#1a1a1c"
+   },
+   {
+    "box": [
+     0.6,
+     3,
+     0.6
+    ],
+    "at": [
+     1.8,
+     1.5,
+     14
+    ],
+    "color": "#1a1a1c"
+   },
+   {
+    "box": [
+     4.2,
+     0.2,
+     0.2
+    ],
+    "at": [
+     0,
+     3.1,
+     14
+    ],
+    "color": "#1a1a1c"
+   },
+   {
+    "box": [
+     1.4,
+     0.3,
+     24
+    ],
+    "at": [
+     0,
+     0.15,
+     0
+    ],
+    "color": "#4a4d4a",
+    "solid": false
+   },
+   {
+    "grid": [
+     0.6,
+     0.85,
+     0.15
+    ],
+    "from": [
+     -9,
+     0.42,
+     9
+    ],
+    "step": [
+     2.0,
+     0,
+     -3.0
+    ],
+    "count": [
+     3,
+     5
+    ],
+    "color": "#6d726f"
+   },
+   {
+    "grid": [
+     0.6,
+     0.85,
+     0.15
+    ],
+    "from": [
+     5,
+     0.42,
+     9
+    ],
+    "step": [
+     2.0,
+     0,
+     -3.0
+    ],
+    "count": [
+     3,
+     5
+    ],
+    "color": "#6d726f"
+   },
+   {
+    "box": [
+     11,
+     0.5,
+     0.4
+    ],
+    "at": [
+     -7,
+     0.25,
+     -5.5
+    ],
+    "color": "#3a4a34"
+   },
+   {
+    "box": [
+     11,
+     0.5,
+     0.4
+    ],
+    "at": [
+     7,
+     0.25,
+     -5.5
+    ],
+    "color": "#3a4a34"
+   },
+   {
+    "box": [
+     3.2,
+     2.2,
+     0.5
+    ],
+    "at": [
+     0,
+     1.1,
+     -11
+    ],
+    "color": "#0c0c0e"
+   },
+   {
+    "box": [
+     1.3,
+     0.3,
+     0.05
+    ],
+    "at": [
+     0,
+     0.45,
+     -10.72
+    ],
+    "color": "#c08a3a",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "box": [
+     1.8,
+     0.45,
+     0.5
+    ],
+    "at": [
+     5,
+     0.225,
+     -9
+    ],
+    "color": "#3a2c22"
+   },
+   {
+    "box": [
+     0.3,
+     3.2,
+     0.3
+    ],
+    "at": [
+     6.3,
+     1.6,
+     -10.5
+    ],
+    "color": "#2a2420"
+   },
+   {
+    "box": [
+     1.6,
+     0.15,
+     0.15
+    ],
+    "at": [
+     6.3,
+     2.8,
+     -10.5
+    ],
+    "color": "#2a2420",
+    "solid": false
+   },
+   {
+    "box": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "at": [
+     -4,
+     0.5,
+     11
+    ],
+    "color": "#55585a"
+   },
+   {
+    "box": [
+     0.6,
+     1.8,
+     0.45
+    ],
+    "at": [
+     -4,
+     1.9,
+     11
+    ],
+    "color": "#6b6f70"
+   },
+   {
+    "box": [
+     0.15,
+     0.6,
+     0.15
+    ],
+    "at": [
+     -3.6,
+     2.4,
+     11.2
+    ],
+    "color": "#6b6f70"
+   },
+   {
+    "grid": [
+     0.08,
+     0.15,
+     0.08
+    ],
+    "from": [
+     -1.2,
+     0.08,
+     -10.2
+    ],
+    "step": [
+     0.4,
+     0,
+     0
+    ],
+    "count": [
+     7,
+     1
+    ],
+    "color": "#ffb050",
+    "glow": true,
+    "solid": false
+   }
+  ],
+  "signs": [
+   {
+    "text": "KETTLE CEMETERY",
+    "at": [
+     0,
+     3.5,
+     14.1
+    ],
+    "size": 0.012,
+    "color": "#c8c0a8",
+    "yaw": 180
+   },
+   {
+    "text": "KETTLE CIRCUIT  ·  2041\n\n#4  SOL VARELA  ·  #9  CORIN ASHE\nand seven more",
+    "at": [
+     0,
+     1.5,
+     -10.74
+    ],
+    "size": 0.006,
+    "color": "#d8d0b8"
+   }
+  ],
+  "people": [],
+  "looks": [
+   {
+    "at": [
+     0,
+     1.2,
+     -10.5
+    ],
+    "prompt": "Read the plaque",
+    "lines": [
+     "KESTREL: Nine names. Your mum is number four. Sol Varela.",
+     "KESTREL: Number nine is a racer. Corin Ashe. Car nine. Champion two years running.",
+     "JAX: Mum used to say Ashe was the only one who ever scared her on the Circuit."
+    ],
+    "flag": "seen_corin_plaque"
+   },
+   {
+    "at": [
+     0.8,
+     0.6,
+     -10.6
+    ],
+    "prompt": "Look behind the plaque",
+    "lines": [
+     "A photo, tucked in tight: a racer in a helmet with a 9 on it, holding a trophy.",
+     "On the back, in old pen: \"They never gave us a body.\""
+    ]
+   }
+  ],
+  "scenes": [],
+  "exit": {
+   "at": [
+    0,
+    1,
+    14.6
+   ],
+   "prompt": "Mag-rail back to Kettle Street",
+   "to": "street",
+   "spot": "station"
+  },
+  "next": "Get back to the garage. Something's wrong with your back."
+ },
+ "old_lab": {
+  "name": "OLD HELIX LAB",
+  "subtitle": "Pier Four, the docks",
+  "reach": "train",
+  "stop": "Pier Four (old Helix lab)",
+  "open": {
+   "steps": [
+    "to_old_lab"
+   ]
+  },
+  "closed_note": "",
+  "size": [
+   16,
+   5,
+   16
+  ],
+  "floor": "#3a3833",
+  "walls": "#4a4640",
+  "ambient": [
+   "#8090b0",
+   0.45
+  ],
+  "lights": [
+   {
+    "at": [
+     0,
+     4.6,
+     -1
+    ],
+    "color": "#c8d8ff",
+    "energy": 3.0,
+    "range": 9
+   },
+   {
+    "at": [
+     0,
+     2.2,
+     -1.3
+    ],
+    "color": "#ff1a8c",
+    "energy": 0.8,
+    "range": 3
+   }
+  ],
+  "spawn": [
+   0,
+   0,
+   6
+  ],
+  "facing": 0,
+  "props": [
+   {
+    "box": [
+     1.4,
+     2.4,
+     1.0
+    ],
+    "at": [
+     0,
+     1.2,
+     -2
+    ],
+    "color": "#1c1e22"
+   },
+   {
+    "box": [
+     1.5,
+     0.05,
+     1.1
+    ],
+    "at": [
+     0,
+     2.43,
+     -2
+    ],
+    "color": "#d8d4c8",
+    "solid": false
+   },
+   {
+    "box": [
+     0.1,
+     0.1,
+     0.05
+    ],
+    "at": [
+     0,
+     2.1,
+     -1.48
+    ],
+    "color": "#ff1a8c",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "box": [
+     0.05,
+     1.2,
+     2.4
+    ],
+    "at": [
+     -7.9,
+     1.6,
+     -2
+    ],
+    "color": "#f0f0ea"
+   },
+   {
+    "box": [
+     1.6,
+     0.9,
+     0.8
+    ],
+    "at": [
+     5,
+     0.45,
+     -5
+    ],
+    "color": "#5a4a3a"
+   },
+   {
+    "box": [
+     0.2,
+     0.25,
+     0.03
+    ],
+    "at": [
+     4.6,
+     1.02,
+     -5
+    ],
+    "color": "#c8a870",
+    "solid": false
+   },
+   {
+    "box": [
+     0.9,
+     0.4,
+     2.0
+    ],
+    "at": [
+     5.5,
+     0.2,
+     3
+    ],
+    "color": "#3a4a3a"
+   },
+   {
+    "box": [
+     0.8,
+     0.5,
+     0.8
+    ],
+    "at": [
+     0,
+     0.25,
+     -4.2
+    ],
+    "color": "#6a5a40"
+   },
+   {
+    "box": [
+     6,
+     4.4,
+     0.2
+    ],
+    "at": [
+     0,
+     2.2,
+     7.85
+    ],
+    "color": "#5a5a5e"
+   },
+   {
+    "box": [
+     3,
+     0.1,
+     3
+    ],
+    "at": [
+     0,
+     4.95,
+     -1
+    ],
+    "color": "#c8d8ff",
+    "glow": true,
+    "solid": false
+   }
+  ],
+  "signs": [
+   {
+    "text": "TRAFFIC CONTROL PROJECT\nOVERCLOCK v0.1",
+    "at": [
+     0,
+     1.5,
+     -1.48
+    ],
+    "size": 0.004,
+    "color": "#c8c0a8"
+   },
+   {
+    "text": "Goal: zero traffic deaths.\nYear 1: 41 -> 3.\n\nIt isn't broken. It's poisoned.",
+    "at": [
+     -7.85,
+     1.7,
+     -2
+    ],
+    "size": 0.004,
+    "color": "#202830",
+    "yaw": 90
+   }
+  ],
+  "people": [
+   {
+    "id": "marr",
+    "scene": "marr",
+    "at": [
+     0,
+     0.5,
+     -4.2
+    ],
+    "yaw": 0,
+    "pose": "GroundSit_Idle",
+    "talk": [
+     "MARR: Look around, if you want. You will anyway."
+    ]
+   }
+  ],
+  "looks": [
+   {
+    "at": [
+     -7.4,
+     1.6,
+     -2
+    ],
+    "prompt": "Read the whiteboard",
+    "lines": [
+     "Marr's old handwriting: \"Goal: zero traffic deaths. Year 1: 41 -> 3.\"",
+     "Under it, in newer pen: \"It isn't broken. It's poisoned.\""
+    ]
+   },
+   {
+    "at": [
+     4.6,
+     1.2,
+     -4.6
+    ],
+    "prompt": "Look at the framed photo",
+    "lines": [
+     "Marr and your mother at a race, laughing at something off-camera.",
+     "Another photo behind it: Marr and Solenne, fifteen years younger, cutting a ribbon. Both smiling. Only one meant it."
+    ]
+   },
+   {
+    "at": [
+     0.8,
+     1.6,
+     -1.5
+    ],
+    "prompt": "Look at the rack",
+    "lines": [
+     "One status light, blinking slowly. When you step closer, it turns toward you like an eye.",
+     "A sticky note on the side, in Marr's handwriting: \"Say good morning to it. It likes that.\""
+    ]
+   },
+   {
+    "at": [
+     5.5,
+     0.8,
+     3
+    ],
+    "prompt": "Look at the camp bed",
+    "lines": [
+     "A camp bed, a coat for a blanket, a cold cup of tea. Marr has been sleeping here."
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "flag": "at_old_lab",
+    "at": [
+     0,
+     0,
+     -3.4
+    ],
+    "radius": 1.8,
+    "lines": [
+     "MARR: You took the node out. Good.",
+     "KESTREL: Jax. Whatever you decide, I'm here."
+    ]
+   }
+  ],
+  "exit": {
+   "at": [
+    0,
+    1,
+    7.3
+   ],
+   "prompt": "Mag-rail back to Kettle Street",
+   "to": "street",
+   "spot": "station"
+  },
+  "next": "Find Marr. She is behind the rack."
+ },
+ "helix_tower": {
+  "name": "HELIX TOWER",
+  "subtitle": "120 floors. The atrium.",
+  "reach": "train",
+  "stop": "Helix Tower",
+  "open": {
+   "steps": [
+    "tower"
+   ]
+  },
+  "closed_note": "",
+  "size": [
+   20,
+   6,
+   44
+  ],
+  "floor": "#e8eaee",
+  "walls": "#f4f5f7",
+  "ambient": [
+   "#ffffff",
+   0.7
+  ],
+  "lights": [
+   {
+    "at": [
+     0,
+     5.5,
+     14
+    ],
+    "color": "#ffffff",
+    "energy": 2.5,
+    "range": 14
+   },
+   {
+    "at": [
+     0,
+     5.5,
+     0
+    ],
+    "color": "#ffffff",
+    "energy": 2.0,
+    "range": 12
+   },
+   {
+    "at": [
+     0,
+     4,
+     -14
+    ],
+    "color": "#ff1a8c",
+    "energy": 3.0,
+    "range": 14
+   }
+  ],
+  "spawn": [
+   0,
+   0,
+   19
+  ],
+  "facing": 0,
+  "props": [
+   {
+    "box": [
+     6,
+     1.1,
+     1.2
+    ],
+    "at": [
+     5,
+     0.55,
+     12
+    ],
+    "color": "#ffffff"
+   },
+   {
+    "box": [
+     18,
+     5.8,
+     0.3
+    ],
+    "at": [
+     0,
+     2.9,
+     21.8
+    ],
+    "color": "#d8dade"
+   },
+   {
+    "box": [
+     7,
+     6,
+     0.4
+    ],
+    "at": [
+     -6.5,
+     3,
+     4
+    ],
+    "color": "#f0f1f4"
+   },
+   {
+    "box": [
+     7,
+     6,
+     0.4
+    ],
+    "at": [
+     6.5,
+     3,
+     4
+    ],
+    "color": "#f0f1f4"
+   },
+   {
+    "box": [
+     2.4,
+     3,
+     0.1
+    ],
+    "at": [
+     0,
+     1.5,
+     4.25
+    ],
+    "color": "#9aa0aa"
+   },
+   {
+    "box": [
+     0.2,
+     4,
+     40
+    ],
+    "at": [
+     -9.85,
+     3,
+     -4
+    ],
+    "color": "#ff2a6a",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "grid": [
+     1.2,
+     0.9,
+     0.8
+    ],
+    "from": [
+     -6,
+     0.45,
+     -6
+    ],
+    "step": [
+     3,
+     0,
+     -4
+    ],
+    "count": [
+     5,
+     3
+    ],
+    "color": "#c8ccd4"
+   },
+   {
+    "box": [
+     4,
+     0.9,
+     1.6
+    ],
+    "at": [
+     0,
+     0.45,
+     -18
+    ],
+    "color": "#2a2a30"
+   }
+  ],
+  "signs": [
+   {
+    "text": "HELIX. WE KEEP THE CITY MOVING.",
+    "at": [
+     0,
+     4,
+     21.6
+    ],
+    "size": 0.016,
+    "color": "#202028",
+    "yaw": 180
+   },
+   {
+    "text": "SERVICE LIFT",
+    "at": [
+     0,
+     3.4,
+     4.45
+    ],
+    "size": 0.008,
+    "color": "#202028",
+    "yaw": 180
+   },
+   {
+    "text": "FLOOR 120  ·  OFFICE OF THE CEO",
+    "at": [
+     0,
+     4.5,
+     -21.8
+    ],
+    "size": 0.012,
+    "color": "#ff1a8c"
+   }
+  ],
+  "people": [
+   {
+    "id": "security",
+    "scene": "puppet",
+    "at": [
+     5,
+     0,
+     11
+    ],
+    "yaw": 180,
+    "pose": "Idle",
+    "set": {
+     "top_color": "#202838",
+     "sleeve_color": "#202838",
+     "bottom_color": "#202838"
+    },
+    "talk": [
+     "SECURITY: Welcome to Helix. Do you have an appointment?",
+     "JAX: Yes.",
+     "SECURITY: Wonderful. We'll let him know you're here. He knows."
+    ]
+   }
+  ],
+  "looks": [
+   {
+    "at": [
+     0,
+     1.6,
+     21
+    ],
+    "prompt": "Read the slogan wall",
+    "lines": [
+     "\"WE KEEP THE CITY MOVING.\" Every letter is cracked."
+    ]
+   },
+   {
+    "at": [
+     0,
+     1.4,
+     5
+    ],
+    "prompt": "Take the service lift (Marr's codes)",
+    "lines": [
+     "The keypad takes Marr's codes without a pause.",
+     "KESTREL: Floor 60. 61. If you're going to be sick, please do it in the suit, not on me.",
+     "Windows slide past: the red city dropping away.",
+     "KESTREL: Floor 100. Every chair on this floor is turned to face the windows."
+    ],
+    "after_flag": "marr_convinced",
+    "flag": "rode_lift"
+   },
+   {
+    "at": [
+     0,
+     1.4,
+     5
+    ],
+    "prompt": "Take the service lift",
+    "lines": [
+     "The lift doors are bent where you forced them. The car still runs.",
+     "KESTREL: Floor 60. 61. If you're going to be sick, please do it in the suit, not on me.",
+     "KESTREL: Floor 100. Every chair on this floor is turned to face the windows."
+    ],
+    "after_flag": "tower_by_force",
+    "flag": "rode_lift"
+   },
+   {
+    "at": [
+     -3,
+     1.2,
+     -6
+    ],
+    "prompt": "Look at the desks",
+    "lines": [
+     "Coffee cups still warm. Every chair turned to face the windows."
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "flag": "found_solenne",
+    "after_flag": "rode_lift",
+    "at": [
+     0,
+     0,
+     -16
+    ],
+    "radius": 3,
+    "lines": [
+     "KESTREL: Floor 120. He's in there. His heart rate is very high."
+    ]
+   }
+  ],
+  "exit": {
+   "at": [
+    0,
+    1,
+    21
+   ],
+   "prompt": "Mag-rail back to Kettle Street",
+   "to": "street",
+   "spot": "station"
+  },
+  "next": "Find Solenne. Floor 120."
+ },
+ "tower_office": {
+  "name": "HELIX TOWER",
+  "subtitle": "Floor 120",
+  "reach": "none",
+  "size": [
+   14,
+   4,
+   12
+  ],
+  "floor": "#1a1c22",
+  "walls": "#30203a",
+  "ambient": [
+   "#ff3080",
+   0.6
+  ],
+  "lights": [
+   {
+    "at": [
+     0,
+     3.5,
+     0
+    ],
+    "color": "#ffffff",
+    "energy": 1.2,
+    "range": 9
+   },
+   {
+    "at": [
+     0,
+     2,
+     -5
+    ],
+    "color": "#ff1a8c",
+    "energy": 3.0,
+    "range": 10
+   }
+  ],
+  "spawn": [
+   0,
+   0,
+   4
+  ],
+  "facing": 0,
+  "props": [
+   {
+    "box": [
+     13.8,
+     3.8,
+     0.05
+    ],
+    "at": [
+     0,
+     1.9,
+     -5.9
+    ],
+    "color": "#ff3070",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "box": [
+     3,
+     0.8,
+     1.2
+    ],
+    "at": [
+     0,
+     0.4,
+     -2.5
+    ],
+    "color": "#e8e8ec"
+   },
+   {
+    "grid": [
+     1.2,
+     0.7,
+     0.05
+    ],
+    "from": [
+     -5,
+     2.4,
+     5.9
+    ],
+    "step": [
+     2.5,
+     0,
+     0
+    ],
+    "count": [
+     5,
+     1
+    ],
+    "color": "#ff1a8c",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "box": [
+     0.25,
+     0.3,
+     0.03
+    ],
+    "at": [
+     -0.9,
+     0.95,
+     -2.6
+    ],
+    "color": "#d4a020",
+    "solid": false
+   }
+  ],
+  "signs": [
+   {
+    "text": "ASHGROVE-HELICAL",
+    "at": [
+     -0.9,
+     1.15,
+     -2.58
+    ],
+    "size": 0.002,
+    "color": "#d4a020"
+   },
+   {
+    "text": "OWN THE ROAD.",
+    "at": [
+     0,
+     3.0,
+     -5.85
+    ],
+    "size": 0.01,
+    "color": "#ffffff"
+   }
+  ]
+ },
+ "tower_roof": {
+  "name": "HELIX TOWER",
+  "subtitle": "The roof, 600 m up",
+  "reach": "none",
+  "size": [
+   30,
+   0,
+   30
+  ],
+  "outdoor": true,
+  "floor": "#4a4d52",
+  "ambient": [
+   "#d0a0b0",
+   0.55
+  ],
+  "lights": [
+   {
+    "at": [
+     0,
+     8,
+     0
+    ],
+    "color": "#ff1a8c",
+    "energy": 4.0,
+    "range": 18
+   },
+   {
+    "at": [
+     10,
+     4,
+     10
+    ],
+    "color": "#ffc090",
+    "energy": 2.0,
+    "range": 14
+   },
+   {
+    "at": [
+     -10,
+     4,
+     -10
+    ],
+    "color": "#ffc090",
+    "energy": 2.0,
+    "range": 14
+   }
+  ],
+  "spawn": [
+   0,
+   0,
+   10
+  ],
+  "facing": 0,
+  "props": [
+   {
+    "box": [
+     2.4,
+     24,
+     2.4
+    ],
+    "at": [
+     0,
+     12,
+     -10
+    ],
+    "color": "#2a2a30"
+   },
+   {
+    "box": [
+     0.6,
+     6,
+     0.6
+    ],
+    "at": [
+     0,
+     27,
+     -10
+    ],
+    "color": "#ff1a8c",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "grid": [
+     0.2,
+     9,
+     0.2
+    ],
+    "from": [
+     -12,
+     4.5,
+     -12
+    ],
+    "step": [
+     24,
+     0,
+     24
+    ],
+    "count": [
+     2,
+     2
+    ],
+    "color": "#5a5d62"
+   },
+   {
+    "box": [
+     30,
+     1.0,
+     0.2
+    ],
+    "at": [
+     0,
+     0.5,
+     -14.9
+    ],
+    "color": "#8a8d92"
+   },
+   {
+    "box": [
+     30,
+     1.0,
+     0.2
+    ],
+    "at": [
+     0,
+     0.5,
+     14.9
+    ],
+    "color": "#8a8d92"
+   },
+   {
+    "box": [
+     0.2,
+     1.0,
+     30
+    ],
+    "at": [
+     -14.9,
+     0.5,
+     0
+    ],
+    "color": "#8a8d92"
+   },
+   {
+    "box": [
+     0.2,
+     1.0,
+     30
+    ],
+    "at": [
+     14.9,
+     0.5,
+     0
+    ],
+    "color": "#8a8d92"
+   }
+  ],
+  "signs": [
+   {
+    "text": "9",
+    "at": [
+     0,
+     2.2,
+     -8.75
+    ],
+    "size": 0.03,
+    "color": "#ff3030"
+   }
+  ]
+ }
+}

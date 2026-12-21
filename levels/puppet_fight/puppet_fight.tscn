@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/puppet_fight/puppet_fight.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://levels/arena/fight_hud.tscn" id="2_hud"]
+
+[node name="PuppetFight" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="FightHud" parent="." instance=ExtResource("2_hud")]

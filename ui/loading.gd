@@ -27,6 +27,13 @@ const PLACES := {
 	"res://levels/pit_fight/pit_fight.tscn": ["THE PIT", "Under the Lantern Market. Moxie Calder's robot fights."],
 	"res://levels/forge_fight/forge_fight.tscn": ["THE SEALED FORGE", "Under Kettle Street. Something on the rim."],
 	"res://levels/drone_cup/drone_cup.tscn": ["THE PIT", "The Underground Drone Cup."],
+	"res://levels/mercy/mercy.tscn": ["HELIX MERCY", "Floor 9. Find Pip. Hurt no one you don't have to."],
+	"res://levels/lights_out/lights_out.tscn": ["LIGHTS OUT", "Kestrel's infection map"],
+	"res://levels/inside/inside.tscn": ["JAX'S GARAGE", "The workbench. Hold still."],
+	"res://levels/marr_choice/marr_choice.tscn": ["OLD HELIX LAB", "Pier Four"],
+	"res://levels/puppet_fight/puppet_fight.tscn": ["HELIX TOWER", "The atrium, the hard way"],
+	"res://levels/siege/siege.tscn": ["KETTLE STREET", "Wave 4. Siege."],
+	"res://levels/hex_roof/hex_roof.tscn": ["HELIX TOWER", "The roof, at dawn"],
 }
 
 @onready var bar: ProgressBar = %Bar

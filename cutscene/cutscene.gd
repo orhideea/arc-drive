@@ -40,6 +40,8 @@ const ACTORS := {
 	"moxie": preload("res://characters/moxie.tscn"),
 	"aurel": preload("res://characters/aurel.tscn"),
 	"solenne": preload("res://characters/solenne.tscn"),
+	"auntie_shu": preload("res://characters/auntie_shu.tscn"),
+	"puppet": preload("res://characters/puppet.tscn"),
 }
 const OVERCLOCK_COLOR := Color(1, 0.1, 0.5)
 const KESTREL_COLOR := Color(0, 0.9, 1)
@@ -68,6 +70,8 @@ const SPEAKER_COLORS := {
 	"AUREL": Color(1, 0.8, 0.45),
 	"SOLENNE": Color(0.95, 0.95, 1),
 	"JOURNAL": Color(1, 0.85, 0.6),
+	"AUNTIE": Color(1, 0.6, 0.35),
+	"PUPPETS": Color(1, 0.2, 0.6),
 }
 ## Lines shown in the yellow caption box at the top of the panel instead of as speech.
 const CAPTION_SPEAKERS := ["CAPTION", "ON-SCREEN", "BIG SCREEN", "SMALL PRINT", "SCREENS"]
