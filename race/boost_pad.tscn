@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://race/boost_pad.gd" id="1_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_area"]
+size = Vector3(5, 2, 4)
+
+[sub_resource type="StandardMaterial3D" id="Material_pad"]
+albedo_color = Color(0, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.9, 1, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_chevron"]
+material = SubResource("Material_pad")
+size = Vector3(2.8, 0.03, 0.35)
+
+[node name="BoostPad" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_area")
+
+[node name="ChevronLeft1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, -0.95, 0.03, -0.6)
+mesh = SubResource("BoxMesh_chevron")
+
+[node name="ChevronRight1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 0.95, 0.03, -0.6)
+mesh = SubResource("BoxMesh_chevron")
+
+[node name="ChevronLeft2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, -0.95, 0.03, 0.8)
+mesh = SubResource("BoxMesh_chevron")
+
+[node name="ChevronRight2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 0.95, 0.03, 0.8)
+mesh = SubResource("BoxMesh_chevron")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+light_color = Color(0, 0.9, 1, 1)
+light_energy = 1.5
+omni_range = 5.0

@@ -33,6 +33,10 @@ func _physics_process(delta: float) -> void:
 	car.wants_boost = corner_angle < 0.1
 	car.handbrake = false
 
+	# Rivals fire their pickups after a short random wait.
+	if car.held_item != "" and randf() < delta * 0.4:
+		car.use_item()
+
 	if car.can_drive and (car.get_speed() < 2.0 or car.global_basis.y.y < 0.5):
 		stuck_time += delta
 	else:

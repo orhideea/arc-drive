@@ -40,6 +40,7 @@ func _init():
 	add("handbrake", [key(KEY_SPACE), pad(JOY_BUTTON_B)])
 	add("boost", [key(KEY_SHIFT), pad(JOY_BUTTON_A)])
 	add("reset_car", [key(KEY_R), pad(JOY_BUTTON_BACK)])
+	add("use_item", [key(KEY_F), pad(JOY_BUTTON_X)])
 	# Suit movement
 	add("move_forward", [key(KEY_UP), key(KEY_W), axis(JOY_AXIS_LEFT_Y, -1.0)])
 	add("move_back", [key(KEY_DOWN), key(KEY_S), axis(JOY_AXIS_LEFT_Y, 1.0)])

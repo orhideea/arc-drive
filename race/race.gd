@@ -43,6 +43,7 @@ func _ready() -> void:
 		racers.append(racer)
 		car.race_line = race_line
 		car.can_drive = false
+		car.item_used.connect(_on_item_used)
 		if car.player_controlled:
 			player_racer = racer
 			car.apply_parts(Game.equipped_parts())
@@ -65,11 +66,13 @@ func _physics_process(delta: float) -> void:
 	race_time += delta
 	for racer in racers:
 		update_racer(racer)
+		racer.car.in_slipstream = is_in_slipstream(racer.car)
 
 	var standings := get_standings()
 	var player_car := player_racer.car
 	hud.show_status(standings.find(player_racer) + 1, racers.size(), player_racer.lap, laps, race_time)
 	hud.show_speed(player_car.get_speed() * 3.6, player_car.boost)
+	hud.show_item(player_car)
 
 
 func start_race() -> void:
@@ -95,6 +98,44 @@ func update_racer(racer: Racer) -> void:
 		racer.finish_time = race_time
 		if racer == player_racer:
 			finish_race()
+
+
+## True when the car is tucked in close behind another car, out of the wind.
+func is_in_slipstream(car: Car) -> bool:
+	if car.get_speed() < 15.0:
+		return false
+	for other in racers:
+		var to_other := other.car.global_position - car.global_position
+		var distance := to_other.length()
+		if other.car != car and distance > 3.0 and distance < 18.0:
+			if car.global_basis.z.dot(to_other / distance) > 0.97:
+				return true
+	return false
+
+
+## Pickups that reach other cars. Nitro and shield work on the car itself.
+func _on_item_used(car: Car, item: String) -> void:
+	if item != "EMP":
+		return
+	# The EMP knocks out the engine of the nearest car ahead, within 60 metres.
+	var target: Car = null
+	var nearest := 60.0
+	for other in racers:
+		var to_other := other.car.global_position - car.global_position
+		if other.car != car and to_other.length() < nearest and car.global_basis.z.dot(to_other) > 0.0:
+			target = other.car
+			nearest = to_other.length()
+	if target == null:
+		return
+	if target.shield_time > 0.0:
+		if target == player_racer.car:
+			hud.show_message("SHIELD BLOCKED THE EMP", 1.5)
+		return
+	target.stun_time = 1.5
+	if target == player_racer.car:
+		hud.show_message("EMP HIT", 1.5, Color(1, 0.3, 0.3))
+	elif car == player_racer.car:
+		hud.show_message("EMP HIT %s" % target.name.to_upper(), 1.5)
 
 
 func get_track_offset(car: Node3D) -> float:

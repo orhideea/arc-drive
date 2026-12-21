@@ -3,6 +3,11 @@ extends VehicleBody3D
 ## A car driven by the player or by a rival driver.
 ## Rival drivers set throttle, steer_input, handbrake and wants_boost every frame.
 
+## Sent when the car fires a pickup, so the race can apply effects that reach other cars.
+signal item_used(car: Car, item: String)
+
+const ITEMS := ["NITRO", "SHIELD", "EMP"]
+
 @export var player_controlled := true
 @export var neon_color := Color(0, 0.9, 1)
 @export var engine_power := 2500.0
@@ -32,6 +37,15 @@ var can_drive := true
 var race_line: Path3D
 ## How well the car's parts resist Overclock, from 0 to 1.
 var shielding := 0.0
+## The pickup the car is carrying: "", "NITRO", "SHIELD" or "EMP".
+var held_item := ""
+var nitro_time := 0.0
+## While above zero, Overclock's hacks and EMPs can't touch the car.
+var shield_time := 0.0
+## While above zero, the engine is knocked out by an EMP.
+var stun_time := 0.0
+## Set by the race when the car is tucked in behind another one.
+var in_slipstream := false
 
 @onready var rear_left: VehicleWheel3D = $RearLeft
 @onready var rear_right: VehicleWheel3D = $RearRight
@@ -47,6 +61,15 @@ func _physics_process(delta: float) -> void:
 		read_player_input()
 		if Input.is_action_just_pressed("reset_car"):
 			reset()
+		if Input.is_action_just_pressed("use_item"):
+			use_item()
+
+	nitro_time = maxf(nitro_time - delta, 0.0)
+	shield_time = maxf(shield_time - delta, 0.0)
+	stun_time = maxf(stun_time - delta, 0.0)
+	if stun_time > 0.0:
+		throttle = 0.0
+		wants_boost = false
 
 	if not can_drive:
 		throttle = 0.0
@@ -57,11 +80,16 @@ func _physics_process(delta: float) -> void:
 	if is_boosting:
 		boost = maxf(boost - boost_drain * delta, 0.0)
 	else:
-		boost = minf(boost + boost_refill * delta, 1.0)
+		var refill := boost_refill * (2.5 if in_slipstream else 1.0)
+		boost = minf(boost + refill * delta, 1.0)
 
 	engine_force = throttle * engine_power
 	if is_boosting:
 		engine_force += boost_power
+	if nitro_time > 0.0:
+		engine_force += boost_power * 1.5
+	if in_slipstream and throttle > 0.0:
+		engine_force *= 1.2
 
 	var speed_ratio := clampf(get_speed() / high_speed, 0.0, 1.0)
 	var steer_limit := lerpf(max_steer_angle, high_speed_steer_angle, speed_ratio)
@@ -101,6 +129,24 @@ func reset() -> void:
 	global_transform = Transform3D(Basis.looking_at(-forward), spot + Vector3.UP * 1.0)
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
+
+
+## Fires the held pickup.
+func use_item() -> void:
+	match held_item:
+		"NITRO":
+			nitro_time = 2.5
+		"SHIELD":
+			shield_time = 8.0
+	if held_item != "":
+		item_used.emit(self, held_item)
+	held_item = ""
+
+
+## A kick forward from a boost pad on the road.
+func speed_burst() -> void:
+	apply_central_impulse(global_basis.z * mass * 5.0)
+	boost = minf(boost + 0.25, 1.0)
 
 
 ## Adds the stats of each part to the car.

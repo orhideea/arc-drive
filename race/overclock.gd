@@ -103,7 +103,7 @@ func shift_barrier() -> void:
 ## Hijacks the player's Flux: less power and scrambled telemetry for a few seconds.
 func hack_player() -> void:
 	var car: Car = race.player_racer.car
-	if car.shielding >= 0.95:
+	if car.shielding >= 0.95 or car.shield_time > 0.0:
 		race.hud.show_message("FIREWALL HELD", 2.0, Color(0, 0.9, 1))
 		return
 	say("OVERCLOCK: Your telemetry looks... unreliable.")

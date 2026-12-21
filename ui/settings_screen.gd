@@ -16,13 +16,15 @@ const CHECKBOXES := [
 	["subtitles", "SUBTITLES"],
 ]
 const CONTROLS_TEXT := """DRIVING
-W / S  accelerate, brake      A / D  steer
-Space  handbrake (drift)      Shift  boost
+W / S or Up / Down  accelerate, brake      A / D or Left / Right  steer
+Space  handbrake (drift)      Shift  boost      F  use pickup
 R  back on the track      V  change camera view
+Drive through ? boxes for pickups: NITRO, SHIELD, EMP
+Blue arrows on the road give a burst of speed. Tuck in behind a car to slipstream.
 Mouse wheel  zoom the camera
 
 ON FOOT
-W A S D  move      Mouse  look      Space  jump
+W A S D or arrows  move      Mouse  look      Space  jump
 Shift  dodge       E  use           Tab  codex
 V  change view (third person, shoulder, first person)
 

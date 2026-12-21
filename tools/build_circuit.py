@@ -72,6 +72,11 @@ add('''[gd_scene format=3]
 [ext_resource type="Shader" path="res://props/building.gdshader" id="8_building"]
 [ext_resource type="PackedScene" path="res://props/street_light.tscn" id="9_light"]
 [ext_resource type="Script" path="res://race/overclock.gd" id="10_overclock"]
+[ext_resource type="PackedScene" path="res://race/boost_pad.tscn" id="14_pad"]
+[ext_resource type="PackedScene" path="res://race/pickup.tscn" id="15_pickup"]
+[ext_resource type="PackedScene" path="res://assets/city/Building_Small_1.gltf" id="11_small"]
+[ext_resource type="PackedScene" path="res://assets/city/Building_Medium_2_001.gltf" id="12_medium"]
+[ext_resource type="PackedScene" path="res://assets/city/Building_Large_2.gltf" id="13_large"]
 
 [sub_resource type="Curve3D" id="Curve3D_track"]
 closed = true
@@ -320,47 +325,89 @@ color = {colors[count % 3]}
 ''')
     d += 70
 
-# A ring of towers around the circuit.
+# A ring of city blocks around the circuit, built from the Downtown City kit (CC0).
+# Footprints: local x from, x to, z back (the facade is at z 0.3), height.
+BUILDINGS = {
+    "Building_Small_1": (-7.23, 5.23, -12.23, 17.0, "11_small"),
+    "Building_Medium_2_001": (-7.53, 7.53, -12.49, 25.0, "12_medium"),
+    "Building_Large_2": (-9.32, 11.32, -16.32, 28.0, "13_large"),
+}
 add('[node name="City" type="Node3D" parent="."]\n')
 count = 0
 attempts = 0
 placed = []
-while count < 70 and attempts < 3000:
+while count < 80 and attempts < 4000:
     attempts += 1
     x = random.uniform(-260, 360)
     z = random.uniform(-150, 300)
-    w = random.uniform(14, 30)
-    dpt = random.uniform(14, 30)
-    h = random.choice([random.uniform(20, 45), random.uniform(40, 110)])
-    if too_close(x, z, max(w, dpt) * 0.75 + 30):
+    kind = random.choice(list(BUILDINGS))
+    x0, x1, back, height, resource = BUILDINGS[kind]
+    scale = random.choice([1.0, 1.3, 1.6, random.uniform(2.0, 3.5)])
+    size = max(x1 - x0, -back) * scale
+    if too_close(x, z, size * 0.75 + 26):
         continue
-    if any(math.dist((x, z), q) < 30 for q in placed):
+    if any(math.dist((x, z), q) < size + 6 for q in placed):
         continue
     placed.append((x, z))
     count += 1
-    material = "Material_tower_cyan" if random.random() < 0.6 else "Material_tower_amber"
-    add(f'''[node name="Tower{count}" type="StaticBody3D" parent="City"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {r(x)}, {r(h / 2 - 0.3)}, {r(z)})
+    # Turn the facade towards the nearest part of the track.
+    nearest = min(pts, key=lambda q: math.dist(q, (x, z)))
+    yaw = math.atan2(nearest[0] - x, nearest[1] - z)
+    c, sn = math.cos(yaw), math.sin(yaw)
+    add(f'''[node name="Block{count}" type="StaticBody3D" parent="City"]
+transform = Transform3D({r(c)}, 0, {r(sn)}, 0, 1, 0, {r(-sn)}, 0, {r(c)}, {r(x)}, 0, {r(z)})
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Tower{count}"]
-transform = Transform3D({r(w)}, 0, 0, 0, {r(h)}, 0, 0, 0, {r(dpt)}, 0, 0, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="City/Block{count}"]
+transform = Transform3D({r((x1 - x0) * scale)}, 0, 0, 0, {r(height * scale)}, 0, 0, 0, {r((0.3 - back) * scale)}, {r((x0 + x1) / 2 * scale)}, {r(height * scale / 2)}, {r((0.3 + back) / 2 * scale)})
 shape = SubResource("BoxShape3D_tower")
 
-[node name="Mesh" type="MeshInstance3D" parent="City/Tower{count}"]
-transform = Transform3D({r(w)}, 0, 0, 0, {r(h)}, 0, 0, 0, {r(dpt)}, 0, 0, 0)
-mesh = SubResource("BoxMesh_tower")
-surface_material_override/0 = SubResource("{material}")
+[node name="Building" parent="City/Block{count}" instance=ExtResource("{resource}")]
+transform = Transform3D({r(scale)}, 0, 0, 0, {r(scale)}, 0, 0, 0, {r(scale)}, 0, 0, 0)
 ''')
-    if random.random() < 0.3:
+    if random.random() < 0.35:
         sign = random.choice([("HELIX", "Color(1.6, 0.3, 1, 1)"), ("ARCANETICS", "Color(1.8, 1.1, 0.3, 1)"), ("FLUX//NOW", "Color(0.3, 1.5, 1.8, 1)"), ("OVERCLOCK TRAFFIC SYSTEMS", "Color(1.6, 0.2, 0.4, 1)")])
-        add(f'''[node name="Sign" type="Label3D" parent="City/Tower{count}"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, {r(h / 2 - 4)}, {r(dpt / 2 + 0.1)})
-pixel_size = 0.04
+        add(f'''[node name="Sign" type="Label3D" parent="City/Block{count}"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {r((x0 + x1) / 2 * scale)}, {r(height * scale * 0.8)}, {r(0.3 * scale + 0.4)})
+pixel_size = {r(0.02 * scale)}
 modulate = {sign[1]}
 text = "{sign[0]}"
 font_size = 64
 outline_size = 0
 double_sided = false
+''')
+
+print("city blocks", count)
+
+# Boost pads on the straights, alternating sides, and rows of pickup boxes.
+def corner_sharpness(d):
+    _, f1 = at(d - 20)
+    _, f2 = at(d + 20)
+    return 1 - (f1[0] * f2[0] + f1[1] * f2[1])
+
+add('[node name="BoostPads" type="Node3D" parent="."]\n')
+count = 0
+d = 120.0
+while d < total - 40:
+    if corner_sharpness(d) < 0.02:
+        p, f = at(d)
+        side = 3.5 if count % 2 == 0 else -3.5
+        count += 1
+        add(f'''[node name="BoostPad{count}" parent="BoostPads" instance=ExtResource("14_pad")]
+transform = {yaw_t(f[0], f[1], p[0] - f[1] * side, 0.02, p[1] + f[0] * side)}
+''')
+        d += 110
+    else:
+        d += 10
+print("boost pads", count)
+
+add('[node name="Pickups" type="Node3D" parent="."]\n')
+count = 0
+for d in (200, total * 0.45, total * 0.75):
+    p, f = at(d)
+    for lane in (-5, 0, 5):
+        count += 1
+        add(f'''[node name="Pickup{count}" parent="Pickups" instance=ExtResource("15_pickup")]
+transform = {yaw_t(f[0], f[1], p[0] - f[1] * lane, 0, p[1] + f[0] * lane)}
 ''')
 
 # Cars on the grid, behind the start line.
@@ -405,4 +452,4 @@ race = NodePath("../Race")
 ''')
 
 open(os.path.join(PROJECT, "levels/circuit/circuit.tscn"), "w").write("\n".join(out))
-print("track length", round(total), "towers", count)
+print("track length", round(total))

@@ -8,6 +8,7 @@ signal continue_pressed
 @onready var time_label: Label = $Status/Time
 @onready var speed_label: Label = $Speedometer/Speed
 @onready var boost_bar: ProgressBar = $Speedometer/Boost
+@onready var item_label: Label = $Speedometer/Item
 @onready var message_label: Label = $Message
 @onready var results_panel: PanelContainer = $Results
 @onready var results_label: Label = $Results/Rows/Standings
@@ -53,6 +54,20 @@ func glitch(duration: float) -> void:
 func show_speed(kmh: float, boost: float) -> void:
 	speed_label.text = "%d km/h" % kmh
 	boost_bar.value = boost
+
+
+## Shows what the car is carrying and what it has running.
+func show_item(car: Car) -> void:
+	var parts := []
+	if car.held_item != "":
+		parts.append("[F] %s" % car.held_item)
+	if car.shield_time > 0.0:
+		parts.append("SHIELD UP")
+	if car.stun_time > 0.0:
+		parts.append("ENGINE DOWN")
+	if car.in_slipstream:
+		parts.append("SLIPSTREAM")
+	item_label.text = "   ".join(parts)
 
 
 ## Shows a big message in the middle of the screen. With no duration it stays until replaced.
