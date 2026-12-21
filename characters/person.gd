@@ -6,7 +6,8 @@ extends Node3D
 ##
 ## The bodies, faces and hair are Quaternius's Universal Base Characters, and the animations
 ## his Universal Animation Library (both CC0). Clothes are colours per body part, and the seams
-## between body parts glow like a suit's piping.
+## between body parts glow like a suit's piping. On top of that go the Neon Harbor looks:
+## bold or glowing hair, mohawks, piercings, tattoos and patterned, two-colour outfits.
 
 const MALE_BODY := "res://assets/characters/ubc/Superhero_Male_FullBody.gltf"
 const FEMALE_BODY := "res://assets/characters/ubc/Superhero_Female_FullBody.gltf"
@@ -25,7 +26,13 @@ const HAIR_MODELS := {
 	"spiky": ["Hair_Buzzed", "Hair_BuzzedFemale"],
 	"bun": ["Hair_Buns", "Hair_Buns"],
 	"long": ["Hair_Long", "Hair_Long"],
+	"undercut": ["Hair_Buzzed", "Hair_BuzzedFemale"],
+	"twin_tails": ["Hair_Buns", "Hair_Buns"],
 }
+## Eye height on each body, measured from the models. Face details are placed from it.
+const EYE_HEIGHT := {false: 1.70, true: 1.655}
+## Where tattoos can go. Must match the TATTOO_ numbers in person.gdshader.
+const TATTOO_PLACES := {"face": 1, "neck": 2, "left_arm": 4, "right_arm": 8, "hands": 16}
 ## The hair models were made on one body or the other. The female head sits this much lower.
 const FEMALE_HEAD_OFFSET := Vector3(0, -0.05, 0.0065)
 const FEMALE_HAIR := ["Hair_BuzzedFemale", "Hair_Buns", "Hair_Long"]
@@ -76,13 +83,48 @@ const REGION_COUNT := 8.0
 		seam_color = value
 		rebuild()
 @export_group("Hair and gear")
-@export_enum("none", "short", "spiky", "bun", "long", "beanie", "helmet") var hair := "short":
+@export_enum("none", "short", "spiky", "bun", "long", "beanie", "helmet", "mohawk", "undercut", "twin_tails") var hair := "short":
 	set(value):
 		hair = value
 		rebuild()
 @export var hair_color := Color(0.08, 0.06, 0.05):
 	set(value):
 		hair_color = value
+		rebuild()
+## Neon hair: the hair glows in its own colour.
+@export var hair_glow := false:
+	set(value):
+		hair_glow = value
+		rebuild()
+@export_group("Style")
+## A second clothes colour, used by the top's pattern.
+@export var accent_color := Color(0, 0, 0):
+	set(value):
+		accent_color = value
+		rebuild()
+@export_enum("plain", "stripe", "split", "chevron") var top_pattern := "plain":
+	set(value):
+		top_pattern = value
+		rebuild()
+## Any of: face, neck, left_arm, right_arm, hands. Arms only show if the sleeves are bare
+## (sleeve_color the same as skin_color).
+@export var tattoos: PackedStringArray = []:
+	set(value):
+		tattoos = value
+		rebuild()
+@export var tattoo_color := Color(0.05, 0.05, 0.08):
+	set(value):
+		tattoo_color = value
+		rebuild()
+## Tattoos drawn in light-up ink.
+@export var tattoo_glow := false:
+	set(value):
+		tattoo_glow = value
+		rebuild()
+## Any of: ears, nose, septum, brow, lip.
+@export var piercings: PackedStringArray = []:
+	set(value):
+		piercings = value
 		rebuild()
 ## Any of: goggles, glasses, coat, visor, hydraulic_arm, shoulder_pads, apron, backpack,
 ## headset, prosthetic_arm, chest_plate.
@@ -141,6 +183,8 @@ func rebuild() -> void:
 	add_hair()
 	for item in gear:
 		add_gear(item)
+	for piercing in piercings:
+		add_piercing(piercing)
 	set_up_animations()
 
 
@@ -166,11 +210,21 @@ func dress() -> void:
 	clothes.set_shader_parameter("hand_color", hand_color)
 	clothes.set_shader_parameter("bottom_color", bottom_color)
 	clothes.set_shader_parameter("shoe_color", shoe_color)
+	clothes.set_shader_parameter("accent_color", accent_color)
+	clothes.set_shader_parameter("top_pattern", ["plain", "stripe", "split", "chevron"].find(top_pattern))
+	var places := 0
+	for place in tattoos:
+		places |= TATTOO_PLACES[place]
+	clothes.set_shader_parameter("tattoo_places", places)
+	clothes.set_shader_parameter("tattoo_color", tattoo_color)
+	clothes.set_shader_parameter("tattoo_glow", tattoo_glow)
+	clothes.set_shader_parameter("eye_height", EYE_HEIGHT[female])
 	mesh_instance.set_surface_override_material(0, clothes)
 
 
-## Copies the body mesh with each vertex coloured by the body part it moves with.
-## Done once per body and shared by everyone.
+## Copies the body mesh with each vertex coloured by the body part it moves with,
+## and with its standing position kept in CUSTOM0, so patterns and tattoos stay put
+## on the body as it moves. Done once per body and shared by everyone.
 func get_painted_mesh(mesh_instance: MeshInstance3D) -> ArrayMesh:
 	var key := mesh_instance.mesh.resource_path + str(female)
 	if painted_meshes.has(key):
@@ -179,10 +233,12 @@ func get_painted_mesh(mesh_instance: MeshInstance3D) -> ArrayMesh:
 	var painted := ArrayMesh.new()
 	for surface in source.get_surface_count():
 		var arrays := source.surface_get_arrays(surface)
-		if surface == 0:
-			arrays[Mesh.ARRAY_COLOR] = get_region_colors(arrays, mesh_instance.skin)
 		# Keep the source's layout (such as eight bone weights per vertex), without its compression.
 		var flags := source.surface_get_format(surface) & ~Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES
+		if surface == 0:
+			arrays[Mesh.ARRAY_COLOR] = get_region_colors(arrays, mesh_instance.skin)
+			arrays[Mesh.ARRAY_CUSTOM0] = get_standing_positions(arrays, mesh_instance)
+			flags |= Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
 		painted.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, flags)
 		painted.surface_set_name(surface, source.surface_get_name(surface))
 	painted_meshes[key] = painted
@@ -205,6 +261,16 @@ func get_region_colors(arrays: Array, skin: Skin) -> PackedColorArray:
 		var region := get_region(String(skin.get_bind_name(bind)))
 		colors.append(Color(region / REGION_COUNT, 0, 0))
 	return colors
+
+
+## Each vertex's place on the standing body, in metres (facing +Z, feet at zero).
+func get_standing_positions(arrays: Array, mesh_instance: MeshInstance3D) -> PackedFloat32Array:
+	var to_body := skeleton.transform * mesh_instance.transform
+	var positions := PackedFloat32Array()
+	for vertex: Vector3 in arrays[Mesh.ARRAY_VERTEX]:
+		var on_body := to_body * vertex
+		positions.append_array([on_body.x, on_body.y, on_body.z, 0.0])
+	return positions
 
 
 func get_region(bone_name: String) -> int:
@@ -273,6 +339,22 @@ func cylinder(radius: float, height: float) -> CylinderMesh:
 func add_hair() -> void:
 	var top := 1.70 if not female else 1.65
 	match hair:
+		"mohawk":
+			# A tall crest of spikes from the forehead to the back of the head; the sides are shaved.
+			for i in 7:
+				var z := 0.07 - i * 0.03
+				var height := 0.16 - absf(i - 2.5) * 0.015
+				var spike := CylinderMesh.new()
+				spike.top_radius = 0.0
+				spike.bottom_radius = 0.035
+				spike.height = height
+				attach("Head", spike, hair_color, Vector3(0, top + 0.08 + height * 0.4, z), Vector3(-0.25 - i * 0.12, 0, 0),
+						Vector3(0.6, 1.0, 1.0), hair_glow)
+		"twin_tails":
+			add_hair_model("Hair_Buns")
+			for side in [-1.0, 1.0]:
+				attach("Head", cylinder(0.035, 0.42), hair_color, Vector3(side * 0.11, top - 0.12, -0.06), Vector3(0, 0, side * 0.15),
+						Vector3.ONE, hair_glow)
 		"beanie":
 			attach("Head", sphere(0.105), hair_color, Vector3(0, top + 0.045, -0.03), Vector3.ZERO, Vector3(1.0, 0.85, 1.1))
 			attach("Head", cylinder(0.104, 0.035), hair_color.darkened(0.2), Vector3(0, top - 0.005, -0.03))
@@ -304,11 +386,15 @@ func add_hair_model(model_name: String) -> void:
 	for part: MeshInstance3D in model.find_children("*", "MeshInstance3D"):
 		var material: StandardMaterial3D = part.mesh.surface_get_material(0).duplicate()
 		material.albedo_color = hair_color.lightened(0.35)
+		if hair_glow:
+			material.emission_enabled = true
+			material.emission = hair_color
+			material.emission_energy_multiplier = 1.2
 		part.set_surface_override_material(0, material)
 
 
 func add_gear(item: String) -> void:
-	var eye_height := 1.70 if not female else 1.655
+	var eye_height: float = EYE_HEIGHT[female]
 	match item:
 		"goggles":
 			# Pushed up on the forehead, the way Jax wears them in the workshop.
@@ -357,6 +443,35 @@ func add_gear(item: String) -> void:
 			attach("spine_02", box(Vector3(0.3, 0.55, 0.02)), Color(0.85, 0.82, 0.75), Vector3(0, 1.0, 0.13))
 		"backpack":
 			attach("spine_03", box(Vector3(0.28, 0.36, 0.14)), Color(0.18, 0.2, 0.17), Vector3(0, 1.3, -0.2))
+
+
+## Small metal rings and studs on the face, placed from measurements of the head.
+func add_piercing(place: String) -> void:
+	var eye: float = EYE_HEIGHT[female]
+	var metal := Color(0.85, 0.87, 0.9)
+	match place:
+		"ears":
+			for side in [-1.0, 1.0]:
+				# Two rings down each ear, with a stud above them.
+				attach("Head", torus(0.012), metal, Vector3(side * 0.082, eye - 0.045, -0.018), Vector3(0, PI / 2, PI / 2))
+				attach("Head", torus(0.009), metal, Vector3(side * 0.087, eye - 0.025, -0.024), Vector3(0, PI / 2, PI / 2))
+				attach("Head", sphere(0.005), seam_color, Vector3(side * 0.091, eye - 0.005, -0.03), Vector3.ZERO, Vector3.ONE, true)
+		"nose":
+			attach("Head", torus(0.008), metal, Vector3(0.018, eye - 0.045, 0.106), Vector3(0, 0.4, PI / 2))
+		"septum":
+			attach("Head", torus(0.009), metal, Vector3(0, eye - 0.058, 0.108), Vector3(PI / 2, 0, 0))
+		"brow":
+			for y in [0.02, 0.035]:
+				attach("Head", sphere(0.0045), metal, Vector3(0.045, eye + y, 0.084))
+		"lip":
+			attach("Head", torus(0.008), metal, Vector3(0.012, eye - 0.085, 0.094), Vector3(0, 0, PI / 2))
+
+
+func torus(radius: float) -> TorusMesh:
+	var mesh := TorusMesh.new()
+	mesh.inner_radius = radius - 0.0025
+	mesh.outer_radius = radius
+	return mesh
 
 
 func set_up_animations() -> void:

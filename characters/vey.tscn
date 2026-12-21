@@ -13,3 +13,5 @@ sleeve_color = Color(0.3, 0.3, 0.32, 1)
 bottom_color = Color(0.15, 0.15, 0.17, 1)
 seam_color = Color(1, 0.1, 0.6, 1)
 hair_color = Color(0.15, 0.15, 0.17, 1)
+accent_color = Color(1, 0.1, 0.6, 1)
+top_pattern = "stripe"
