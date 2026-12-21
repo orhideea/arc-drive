@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "ember_titanium_frame"
+display_name = "Ember Titanium Frame"
+slot = "frame"
+description = "Titanium infused with Ember at Marr's Crucible. Light, and it boosts harder, but it runs hot."
+flavour = "Smells like a struck match. Always."
+price = 2600
+boost_power = 700.0
+boost_refill = 0.03
+mass = -120.0
+grip = 0.3

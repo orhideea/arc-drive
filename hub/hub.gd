@@ -15,11 +15,37 @@ const ROOK_LINES := {
 		"ROOK: Kestrel says that thing left a trail in the terminal. Might be worth chasing.",
 		"ROOK: Forty million. ...I'm not saying anything. I'm just saying the number out loud.",
 	],
+	"lantern_market": [
+		"ROOK: Kade's market? Under the old pumping station. Don't buy anything that's still warm.",
+		"ROOK: ...Or anything that's still blinking.",
+	],
+	"marr_lockup": ["ROOK: Marr let you into the lock-up? She's never let anyone in. I used to think she slept in there. ...She does sleep in there."],
+	"undertow": ["ROOK: Undertow. No rules, Spark. I'll be on the radio pretending I'm not scared."],
+	"sky_lanes": ["ROOK: Bikes are for people with no fear and no brains. Dex is both. Be nice to him."],
+	"garage_logs": ["ROOK: Someone's leaking our data? ...You're looking at me like that because I'm standing here, right?"],
+	"nova_bay": ["ROOK: Nova? Helix's golden kid? ...Be careful, Spark. Golden kids have golden lawyers."],
+	"nova_chase": ["ROOK: Go! Go! Car's warm!"],
 }
 const ROOK_LATER_LINES := {
 	"qualifier": ["ROOK: Go on. The car won't fit its own parts. I've asked."],
 	"grand_prix": ["ROOK: Pip's watching the feed from Helix Mercy tonight. No pressure."],
+	"lantern_market": ["ROOK: Go on. Kade doesn't bite. She invoices."],
 }
+## What Kestrel says when the player comes back to the garage at each Act 2 step.
+const STEP_GREETINGS := {
+	"lantern_market": ["KESTREL: Kade's market is under the old pumping station. Mag-rail, Lantern Market stop."],
+	"marr_lockup": ["KESTREL: Marr wants us at her lock-up. Green door, two down from the garage."],
+	"undertow": ["KESTREL: Undertow Run starts at midnight. Back to the Lantern Market."],
+	"sky_lanes": ["KESTREL: Sky Lanes Classic. Mag-rail, Sky Lanes stop. Three hundred metres up. I'm only mentioning it."],
+	"garage_logs": [
+		"KESTREL: Someone is feeding our car's data to Helix. We need proof of who, not a guess.",
+		"KESTREL: There are clues to find. The door has a memory, so start at the terminal. Then the car itself.",
+	],
+	"nova_bay": ["KESTREL: The scanner talks to someone. The terminal can follow its signal. Then: Nova's bay, 2 a.m."],
+	"nova_chase": ["KESTREL: Nova's running for the car. Kettle Circuit, now."],
+}
+## Places with their own door on Kettle Street, built from story/places.json.
+const DOOR_SIZE := Vector3(1.2, 2.3, 0.1)
 
 ## What to do next in the garage, in order, for each race. Each goal is done once its flag
 ## is set: [flag, the thing to go to, what the HUD says].
@@ -53,6 +79,8 @@ const ARRIVAL_SPOTS := {"station": Vector3(53, 0.4, -1.2), "rook_door": Vector3(
 
 var rook_talks := 0
 var goal_target: Node3D
+## The doors built from places.json, by place id.
+var doors := {}
 
 @onready var player: Player = $Player
 @onready var garage_screen: Control = $HubHud/GarageScreen
@@ -73,17 +101,25 @@ func _ready() -> void:
 	$BackCourt/CreditChip.visible = not Game.has_flag("found_credit_chip")
 	$MagRailStation/Gate.interacted.connect(open_station)
 	$RookDoor/Entrance.interacted.connect(go_to_place.bind("rook_flat"))
+	add_doors()
 
 	var step: Dictionary = Game.current_step()
 	if step.get("id") == "grand_prix" and not Game.has_flag("terminal_hacked"):
 		$Garage/Terminal.prompt = "Use terminal (trace Overclock)"
+		$Garage/Terminal.interacted.connect(open_screen.bind(terminal))
+	elif step.get("id") == "garage_logs" and not Game.has_flag("clue_door_log"):
+		$Garage/Terminal.prompt = "Check the door log"
+		$Garage/Terminal.interacted.connect(read_door_log)
+	elif step.get("id") == "nova_bay" and not Game.has_flag("clue_uplink"):
+		terminal.puzzle_id = "uplink"
+		$Garage/Terminal.prompt = "Use terminal (trace the scanner)"
 		$Garage/Terminal.interacted.connect(open_screen.bind(terminal))
 
 	update_credits()
 	update_goal()
 	if Game.arrive_at != "":
 		# Back from another place: no greeting, just put Jax where they came in.
-		player.position = ARRIVAL_SPOTS[Game.arrive_at]
+		player.position = arrival_spot(Game.arrive_at)
 		player.rotation.y = PI
 		$ChaseCamera.look_yaw = PI
 		Game.arrive_at = ""
@@ -102,13 +138,18 @@ func _process(_delta: float) -> void:
 
 
 ## Points the marker and the HUD at the first goal not done yet.
+## Act 1's goals are listed here; later acts keep theirs in the story step itself.
 func update_goal() -> void:
 	var step: Dictionary = Game.current_step()
 	goal_target = null
-	for goal in GOALS.get(step.get("id", ""), []):
+	for goal in step.get("goals", GOALS.get(step.get("id", ""), [])):
 		if goal[0] == "" or not Game.has_flag(goal[0]):
-			goal_target = get_node(goal[1])
-			$HubHud/Info/Objective.text = "%s\n%s" % [step.get("title", ""), goal[2]]
+			var target: String = goal[1]
+			goal_target = doors[target.trim_prefix("door:")] if target.begins_with("door:") else get_node(target)
+			var text: String = goal[2]
+			if step.has("clues"):
+				text += "\nClues found: %d / %d" % [Game.clues_found(), step.clues.size()]
+			$HubHud/Info/Objective.text = "%s\n%s" % [step.get("title", ""), text]
 			Game.objective = goal[2]
 			return
 
@@ -126,6 +167,76 @@ func greet(step: Dictionary) -> void:
 		"grand_prix":
 			Messages.say("KESTREL: I found where it got into my terminal. If you want, we can trace it back.")
 			Messages.say("KESTREL: The stable core is on the parts list now. Marr said to fit everything.")
+		var step_id:
+			for line: String in STEP_GREETINGS.get(step_id, []):
+				Messages.say(line)
+
+
+## A door on the street for each place that has one in places.json, such as Marr's lock-up.
+func add_doors() -> void:
+	var places := Place.load_places()
+	for id: String in places:
+		var info: Dictionary = places[id].get("door", {})
+		if info.is_empty():
+			continue
+		var door := Node3D.new()
+		door.position = Place.to_vector(info.at)
+		add_child(door)
+		var mesh := MeshInstance3D.new()
+		mesh.mesh = BoxMesh.new()
+		mesh.mesh.size = DOOR_SIZE
+		var paint := StandardMaterial3D.new()
+		paint.albedo_color = Color.html(info.color)
+		mesh.mesh.material = paint
+		mesh.position.y = DOOR_SIZE.y / 2.0
+		door.add_child(mesh)
+		var sign_label := Label3D.new()
+		sign_label.text = info.sign
+		sign_label.pixel_size = 0.006
+		sign_label.font_size = 64
+		sign_label.outline_size = 0
+		sign_label.modulate = Color.html(info.get("sign_color", "#ffffff"))
+		sign_label.position = Vector3(0, 2.6, 0.08)
+		door.add_child(sign_label)
+		var entrance := Interactable.new()
+		entrance.prompt = info.prompt
+		entrance.collision_layer = 8
+		entrance.collision_mask = 0
+		entrance.monitoring = false
+		var shape := CollisionShape3D.new()
+		shape.shape = SphereShape3D.new()
+		shape.shape.radius = 1.4
+		entrance.add_child(shape)
+		entrance.position = Vector3(0, 1, 0.8)
+		entrance.interacted.connect(go_to_place.bind(id))
+		door.add_child(entrance)
+		doors[id] = door
+
+
+## Where to stand Jax when they come back from a place: a named spot, or in front of a door.
+func arrival_spot(spot: String) -> Vector3:
+	if spot.begins_with("door:"):
+		return doors[spot.trim_prefix("door:")].position + Vector3(0, 0.25, 1.6)
+	return ARRIVAL_SPOTS[spot]
+
+
+## The first clue of Act 2's investigation: who has come through the garage door.
+func read_door_log() -> void:
+	if Game.has_flag("clue_door_log"):
+		Messages.say("KESTREL: Rook's code, three times this month at odd hours. I still don't like how neatly it points.")
+		return
+	Game.set_flag("clue_door_log")
+	player.can_move = false
+	Messages.play_conversation([
+		"KESTREL//TERM  ·  DOOR LOG, THIS MONTH",
+		"03  02:14  ROOK  ·  09  03:40  ROOK  ·  16  01:55  ROOK",
+		"And, from the night of the ambush: 2:51 A.M.  SHUTTER OPENED.  VALID CODE.",
+		"KESTREL: This points at Rook. I don't like how neatly it points.",
+		"KESTREL: Clue logged. One of three. The next one is on the car: our pit garage at Kettle Circuit.",
+	])
+	await Messages.conversation_finished
+	player.can_move = true
+	update_goal()
 
 
 ## The mag-rail: a list of stops, with the ones not open yet greyed out.
@@ -141,7 +252,8 @@ func open_station() -> void:
 		if place.reach != "train":
 			continue
 		var open := Place.is_open(place, Game)
-		card.add_choice(id, place.stop, open, "" if open else place.closed_note)
+		if open or Place.is_waiting_for_flag(place, Game):
+			card.add_choice(id, place.stop, open, "" if open else place.closed_note)
 	card.add_choice("", "Stay on Kettle Street")
 	add_child(card)
 	var id: String = await card.chosen
@@ -173,6 +285,8 @@ func open_screen(screen: Control) -> void:
 
 
 func _on_screen_closed() -> void:
+	if Game.check_step_done():
+		return
 	player.can_move = true
 	$HubHud/Info.show()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

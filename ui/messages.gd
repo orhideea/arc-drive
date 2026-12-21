@@ -15,6 +15,11 @@ const SPEAKER_COLORS := {
 	"ROOK": Color(1, 0.75, 0.3),
 	"NOVA": Color(1, 0.5, 0.7),
 	"PIP": Color(0.4, 0.95, 1),
+	"KADE": Color(1, 0.72, 0.3),
+	"DEX": Color(0.35, 1, 0.5),
+	"HOLLOWAY": Color(0.5, 0.7, 1),
+	"HEX": Color(1, 0.3, 0.3),
+	"MOTH": Color(1, 0.65, 0.3),
 }
 const THOUGHT_COLOR := Color(0.75, 0.8, 0.85)
 const SECONDS_PER_CHARACTER := 0.06

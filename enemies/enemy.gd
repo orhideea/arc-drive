@@ -7,6 +7,7 @@ extends CharacterBody3D
 ## - "dummy": a crash test dummy for the suit test. Stands still and never attacks.
 ## - "broom": Rook's broom on a drill motor, for the suit test. Stands still and swings
 ##   every few seconds, glowing first, so the player can practise dodging and parrying.
+## - "hex": Overclock's assassin in Act 2. Fast and can't be beaten; the player only has to survive.
 
 signal died(enemy: Enemy)
 
@@ -16,11 +17,12 @@ const MODELS := {
 	"vey": preload("res://characters/vey.tscn"),
 	"dummy": preload("res://characters/warden_white.tscn"),
 	"broom": preload("res://characters/warden_white.tscn"),
+	"hex": preload("res://characters/hex.tscn"),
 }
 const BOLT := preload("res://enemies/shock_bolt.gd")
 const MAGENTA := Color(1, 0.1, 0.55)
 
-@export_enum("trooper", "shock", "vey", "dummy", "broom") var kind := "trooper"
+@export_enum("trooper", "shock", "vey", "dummy", "broom", "hex") var kind := "trooper"
 
 var max_health := 40.0
 var health := 40.0
@@ -86,6 +88,12 @@ func _ready() -> void:
 			attack_range = 2.4
 			damage = 20.0
 			windup_time = 0.9
+		"hex":
+			max_health = 9999.0
+			move_speed = 4.4
+			attack_range = 2.0
+			damage = 9.0
+			windup_time = 0.55
 		"dummy", "broom":
 			max_health = 9999.0
 			move_speed = 0.0
@@ -134,6 +142,10 @@ func _physics_process(delta: float) -> void:
 				start("chase")
 		"stagger", "locked":
 			if state_time >= (2.0 if state == "locked" else 1.6):
+				start("chase")
+		"wait":
+			# Standing back on purpose, as Hex does when Jax is nearly down.
+			if state_time >= 3.0:
 				start("chase")
 
 	face(direction, delta)
@@ -250,7 +262,7 @@ func take_hit(amount: float, heavy: bool) -> void:
 	if state == "locked":
 		amount *= 2.0
 	health -= amount
-	if kind != "vey":
+	if kind != "vey" and kind != "hex":
 		spark()
 	if health <= 0.0:
 		die()

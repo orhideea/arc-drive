@@ -9,6 +9,8 @@ extends Node
 @export var look_ahead := 10.0
 
 var stuck_time := 0.0
+## In races where ramming is allowed, the car this driver tries to hit from the side.
+var ram_target: Car
 
 @onready var car: Car = get_parent()
 
@@ -25,6 +27,11 @@ func _physics_process(delta: float) -> void:
 	var offset := race_line.curve.get_closest_offset(race_line.to_local(car.global_position))
 	var steer_angle := angle_to_track(offset + look_ahead + car.get_speed() * 0.4)
 	car.steer_input = clampf(steer_angle * 2.5, -1.0, 1.0)
+	# Alongside the target, swerve into its side.
+	if ram_target and car.can_drive:
+		var to_target := car.to_local(ram_target.global_position)
+		if absf(to_target.z) < 4.0 and absf(to_target.x) < 6.0:
+			car.steer_input = clampf(signf(to_target.x) * 0.8, -1.0, 1.0)
 
 	# Look further ahead to brake before corners: the sharper the bend, the slower to go.
 	var corner_angle := absf(angle_to_track(offset + 25.0 + car.get_speed() * 1.2))

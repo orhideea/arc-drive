@@ -33,6 +33,11 @@ const ACTORS := {
 	"mother": preload("res://characters/ad_mother.tscn"),
 	"child": preload("res://characters/ad_child.tscn"),
 	"guild": preload("res://characters/guild_worker.tscn"),
+	"kade": preload("res://characters/kade.tscn"),
+	"dex": preload("res://characters/dex.tscn"),
+	"pip": preload("res://characters/pip.tscn"),
+	"holloway": preload("res://characters/holloway.tscn"),
+	"doctor": preload("res://characters/ad_mother.tscn"),
 }
 const OVERCLOCK_COLOR := Color(1, 0.1, 0.5)
 const KESTREL_COLOR := Color(0, 0.9, 1)
@@ -53,9 +58,13 @@ const SPEAKER_COLORS := {
 	"CORIN": Color(1, 0.85, 0.5),
 	"NARRATOR": Color(0.9, 0.95, 1),
 	"TROOPER": Color(1, 0.35, 0.3),
+	"KADE": Color(1, 0.72, 0.3),
+	"DEX": Color(0.35, 1, 0.5),
+	"HOLLOWAY": Color(0.5, 0.7, 1),
+	"PIP": Color(0.4, 0.95, 1),
 }
 ## Lines shown in the yellow caption box at the top of the panel instead of as speech.
-const CAPTION_SPEAKERS := ["CAPTION", "ON-SCREEN", "BIG SCREEN", "SMALL PRINT"]
+const CAPTION_SPEAKERS := ["CAPTION", "ON-SCREEN", "BIG SCREEN", "SMALL PRINT", "SCREENS"]
 
 var panels: Array = []
 var panel_index := -1
@@ -105,6 +114,9 @@ func _process(_delta: float) -> void:
 func build_set(set_name: String) -> Node3D:
 	if set_name == "studio":
 		return Node3D.new()
+	# "place:lantern_market" uses a place from story/places.json as the set.
+	if set_name.begins_with("place:"):
+		return Place.make_set(set_name.trim_prefix("place:"))
 	var level: Node3D = load(SETS[set_name]).instantiate()
 	level.set_script(null)
 	for path in NOT_ON_SET:
@@ -129,7 +141,12 @@ func override_material(mesh: MeshInstance3D) -> StandardMaterial3D:
 
 func open_panel(index: int, first_line: int) -> void:
 	panel_index = index
-	var panel: Dictionary = panels[panel_index]
+	var panel: Dictionary = panels[panel_index].duplicate()
+	# Some panels are staged differently depending on a choice, such as how Nova was dealt with.
+	for variant: Dictionary in panel.get("variants", []):
+		if should_show_line(variant):
+			panel.merge(variant, true)
+			break
 	lines = panel.lines.filter(should_show_line)
 	line_index = clampi(first_line, 0, maxi(lines.size() - 1, 0))
 	%Page.text = "%d / %d" % [panel_index + 1, panels.size()]
@@ -229,6 +246,12 @@ func should_show_line(line: Dictionary) -> bool:
 			return Game.last_place <= 3
 		"not_top3":
 			return Game.last_place > 3
+	# Choices the player made, such as "flag:helped_dex" or "!flag:helped_dex".
+	var condition: String = line.get("if", "")
+	if condition.begins_with("flag:"):
+		return Game.has_flag(condition.trim_prefix("flag:"))
+	if condition.begins_with("!flag:"):
+		return not Game.has_flag(condition.trim_prefix("!flag:"))
 	return true
 
 

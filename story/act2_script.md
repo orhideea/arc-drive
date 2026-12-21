@@ -2,7 +2,61 @@
 
 Episode 2 of 5. It opens with a title card, “ARC//DRIVE — Episode 2: Glitch”, and the recap below plays before `a2_static`.
 
-## Previously on ARC//DRIVE
+## Video recap — “Previously on ARC//DRIVE” (about 60 seconds)
+
+This replaces the three recap panels below with a narrated video, in the same style as Episode 1’s opening video: painted stills, slow camera moves, subtitles. Kestrel narrates. It assumes the player may have forgotten everything, so it re-explains the basics in one breath each. The three panels stay below as the art reference.
+
+**Shot 1 · THE CITY AT NIGHT · 0:00–0:08**
+
+PICTURE: Neon Harbor from above: the white towers of the Crown on the hill, the brass and neon Kettle below.
+
+KESTREL (narrating): This is Neon Harbor. Everything here runs on Flux, a kind of liquid light.
+
+KESTREL: A company called Helix makes it. And a program called Overclock uses it to run every light, camera and car in the city.
+
+**Shot 2 · KETTLE CIRCUIT, NINE YEARS AGO · 0:08–0:16**
+
+PICTURE: The pile-up. Nine cars turning red-magenta at once. Young Jax at the fence.
+
+KESTREL: Nine years ago, Overclock crashed nine race cars at once. Jax’s mother, Sol, died in the pit lane. Helix called it a software fault.
+
+**Shot 3 · THE GARAGE · 0:16–0:26**
+
+PICTURE: Jax lifting the glowing cyan core out of the vice. Kestrel’s wings opening on the terminal.
+
+KESTREL: Two weeks ago, Jax used an old Foundry Guild sigil to make stable Flux. Cyan. Steady. The one power source in the city Overclock can’t get into.
+
+KESTREL: That’s also when I woke up. I run on it too.
+
+**Shot 4 · THE OFFER · 0:26–0:34**
+
+PICTURE: Overclock’s red-magenta text filling the garage terminal: FORTY MILLION CREDITS.
+
+KESTREL: Overclock offered forty million for it. Jax said no.
+
+**Shot 5 · THE AMBUSH · 0:34–0:46**
+
+PICTURE: The garage wrecked. Grey Warden robots in pieces on the floor. Corso Vey slumped against the lift. Jax in the cyan Mk I suit.
+
+KESTREL: So Helix sent Corso Vey and his Warden robots to take it. Jax stopped them, in a suit built for lifting engines.
+
+KESTREL: Then Overclock switched Vey off through his own implants. Like a light.
+
+**Shot 6 · THE DOOR LOG · 0:46–0:54**
+
+PICTURE: Close on the garage keypad. The log on the terminal: SHUTTER OPENED 2:51 A.M. VALID CODE.
+
+KESTREL: Here’s what still bothers me. Someone opened our door that night with our real code. Only three people know it: Jax, Rook, and Dr. Marr.
+
+**Shot 7 · ROOK’S PHONE · 0:54–1:00**
+
+PICTURE: A phone screen glowing red-magenta in the dark, unread: “Pip’s treatment at Helix Mercy can start tomorrow. Fully covered.”
+
+KESTREL: And Jax doesn’t know about this message. You do.
+
+(Cut to the title card: ARC//DRIVE — Episode 2: Glitch.)
+
+## Previously on ARC//DRIVE (panel version, art reference)
 
 Three panels, cut fast, with a narrator box in Kestrel’s voice. They catch up a player who skipped or forgot Episode 1.
 
@@ -21,7 +75,7 @@ Three panels, cut fast, with a narrator box in Kestrel’s voice. They catch up 
 **Recap 3** · INT. GARAGE, WRECKED
 
 - LIGHT: Smoke, cyan suit glow, dawn through the broken shutter.
-- IN FRAME: Jax in the Mk I suit over the beaten Retrieval squad; Rook bleeding by the tool wall.
+- IN FRAME: Jax in the Mk I suit over the wrecked Warden robots and Corso Vey; Rook bleeding by the tool wall.
 - KESTREL: So Helix sent people to take it. Someone let them in with our own door code. We still don’t know who.
 
 ## Locations in this episode
@@ -49,8 +103,46 @@ Act 2 runs over about two weeks: parts go missing, Jax’s designs turn up on He
 | Vesna Kade | Runs the Lantern Market, the black-market bazaar in a drained Foundry reservoir. Sells everything, including information about you to whoever pays. | Warm, motherly, completely transactional. Calls everyone “sweetheart”. Never says no, only “not at that price”. |
 | Dex Varga | Rival racer from Act 1, #33. Loud, cheerful, broke. | Big laugh, bad jokes, says “brother” to everyone. Goes quiet and frightened after the crash. |
 | Sgt. Tamsin Holloway | Aegis Unit officer, Kettle district. Mostly honest, very tired. | Flat cop voice, dry, calls Jax “Kettle”. Knows exactly which colleagues are on Helix money. |
-| Pip | Rook’s sister, 12, long-term patient at Helix Mercy. Seen only in cutscenes. | Sharp, funny, bored of being sick. Calls Rook “Rookie”. |
+| Pip | Rook’s sister, 12, long-term patient at Helix Mercy. First met in Episode 1; can be visited at Helix Mercy. | Sharp, funny, bored of being sick. Calls Rook “Rookie”. |
 | Hex | Assassin, mostly machine. First appearance as a fighter. | Few words, clinical, curious. Asks Jax questions in the middle of trying to kill them. |
+
+### Character cards (new this episode)
+
+Same format as Episode 1: the first time each character appears, a card pauses the game with a portrait and three lines, and the text unlocks in the codex under “People”. Returning characters from Episode 1 get their card again the first time they appear in Episode 2, so a player coming back after a break is reminded.
+
+**VESNA KADE** · 56 · Black-market boss
+
+Who: Runs the Lantern Market, a bazaar hidden in an old Guild reservoir under Kettle Street. Used to buy parts for Helix for twenty years.
+
+Wants: Profit. Also to keep the list she took from Helix: everyone there who ever took a bribe.
+
+To Jax: Will sell you anything. Will sell anything about you, too.
+
+**DEX VARGA** · 25 · Rival racer, #33
+
+Who: A Kettle Street kid like Jax, racing hover bikes and cars on borrowed money. Loud, cheerful, always broke.
+
+Wants: One big win, and a dinner he doesn’t have to pay for.
+
+To Jax: A friendly rival. Calls everyone “brother”.
+
+**SGT. TAMSIN HOLLOWAY** · 49 · Aegis Unit police
+
+Who: A sergeant in the Aegis Unit, the city police. Paid by the city, equipped by Helix. Tired and mostly honest.
+
+Wants: To get through one week without a Helix “incident”.
+
+To Jax: The one cop who answers when you call. Calls Jax “Kettle”.
+
+**HEX** · Unknown · Overclock’s assassin
+
+Who: A tall killer that is mostly machine. Only the jaw, throat and part of the brain are human. Has a faded “9” on one shoulder.
+
+Wants: Says it wants to “see what you do with your hands”.
+
+To Jax: Sent by Overclock. It says it “used to race”.
+
+Returning cards, shortened: **JAX** (you), **KESTREL** (your assistant, runs on the stable core), **ROOK** (your best friend; sister Pip is in hospital), **PIP** (Rook’s sister, 12, lives on a failing Helix heart regulator), **DR. MARR** (your mentor; helped build Overclock, then quit), **NOVA** (Helix’s champion; your rival), **OVERCLOCK** (the city AI that wants your core).
 
 ### Story beats
 
@@ -178,7 +270,81 @@ Plays when Jax finds the Frost frame at the Lantern Market.
 
 ---
 
-### Cutscene `a2_dex` — “Mercy” (6 panels)
+### Video — “The Crucible” (about 90 seconds)
+
+New scene. Plays after `a2_market`, when Jax brings the Frost frame home, and before Undertow Run. It introduces Dr. Marr’s workshop, the Crucible, and the four Guild elements, which are Act 2’s new garage system. It is told in dialogue, with Marr teaching and Kestrel asking the questions a new player would.
+
+**Shot 1 · INT. MARR’S LOCK-UP, KETTLE STREET, NIGHT**
+
+PICTURE: A narrow brick lock-up two doors down from Jax’s garage, behind a green door with no sign. Shelves of labelled jars, old Helix manuals with pages torn out, a drafting table. In the middle of the floor, under a dust sheet, something round and heavy.
+
+NAME TAG / CARD: DR. ILSE MARR
+
+MARR: Close the door. All the way. Thank you.
+
+JAX: You’ve never let me in here.
+
+MARR: You’ve never needed to be in here.
+
+**Shot 2 · THE CRUCIBLE**
+
+PICTURE: Marr pulls off the dust sheet. A brass Guild crucible the size of an oil drum, its surface covered in four rings of gold sigils, each ring a different style. Four small glass vials sit in slots around the rim: orange, pale blue, violet and dull grey.
+
+KESTREL: That’s Guild work. Real Guild work. Where did you get it?
+
+MARR: The Underground. Before Helix sealed it. I was younger and less sensible.
+
+**Shot 3 · THE FOUR ELEMENTS**
+
+PICTURE: Close on the vials as Marr touches each one. Each glows as she names it.
+
+MARR: The Guild didn’t think of Flux as one thing. They split it four ways.
+
+MARR: Ember. Heat and speed. Frost. Cold and control. Volt. Lightning; it jumps between machines and scrambles them. Iron. Weight. Armour. Things that don’t move when hit.
+
+KESTREL: And the fifth slot? There’s an empty one.
+
+MARR: The fifth is a story the Guild told their apprentices. Ignore it.
+
+KESTREL: She said “ignore it” the way people say “definitely look into it”.
+
+**Shot 4 · HOW IT WORKS**
+
+PICTURE: Marr lowers a strip of titanium into the crucible with tongs. The Ember ring glows. The metal turns orange, then a flickering gold.
+
+MARR: You put a part in, you pick an element, and you heat it. Not too hot, or the metal cracks. Not too cold, or the element doesn’t take.
+
+JAX: How do you know when it’s right?
+
+MARR: The sigils go cyan. Your sigils. Your core. That’s why this works for you and not for Helix.
+
+**Shot 5 · THE WARNING**
+
+PICTURE: Marr pulls the strip out. It shimmers with a faint orange light, like heat haze.
+
+MARR: An Ember frame boosts faster. A Frost one grips the road. Volt can blind a drone. Iron can take a hit that would fold a Helix car in half.
+
+MARR: And all of it is a fight with physics, Jax. Every gift costs something. Ember overheats. Frost gets brittle. Volt drains your own power.
+
+JAX: And Iron?
+
+MARR: Iron makes you slow. Which in this city is the most dangerous thing you can be.
+
+**Shot 6 · THE DOOR**
+
+PICTURE: Jax wheels the crucible out of the green door on a pallet truck. Marr watches from the doorway, lit by one bulb.
+
+JAX: Marr. The night of the ambush. Someone used our door code.
+
+MARR (a beat too long): Then change it.
+
+JAX: I did.
+
+MARR: Good. Go and win something.
+
+(The green door shuts. Kestrel, quietly: “She didn’t ask who.”)
+
+### Cutscene a2\_dex — “Mercy” (6 panels)
 
 Plays after Sky Lanes.
 
@@ -315,7 +481,7 @@ Plays after the Nova confrontation. Panels 1 to 3 change with the player’s cho
 
 *Monitors red. A doctor and two nurses around Pip’s bed. Rook pressed against the wall, out of the way.*
 
-- DOCTOR: Her kidneys are failing faster than projected. Without the Helix regenerative program—
+- DOCTOR: Her heart regulator is failing faster than projected. Without the Helix replacement program—
 - ROOK: Then put her on it!
 - DOCTOR: It’s not covered.
 
@@ -348,6 +514,103 @@ Plays after the Nova confrontation. Panels 1 to 3 change with the player’s cho
 - Panel 10: A white delivery truck at a red light, its dashboard glowing red-magenta, a crowd of school kids on the crossing ahead.
 - Panel 11: A golden ribbon of light wrapping around Jax’s glove in a dark brass hall.
 - Panel 12: Rook’s empty sleeve, pinned up. CAPTION: Episode 3 — Hijack.
+
+## Places to explore in Episode 2
+
+Episode 2 keeps the Kettle Street hub from Episode 1 and adds four places. As before: solid ground everywhere, NPCs and cars block movement, usable things glow and show \[E\], a cyan HUD marker shows the next story place, and Kestrel’s “Next” line is in the pause menu. New this episode, the mag-rail station map adds four stops: Lantern Market (by the pumping station), Kettle Circuit, Sky Lanes and Helix Mercy. The Aegis precinct and Marr’s lock-up are walkable from Kettle Street.
+
+### Kettle Street, during Glitch
+
+Same street as Episode 1, two weeks later. Wave 1 of Overclock’s attack, “Glitch”, is happening in small ways the player can see and ask about. Each walk down the street triggers one glitch at random, and each has a line from a passer-by so the player understands it isn’t a bug in the game.
+
+| Glitch the player sees | Passer-by line |
+| --- | --- |
+| Street lights blink off and on in a rolling wave down the street, like breathing. | DELIVERY RIDER: That’s the third time today. Like the street’s inhaling. |
+| The Helix billboard shows Jax’s face in red-magenta for half a second. | KID: Mum! The sign was the racer! — MOTHER: Signs don’t do that, love. |
+| A crossing light stays red for a whole minute while no cars come. | AUNTIE SHU: Forty years I’ve crossed this street. Now the light decides when I’m hungry. |
+| A parked car’s alarm goes off, then its headlights turn slowly to follow Jax. | KESTREL: That car is looking at you. I don’t have a better way to say that. |
+
+New on the street: Jax’s garage has a new steel shutter and a cyan keypad. The case board hangs inside by the side door (open it with \[C\]). A green door two down from the garage is Marr’s lock-up.
+
+Kestrel “Next” lines, in order: “Kade’s market is under the old pumping station. Mag-rail, Lantern Market stop.” · “Marr wants us at her lock-up. Green door, two down.” · “Undertow Run starts at midnight. Back to the Lantern Market.” · “Sky Lanes Classic. Mag-rail, Sky Lanes stop.” · “Dex is at Helix Mercy. We should go.” · “Someone’s leaking our data. The case board is in the garage.” · “Nova’s bay. Kettle Circuit, 2 a.m.”
+
+### The Lantern Market
+
+SET: Down a spiral iron stair inside a disused pumping station. At the bottom: a drained Guild reservoir the size of a cathedral, with a curved brick ceiling. Stalls are built into giant brass pipes along both walls. A last puddle of water in the middle, with a noodle stall in a rowing boat. At the far end, Kade’s counter: a furnace door on bricks, with a curtained back office. A side tunnel marked with chalk arrows leads to the Undertow Run start line.
+
+LIGHT: Thousands of paper and neon lanterns, amber and pink, hung on wires. Mist at floor level. Guild sigils on the old pipes glow faint gold when Jax walks past.
+
+WHO’S THERE: Kade at her counter. Vendors (Helix cells with the logos ground off, “real” Guild brass, used implants sold by weight). A noodle seller in the boat. A runner kid called Moth who works for Kade and points Jax to her counter.
+
+On arrival, a short scene so the player knows where they are and why:
+
+MOTH: You’re lost. Everyone’s lost the first time. This was a Guild reservoir. Now it’s a shop. Kade’s at the end, by the furnace door.
+
+JAX: Is it safe down here?
+
+MOTH: Safer than up there. No cameras. Helix knows this place exists. Helix pretends it doesn’t. Everyone’s happy.
+
+KESTREL: No cameras. That means Overclock can’t see us down here.
+
+MOTH: Not can’t. Doesn’t. Big difference. Kade pays for the difference.
+
+Interactables: the Guild pipes (“Old Foundry brass. The sigils still glow when you touch them. Nobody up there remembers what they mean.”), the used implant bin (“Helix arms in a bin, red lights still blinking. Someone’s selling these by weight.”), the chalk arrows (“UNDERTOW →. Someone’s drawn a skull on the arrow. Encouraging.”), the noodle boat (“Cash only. The boat leaks. The noodles are perfect.”).
+
+### Marr’s lock-up
+
+SET: A narrow brick room behind a green door on Kettle Street. Shelves of labelled jars, torn Helix manuals, a drafting table covered in sketches of something round with rings of symbols (the crucible). A cot in the corner: Marr sleeps here more than she admits. A framed photo, face down, on the drafting table.
+
+LIGHT: One bare bulb. Gold glints from the shelves.
+
+WHO’S THERE: Dr. Marr. Plays the video “The Crucible” on first visit. After that, Marr can be talked to between missions.
+
+Lines when the player talks to Marr later:
+
+- MARR (after Undertow Run): Nova was underground? Then someone is paying Nova for more than racing.
+- MARR (after the Sky Lanes crash): Overclock moved a barrier at two hundred and forty kilometres an hour. That isn’t a glitch. That’s a decision.
+- MARR (after Hunted): Did it say its name? … No. Of course it didn’t.
+
+Interactable: the framed photo, face down (“You turn it over. Marr and your mother, young, in Helix lab coats, laughing at something off-camera. You put it back face down. Marr doesn’t look up.”).
+
+### Aegis precinct, Kettle district
+
+SET: A small police station on the corner of Kettle Street: a front desk behind scratched glass, a waiting bench, a wanted board, and Holloway’s desk in a glass box at the back. Helix logos on every piece of equipment, from the radios to the coffee machine.
+
+LIGHT: Flickering fluorescent tubes; one of them flickers red-magenta.
+
+WHO’S THERE: Sgt. Holloway, a desk officer, a man waiting to report his self-driving car “ran off”.
+
+When Jax first walks in (optional, after the ambush is mentioned):
+
+HOLLOWAY: Kettle. You’re the garage that got robbed by robots that don’t exist.
+
+JAX: They existed in my garage.
+
+HOLLOWAY: I believe you. My report says “a gas leak”. That’s the report I was told to write.
+
+JAX: Told by who?
+
+HOLLOWAY (tapping the Helix logo on her radio): Who do you think pays for the radios?
+
+HOLLOWAY: Here’s my number. If something happens that Helix wouldn’t want written down, call me, not the desk.
+
+Interactables: the wanted board (“Faces, mostly Kettle. Not one of them from the Crown.”), the coffee machine (“HELIX. Even here.”), the man waiting (“My car drove to the harbour by itself and just… sat there. Looking at the water.”).
+
+Unlocks: Holloway’s number. If the player never visits, Kestrel calls the Aegis emergency line in Hunted, and Holloway is the one who answers.
+
+### Helix Mercy, second visit
+
+The same hospital as Episode 1. On this visit Dex is in the trauma ward on floor 7 and Pip is on floor 9. The player can visit either; `a2_dex` plays in the trauma ward. Pip’s door now has a paper sign: “PIP. KNOCK. NO CLOWNS.”
+
+Pip, if visited before `a2_dex` (optional):
+
+PIP: You’re racing bikes now? Rookie says bikes are “for people with no fear and no brains”.
+
+JAX: Which one am I?
+
+PIP: Rookie didn’t say. That means both.
+
+PIP (looking at her heart monitor, which flickers red-magenta): It does that more now. The doctors say it’s a software update.
 
 ## Missions
 
@@ -516,6 +779,131 @@ Six missions, in story order. Glitch effects (lights blinking, an ad showing Jax
 | Stop | Nothing | NOVA: “Sorry, Jax.” *Nova runs for the car.* | A street chase through Kettle district. Catch Nova: Nova is hurt, leaves the city, and returns in Act 5 only if awakened. Lose the chase: Nova escapes and races for Helix in Act 3. |
 | Expose | Nothing | JAX: “Holloway. Bay 01. Bring cuffs.” — HOLLOWAY: “On my way. Don’t touch anything.” | Nova is arrested, but a crooked officer takes the evidence. Nova is out in a week and bitter. 30% chance the crooked officers turn on Jax: a short escape mission through pit lane. |
 
+## Learning the new systems, in the story
+
+Episode 2 adds five systems: the hover bike, ramming races, drone stealth, the Crucible, and the investigation with a choice at the end. Each is now taught inside a scene by a character, before the player is tested on it, with the same help rules as Episode 1: a controls strip on screen, Kestrel’s ASK hints, and an easier option after two failures. These replace the short table in “Tutorial prompts (new systems)” below, which stays as the list of on-screen prompt text.
+
+### Hover bike: practice rail with Dex (before the Sky Lanes Classic)
+
+Plays on the Sky Lanes start platform. Dex is there early, and offers to show Jax the bike on the practice rail. The player can skip it with “I’ve got it” but most won’t, because it’s also where the player gets to like Dex before the crash.
+
+DEX: Jax! Brother! First time on a bike? Don’t lie, your knees are shaking.
+
+JAX: It’s windy.
+
+DEX: It’s three hundred metres up. It’s supposed to be windy. Come on, practice rail. I’ll show you before the real thing.
+
+| Step | Prompt on screen | Line | Done when |
+| --- | --- | --- | --- |
+| 1 | \[W\] Throttle · \[S\] Brake | DEX: Bikes stick to the rail by magnets. You can’t fall off. You can fall off a bit. | Reached 100 km/h |
+| 2 | \[A\] \[D\] Lean into the corner | DEX: Don’t steer. Lean. Like you’re asking the bike nicely. | 3 corners taken |
+| 3 | \[Space\] Hop to the next rail | DEX: When two rails run side by side, hop. That’s how you pass. That’s how I’m going to pass you. | 2 hops |
+| 4 | \[Shift\] Boost | DEX: Boost on the straight bits. Not in the Spiral. Nobody boosts in the Spiral. | One boost |
+| 5 | Ride the Spiral | DEX: The Spiral’s the big corkscrew at the end. Lean all the way and trust it. | Finished the lap |
+
+End:
+
+DEX: Not bad, Kettle Street. Dinner bet still on. Loser pays, winner picks.
+
+JAX: You’re going to pick something expensive.
+
+DEX: I’m going to pick something so expensive.
+
+If the player comes off the rail, the same reset rule as the car applies: “STUCK? Press \[R\]”, and automatic after 20 seconds.
+
+### Undertow Run: ramming
+
+Undertow is the first race where other cars are allowed to hit you on purpose. Kade’s loudspeaker and Rook explain it on the grid:
+
+KADE (loudspeaker): Rules are simple, sweethearts. There aren’t any. Hit who you like.
+
+ROOK: Okay, so, quick lesson. Hit them from the side, not the back. From the back you just bounce.
+
+KESTREL: When a car flashes red behind you, it’s about to ram. Swerve.
+
+On-screen strip for the whole race: “Ram: steer into a car’s side · Red flash behind = incoming · \[R\] Reset if stuck”.
+
+### Drone stealth: Kade’s side job
+
+Moth briefs the job at the Pier Nine fence before the player goes in:
+
+MOTH: The drone comes past every two minutes. See the red light it shines on the ground? That’s what it can see. Stay out of the red.
+
+MOTH: If it sees you, a bar goes up at the top of the screen. Hide behind something and the bar goes down. If it fills, the drone calls Wardens, and we both run.
+
+KESTREL: And if things go badly, I can jam it with Volt for a few seconds. Press \[V\]. It’s one use, so save it.
+
+Help: after two failed attempts, Kestrel offers, “Want me to slow its patrol down? \[Yes\] \[No\].” Yes makes the drone 30% slower. The job is optional; the frame can always be bought for the full price.
+
+### The Crucible
+
+Right after the video “The Crucible”, in Jax’s garage. Kestrel walks the player through one infusion, using the Frost frame and an Ember vial Marr left behind, so the first try can’t go wrong.
+
+| Step | Prompt on screen | Line |
+| --- | --- | --- |
+| 1 | Drag a part into the crucible | KESTREL: Start with the frame. Drag it in. |
+| 2 | Drag an element into the slot | KESTREL: Ember. The orange one. Speed and heat. |
+| 3 | Hold \[Left mouse\] to heat. Let go in the cyan band. | KESTREL: Watch the bar. Let go when it’s in the cyan. Too hot cracks it. Too cold and nothing happens. |
+| 4 | Infusion done. The part’s new stats are shown in cyan. | KESTREL: Ember Titanium Frame. Faster boost, gets hot faster. Every element is a trade. |
+
+If the player cracks the first part, Kestrel undoes it: “I caught it. Try again. Slower this time.” From the second infusion on, a cracked part is lost.
+
+### The investigation: case board and clues
+
+When Mission 4 starts, Kestrel explains it at the case board in the garage:
+
+KESTREL: Someone is feeding our car’s data to Helix. We need proof of who, not a guess.
+
+KESTREL: There are three clues to find. When you find one, it goes on this board. Press \[C\] anywhere to see it.
+
+KESTREL: The more clues we have, the more ways we have to deal with whoever it is. With all three, we can talk them round. With fewer, it gets messy.
+
+The HUD shows “Clues found: 0 / 3” and, under it, a hint for the next clue so the player is never stuck:
+
+| Clue | Hint shown on the HUD | Kestrel, if the player asks |
+| --- | --- | --- |
+| Door log | “Check the garage terminal’s door log.” | “The door has a memory. Ask it who came in.” |
+| Pit scanner | “Search Jax’s pit garage at Kettle Circuit.” | “If I were spying on a car, I’d hide something near the car. Look under things.” |
+| Uplink trace | “Trace the scanner’s signal from the garage terminal.” | “The scanner talks to someone. The terminal can follow the signal.” |
+
+The case board itself shows each clue as a photo with one line under it, and red string between clues that point to the same person. When all three are found, the string runs from the scanner to a photo of bay 01, not to Rook.
+
+**Uplink terminal help.** Same rules as Episode 1’s terminal: the cyan hint bar shows the next command (“Try: SCAN”, “Try: TRACE scanner-07”, “Try: DECRYPT and the serial number”), ASK gives three levels of hint, and after three misses Kestrel offers to finish the step.
+
+| Step | First ASK | Second ASK | Third ASK |
+| --- | --- | --- | --- |
+| SCAN | “Let’s see what the scanner talks to. SCAN.” | “Type SCAN.” | Kestrel types it. |
+| TRACE | “Follow the scanner’s signal.” | “Type TRACE scanner-07.” | Kestrel types it. |
+| DECRYPT | “The key is written on the scanner. Helix writes everything on the thing.” | “Examine the scanner. The serial starts with HX.” | “It’s HX-0401. Type DECRYPT HX-0401.” |
+
+### Hunted: a fight you can’t win
+
+Before the fight starts, a card makes the goal clear, so the player doesn’t think they are failing:
+
+**SURVIVE 90 SECONDS. You can’t beat Hex. Stay alive until Holloway arrives.**
+
+Controls strip, same as Episode 1: Light \[LMB/J\] · Heavy \[RMB/K\] · Parry \[F/L\] · Dodge \[Space\] · Grab \[E\] · Volt \[V\]. A big timer counts down at the top.
+
+KESTREL (at the start): Don’t try to win. Dodge, block, run. Every second counts.
+
+If Jax’s health gets low, Hex stops attacking for three seconds and talks instead (“Get up. I’m not finished learning.”), which gives the player a breather. The fight can’t be lost: at 25% health, Jax is knocked down and the timer finishes the scene.
+
+### The choice: Convince, Stop or Expose
+
+Before Jax walks into bay 01, Kestrel lays out the options in plain words, so the choice is informed:
+
+KESTREL: When we find Nova, there are three ways this can go.
+
+KESTREL: Convince: talk Nova into working for us. That needs evidence. We have \[number\] of 3 clues.
+
+KESTREL: Stop: Nova will run. That means a chase through the city.
+
+KESTREL: Expose: we call Holloway and let the police take Nova. But some of the police are paid by Helix.
+
+KESTREL: I can’t pick for you. I can only count.
+
+On the choice card, each option shows what it needs in small text: “CONVINCE (needs clues: you have 2/3, 50% chance)”, “STOP (chase)”, “EXPOSE (call Holloway; risky)”.
+
 ## Tutorials, parts, codex and interactables
 
 ### Tutorial prompts (new systems)
@@ -554,7 +942,7 @@ Six missions, in story order. Glitch effects (lights blinking, an ad showing Jax
 | Wave 1: Glitch | Overclock | Lights flicker in patterns. Ads glitch. Track systems “malfunction”. Each incident is small enough to deny. Together they look like a test. |
 | Dex Varga | People | Racer, #33, loud and broke. After the Sky Lanes crash, either an ally who owes Jax a life, or a Helix-augmented rival who doesn’t forgive. |
 | Sgt. Tamsin Holloway | People | Aegis Unit, Kettle district. Twenty years on the job, two on Helix’s “cooperation” program. Knows exactly which of her colleagues are bought. |
-| Pip | People | Rook’s sister, twelve. Chronic kidney failure. Has watched every race Jax ever drove, most of them more than once. |
+| Pip | People | Rook’s sister, twelve. Lives on a Helix heart regulator that keeps failing. Has watched every race Jax ever drove, most of them more than once. |
 | Hex | People | Overclock’s assassin. Mostly machine; only the jaw, throat and part of the brain are original. Says it “used to race”. Learns from every fight. |
 | The Crucible | Machines | Jax’s forge. Heats parts and binds an element into the metal. Guild method, modern controls. Kestrel runs the temperature. |
 | Element combos | Machines | Frost then Iron: shatter. Volt plus Ember: overload. Ember plus Frost: blinding steam. The codex records each combo the first time you trigger it. |

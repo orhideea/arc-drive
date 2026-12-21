@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "volt_jammer"
+display_name = "Volt Jammer"
+slot = "module"
+description = "A short-range Volt pulse that blinds drones and stalls cars. It also shrugs off some hacks."
+flavour = "Kestrel calls it \"the polite no\"."
+price = 1500
+shielding = 0.45
+boost_refill = 0.02

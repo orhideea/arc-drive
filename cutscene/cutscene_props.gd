@@ -49,6 +49,12 @@ static func make(info: Dictionary) -> Node3D:
 			prop = flux_veins()
 		"forge":
 			prop = forge()
+		"crucible":
+			prop = crucible(Color.html(info.get("glow", "#d8a040")))
+		"box":
+			prop = Node3D.new()
+			var size: Array = info.size
+			add_box(prop, Vector3(size[0], size[1], size[2]), Vector3.ZERO, color, info.get("energy", 0.0))
 	prop.position = Vector3(info.at[0], info.at[1], info.at[2])
 	prop.rotation_degrees = Vector3(info.get("pitch", 0.0), info.get("yaw", 0.0), info.get("roll", 0.0))
 	return prop
@@ -309,3 +315,33 @@ static func forge() -> Node3D:
 		hall.add_child(crucible)
 		add_box(hall, Vector3(0.5, 0.02, 0.5), spot + Vector3(0, 0.5, 0), Color(0, 0.9, 1), 6.0)
 	return hall
+
+
+## Marr's Guild crucible: a brass drum ringed with gold sigils, with four element vials.
+## "glow" colours the rings, such as orange while an Ember infusion heats up.
+static func crucible(glow: Color) -> Node3D:
+	var result := Node3D.new()
+	var drum := MeshInstance3D.new()
+	var shape := CylinderMesh.new()
+	shape.top_radius = 0.55
+	shape.bottom_radius = 0.48
+	shape.height = 0.9
+	shape.material = material(Color(0.6, 0.42, 0.16))
+	drum.mesh = shape
+	drum.position.y = 0.45
+	result.add_child(drum)
+	for i in 4:
+		var ring := MeshInstance3D.new()
+		var band := TorusMesh.new()
+		band.inner_radius = 0.5 + i * 0.012
+		band.outer_radius = 0.53 + i * 0.012
+		band.material = material(glow, 3.0)
+		ring.mesh = band
+		ring.position.y = 0.2 + i * 0.18
+		result.add_child(ring)
+	var vial_colors := [Color(1, 0.5, 0.15), Color(0.6, 0.85, 1), Color(0.7, 0.4, 1), Color(0.5, 0.5, 0.52)]
+	for i in 4:
+		var angle := i * TAU / 5.0
+		add_box(result, Vector3(0.07, 0.16, 0.07), Vector3(cos(angle) * 0.45, 0.98, sin(angle) * 0.45), vial_colors[i], 3.0)
+	add_light(result, Vector3(0, 1.3, 0), glow, 1.5, 3.0)
+	return result

@@ -17,7 +17,9 @@
   ],
   "steps": [
    {
-    "accept": ["SCAN"],
+    "accept": [
+     "SCAN"
+    ],
     "try": "SCAN",
     "ask": [
      "First we need to see what's connected to us. Try SCAN.",
@@ -29,7 +31,9 @@
     ]
    },
    {
-    "accept": ["TRACE CAM-KETTLE-03"],
+    "accept": [
+     "TRACE CAM-KETTLE-03"
+    ],
     "try": "TRACE cam-kettle-03",
     "ask": [
      "One of those cameras turned to look at us. That's where Overclock came in.",
@@ -41,7 +45,12 @@
     ]
    },
    {
-    "accept": ["DECRYPT SIGIL", "DECRYPT EMBER", "DECRYPT FOUNDRY", "DECRYPT GUILD"],
+    "accept": [
+     "DECRYPT SIGIL",
+     "DECRYPT EMBER",
+     "DECRYPT FOUNDRY",
+     "DECRYPT GUILD"
+    ],
     "try": "DECRYPT and a word",
     "ask": [
      "The door is locked with a word. Something Helix threw away because it thought it was worthless.",
@@ -49,15 +58,23 @@
      "The word is SIGIL. Type DECRYPT SIGIL."
     ],
     "wrong_starts_with": "DECRYPT",
-    "wrong": ["ACCESS DENIED.", "KESTREL: Think like the Guild. Helix threw their sigils away."],
-    "third_wrong": ["OVERCLOCK: Try again when you've learned to knock.", "KESTREL: Rude. The word is SIGIL, by the way."],
+    "wrong": [
+     "ACCESS DENIED.",
+     "KESTREL: Think like the Guild. Helix threw their sigils away."
+    ],
+    "third_wrong": [
+     "OVERCLOCK: Try again when you've learned to knock.",
+     "KESTREL: Rude. The word is SIGIL, by the way."
+    ],
     "done": [
      "KEY ACCEPTED. grid.helix.traffic OPEN.",
      "OVERCLOCK: Hello again, Jax. You are in my house now."
     ]
    },
    {
-    "accept": ["WALL"],
+    "accept": [
+     "WALL"
+    ],
     "try": "WALL",
     "ask": [
      "We're inside. Now we put a wall up so it can't come back the same way.",
@@ -71,15 +88,117 @@
    }
   ],
   "replies": {
-   "TRACE": ["TRACE needs a node name. Try SCAN first."],
-   "TRACE *": ["No route from here.", "KESTREL: That one is just a camera. A very boring camera."],
-   "DECRYPT *": ["Nothing here is locked. TRACE first."],
-   "WALL": ["You need to be inside the grid to plant a wall."],
-   "HELLO": ["KESTREL: Hello, Jax. You are right there. You could just talk."],
-   "ROOK": ["rook.pitchief: last seen 20:02, garage bay 1. Status: hungry."]
+   "TRACE": [
+    "TRACE needs a node name. Try SCAN first."
+   ],
+   "TRACE *": [
+    "No route from here.",
+    "KESTREL: That one is just a camera. A very boring camera."
+   ],
+   "DECRYPT *": [
+    "Nothing here is locked. TRACE first."
+   ],
+   "WALL": [
+    "You need to be inside the grid to plant a wall."
+   ],
+   "HELLO": [
+    "KESTREL: Hello, Jax. You are right there. You could just talk."
+   ],
+   "ROOK": [
+    "rook.pitchief: last seen 20:02, garage bay 1. Status: hungry."
+   ]
   },
-  "finish": ["TRACE COMPLETE. Reward: VOLT FIREWALL added to parts."],
+  "finish": [
+   "TRACE COMPLETE. Reward: VOLT FIREWALL added to parts."
+  ],
   "reward_part": "volt_firewall",
   "flag": "terminal_hacked"
+ },
+ "uplink": {
+  "title": "KESTREL//TERM v0.4 - garage.kettle.local",
+  "intro": [
+   "Scanner uplink found. Destination masked.",
+   "KESTREL: The coin from under the bench talks to someone. We follow its signal, same as last time: SCAN, TRACE, then unlock the end.",
+   "KESTREL: Type ASK if you're stuck."
+  ],
+  "help": [
+   "HELP          list commands",
+   "ASK           ask Kestrel for a hint",
+   "SCAN          list nodes the scanner talks to",
+   "TRACE <node>  follow a connection one hop",
+   "DECRYPT <key> unlock a locked node",
+   "EXIT          close the terminal"
+  ],
+  "steps": [
+   {
+    "accept": [
+     "SCAN"
+    ],
+    "try": "SCAN",
+    "ask": [
+     "Let's see what the scanner talks to. SCAN.",
+     "Type SCAN."
+    ],
+    "done": [
+     "NODES: scanner-07 / pitlane-relay / helix-team-net [LOCKED]",
+     "KESTREL: scanner-07 is our coin."
+    ]
+   },
+   {
+    "accept": [
+     "TRACE SCANNER-07"
+    ],
+    "try": "TRACE scanner-07",
+    "ask": [
+     "Follow the scanner's signal.",
+     "Type TRACE scanner-07."
+    ],
+    "done": [
+     "scanner-07 -> pitlane-relay -> helix-team-net [LOCKED]",
+     "KESTREL: Locked. The key will be written on the scanner itself. Helix writes everything on the thing."
+    ]
+   },
+   {
+    "accept": [
+     "DECRYPT HX-0401",
+     "DECRYPT HX0401"
+    ],
+    "try": "DECRYPT and the serial number",
+    "ask": [
+     "The key is written on the scanner. Helix writes everything on the thing.",
+     "The serial on the bottom of the scanner starts with HX.",
+     "It's HX-0401. Type DECRYPT HX-0401."
+    ],
+    "wrong_starts_with": "DECRYPT",
+    "wrong": [
+     "ACCESS DENIED.",
+     "KESTREL: It's written on the thing. Helix writes everything on the thing."
+    ],
+    "third_wrong": [
+     "ACCESS DENIED.",
+     "KESTREL: HX-0401. I read it off the coin. You're welcome."
+    ],
+    "done": [
+     "KEY ACCEPTED.",
+     "helix-team-net/bay-01: RECEIVING. Driver: NOVA.",
+     "KESTREL: Bay 01. That's Nova.",
+     "JAX: The door log says Rook.",
+     "KESTREL: The door log is a list of numbers. The scanner is a thing someone held in their hand."
+    ]
+   }
+  ],
+  "replies": {
+   "TRACE": [
+    "TRACE needs a node name. Try SCAN first."
+   ],
+   "TRACE *": [
+    "No route from here.",
+    "KESTREL: That one's a relay. Follow the scanner, not the furniture."
+   ]
+  },
+  "finish": [
+   "KESTREL: Clue logged. That's the last one we can get. Nova's bay is next, Kettle Circuit, 2 a.m."
+  ],
+  "flag": "clue_uplink"
  }
 }

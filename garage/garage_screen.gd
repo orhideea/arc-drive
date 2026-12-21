@@ -13,13 +13,13 @@ const SLOT_LABELS := {
 }
 const ALL_PARTS := [
 	"helix_cell", "ember_core", "stable_core",
-	"steel_frame", "carbon_frame", "frost_titanium_frame",
+	"steel_frame", "carbon_frame", "frost_titanium_frame", "ember_titanium_frame",
 	"street_drive", "circuit_drive", "ember_drive",
-	"light_plating", "iron_plating", "sigil_plating",
-	"no_module", "drift_stabilizer", "nitro_injector", "volt_firewall",
+	"light_plating", "iron_plating", "sigil_plating", "undertow_plating",
+	"no_module", "drift_stabilizer", "nitro_injector", "volt_firewall", "volt_jammer", "pit_scanner",
 ]
 ## Parts the shop never sells. They come from the story instead.
-const STORY_PARTS := ["stable_core"]
+const STORY_PARTS := ["stable_core", "ember_titanium_frame", "undertow_plating", "volt_jammer", "pit_scanner"]
 const PURCHASE_QUIPS := [
 	"KESTREL: Installed. I gave it a name. I will not tell you the name.",
 	"KESTREL: Rook will ask how much that cost. I will say I do not know.",

@@ -1,6 +1,9 @@
 extends Node
 ## Runs a race: the countdown, lap counting, positions and results.
 ## Every car under `cars` takes part. The player's car is the one with player_controlled on.
+## The story step can change the race: which rivals take part ("rivals"), whether they ram
+## ("ramming"), a scripted crash the player can stop for ("crash"), and what the crew
+## says at the start, on each lap and at the end ("talk").
 
 signal started
 
@@ -31,13 +34,26 @@ var track_length := 0.0
 var stuck_time := 0.0
 ## Beyond this distance from the track's centre line, the car counts as off the track.
 const OFF_TRACK_DISTANCE := 14.0
+## How long the player has to decide whether to stop for a crashed rival.
+const CRASH_DECISION_TIME := 10.0
+
+var step: Dictionary = {}
+var talk: Dictionary = {}
+## The crashed rival's car while the player can still stop for it.
+var crashed_car: Car
+var crash_time_left := 0.0
 
 
 func _ready() -> void:
-	var step: Dictionary = Game.current_step()
+	step = Game.current_step()
 	if step.kind == "race":
 		laps = step.laps
 		rival_skill = step.rival_skill
+		talk = step.get("talk", {})
+		if step.has("rivals"):
+			for car in cars.get_children():
+				if not car.player_controlled and not step.rivals.has(str(car.name)):
+					car.free()
 
 	track_length = race_line.curve.get_baked_length()
 	for car in cars.get_children():
@@ -57,6 +73,10 @@ func _ready() -> void:
 			car.apply_design(Game.car_design)
 		else:
 			car.engine_power *= rival_skill
+	if step.get("ramming", false):
+		for racer in racers:
+			if racer != player_racer:
+				racer.car.get_node("RivalDriver").ram_target = player_racer.car
 
 	hud.continue_pressed.connect(_on_continue_pressed)
 	hud.retry_pressed.connect(get_tree().reload_current_scene)
@@ -78,6 +98,8 @@ func _physics_process(delta: float) -> void:
 	race_time += delta
 	if state == State.RACING:
 		update_stuck(delta)
+		update_crash(delta)
+		warn_of_rams()
 	for racer in racers:
 		update_racer(racer)
 		racer.car.in_slipstream = is_in_slipstream(racer.car)
@@ -98,6 +120,7 @@ func start_race() -> void:
 	hud.show_message("GO!", 1.0)
 	Sound.play("countdown_go", -4.0)
 	started.emit()
+	say_lines(talk.get("start", []))
 
 
 func update_racer(racer: Racer) -> void:
@@ -107,6 +130,8 @@ func update_racer(racer: Racer) -> void:
 		racer.lap += 1
 		if racer == player_racer and racer.lap == laps:
 			hud.show_message("FINAL LAP", 2.0)
+		if racer == player_racer and racer.lap > 1:
+			say_lines(talk.get("lap_%d" % racer.lap, []))
 	elif racer.offset < track_length * 0.25 and new_offset > track_length * 0.75:
 		racer.lap -= 1
 	racer.offset = new_offset
@@ -147,6 +172,76 @@ func said_reset_line() -> void:
 	if not Game.has_flag("tip_race_reset"):
 		Game.set_flag("tip_race_reset")
 		Messages.say("ROOK: That's fine! That's fine. Nobody saw that. Twelve million people saw that.")
+
+
+func say_lines(lines: Array) -> void:
+	for line: String in lines:
+		Messages.say(line)
+
+
+## Flashes a warning when a rival that rams is close behind the player and closing.
+func warn_of_rams() -> void:
+	if not step.get("ramming", false):
+		return
+	var car := player_racer.car
+	for racer in racers:
+		var to_rival := racer.car.global_position - car.global_position
+		var closing := (racer.car.linear_velocity - car.linear_velocity).dot(-to_rival.normalized())
+		if racer != player_racer and to_rival.length() < 9.0 and car.global_basis.z.dot(to_rival) < 0.0 and closing > 3.0:
+			hud.show_message("RAM INCOMING  -  swerve!", 0.4, Color(1, 0.25, 0.3))
+			return
+
+
+## The scripted crash: on the crash lap, Overclock puts a rival into the wall just ahead
+## of the player. The player can stop and help, which ends the race, or keep going.
+func update_crash(delta: float) -> void:
+	var crash: Dictionary = step.get("crash", {})
+	if crash.is_empty() or Game.has_flag(crash.flag) or Game.has_flag("kept_going_" + crash.flag):
+		return
+	if crashed_car == null:
+		if player_racer.lap < crash.lap or not cars.has_node(crash.car):
+			return
+		var rival: Car = cars.get_node(crash.car)
+		var to_rival := rival.global_position - player_racer.car.global_position
+		if to_rival.length() < 70.0 and player_racer.car.global_basis.z.dot(to_rival) > 0.0:
+			crash_rival(rival)
+		return
+	crash_time_left -= delta
+	hud.show_message("[E] STOP AND HELP  ·  or keep racing  (%d)" % ceili(crash_time_left), 0.2, Color(1, 0.75, 0.2))
+	if Input.is_action_just_pressed("interact"):
+		stop_and_help(crash)
+	elif crash_time_left <= 0.0 or player_racer.car.global_position.distance_to(crashed_car.global_position) > 120.0:
+		Game.set_flag("kept_going_" + crash.flag)
+		say_lines(talk.get("kept_going", []))
+		crashed_car = null
+
+
+func crash_rival(rival: Car) -> void:
+	crashed_car = rival
+	crash_time_left = CRASH_DECISION_TIME
+	rival.get_node("RivalDriver").process_mode = Node.PROCESS_MODE_DISABLED
+	rival.can_drive = false
+	rival.throttle = 0.0
+	rival.set_neon_color(Color(1, 0.2, 0.5))
+	rival.apply_central_impulse(Vector3.UP * rival.mass * 6.0)
+	rival.apply_torque_impulse(rival.global_basis.z * rival.mass * 8.0)
+	var fire: Node3D = preload("res://cutscene/cutscene_props.gd").fire()
+	rival.add_child(fire)
+	hud.warn_overclock()
+	Sound.play("glitch", -2.0)
+	say_lines(talk.get("crash", []))
+
+
+func stop_and_help(crash: Dictionary) -> void:
+	Game.set_flag(crash.flag)
+	crashed_car = null
+	say_lines(talk.get("helped", []))
+	# Stopping costs the race: everyone still driving finishes ahead.
+	for racer in racers:
+		if racer != player_racer and racer.car.can_drive:
+			racer.finish_time = race_time
+	player_racer.finish_time = race_time + 1.0
+	finish_race()
 
 
 ## True when the car is tucked in close behind another car, out of the wind.
@@ -248,11 +343,17 @@ func finish_race() -> void:
 		var time: String = hud.format_time(racer.finish_time) if racer.finish_time >= 0.0 else "--:--"
 		lines.append("%d.  %-10s %s" % [i + 1, racer.car.name, time])
 	var prize: int = Game.race_finished(place)
-	hud.show_results("\n".join(lines), "+%d credits" % prize)
+	var reward := "+%d credits" % prize
+	var won: bool = place <= step.get("win_place", 1)
+	if won and step.has("prize_part"):
+		Game.give_part(step.prize_part)
+		reward += "   +%s" % Game.get_part(step.prize_part).display_name
+	hud.show_results("\n".join(lines), reward)
+	say_lines(talk.get("won" if won else "lost", []))
 	say_result(place)
 
 
-## What the crew says about the result. Every place leads on in the story.
+## What the crew says about Act 1's results. Every place leads on in the story.
 func say_result(place: int) -> void:
 	match [Game.current_step().get("id", ""), place <= 3]:
 		["qualifier", true]:

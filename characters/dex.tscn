@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/person.gd" id="1_person"]
+
+[node name="Dex" type="Node3D"]
+script = ExtResource("1_person")
+hair = "mohawk"
+skin_color = Color(0.55, 0.38, 0.27, 1)
+hand_color = Color(0.1, 0.1, 0.1, 1)
+top_color = Color(0.11, 0.35, 0.15, 1)
+sleeve_color = Color(0.11, 0.35, 0.15, 1)
+bottom_color = Color(0.08, 0.1, 0.08, 1)
+shoe_color = Color(0.25, 1, 0.45, 1)
+seam_color = Color(0.25, 1, 0.45, 1)
+hair_color = Color(0.25, 1, 0.45, 1)
+idle_animation = "Idle_Talking"
+hair_glow = true
+accent_color = Color(0.25, 1, 0.45, 1)
+top_pattern = "chevron"
+tattoos = PackedStringArray("left_arm", "neck")
+tattoo_color = Color(0.25, 1, 0.45, 1)
+tattoo_glow = true
+piercings = PackedStringArray("ears", "lip")

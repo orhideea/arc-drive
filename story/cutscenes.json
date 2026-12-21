@@ -1117,7 +1117,8 @@
        7.1,
        -10.2
       ],
-      "pose": "Counter_Idle"
+      "pose": "Counter_Idle",
+      "label": "JAX VARELA"
      }
     ]
    },
@@ -4440,6 +4441,3652 @@
       "color": "#ff1a8c",
       "energy": 1.5,
       "range": 2
+     }
+    ]
+   }
+  ]
+ },
+ "a2_static": {
+  "title": "Static",
+  "panels": [
+   {
+    "place": "THE CITY AT NIGHT",
+    "notes": [
+     "PICTURE: Neon Harbor from above: the white towers of the Crown on the hill, the brass and neon Kettle below."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL (narrating)",
+      "text": "This is Neon Harbor. Everything here runs on Flux, a kind of liquid light."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "A company called Helix makes it. And a program called Overclock uses it to run every light, camera and car in the city."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      -2.6,
+      12.0,
+      -7.4
+     ],
+     [
+      3,
+      11.6,
+      6
+     ]
+    ],
+    "cast": [],
+    "cameras": "white"
+   },
+   {
+    "place": "KETTLE CIRCUIT, NINE YEARS AGO",
+    "notes": [
+     "PICTURE: The pile-up. Nine cars turning red-magenta at once. Young Jax at the fence."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Nine years ago, Overclock crashed nine race cars at once. Jax’s mother, Sol, died in the pit lane. Helix called it a software fault."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "circuit",
+    "camera": [
+     [
+      64,
+      1.0,
+      -7
+     ],
+     [
+      52,
+      0.8,
+      0
+     ]
+    ],
+    "cast": [],
+    "mood": "red",
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       18,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#9a2b2b",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       28,
+       -0.04,
+       -2.5
+      ],
+      "yaw": 90,
+      "paint": "#2b4f9a",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       38,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#3b3b3f",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       48,
+       -0.04,
+       -2.5
+      ],
+      "yaw": 90,
+      "paint": "#5d2b8a",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       58,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#d4a020",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       68,
+       -0.04,
+       -2.5
+      ],
+      "yaw": 90,
+      "paint": "#2b8a5d",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       78,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#8a7a2b",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       88,
+       -0.04,
+       -2.5
+      ],
+      "yaw": 90,
+      "paint": "#2b2b8a",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       98,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#8a2b6a",
+      "neon": "#ff1a8c"
+     }
+    ]
+   },
+   {
+    "place": "THE GARAGE",
+    "notes": [
+     "PICTURE: Jax lifting the glowing cyan core out of the vice. Kestrel’s wings opening on the terminal."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Two weeks ago, Jax used an old Foundry Guild sigil to make stable Flux. Cyan. Steady. The one power source in the city Overclock can’t get into."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "That’s also when I woke up. I run on it too."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      5.0,
+      1.7,
+      -9.2
+     ],
+     [
+      6.6,
+      1.4,
+      -10.6
+     ]
+    ],
+    "lights": "lamp",
+    "core": "bright",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       6.3,
+       0.3,
+       -11.0
+      ],
+      "look": [
+       7.1,
+       -10.2
+      ],
+      "pose": "Idle_Torch"
+     }
+    ]
+   },
+   {
+    "place": "THE OFFER",
+    "notes": [
+     "PICTURE: Overclock’s red-magenta text filling the garage terminal: FORTY MILLION CREDITS."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Overclock offered forty million for it. Jax said no."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      -5.5,
+      1.6,
+      -14.8
+     ],
+     [
+      -5.5,
+      1.3,
+      -17.15
+     ]
+    ],
+    "lights": "lamp",
+    "screen": "overclock",
+    "screen_text": "FORTY MILLION CREDITS",
+    "cast": []
+   },
+   {
+    "place": "THE AMBUSH",
+    "notes": [
+     "PICTURE: The garage wrecked. Grey Warden robots in pieces on the floor. Corso Vey slumped against the lift. Jax in the cyan Mk I suit."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "So Helix sent Corso Vey and his Warden robots to take it. Jax stopped them, in a suit built for lifting engines."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Then Overclock switched Vey off through his own implants. Like a light."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      1.6,
+      1.6,
+      -7.4
+     ],
+     [
+      -0.6,
+      1.0,
+      -10
+     ]
+    ],
+    "lights": "blackout",
+    "hide": [
+     "Garage/ShutterRolled"
+    ],
+    "cast": [
+     {
+      "who": "vey",
+      "at": [
+       -1.6,
+       0.3,
+       -10
+      ],
+      "look": [
+       2,
+       -10
+      ],
+      "pose": "GroundSit_Idle"
+     },
+     {
+      "who": "jax_suit",
+      "at": [
+       0.6,
+       0.3,
+       -10.2
+      ],
+      "look": [
+       -1.6,
+       -10
+      ],
+      "pose": "Idle_Tired"
+     }
+    ],
+    "props": [
+     {
+      "kind": "debris",
+      "at": [
+       0,
+       0.3,
+       -8
+      ]
+     },
+     {
+      "kind": "light",
+      "at": [
+       0,
+       2,
+       -9
+      ],
+      "color": "#ffb070",
+      "energy": 2,
+      "range": 6
+     }
+    ]
+   },
+   {
+    "place": "THE DOOR LOG",
+    "notes": [
+     "PICTURE: Close on the garage keypad. The log on the terminal: SHUTTER OPENED 2:51 A.M. VALID CODE."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Here’s what still bothers me. Someone opened our door that night with our real code. Only three people know it: Jax, Rook, and Dr. Marr."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      -4.0,
+      1.6,
+      -15.2
+     ],
+     [
+      -5.5,
+      1.35,
+      -17.1
+     ]
+    ],
+    "lights": "lamp",
+    "screen_text": "02:51  SHUTTER  OPENED\nVALID CODE",
+    "cast": []
+   },
+   {
+    "place": "ROOK’S PHONE",
+    "notes": [
+     "PICTURE: A phone screen glowing red-magenta in the dark, unread: “Pip’s treatment at Helix Mercy can start tomorrow. Fully covered.”"
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "And Jax doesn’t know about this message. You do."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      0,
+      1.5,
+      2.0
+     ],
+     [
+      0,
+      1.4,
+      0
+     ]
+    ],
+    "mood": "flux",
+    "cast": [],
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       0,
+       1.4,
+       0
+      ],
+      "text": "Pip's treatment at Helix Mercy\ncan start tomorrow.\nFully covered.",
+      "color": "#ff1a8c",
+      "size": 0.004
+     }
+    ]
+   },
+   {
+    "place": "",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "map_labels": [],
+    "video": true,
+    "camera": null,
+    "cast": [],
+    "lines": [
+     {
+      "speaker": "TITLE",
+      "text": "ARC//DRIVE"
+     },
+     {
+      "speaker": "SUBTITLE",
+      "text": "Episode 2 · Glitch"
+     }
+    ]
+   },
+   {
+    "place": "KETTLE STREET, NIGHT, TWO WEEKS LATER",
+    "notes": [
+     "The garage has a new brushed-steel shutter with a cyan keypad. The cut marks from the ambush are still visible in the concrete. Rain has stopped; the street is wet."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "Two weeks later."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      3,
+      4.5,
+      9
+     ],
+     [
+      0.5,
+      1.4,
+      -4
+     ]
+    ],
+    "hide": [
+     "Garage/ShutterRolled"
+    ],
+    "cast": [],
+    "props": [
+     {
+      "kind": "shutter",
+      "at": [
+       0,
+       0.3,
+       -4.05
+      ],
+      "open": 0.0
+     },
+     {
+      "kind": "light",
+      "at": [
+       2.2,
+       1.3,
+       -3.6
+      ],
+      "color": "#00e5ff",
+      "energy": 2,
+      "range": 2
+     }
+    ]
+   },
+   {
+    "place": "JAX’S GARAGE",
+    "notes": [
+     "Jax at the parts rack, running a finger along the hooks. One hook is empty. A strip of masking tape on the rack reads “FROST TI — DO NOT TOUCH — ROOK THIS MEANS YOU”."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "JAX",
+      "role": "Engineer. Racer."
+     },
+     {
+      "name": "KESTREL",
+      "role": "Garage AI."
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "Kes. Where’s the Frost frame?"
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "The rack sensor logged it as removed on Tuesday at 4:10 p.m."
+     },
+     {
+      "speaker": "JAX",
+      "text": "By who?"
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "The rack sensor is a hook, Jax. It doesn’t know who."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      6.0,
+      2.6,
+      -12.3
+     ],
+     [
+      7.6,
+      2.5,
+      -10.8
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       6.4,
+       0.3,
+       -10.4
+      ],
+      "look": [
+       7.6,
+       -11
+      ],
+      "pose": "Idle_Talking",
+      "label": "JAX"
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [
+     "Rook comes in carrying two coffees, stitches visible along the hairline, moving a bit carefully."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "ROOK",
+      "role": "Pit chief. Jax’s best friend."
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "Did you move the Frost frame?"
+     },
+     {
+      "speaker": "ROOK",
+      "text": "The— no. Did I? No. Tuesday I was at Mercy all day with Pip, they had her on the new drip, the one that makes her throw up, so I was… no."
+     },
+     {
+      "speaker": "JAX",
+      "text": "I didn’t say Tuesday."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -5.0,
+      1.7,
+      -12.0
+     ],
+     [
+      -8.6,
+      1.5,
+      -15
+     ]
+    ],
+    "lights": "lamp",
+    "door": "open",
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -8.7,
+       0.3,
+       -15
+      ],
+      "look": [
+       -5,
+       -12
+      ],
+      "pose": "Idle_Talking",
+      "label": "ROOK"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -5.4,
+       0.3,
+       -14.6
+      ],
+      "look": [
+       -8.7,
+       -15
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       -8.2,
+       2.2,
+       -14.4
+      ],
+      "color": "#ffb040",
+      "energy": 2.5,
+      "range": 4
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [
+     "Close on Rook. A half-second too long. No dialogue."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "camera": [
+     [
+      -7.7,
+      1.72,
+      -14.4
+     ],
+     [
+      -8.7,
+      1.62,
+      -15
+     ]
+    ],
+    "lights": "lamp",
+    "door": "open",
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -8.7,
+       0.3,
+       -15
+      ],
+      "look": [
+       -5.4,
+       -14.6
+      ],
+      "pose": "Idle"
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "Kestrel said Tuesday. Just now. I heard it from the door."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "I did say Tuesday."
+     },
+     {
+      "speaker": "JAX (beat)",
+      "text": "…Okay."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "Okay. Coffee?"
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -6.0,
+      2.2,
+      -12.4
+     ],
+     [
+      -7.2,
+      1.4,
+      -14.8
+     ]
+    ],
+    "lights": "lamp",
+    "door": "open",
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -8.7,
+       0.3,
+       -15
+      ],
+      "look": [
+       -5.4,
+       -14.6
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -5.4,
+       0.3,
+       -14.6
+      ],
+      "look": [
+       -8.7,
+       -15
+      ],
+      "pose": "Idle"
+     }
+    ]
+   },
+   {
+    "place": "KETTLE STREET",
+    "notes": [
+     "The street lights flicker in a rolling pattern down the street, one after another, like something breathing. A giant ad screen for Helix prosthetics shows, for a single frame, Jax’s face in red-magenta."
+    ],
+    "sfx": "tik. tik. tik. tik.",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "camera": [
+     [
+      -14,
+      2.2,
+      10
+     ],
+     [
+      10,
+      4,
+      8
+     ]
+    ],
+    "cast": [],
+    "props": [
+     {
+      "kind": "big_screen",
+      "at": [
+       14,
+       7,
+       19.5
+      ],
+      "yaw": 180,
+      "text": "JAX VARELA"
+     },
+     {
+      "kind": "signals",
+      "at": [
+       -20,
+       0.15,
+       15.5
+      ],
+      "count": 8,
+      "spacing": 5
+     }
+    ]
+   },
+   {
+    "place": "GARAGE, WINDOW",
+    "notes": [
+     "Jax at the window, coffee untouched, watching the ad go back to normal."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Did you see that?"
+     },
+     {
+      "speaker": "JAX",
+      "text": "See what."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "…Then I didn’t either."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      1.5,
+      1.7,
+      -9.5
+     ],
+     [
+      0.5,
+      1.5,
+      -4
+     ]
+    ],
+    "lights": "lamp",
+    "hide": [
+     "Garage/ShutterRolled"
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       0.5,
+       0.3,
+       -5.2
+      ],
+      "look": [
+       3,
+       8
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "shutter",
+      "at": [
+       0,
+       0.3,
+       -4.05
+      ],
+      "open": 0.55
+     }
+    ]
+   }
+  ]
+ },
+ "a2_market": {
+  "title": "Sweetheart",
+  "panels": [
+   {
+    "place": "THE LANTERN MARKET, UNDERGROUND",
+    "notes": [
+     "A drained Foundry reservoir turned into a market: hundreds of paper and neon lanterns, stalls built into old brass pipes, a stall of Helix parts with the logos ground off. Behind a counter made from a furnace door, a broad woman in her fifties in a cardigan, reading glasses on a chain: Vesna Kade. On the wall behind her hangs Jax’s Frost Titanium Frame."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "VESNA KADE",
+      "role": "Runs the Lantern Market."
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "KADE",
+      "text": "Frost titanium, hand-tempered. Lovely work. Four thousand, sweetheart."
+     },
+     {
+      "speaker": "JAX",
+      "text": "That’s my frame."
+     },
+     {
+      "speaker": "KADE",
+      "text": "It was. Now it’s my frame. That’s how frames work."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:lantern_market",
+    "camera": [
+     [
+      2.5,
+      1.7,
+      -11.5
+     ],
+     [
+      0,
+      1.5,
+      -16.6
+     ]
+    ],
+    "cast": [
+     {
+      "who": "kade",
+      "at": [
+       0,
+       0,
+       -16.6
+      ],
+      "look": [
+       0,
+       -13
+      ],
+      "pose": "Idle_Talking",
+      "label": "VESNA KADE"
+     },
+     {
+      "who": "jax",
+      "at": [
+       0.6,
+       0,
+       -13.4
+      ],
+      "look": [
+       0,
+       -16.6
+      ],
+      "pose": "Idle"
+     }
+    ]
+   },
+   {
+    "place": "LANTERN MARKET",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "Who sold it to you?"
+     },
+     {
+      "speaker": "KADE",
+      "text": "Oh, I couldn’t say. Discretion is most of what I sell."
+     },
+     {
+      "speaker": "KADE (leaning in)",
+      "text": "The rest is gossip. Gossip’s cheaper. They had stitches. Here."
+     },
+     {
+      "speaker": "CAPTION",
+      "text": "Kade taps her own hairline."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:lantern_market",
+    "camera": [
+     [
+      0.9,
+      1.65,
+      -14.9
+     ],
+     [
+      0,
+      1.55,
+      -16.6
+     ]
+    ],
+    "cast": [
+     {
+      "who": "kade",
+      "at": [
+       0,
+       0,
+       -16.6
+      ],
+      "look": [
+       0.6,
+       -13.4
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "jax",
+      "at": [
+       0.6,
+       0,
+       -13.4
+      ],
+      "look": [
+       0,
+       -16.6
+      ],
+      "pose": "Idle"
+     }
+    ]
+   },
+   {
+    "place": "UNDER THE KETTLE OVERPASS, LATER",
+    "notes": [
+     "Rook leaning on the garage wall, smoking something they shouldn’t. Jax walks up holding the frame."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "You got it back. Great. That’s great."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Four thousand."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "I was going to buy it back. I had a plan. The plan was two more weeks."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -1,
+      1.7,
+      1.5
+     ],
+     [
+      -4.4,
+      1.3,
+      -3
+     ]
+    ],
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -5,
+       0.15,
+       -3.4
+      ],
+      "look": [
+       0,
+       4
+      ],
+      "pose": "Idle_FoldArms"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -2.5,
+       0.15,
+       -1.5
+      ],
+      "look": [
+       -5,
+       -3.4
+      ],
+      "pose": "Idle"
+     }
+    ]
+   },
+   {
+    "place": "OVERPASS",
+    "notes": [
+     "Close on Rook, finally not performing."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "Mercy wanted eleven thousand by Friday or they move Pip to the public ward."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "You’ve seen the public ward. I couldn’t— I sold a frame, Spark. One frame."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -4.2,
+      1.75,
+      -2.3
+     ],
+     [
+      -5,
+      1.6,
+      -3.4
+     ]
+    ],
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -5,
+       0.15,
+       -3.4
+      ],
+      "look": [
+       -2.5,
+       -1.5
+      ],
+      "pose": "Idle_Talking"
+     }
+    ]
+   },
+   {
+    "place": "OVERPASS",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "Was it just the frame?"
+     },
+     {
+      "speaker": "ROOK",
+      "text": "Yes."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Rook."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "Yes! It was a frame. It wasn’t the core, it wasn’t drawings. I’m not… I wouldn’t."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -2.0,
+      1.8,
+      0.2
+     ],
+     [
+      -4,
+      1.3,
+      -2.6
+     ]
+    ],
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -5,
+       0.15,
+       -3.4
+      ],
+      "look": [
+       -2.5,
+       -1.5
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -2.5,
+       0.15,
+       -1.5
+      ],
+      "look": [
+       -5,
+       -3.4
+      ],
+      "pose": "Idle_Talking"
+     }
+    ]
+   },
+   {
+    "place": "OVERPASS",
+    "notes": [
+     "Wide. Jax hands Rook the frame to carry inside. A small act of trust. The traffic camera on the pole behind them is watching."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "Next time ask me."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "You don’t have eleven thousand."
+     },
+     {
+      "speaker": "JAX",
+      "text": "No. But you’d have asked."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      6,
+      4,
+      10
+     ],
+     [
+      -3.5,
+      1.2,
+      -2.5
+     ]
+    ],
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -4.4,
+       0.15,
+       -3.0
+      ],
+      "look": [
+       -6,
+       -4.5
+      ],
+      "pose": "Interact"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -2.8,
+       0.15,
+       -2.2
+      ],
+      "look": [
+       -4.4,
+       -3
+      ],
+      "pose": "Idle"
+     }
+    ]
+   }
+  ]
+ },
+ "a2_dex": {
+  "title": "Mercy",
+  "panels": [
+   {
+    "place": "HELIX MERCY HOSPITAL, TRAUMA WARD, NIGHT",
+    "notes": [
+     "A spotless white ward with red-magenta Helix logos on every surface. Dex Varga in bed, pale, sweating.",
+     "Dex’s left leg is in a cage of pins and braces, but it’s still there.",
+     "The sheet lies flat where Dex’s left leg should be below the knee."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "DEX VARGA",
+      "role": "Racer, #33."
+     }
+    ],
+    "lines": [],
+    "map_labels": [],
+    "set": "place:hospital_act2",
+    "camera": [
+     [
+      0.0,
+      1.7,
+      -7.6
+     ],
+     [
+      2.2,
+      0.9,
+      -10.5
+     ]
+    ],
+    "mood": "",
+    "cast": [
+     {
+      "who": "dex",
+      "at": [
+       2.2,
+       0.6,
+       -10.8
+      ],
+      "look": [
+       0,
+       -8
+      ],
+      "pose": "GroundSit_Idle",
+      "label": "DEX VARGA"
+     },
+     {
+      "who": "jax",
+      "at": [
+       0.4,
+       0,
+       -8.6
+      ],
+      "look": [
+       2.2,
+       -10.8
+      ],
+      "pose": "Idle"
+     }
+    ]
+   },
+   {
+    "place": "TRAUMA WARD",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "DEX",
+      "text": "You stopped. Brother. Nobody stops.",
+      "if": "flag:helped_dex"
+     },
+     {
+      "speaker": "JAX",
+      "text": "The barrier moved. I saw it move.",
+      "if": "flag:helped_dex"
+     },
+     {
+      "speaker": "DEX",
+      "text": "Yeah. I saw it too. Right before.",
+      "if": "flag:helped_dex"
+     },
+     {
+      "speaker": "DEX",
+      "text": "You went past me. I was screaming and you went past.",
+      "if": "!flag:helped_dex"
+     },
+     {
+      "speaker": "JAX",
+      "text": "I didn’t know how bad—",
+      "if": "!flag:helped_dex"
+     },
+     {
+      "speaker": "DEX",
+      "text": "Get out, Jax.",
+      "if": "!flag:helped_dex"
+     }
+    ],
+    "map_labels": [],
+    "set": "place:hospital_act2",
+    "camera": [
+     [
+      3.6,
+      1.6,
+      -8.2
+     ],
+     [
+      1.6,
+      1.2,
+      -10
+     ]
+    ],
+    "cast": [
+     {
+      "who": "dex",
+      "at": [
+       2.2,
+       0.6,
+       -10.8
+      ],
+      "look": [
+       0.4,
+       -8.6
+      ],
+      "pose": "GroundSit_Idle"
+     },
+     {
+      "who": "jax",
+      "at": [
+       0.4,
+       0,
+       -8.6
+      ],
+      "look": [
+       2.2,
+       -10.8
+      ],
+      "pose": "Idle_Talking"
+     }
+    ]
+   },
+   {
+    "place": "TRAUMA WARD",
+    "notes": [
+     "A smiling Helix consultant in a crisp white suit holds a tablet showing a sleek red-magenta prosthetic."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CONSULTANT",
+      "text": "Mr. Varga, Helix covers everything. Full recovery, free of charge. Just sign here."
+     },
+     {
+      "speaker": "DEX",
+      "text": "…Free?"
+     }
+    ],
+    "map_labels": [],
+    "set": "place:hospital_act2",
+    "camera": [
+     [
+      -0.6,
+      1.7,
+      -7.4
+     ],
+     [
+      1.4,
+      1.2,
+      -10.2
+     ]
+    ],
+    "cast": [
+     {
+      "who": "dex",
+      "at": [
+       2.2,
+       0.6,
+       -10.8
+      ],
+      "look": [
+       0.8,
+       -9.4
+      ],
+      "pose": "GroundSit_Idle"
+     },
+     {
+      "who": "exec",
+      "at": [
+       0.8,
+       0,
+       -9.4
+      ],
+      "look": [
+       2.2,
+       -10.8
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -0.4,
+       0,
+       -7.8
+      ],
+      "look": [
+       2.2,
+       -10.8
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       1.1,
+       1.35,
+       -9.7
+      ],
+      "text": "HELIX PROSTHETICS  ·  FREE",
+      "color": "#ff1a8c",
+      "size": 0.003
+     }
+    ]
+   },
+   {
+    "place": "TRAUMA WARD",
+    "notes": [
+     "Close on Jax, looking at the red-magenta glow of the tablet. Jax knows exactly what runs inside a Helix implant. Jax says nothing. No dialogue."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "set": "place:hospital_act2",
+    "camera": [
+     [
+      0.9,
+      1.7,
+      -9.3
+     ],
+     [
+      0.4,
+      1.65,
+      -8.6
+     ]
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       0.4,
+       0,
+       -8.6
+      ],
+      "look": [
+       2.2,
+       -10.8
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       1.0,
+       1.4,
+       -9.6
+      ],
+      "color": "#ff1a8c",
+      "energy": 1.2,
+      "range": 2
+     }
+    ]
+   },
+   {
+    "place": "HELIX MERCY, CORRIDOR, TWO FLOORS UP",
+    "notes": [
+     "Through an open door: a girl of about twelve with a shaved head and a tablet full of racing clips, wires running from her arm. Rook asleep in a plastic chair beside her bed."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "PIP",
+      "role": "Rook’s sister."
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "PIP (to Jax, quietly, from the bed)",
+      "text": "Shh. Rookie hasn’t slept since Tuesday."
+     },
+     {
+      "speaker": "PIP",
+      "text": "I watched your Grand Prix eleven times. The barrier at sector two moved. Everyone says it didn’t."
+     },
+     {
+      "speaker": "JAX",
+      "text": "It did."
+     },
+     {
+      "speaker": "PIP",
+      "text": "I know. I’m sick, not stupid."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:hospital_act2",
+    "camera": [
+     [
+      -1.6,
+      1.6,
+      -7.0
+     ],
+     [
+      2.4,
+      1.0,
+      -10.4
+     ]
+    ],
+    "cast": [
+     {
+      "who": "pip",
+      "at": [
+       2.2,
+       0.6,
+       -10.8
+      ],
+      "look": [
+       -1,
+       -7
+      ],
+      "pose": "GroundSit_Idle",
+      "label": "PIP"
+     },
+     {
+      "who": "rook",
+      "at": [
+       3.6,
+       0.0,
+       -8.6
+      ],
+      "look": [
+       2.2,
+       -10.8
+      ],
+      "pose": "GroundSit_Idle"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -0.6,
+       0,
+       -7.6
+      ],
+      "look": [
+       2.2,
+       -10.8
+      ],
+      "pose": "Idle"
+     }
+    ]
+   },
+   {
+    "place": "CORRIDOR",
+    "notes": [
+     "Jax walking away down a long white corridor. Every screen on the wall shows the same calm Helix slogan, and each one flickers as Jax passes."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "SCREENS",
+      "text": "HELIX MERCY. WE KEEP YOU MOVING."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:hospital_act2",
+    "camera": [
+     [
+      0,
+      1.7,
+      -11.5
+     ],
+     [
+      0,
+      1.4,
+      10
+     ]
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       0,
+       0,
+       -6.5
+      ],
+      "look": [
+       0,
+       10
+      ],
+      "pose": "Walk"
+     }
+    ],
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       -4.85,
+       2.0,
+       -2
+      ],
+      "yaw": 90,
+      "text": "HELIX MERCY.\nWE KEEP YOU MOVING.",
+      "color": "#ff1a8c",
+      "size": 0.006
+     },
+     {
+      "kind": "sign",
+      "at": [
+       4.85,
+       2.0,
+       2
+      ],
+      "yaw": -90,
+      "text": "HELIX MERCY.\nWE KEEP YOU MOVING.",
+      "color": "#ff1a8c",
+      "size": 0.006
+     }
+    ]
+   }
+  ]
+ },
+ "a2_hex": {
+  "title": "Hunted",
+  "panels": [
+   {
+    "place": "CIRCUIT ROAD, 1 A.M.",
+    "notes": [
+     "Jax walking home along an empty road beside the circuit fence, hood up, earpiece glowing cyan. Street cameras line the road."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "You should’ve taken the car."
+     },
+     {
+      "speaker": "JAX",
+      "text": "The car’s in pieces."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "You should’ve taken the pieces."
+     }
+    ],
+    "map_labels": [],
+    "set": "circuit",
+    "camera": [
+     [
+      44,
+      1.7,
+      10
+     ],
+     [
+      52,
+      1.4,
+      13
+     ]
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       52,
+       0,
+       13
+      ],
+      "look": [
+       40,
+       13
+      ],
+      "pose": "Walk"
+     }
+    ],
+    "props": [
+     {
+      "kind": "fence",
+      "at": [
+       60,
+       1.0,
+       16.8
+      ],
+      "length": 60
+     },
+     {
+      "kind": "signals",
+      "at": [
+       30,
+       0,
+       15
+      ],
+      "count": 7,
+      "spacing": 6
+     }
+    ]
+   },
+   {
+    "place": "CIRCUIT ROAD",
+    "notes": [
+     "Every camera on the road switches off at the same moment. Their red-magenta lenses go dark, one after another, toward Jax. No dialogue."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "set": "circuit",
+    "camera": [
+     [
+      40,
+      1.2,
+      13
+     ],
+     [
+      62,
+      3,
+      15
+     ]
+    ],
+    "mood": "flux",
+    "cast": [],
+    "props": [
+     {
+      "kind": "fence",
+      "at": [
+       60,
+       1.0,
+       16.8
+      ],
+      "length": 60
+     },
+     {
+      "kind": "signals",
+      "at": [
+       30,
+       0,
+       15
+      ],
+      "count": 7,
+      "spacing": 6
+     }
+    ]
+   },
+   {
+    "place": "CIRCUIT ROAD",
+    "notes": [
+     "Jax stops. Behind Jax, in the dark, something tall is standing on top of a street light."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Jax. The cameras aren’t broken. They’re looking away."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Why would they—"
+     }
+    ],
+    "map_labels": [],
+    "set": "circuit",
+    "camera": [
+     [
+      53,
+      1.6,
+      11.5
+     ],
+     [
+      44,
+      2.6,
+      14.5
+     ]
+    ],
+    "mood": "flux",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       50,
+       0,
+       13
+      ],
+      "look": [
+       42,
+       15
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "hex",
+      "at": [
+       42,
+       4.4,
+       15
+      ],
+      "look": [
+       50,
+       13
+      ],
+      "pose": "Crouch_Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "fence",
+      "at": [
+       60,
+       1.0,
+       16.8
+      ],
+      "length": 60
+     },
+     {
+      "kind": "box",
+      "at": [
+       42,
+       2.2,
+       15
+      ],
+      "size": [
+       0.2,
+       4.4,
+       0.2
+      ],
+      "color": "#2a2a30"
+     },
+     {
+      "kind": "light",
+      "at": [
+       50,
+       3,
+       12
+      ],
+      "color": "#8090c0",
+      "energy": 1.5,
+      "range": 6
+     },
+     {
+      "kind": "light",
+      "at": [
+       42,
+       4.6,
+       15
+      ],
+      "color": "#ff1a8c",
+      "energy": 1.0,
+      "range": 3
+     }
+    ]
+   },
+   {
+    "place": "CIRCUIT ROAD",
+    "notes": [
+     "Full reveal. A tall, thin figure, mostly machine: a matte grey body, a human jaw and throat left exposed, one red-magenta eye, fingers like long knives. Hex drops from the light pole and lands without a sound."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "HEX",
+      "role": "Overclock’s assassin."
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "HEX",
+      "text": "You’re smaller than on the feed."
+     }
+    ],
+    "map_labels": [],
+    "set": "circuit",
+    "camera": [
+     [
+      49,
+      1.6,
+      12
+     ],
+     [
+      47,
+      1.6,
+      13.5
+     ]
+    ],
+    "mood": "flux",
+    "cast": [
+     {
+      "who": "hex",
+      "at": [
+       47,
+       0,
+       13.5
+      ],
+      "look": [
+       50,
+       13
+      ],
+      "pose": "Idle",
+      "label": "HEX"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       47.8,
+       1.8,
+       12.6
+      ],
+      "color": "#ff1a8c",
+      "energy": 2,
+      "range": 3
+     },
+     {
+      "kind": "light",
+      "at": [
+       49,
+       2.5,
+       12
+      ],
+      "color": "#8090c0",
+      "energy": 1,
+      "range": 4
+     }
+    ]
+   },
+   {
+    "place": "CIRCUIT ROAD",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "Who are you?"
+     },
+     {
+      "speaker": "HEX",
+      "text": "Someone who used to race. Before."
+     },
+     {
+      "speaker": "HEX",
+      "text": "Show me what you do with your hands. I want to see what it’s paying for."
+     }
+    ],
+    "map_labels": [],
+    "set": "circuit",
+    "camera": [
+     [
+      48.5,
+      1.7,
+      10.5
+     ],
+     [
+      48.5,
+      1.3,
+      13.4
+     ]
+    ],
+    "mood": "flux",
+    "cast": [
+     {
+      "who": "hex",
+      "at": [
+       47,
+       0,
+       13.4
+      ],
+      "look": [
+       50,
+       13.4
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "jax",
+      "at": [
+       50,
+       0,
+       13.4
+      ],
+      "look": [
+       47,
+       13.4
+      ],
+      "pose": "Idle_Talking"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       47.5,
+       1.8,
+       12.4
+      ],
+      "color": "#ff1a8c",
+      "energy": 1.5,
+      "range": 3
+     },
+     {
+      "kind": "light",
+      "at": [
+       49.6,
+       1.8,
+       12.4
+      ],
+      "color": "#00e5ff",
+      "energy": 1.0,
+      "range": 3
+     }
+    ]
+   },
+   {
+    "place": "CIRCUIT ROAD",
+    "notes": [
+     "Jax slams a fist into the cyan button on a battered case on their back. The Mk I suit unfolds around Jax in pieces, half-built. Hex tilts its head."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Ninety seconds. Holloway’s patrol is ninety seconds out. Stay alive for ninety seconds."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Easy."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "I didn’t say it was easy."
+     }
+    ],
+    "map_labels": [],
+    "set": "circuit",
+    "camera": [
+     [
+      51.6,
+      1.4,
+      11.6
+     ],
+     [
+      50,
+      1.0,
+      13.4
+     ]
+    ],
+    "mood": "flux",
+    "cast": [
+     {
+      "who": "jax_suit",
+      "at": [
+       50,
+       0,
+       13.4
+      ],
+      "look": [
+       47,
+       13.4
+      ],
+      "pose": "Crouch_Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       50.4,
+       1.2,
+       12.6
+      ],
+      "color": "#00e5ff",
+      "energy": 3,
+      "range": 3
+     }
+    ]
+   }
+  ]
+ },
+ "a2_end": {
+  "title": "Fault Lines",
+  "panels": [
+   {
+    "place": "HELIX TEAM GARAGE, KETTLE CIRCUIT, 2:40 A.M.",
+    "notes": [
+     "Nova sitting on the floor against a white Helix race car, holding the pit-lane scanner Jax found. Helmet off. Nova looks younger without it.",
+     "Nova’s crashed car steaming against a mag-rail pillar; Nova pulled from it, bleeding from the nose, Jax standing over the wreck in the suit.",
+     "Aegis lights flashing red and blue. Sgt. Holloway leading Nova out in cuffs. Another officer slipping a data chip into his pocket."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "NOVA",
+      "role": "Helix’s champion racer."
+     }
+    ],
+    "lines": [],
+    "map_labels": [],
+    "set": "place:pit_garage",
+    "camera": [
+     [
+      16.6,
+      1.6,
+      0.6
+     ],
+     [
+      13.8,
+      0.9,
+      -3.0
+     ]
+    ],
+    "cast": [
+     {
+      "who": "nova",
+      "at": [
+       13.4,
+       0,
+       -3.2
+      ],
+      "look": [
+       15,
+       1
+      ],
+      "pose": "GroundSit_Idle",
+      "label": "NOVA"
+     },
+     {
+      "who": "jax",
+      "at": [
+       14.6,
+       0,
+       -0.8
+      ],
+      "look": [
+       13.4,
+       -3.2
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "variants": [
+     {
+      "if": "flag:nova_stopped",
+      "cast": [
+       {
+        "who": "nova",
+        "at": [
+         13.4,
+         0,
+         -3.2
+        ],
+        "look": [
+         15,
+         1
+        ],
+        "pose": "GroundSit_Idle"
+       },
+       {
+        "who": "jax_suit",
+        "at": [
+         14.6,
+         0,
+         -0.8
+        ],
+        "look": [
+         13.4,
+         -3.2
+        ],
+        "pose": "Idle_Tired"
+       }
+      ],
+      "props": [
+       {
+        "kind": "fire",
+        "at": [
+         16.5,
+         0,
+         -3.5
+        ]
+       },
+       {
+        "kind": "light",
+        "at": [
+         16,
+         1.2,
+         -3
+        ],
+        "color": "#ff8030",
+        "energy": 2,
+        "range": 5
+       }
+      ]
+     },
+     {
+      "if": "flag:nova_exposed",
+      "cast": [
+       {
+        "who": "nova",
+        "at": [
+         13.4,
+         0,
+         -1.8
+        ],
+        "look": [
+         0,
+         4
+        ],
+        "pose": "Walk"
+       },
+       {
+        "who": "holloway",
+        "at": [
+         14.4,
+         0,
+         -1.4
+        ],
+        "look": [
+         0,
+         4
+        ],
+        "pose": "Walk"
+       },
+       {
+        "who": "jax",
+        "at": [
+         11.6,
+         0,
+         1.2
+        ],
+        "look": [
+         13.4,
+         -1.8
+        ],
+        "pose": "Idle"
+       }
+      ],
+      "props": [
+       {
+        "kind": "light",
+        "at": [
+         12,
+         2.5,
+         2
+        ],
+        "color": "#ff2020",
+        "energy": 3,
+        "range": 8
+       },
+       {
+        "kind": "light",
+        "at": [
+         16,
+         2.5,
+         2
+        ],
+        "color": "#2050ff",
+        "energy": 3,
+        "range": 8
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "place": "HELIX TEAM GARAGE, KETTLE CIRCUIT, 2:40 A.M.",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NOVA",
+      "text": "It said I’d win the championship. Guaranteed. All I had to do was point a box at your car.",
+      "if": "flag:nova_convinced"
+     },
+     {
+      "speaker": "NOVA",
+      "text": "Then I watched it move that wall at you, and I won a race I didn’t drive. I hated it.",
+      "if": "flag:nova_convinced"
+     },
+     {
+      "speaker": "JAX",
+      "text": "So keep pointing the box. I’ll tell you what to send it.",
+      "if": "flag:nova_convinced"
+     },
+     {
+      "speaker": "NOVA",
+      "text": "You could’ve just asked me.",
+      "if": "flag:nova_stopped"
+     },
+     {
+      "speaker": "JAX",
+      "text": "I did. You ran.",
+      "if": "flag:nova_stopped"
+     },
+     {
+      "speaker": "HOLLOWAY",
+      "text": "Nova’s in the system now, Kettle. Whatever that’s worth.",
+      "if": "flag:nova_exposed"
+     }
+    ],
+    "map_labels": [],
+    "set": "place:pit_garage",
+    "camera": [
+     [
+      15.4,
+      1.5,
+      -1.6
+     ],
+     [
+      13.4,
+      0.9,
+      -3.2
+     ]
+    ],
+    "cast": [
+     {
+      "who": "nova",
+      "at": [
+       13.4,
+       0,
+       -3.2
+      ],
+      "look": [
+       14.6,
+       -0.8
+      ],
+      "pose": "GroundSit_Idle"
+     },
+     {
+      "who": "jax",
+      "at": [
+       14.6,
+       0,
+       -0.8
+      ],
+      "look": [
+       13.4,
+       -3.2
+      ],
+      "pose": "Idle_Talking"
+     }
+    ],
+    "variants": [
+     {
+      "if": "flag:nova_stopped",
+      "cast": [
+       {
+        "who": "nova",
+        "at": [
+         13.4,
+         0,
+         -3.2
+        ],
+        "look": [
+         14.6,
+         -0.8
+        ],
+        "pose": "GroundSit_Idle"
+       },
+       {
+        "who": "jax_suit",
+        "at": [
+         14.6,
+         0,
+         -0.8
+        ],
+        "look": [
+         13.4,
+         -3.2
+        ],
+        "pose": "Idle_Talking"
+       }
+      ],
+      "props": [
+       {
+        "kind": "fire",
+        "at": [
+         16.5,
+         0,
+         -3.5
+        ]
+       }
+      ]
+     },
+     {
+      "if": "flag:nova_exposed",
+      "camera": [
+       [
+        12.6,
+        1.7,
+        0.6
+       ],
+       [
+        14.2,
+        1.5,
+        -1.6
+       ]
+      ],
+      "cast": [
+       {
+        "who": "holloway",
+        "at": [
+         14.2,
+         0,
+         -1.6
+        ],
+        "look": [
+         12.6,
+         0.6
+        ],
+        "pose": "Idle_Talking"
+       },
+       {
+        "who": "nova",
+        "at": [
+         13.2,
+         0,
+         -2.2
+        ],
+        "look": [
+         0,
+         4
+        ],
+        "pose": "Idle"
+       }
+      ],
+      "props": [
+       {
+        "kind": "light",
+        "at": [
+         12,
+         2.5,
+         2
+        ],
+        "color": "#ff2020",
+        "energy": 3,
+        "range": 8
+       },
+       {
+        "kind": "light",
+        "at": [
+         16,
+         2.5,
+         2
+        ],
+        "color": "#2050ff",
+        "energy": 3,
+        "range": 8
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "place": "HELIX TEAM GARAGE, KETTLE CIRCUIT, 2:40 A.M.",
+    "notes": [
+     "Nova limping off into the dark. Nova won’t be back this act, and Helix has a hole in its team.",
+     "Close on the crooked officer’s pocket: the evidence chip, glowing red-magenta. Holloway didn’t see it."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NOVA",
+      "text": "If it finds out, it’ll do to me what it did to Dex.",
+      "if": "flag:nova_convinced"
+     },
+     {
+      "speaker": "JAX",
+      "text": "Then don’t let it find out.",
+      "if": "flag:nova_convinced"
+     },
+     {
+      "speaker": "HOLLOWAY",
+      "text": "Evidence locker by morning. Probably.",
+      "if": "flag:nova_exposed"
+     }
+    ],
+    "map_labels": [],
+    "set": "place:pit_garage",
+    "camera": [
+     [
+      12.2,
+      1.7,
+      1.6
+     ],
+     [
+      14,
+      1.2,
+      -2.6
+     ]
+    ],
+    "cast": [
+     {
+      "who": "nova",
+      "at": [
+       13.4,
+       0,
+       -3.2
+      ],
+      "look": [
+       14.6,
+       -0.8
+      ],
+      "pose": "GroundSit_Idle"
+     },
+     {
+      "who": "jax",
+      "at": [
+       14.6,
+       0,
+       -0.8
+      ],
+      "look": [
+       13.4,
+       -3.2
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "variants": [
+     {
+      "if": "flag:nova_stopped",
+      "camera": [
+       [
+        10,
+        1.7,
+        3
+       ],
+       [
+        -2,
+        1.2,
+        -1
+       ]
+      ],
+      "cast": [
+       {
+        "who": "nova",
+        "at": [
+         6,
+         0,
+         -1
+        ],
+        "look": [
+         -20,
+         2
+        ],
+        "pose": "Walk"
+       }
+      ]
+     },
+     {
+      "if": "flag:nova_exposed",
+      "camera": [
+       [
+        13.6,
+        1.3,
+        0.2
+       ],
+       [
+        14.6,
+        1.0,
+        -1.0
+       ]
+      ],
+      "cast": [
+       {
+        "who": "exec",
+        "at": [
+         14.6,
+         0,
+         -1.2
+        ],
+        "look": [
+         12,
+         2
+        ],
+        "pose": "Idle"
+       }
+      ],
+      "props": [
+       {
+        "kind": "box",
+        "at": [
+         14.82,
+         1.0,
+         -1.05
+        ],
+        "size": [
+         0.06,
+         0.04,
+         0.04
+        ],
+        "color": "#ff1a8c",
+        "energy": 4.0
+       },
+       {
+        "kind": "light",
+        "at": [
+         12,
+         2.5,
+         2
+        ],
+        "color": "#ff2020",
+        "energy": 3,
+        "range": 8
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "place": "JAX’S GARAGE, DAWN",
+    "notes": [
+     "Jax pinning a photo of Nova on a corkboard beside the door log printout. Under it, two more empty pins."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "One. Nova didn’t have the garage code, though."
+     },
+     {
+      "speaker": "JAX",
+      "text": "No."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "So who opened the door at 2:51?"
+     },
+     {
+      "speaker": "CAPTION",
+      "text": "Jax doesn’t answer. Jax looks at the next empty pin."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -4.6,
+      1.7,
+      -11.6
+     ],
+     [
+      -7.8,
+      1.5,
+      -13.2
+     ]
+    ],
+    "mood": "dawn",
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -7.0,
+       0.3,
+       -13.2
+      ],
+      "look": [
+       -8,
+       -13.2
+      ],
+      "pose": "Interact"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -7.9,
+       1.6,
+       -13.2
+      ],
+      "size": [
+       0.05,
+       1.0,
+       1.4
+      ],
+      "color": "#9a6a3a"
+     },
+     {
+      "kind": "sign",
+      "at": [
+       -7.85,
+       1.75,
+       -13.0
+      ],
+      "yaw": 90,
+      "text": "NOVA",
+      "color": "#ff60a0",
+      "size": 0.004
+     },
+     {
+      "kind": "sign",
+      "at": [
+       -7.85,
+       1.45,
+       -13.5
+      ],
+      "yaw": 90,
+      "text": "DOOR LOG 02:51",
+      "color": "#202020",
+      "size": 0.003
+     }
+    ]
+   },
+   {
+    "place": "HELIX MERCY, PIP’S ROOM",
+    "notes": [
+     "Monitors red. A doctor and two nurses around Pip’s bed. Rook pressed against the wall, out of the way."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "DOCTOR",
+      "text": "Her heart regulator is failing faster than projected. Without the Helix replacement program—"
+     },
+     {
+      "speaker": "ROOK",
+      "text": "Then put her on it!"
+     },
+     {
+      "speaker": "DOCTOR",
+      "text": "It’s not covered."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:hospital_act2",
+    "camera": [
+     [
+      -1.2,
+      1.7,
+      -6.8
+     ],
+     [
+      2.2,
+      1.0,
+      -10.2
+     ]
+    ],
+    "cast": [
+     {
+      "who": "pip",
+      "at": [
+       2.2,
+       0.6,
+       -10.8
+      ],
+      "look": [
+       0,
+       -8
+      ],
+      "pose": "GroundSit_Idle"
+     },
+     {
+      "who": "doctor",
+      "at": [
+       1.0,
+       0,
+       -10.0
+      ],
+      "look": [
+       2.2,
+       -10.8
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "rook",
+      "at": [
+       3.9,
+       0,
+       -7.8
+      ],
+      "look": [
+       2.2,
+       -10.8
+      ],
+      "pose": "Idle_FoldArms"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       3,
+       2,
+       -10
+      ],
+      "color": "#ff2040",
+      "energy": 2.5,
+      "range": 6
+     }
+    ]
+   },
+   {
+    "place": "CORRIDOR",
+    "notes": [
+     "Rook alone in the corridor, sliding down the wall, phone in hand. The red-magenta message from Act 1 still unread at the top."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "set": "place:hospital_act2",
+    "camera": [
+     [
+      -1.0,
+      1.3,
+      0.2
+     ],
+     [
+      -3.8,
+      0.8,
+      -2
+     ]
+    ],
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -3.8,
+       0,
+       -2
+      ],
+      "look": [
+       0,
+       -2
+      ],
+      "pose": "GroundSit_Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       -3.4,
+       0.8,
+       -1.6
+      ],
+      "color": "#ff1a8c",
+      "energy": 1.0,
+      "range": 2
+     }
+    ]
+   },
+   {
+    "place": "CORRIDOR",
+    "notes": [
+     "Close on the phone. Rook typing."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK (typed)",
+      "text": "What do you need."
+     },
+     {
+      "speaker": "OVERCLOCK (reply, instant)",
+      "text": "Just the drawings, Rook. And for you to be there when I ask."
+     }
+    ],
+    "map_labels": [],
+    "set": "studio",
+    "camera": [
+     [
+      0,
+      1.5,
+      2.0
+     ],
+     [
+      0,
+      1.4,
+      0
+     ]
+    ],
+    "mood": "flux",
+    "cast": [],
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       0,
+       1.4,
+       0
+      ],
+      "text": "ROOK:  What do you need.\n\nOVERCLOCK:  Just the drawings, Rook.",
+      "color": "#ff1a8c",
+      "size": 0.004
+     }
+    ]
+   },
+   {
+    "place": "NEON HARBOR, MORNING",
+    "notes": [
+     "Wide. A whole district’s traffic lights go red at once. Hundreds of cars stopped. In the middle, one car’s lights turn red-magenta, and it starts moving on its own."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "Wave 2."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      28,
+      26,
+      40
+     ],
+     [
+      0,
+      2,
+      4
+     ]
+    ],
+    "mood": "dawn",
+    "cast": [],
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       -10,
+       0.11,
+       5
+      ],
+      "yaw": 90,
+      "paint": "#4d525e",
+      "neon": "#ff2020"
+     },
+     {
+      "kind": "car",
+      "at": [
+       -2,
+       0.11,
+       5
+      ],
+      "yaw": 90,
+      "paint": "#e8e8ec",
+      "neon": "#ff2020"
+     },
+     {
+      "kind": "car",
+      "at": [
+       6,
+       0.11,
+       5
+      ],
+      "yaw": 90,
+      "paint": "#4d525e",
+      "neon": "#ff2020"
+     },
+     {
+      "kind": "car",
+      "at": [
+       14,
+       0.11,
+       11
+      ],
+      "yaw": -90,
+      "paint": "#2b4f9a",
+      "neon": "#ff2020"
+     },
+     {
+      "kind": "car",
+      "at": [
+       4,
+       0.11,
+       11
+      ],
+      "yaw": -90,
+      "paint": "#e8e8ec",
+      "neon": "#ff1a8c"
+     }
+    ]
+   },
+   {
+    "place": "",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "END OF ACT 2 — GLITCH"
+     },
+     {
+      "speaker": "CAPTION",
+      "text": "ACT 3 — HIJACK"
+     }
+    ],
+    "map_labels": [],
+    "camera": null,
+    "cast": []
+   },
+   {
+    "place": "NEXT TIME ON ARC//DRIVE",
+    "notes": [
+     "A white delivery truck at a red light, its dashboard glowing red-magenta, a crowd of school kids on the crossing ahead."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "set": "studio",
+    "camera": [
+     [
+      3,
+      1.6,
+      4
+     ],
+     [
+      0,
+      1.0,
+      0
+     ]
+    ],
+    "mood": "flux",
+    "auto": 3.0,
+    "cast": [],
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       0,
+       -0.04,
+       0
+      ],
+      "yaw": 90,
+      "paint": "#e8e8ec",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "light",
+      "at": [
+       0,
+       2,
+       1.5
+      ],
+      "color": "#ff1a8c",
+      "energy": 3,
+      "range": 6
+     }
+    ]
+   },
+   {
+    "place": "NEXT TIME ON ARC//DRIVE",
+    "notes": [
+     "A golden ribbon of light wrapping around Jax’s glove in a dark brass hall."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "set": "studio",
+    "camera": [
+     [
+      0.8,
+      1.5,
+      2.2
+     ],
+     [
+      0,
+      1.2,
+      -1
+     ]
+    ],
+    "mood": "fire",
+    "auto": 3.0,
+    "cast": [],
+    "props": [
+     {
+      "kind": "forge",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "place": "NEXT TIME ON ARC//DRIVE",
+    "notes": [
+     "Rook’s empty sleeve, pinned up."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "Episode 3 — Hijack."
+     }
+    ],
+    "map_labels": [],
+    "set": "studio",
+    "camera": [
+     [
+      0,
+      1.5,
+      2.6
+     ],
+     [
+      0,
+      1.4,
+      0
+     ]
+    ],
+    "mood": "flux",
+    "auto": 3.0,
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "look": [
+       0,
+       3
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       0,
+       2.4,
+       1.2
+      ],
+      "color": "#ffb040",
+      "energy": 2,
+      "range": 4
+     }
+    ]
+   }
+  ]
+ },
+ "crucible": {
+  "title": "The Crucible",
+  "panels": [
+   {
+    "place": "MARR’S LOCK-UP, KETTLE STREET, NIGHT",
+    "notes": [
+     "PICTURE: A narrow brick lock-up two doors down from Jax’s garage, behind a green door with no sign. Shelves of labelled jars, old Helix manuals with pages torn out, a drafting table. In the middle of the floor, under a dust sheet, something round and heavy."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "DR. ILSE MARR",
+      "role": ""
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "MARR",
+      "text": "Close the door. All the way. Thank you."
+     },
+     {
+      "speaker": "JAX",
+      "text": "You’ve never let me in here."
+     },
+     {
+      "speaker": "MARR",
+      "text": "You’ve never needed to be in here."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "place:marr_lockup",
+    "camera": [
+     [
+      0,
+      1.7,
+      2.6
+     ],
+     [
+      0.6,
+      1.5,
+      -1.0
+     ]
+    ],
+    "cast": [
+     {
+      "who": "marr",
+      "at": [
+       1.0,
+       0,
+       -1.4
+      ],
+      "look": [
+       0,
+       3
+      ],
+      "pose": "Idle_FoldArms",
+      "label": "DR. ILSE MARR"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -0.6,
+       0,
+       1.4
+      ],
+      "look": [
+       1,
+       -1.4
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.5,
+       -0.2
+      ],
+      "size": [
+       1.3,
+       1.0,
+       1.3
+      ],
+      "color": "#c8c0b0"
+     }
+    ]
+   },
+   {
+    "place": "THE CRUCIBLE",
+    "notes": [
+     "PICTURE: Marr pulls off the dust sheet. A brass Guild crucible the size of an oil drum, its surface covered in four rings of gold sigils, each ring a different style. Four small glass vials sit in slots around the rim: orange, pale blue, violet and dull grey."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "That’s Guild work. Real Guild work. Where did you get it?"
+     },
+     {
+      "speaker": "MARR",
+      "text": "The Underground. Before Helix sealed it. I was younger and less sensible."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "place:marr_lockup",
+    "camera": [
+     [
+      1.6,
+      1.6,
+      1.6
+     ],
+     [
+      0,
+      0.7,
+      -0.2
+     ]
+    ],
+    "cast": [
+     {
+      "who": "marr",
+      "at": [
+       1.0,
+       0,
+       -1.4
+      ],
+      "look": [
+       0,
+       -0.2
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "crucible",
+      "at": [
+       0,
+       0,
+       -0.2
+      ]
+     }
+    ]
+   },
+   {
+    "place": "THE FOUR ELEMENTS",
+    "notes": [
+     "PICTURE: Close on the vials as Marr touches each one. Each glows as she names it."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "MARR",
+      "text": "The Guild didn’t think of Flux as one thing. They split it four ways."
+     },
+     {
+      "speaker": "MARR",
+      "text": "Ember. Heat and speed. Frost. Cold and control. Volt. Lightning; it jumps between machines and scrambles them. Iron. Weight. Armour. Things that don’t move when hit."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "And the fifth slot? There’s an empty one."
+     },
+     {
+      "speaker": "MARR",
+      "text": "The fifth is a story the Guild told their apprentices. Ignore it."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "She said “ignore it” the way people say “definitely look into it”."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "place:marr_lockup",
+    "camera": [
+     [
+      0.4,
+      1.35,
+      0.9
+     ],
+     [
+      0,
+      0.95,
+      -0.2
+     ]
+    ],
+    "cast": [],
+    "props": [
+     {
+      "kind": "crucible",
+      "at": [
+       0,
+       0,
+       -0.2
+      ]
+     }
+    ]
+   },
+   {
+    "place": "HOW IT WORKS",
+    "notes": [
+     "PICTURE: Marr lowers a strip of titanium into the crucible with tongs. The Ember ring glows. The metal turns orange, then a flickering gold."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "MARR",
+      "text": "You put a part in, you pick an element, and you heat it. Not too hot, or the metal cracks. Not too cold, or the element doesn’t take."
+     },
+     {
+      "speaker": "JAX",
+      "text": "How do you know when it’s right?"
+     },
+     {
+      "speaker": "MARR",
+      "text": "The sigils go cyan. Your sigils. Your core. That’s why this works for you and not for Helix."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "place:marr_lockup",
+    "camera": [
+     [
+      -1.4,
+      1.6,
+      1.2
+     ],
+     [
+      0.3,
+      0.9,
+      -0.6
+     ]
+    ],
+    "cast": [
+     {
+      "who": "marr",
+      "at": [
+       1.0,
+       0,
+       -1.4
+      ],
+      "look": [
+       0,
+       -0.2
+      ],
+      "pose": "Interact"
+     }
+    ],
+    "props": [
+     {
+      "kind": "crucible",
+      "at": [
+       0,
+       0,
+       -0.2
+      ],
+      "glow": "#ff8a30"
+     }
+    ]
+   },
+   {
+    "place": "THE WARNING",
+    "notes": [
+     "PICTURE: Marr pulls the strip out. It shimmers with a faint orange light, like heat haze."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "MARR",
+      "text": "An Ember frame boosts faster. A Frost one grips the road. Volt can blind a drone. Iron can take a hit that would fold a Helix car in half."
+     },
+     {
+      "speaker": "MARR",
+      "text": "And all of it is a fight with physics, Jax. Every gift costs something. Ember overheats. Frost gets brittle. Volt drains your own power."
+     },
+     {
+      "speaker": "JAX",
+      "text": "And Iron?"
+     },
+     {
+      "speaker": "MARR",
+      "text": "Iron makes you slow. Which in this city is the most dangerous thing you can be."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "place:marr_lockup",
+    "camera": [
+     [
+      2.0,
+      1.7,
+      1.8
+     ],
+     [
+      0,
+      1.3,
+      -0.8
+     ]
+    ],
+    "cast": [
+     {
+      "who": "marr",
+      "at": [
+       1.0,
+       0,
+       -1.4
+      ],
+      "look": [
+       -0.6,
+       1.4
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -0.6,
+       0,
+       1.4
+      ],
+      "look": [
+       1,
+       -1.4
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "crucible",
+      "at": [
+       0,
+       0,
+       -0.2
+      ],
+      "glow": "#ff8a30"
+     }
+    ]
+   },
+   {
+    "place": "THE DOOR",
+    "notes": [
+     "PICTURE: Jax wheels the crucible out of the green door on a pallet truck. Marr watches from the doorway, lit by one bulb."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "Marr. The night of the ambush. Someone used our door code."
+     },
+     {
+      "speaker": "MARR (a beat too long)",
+      "text": "Then change it."
+     },
+     {
+      "speaker": "JAX",
+      "text": "I did."
+     },
+     {
+      "speaker": "MARR",
+      "text": "Good. Go and win something."
+     },
+     {
+      "speaker": "CAPTION",
+      "text": "The green door shuts. Kestrel, quietly: “She didn’t ask who.”"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      -11,
+      1.7,
+      3
+     ],
+     [
+      -14,
+      1.4,
+      -4
+     ]
+    ],
+    "cast": [
+     {
+      "who": "marr",
+      "at": [
+       -14,
+       0.15,
+       -3.6
+      ],
+      "look": [
+       -12,
+       2
+      ],
+      "pose": "Idle_FoldArms"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -12.4,
+       0.15,
+       -1.0
+      ],
+      "look": [
+       -6,
+       1
+      ],
+      "pose": "Walk"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -14,
+       1.3,
+       -4.25
+      ],
+      "size": [
+       1.2,
+       2.3,
+       0.1
+      ],
+      "color": "#1f5a35"
+     },
+     {
+      "kind": "crucible",
+      "at": [
+       -12.4,
+       0.15,
+       0.2
+      ]
+     },
+     {
+      "kind": "light",
+      "at": [
+       -14,
+       2.6,
+       -3.6
+      ],
+      "color": "#ffd08a",
+      "energy": 2,
+      "range": 4
      }
     ]
    }

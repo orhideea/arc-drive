@@ -13,6 +13,9 @@ const PORTRAITS := {
 	"CORSO VEY": "res://characters/vey.tscn",
 	"HEX": "res://characters/hex.tscn",
 	"PIP": "res://characters/pip.tscn",
+	"VESNA KADE": "res://characters/kade.tscn",
+	"DEX VARGA": "res://characters/dex.tscn",
+	"SGT. TAMSIN HOLLOWAY": "res://characters/holloway.tscn",
 }
 const CARD_COLOR := Color(0, 0.9, 1)
 

@@ -25,34 +25,64 @@ static func load_places() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(PLACES_PATH))
 
 
-## Whether a place can be visited at this point in the story.
+## Whether a place can be visited at this point in the story: during a race, during
+## the story steps it lists by id, or between two step numbers, maybe after a flag.
 static func is_open(place: Dictionary, game: Node) -> bool:
 	var open: Dictionary = place.get("open", {})
 	if open.get("race_only", false):
-		return game.current_step().kind == "race"
+		# The pit lane: open for races that don't name another venue.
+		return game.current_step().kind == "race" and not game.current_step().has("venue")
+	if open.has("steps"):
+		return open.steps.has(game.current_step().get("id", "")) and (open.get("after_flag", "") == "" or game.has_flag(open.after_flag))
 	if game.story_step < open.get("from_step", 0) or game.story_step >= open.get("before_step", 999):
 		return false
 	return open.get("after_flag", "") == "" or game.has_flag(open.after_flag)
 
 
+## A place that would be open, but is waiting for something first, such as seeing Pip
+## before Marr's meeting. The station shows these greyed out, with a note saying why.
+static func is_waiting_for_flag(place: Dictionary, game: Node) -> bool:
+	var open: Dictionary = place.get("open", {})
+	if open.get("after_flag", "") == "" or game.has_flag(open.after_flag):
+		return false
+	var without_flag := place.duplicate(true)
+	without_flag.open.erase("after_flag")
+	return is_open(without_flag, game)
+
+
+## Builds a place with nobody in it, to use as a film set in a cutscene.
+static func make_set(id: String) -> Node3D:
+	var place := Place.new()
+	place.data = load_places()[id]
+	place.build()
+	# Without its script, the set doesn't try to run the place when it enters the tree.
+	place.set_script(null)
+	return place
+
+
 func _ready() -> void:
 	Messages.clear()
 	data = load_places()[Game.place_id]
-	build_room()
-	for prop: Dictionary in data.get("props", []):
-		add_prop(prop)
-	for sign_info: Dictionary in data.get("signs", []):
-		add_sign(sign_info)
-	for light: Dictionary in data.get("lights", []):
-		add_light(light)
+	build()
 	for person: Dictionary in data.get("people", []):
-		add_person(person)
+		if is_for_now(person):
+			add_person(person)
 	for look: Dictionary in data.get("looks", []):
+		if not is_for_now(look):
+			continue
 		var spot := add_spot(look.at, look.prompt)
 		spot.first_look = PackedStringArray(look.lines)
+		if look.has("flag"):
+			spot.interacted.connect(_on_clue_look.bind(look))
 	for scene: Dictionary in data.get("scenes", []):
-		if not Game.has_flag(scene.flag):
+		# A scene's "after_flag" is checked as the player walks about, since it can be set mid-visit.
+		if not Game.has_flag(scene.flag) and is_for_now(scene, false):
 			scenes_waiting.append(scene)
+	for choice: Dictionary in data.get("choices", []):
+		if not Game.has_flag(choice.flag) and is_for_now(choice):
+			add_spot(choice.at, choice.prompt).interacted.connect(_on_choice.bind(choice))
+	if data.has("buy") and is_for_now(data.buy) and not Game.has_flag(data.buy.flag):
+		add_spot(data.buy.at, data.buy.prompt).interacted.connect(_on_buy)
 	if data.has("race_at"):
 		add_spot(data.race_at.at, data.race_at.prompt).interacted.connect(_on_race)
 	add_spot(data.exit.at, data.exit.prompt).interacted.connect(leave)
@@ -69,6 +99,8 @@ func _process(_delta: float) -> void:
 	if scenes_waiting.is_empty() or Messages.is_busy() or not player.can_move:
 		return
 	for scene: Dictionary in scenes_waiting:
+		if scene.has("after_flag") and not Game.has_flag(scene.after_flag):
+			continue
 		var spot := to_vector(scene.at)
 		if Vector2(player.global_position.x - spot.x, player.global_position.z - spot.z).length() < scene.radius:
 			scenes_waiting.erase(scene)
@@ -89,8 +121,107 @@ func play_scene(scene: Dictionary) -> void:
 	for id: String in scene.get("hide_after", []):
 		people[id].hide()
 		people[id].process_mode = Node.PROCESS_MODE_DISABLED
+	if Game.check_step_done():
+		return
 	player.can_move = true
 	Messages.say("KESTREL: " + Game.objective)
+
+
+## Whether a look, scene or choice belongs to this point in the story. Each can list the
+## story steps it happens in ("steps") and a flag it waits for ("after_flag").
+func is_for_now(thing: Dictionary, check_flag := true) -> bool:
+	if thing.has("steps") and not thing.steps.has(Game.current_step().get("id", "")):
+		return false
+	return not check_flag or thing.get("after_flag", "") == "" or Game.has_flag(thing.after_flag)
+
+
+## A look that is also a clue: it sets a flag the first time, which may end the step.
+func _on_clue_look(look: Dictionary) -> void:
+	player.can_move = false
+	Messages.play_conversation(look.lines)
+	await Messages.conversation_finished
+	Game.set_flag(look.flag)
+	if Game.check_step_done():
+		return
+	player.can_move = true
+
+
+## Buying something back across a counter, such as the Frost frame from Kade.
+## Someone short of credits pays what they have, and the seller says so.
+func _on_buy() -> void:
+	var buy: Dictionary = data.buy
+	if Game.has_flag(buy.flag):
+		return
+	player.can_move = false
+	var paid := mini(Game.credits, int(buy.price))
+	Game.credits -= paid
+	Messages.play_conversation(buy.lines if paid == buy.price else buy.short_lines)
+	await Messages.conversation_finished
+	Game.set_flag(buy.flag)
+	if Game.check_step_done():
+		return
+	player.can_move = true
+
+
+## A decision with a card, such as how to deal with Nova. Options can need clues:
+## with all of them the option always works, with fewer it may fail and fall back.
+func _on_choice(choice: Dictionary) -> void:
+	player.can_move = false
+	Messages.play_conversation(choice.intro)
+	await Messages.conversation_finished
+	var card := ChoiceCard.new()
+	card.add_text(choice.title, 34, Color(0.2, 0.9, 1))
+	var clues := Game.clues_found()
+	var needed: int = Game.current_step().get("clues", []).size()
+	for option: Dictionary in choice.options:
+		var note: String = option.get("note", "")
+		if option.get("needs_clues", false):
+			note = "needs clues: you have %d / %d, %d%% chance" % [clues, needed, roundi(clue_chance(clues, needed) * 100)]
+		card.add_choice(option.id, option.label, true, note)
+	add_child(card)
+	var picked: String = await card.chosen
+	if picked == "":
+		player.can_move = true
+		return
+	var option := find_option(choice, picked)
+	if option.get("needs_clues", false) and randf() >= clue_chance(clues, needed):
+		Messages.play_conversation(option.fail_lines)
+		await Messages.conversation_finished
+		option = find_option(choice, option.fail_to)
+	Messages.play_conversation(option.lines)
+	await Messages.conversation_finished
+	Game.set_flag(option.sets)
+	Game.set_flag(choice.flag)
+	if option.has("gives"):
+		Game.give_part(option.gives)
+	if Game.check_step_done():
+		return
+	player.can_move = true
+
+
+## All the clues: certain. One short: a coin toss. Fewer: it won't work.
+static func clue_chance(clues: int, needed: int) -> float:
+	if clues >= needed:
+		return 1.0
+	return 0.5 if clues == needed - 1 else 0.0
+
+
+static func find_option(choice: Dictionary, id: String) -> Dictionary:
+	for option: Dictionary in choice.options:
+		if option.id == id:
+			return option
+	return {}
+
+
+## The room, its props, signs and lights.
+func build() -> void:
+	build_room()
+	for prop: Dictionary in data.get("props", []):
+		add_prop(prop)
+	for sign_info: Dictionary in data.get("signs", []):
+		add_sign(sign_info)
+	for light: Dictionary in data.get("lights", []):
+		add_light(light)
 
 
 ## The floor, and walls with a ceiling indoors. Open-air places get invisible walls instead.
@@ -204,6 +335,8 @@ func add_person(info: Dictionary) -> void:
 	var lines: Array = info.talk
 	if Game.story_step >= 4 and info.has("talk_after_qualifier"):
 		lines = info.talk_after_qualifier
+	# Lines for particular story steps, such as Marr after each Act 2 mission.
+	lines = info.get("talk_at", {}).get(Game.current_step().get("id", ""), lines)
 	var spot := add_spot(info.at, "Talk to " + info.id.capitalize())
 	spot.position.y = 1.0
 	spot.first_look = PackedStringArray(lines)
@@ -226,11 +359,13 @@ func add_spot(at: Array, prompt: String) -> Interactable:
 	return spot
 
 
+## Starts the story's race if it's run from here. Races without a venue start in the pit lane.
 func _on_race() -> void:
-	if Game.current_step().kind == "race":
+	var step: Dictionary = Game.current_step()
+	if step.kind == "race" and step.get("venue", "pit_lane") == Game.place_id:
 		Game.start_event()
 	else:
-		Messages.say("ROOK: No race tonight, Spark.")
+		Messages.say(data.race_at.get("not_now", "ROOK: No race tonight, Spark."))
 
 
 func leave() -> void:

@@ -1,5 +1,6 @@
 extends Control
-## Scrolls the credits, then returns to the main menu. Any key or click speeds it up.
+## Scrolls the credits at the end of an act. Any key or click speeds it up.
+## After the last act it returns to the main menu; otherwise the next act begins.
 
 const SCROLL_SPEED := 60.0
 const FAST_SCROLL_SPEED := 400.0
@@ -18,11 +19,18 @@ func _process(delta: float) -> void:
 		speed = FAST_SCROLL_SPEED
 	text.position.y -= speed * delta
 	if text.position.y + text.size.y < 0.0:
-		set_process(false)
-		Loading.go_to(Game.MAIN_MENU)
+		finish()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
-		set_process(false)
+		finish()
+
+
+func finish() -> void:
+	set_process(false)
+	set_process_unhandled_input(false)
+	if Game.story_step < Game.STORY.size() - 1:
+		Game.complete_step()
+	else:
 		Loading.go_to(Game.MAIN_MENU)

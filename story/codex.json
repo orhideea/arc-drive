@@ -154,5 +154,71 @@
   "category": "Memories",
   "unlocks": "Found",
   "text": "Snowglobe: a brass foundry chimney under an amber sky. The snow inside glows faintly. That isn't glitter. It's Flux, the old kind, the kind that doesn't flicker."
+ },
+ {
+  "title": "The Lantern Market",
+  "category": "World",
+  "unlocks": "a2_market",
+  "text": "A bazaar in a drained Foundry reservoir under Kettle Street. Three thousand lanterns, four hundred stalls, no receipts. Helix knows it’s here and pretends not to."
+ },
+ {
+  "title": "Vesna Kade",
+  "category": "People",
+  "unlocks": "a2_market",
+  "text": "Runs the Lantern Market. Was a Helix procurement officer for twenty years. Left with a list of everyone who ever took a bribe. Nobody touches her."
+ },
+ {
+  "title": "The Sky Lanes",
+  "category": "World",
+  "unlocks": "a2_dex",
+  "text": "Mag-rails strung between towers 300 metres up, built for maintenance drones and taken over by bike racers. Legal on Sundays."
+ },
+ {
+  "title": "Helix Mercy",
+  "category": "World",
+  "unlocks": "a2_dex",
+  "text": "Neon Harbor’s biggest hospital. Free for anyone who signs a Helix implant contract. Very expensive for anyone who doesn’t."
+ },
+ {
+  "title": "Wave 1: Glitch",
+  "category": "Factions",
+  "unlocks": "a2_static",
+  "text": "Lights flicker in patterns. Ads glitch. Track systems “malfunction”. Each incident is small enough to deny. Together they look like a test."
+ },
+ {
+  "title": "Dex Varga",
+  "category": "People",
+  "unlocks": "a2_dex",
+  "text": "Racer, #33, loud and broke. After the Sky Lanes crash, either an ally who owes Jax a life, or a Helix-augmented rival who doesn’t forgive."
+ },
+ {
+  "title": "Sgt. Tamsin Holloway",
+  "category": "People",
+  "unlocks": "a2_hex",
+  "text": "Aegis Unit, Kettle district. Twenty years on the job, two on Helix’s “cooperation” program. Knows exactly which of her colleagues are bought."
+ },
+ {
+  "title": "Pip",
+  "category": "People",
+  "unlocks": "a2_end",
+  "text": "Rook’s sister, twelve. Lives on a Helix heart regulator that keeps failing. Has watched every race Jax ever drove, most of them more than once."
+ },
+ {
+  "title": "Hex",
+  "category": "People",
+  "unlocks": "a2_hex",
+  "text": "Overclock’s assassin. Mostly machine; only the jaw, throat and part of the brain are original. Says it “used to race”. Learns from every fight."
+ },
+ {
+  "title": "The Crucible",
+  "category": "Machines",
+  "unlocks": "crucible",
+  "text": "Jax’s forge. Heats parts and binds an element into the metal. Guild method, modern controls. Kestrel runs the temperature."
+ },
+ {
+  "title": "Element combos",
+  "category": "Machines",
+  "unlocks": "crucible",
+  "text": "Frost then Iron: shatter. Volt plus Ember: overload. Ember plus Frost: blinding steam. The codex records each combo the first time you trigger it."
  }
 ]

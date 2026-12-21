@@ -1,15 +1,21 @@
-# Turns the Act 1 script (exported from the script doc as Markdown) into story/cutscenes.json,
+# Turns each act's script (exported from the script doc as Markdown) into story/cutscenes.json,
 # adding the set, camera, cast, props and lighting for each panel and video shot.
-# Run: python3 tools/build_cutscenes.py story/act1_script.md
+# Run: python3 tools/build_cutscenes.py story/act1_script.md story/act2_script.md
 import json, re, sys
 
-text = open(sys.argv[1]).read()
-# Drop the Markdown: bold, escapes, list bullets and sub-headings.
-text = text.replace("**", "").replace("\\", "")
-text = re.sub(r"^- ", "", text, flags=re.M)
-text = re.sub(r"^#### .*$", "", text, flags=re.M)
-script = text[text.index("### Cutscene intro"):text.index("## Places to explore")]
-videos_text = text[text.index("### Video 1"):text.index("### Cutscene intro")]
+
+def read_script(path):
+    text = open(path).read()
+    # Drop the Markdown: bold, escapes, list bullets and sub-headings.
+    text = text.replace("**", "").replace("\\", "")
+    text = re.sub(r"^- ", "", text, flags=re.M)
+    return re.sub(r"^#### .*$", "", text, flags=re.M)
+
+
+def sections(text):
+    # Every "##" and "###" heading, with the text under it up to the next heading.
+    parts = re.split(r"^(#{2,3} .*)$", text, flags=re.M)
+    return [(parts[i].lstrip("# ").strip(), parts[i + 1]) for i in range(1, len(parts), 2)]
 
 F = 0.3      # garage floor height
 ROOF = 10.5  # top of the garage roof
@@ -211,10 +217,148 @@ STAGING = {
   dict(camera=[[-15.5, 1.7, 12.5], [-14, 1.3, 16.3]], auto=3.0, cast=[at("rook", -14, 15.6, (-15.5, 12.5), "Interact", 0.15)]),
   dict(camera=[[7.6, 0.5, 6.8], [6, 0.8, 5]], lights="blackout", cast=[at("hex", 6, 5, (9, 9), "Crouch_Idle", 0.15)], props=[light(6.3, 1.2, 5.6, MAGENTA, 1.5, 2)]),
  ],
+
+ # Act 2. The new places from story/places.json are used as sets, as "place:<id>".
+ "a2_static": [
+  dict(camera=[[3, 4.5, 9], [0.5, 1.4, -4]], hide=["Garage/ShutterRolled"], cast=[],
+       props=[{"kind": "shutter", "at": [0, F, -4.05], "open": 0.0}, light(2.2, 1.3, -3.6, CYAN, 2, 2)]),
+  dict(camera=[[6.0, 2.6, -12.3], [7.6, 2.5, -10.8]], lights="lamp", cast=[at("jax", 6.4, -10.4, (7.6, -11), "Idle_Talking")]),
+  dict(camera=[[-5.0, 1.7, -12.0], [-8.6, 1.5, -15]], lights="lamp", door="open",
+       cast=[at("rook", -8.7, -15, (-5, -12), "Idle_Talking"), at("jax", -5.4, -14.6, (-8.7, -15), "Idle")], props=[light(-8.2, 2.2, -14.4, AMBER, 2.5, 4)]),
+  dict(camera=[[-7.7, 1.72, -14.4], [-8.7, 1.62, -15]], lights="lamp", door="open", cast=[at("rook", -8.7, -15, (-5.4, -14.6), "Idle")]),
+  dict(camera=[[-6.0, 2.2, -12.4], [-7.2, 1.4, -14.8]], lights="lamp", door="open",
+       cast=[at("rook", -8.7, -15, (-5.4, -14.6), "Idle_Talking"), at("jax", -5.4, -14.6, (-8.7, -15), "Idle")]),
+  dict(camera=[[-14, 2.2, 10], [10, 4, 8]], cast=[],
+       props=[{"kind": "big_screen", "at": [14, 7, 19.5], "yaw": 180, "text": "JAX VARELA"}, {"kind": "signals", "at": [-20, 0.15, 15.5], "count": 8, "spacing": 5}]),
+  dict(camera=[[1.5, 1.7, -9.5], [0.5, 1.5, -4]], lights="lamp", hide=["Garage/ShutterRolled"],
+       cast=[at("jax", 0.5, -5.2, (3, 8), "Idle")], props=[{"kind": "shutter", "at": [0, F, -4.05], "open": 0.55}]),
+ ],
+ "a2_market": [
+  dict(set="place:lantern_market", camera=[[2.5, 1.7, -11.5], [0, 1.5, -16.6]],
+       cast=[at("kade", 0, -16.6, (0, -13), "Idle_Talking", 0), at("jax", 0.6, -13.4, (0, -16.6), "Idle", 0)]),
+  dict(set="place:lantern_market", camera=[[0.9, 1.65, -14.9], [0, 1.55, -16.6]],
+       cast=[at("kade", 0, -16.6, (0.6, -13.4), "Idle_Talking", 0), at("jax", 0.6, -13.4, (0, -16.6), "Idle", 0)]),
+  dict(camera=[[-1, 1.7, 1.5], [-4.4, 1.3, -3]], cast=[at("rook", -5, -3.4, (0, 4), "Idle_FoldArms", 0.15), at("jax", -2.5, -1.5, (-5, -3.4), "Idle", 0.15)]),
+  dict(camera=[[-4.2, 1.75, -2.3], [-5, 1.6, -3.4]], cast=[at("rook", -5, -3.4, (-2.5, -1.5), "Idle_Talking", 0.15)]),
+  dict(camera=[[-2.0, 1.8, 0.2], [-4, 1.3, -2.6]], cast=[at("rook", -5, -3.4, (-2.5, -1.5), "Idle_Talking", 0.15), at("jax", -2.5, -1.5, (-5, -3.4), "Idle_Talking", 0.15)]),
+  dict(camera=[[6, 4, 10], [-3.5, 1.2, -2.5]], cast=[at("rook", -4.4, -3.0, (-6, -4.5), "Interact", 0.15), at("jax", -2.8, -2.2, (-4.4, -3), "Idle", 0.15)]),
+ ],
+ "a2_dex": [
+  dict(set="place:hospital_act2", camera=[[0.0, 1.7, -7.6], [2.2, 0.9, -10.5]], mood="",
+       cast=[at("dex", 2.2, -10.8, (0, -8), "GroundSit_Idle", 0.6), at("jax", 0.4, -8.6, (2.2, -10.8), "Idle", 0)]),
+  dict(set="place:hospital_act2", camera=[[3.6, 1.6, -8.2], [1.6, 1.2, -10]],
+       cast=[at("dex", 2.2, -10.8, (0.4, -8.6), "GroundSit_Idle", 0.6), at("jax", 0.4, -8.6, (2.2, -10.8), "Idle_Talking", 0)]),
+  dict(set="place:hospital_act2", camera=[[-0.6, 1.7, -7.4], [1.4, 1.2, -10.2]],
+       cast=[at("dex", 2.2, -10.8, (0.8, -9.4), "GroundSit_Idle", 0.6), at("exec", 0.8, -9.4, (2.2, -10.8), "Idle_Talking", 0), at("jax", -0.4, -7.8, (2.2, -10.8), "Idle", 0)],
+       props=[{"kind": "sign", "at": [1.1, 1.35, -9.7], "text": "HELIX PROSTHETICS  ·  FREE", "color": MAGENTA, "size": 0.003}]),
+  dict(set="place:hospital_act2", camera=[[0.9, 1.7, -9.3], [0.4, 1.65, -8.6]],
+       cast=[at("jax", 0.4, -8.6, (2.2, -10.8), "Idle", 0)], props=[light(1.0, 1.4, -9.6, MAGENTA, 1.2, 2)]),
+  dict(set="place:hospital_act2", camera=[[-1.6, 1.6, -7.0], [2.4, 1.0, -10.4]],
+       cast=[at("pip", 2.2, -10.8, (-1, -7), "GroundSit_Idle", 0.6), at("rook", 3.6, -8.6, (2.2, -10.8), "GroundSit_Idle", 0.0), at("jax", -0.6, -7.6, (2.2, -10.8), "Idle", 0)]),
+  dict(set="place:hospital_act2", camera=[[0, 1.7, -11.5], [0, 1.4, 10]],
+       cast=[at("jax", 0, -6.5, (0, 10), "Walk", 0)],
+       props=[{"kind": "sign", "at": [-4.85, 2.0, -2], "yaw": 90, "text": "HELIX MERCY.\nWE KEEP YOU MOVING.", "color": MAGENTA, "size": 0.006},
+              {"kind": "sign", "at": [4.85, 2.0, 2], "yaw": -90, "text": "HELIX MERCY.\nWE KEEP YOU MOVING.", "color": MAGENTA, "size": 0.006}]),
+ ],
+ "a2_hex": [
+  dict(set="circuit", camera=[[44, 1.7, 10], [52, 1.4, 13]], cast=[at("jax", 52, 13, (40, 13), "Walk", 0)],
+       props=[{"kind": "fence", "at": [60, 1.0, 16.8], "length": 60}, {"kind": "signals", "at": [30, 0, 15], "count": 7, "spacing": 6}]),
+  dict(set="circuit", camera=[[40, 1.2, 13], [62, 3, 15]], mood="flux", cast=[],
+       props=[{"kind": "fence", "at": [60, 1.0, 16.8], "length": 60}, {"kind": "signals", "at": [30, 0, 15], "count": 7, "spacing": 6}]),
+  dict(set="circuit", camera=[[53, 1.6, 11.5], [44, 2.6, 14.5]], mood="flux",
+       cast=[at("jax", 50, 13, (42, 15), "Idle", 0), at("hex", 42, 15, (50, 13), "Crouch_Idle", 4.4)],
+       props=[{"kind": "fence", "at": [60, 1.0, 16.8], "length": 60}, {"kind": "box", "at": [42, 2.2, 15], "size": [0.2, 4.4, 0.2], "color": "#2a2a30"},
+              light(50, 3, 12, "#8090c0", 1.5, 6), light(42, 4.6, 15, MAGENTA, 1.0, 3)]),
+  dict(set="circuit", camera=[[49, 1.6, 12], [47, 1.6, 13.5]], mood="flux",
+       cast=[at("hex", 47, 13.5, (50, 13), "Idle", 0)], props=[light(47.8, 1.8, 12.6, MAGENTA, 2, 3), light(49, 2.5, 12, "#8090c0", 1, 4)]),
+  dict(set="circuit", camera=[[48.5, 1.7, 10.5], [48.5, 1.3, 13.4]], mood="flux",
+       cast=[at("hex", 47, 13.4, (50, 13.4), "Idle", 0), at("jax", 50, 13.4, (47, 13.4), "Idle_Talking", 0)],
+       props=[light(47.5, 1.8, 12.4, MAGENTA, 1.5, 3), light(49.6, 1.8, 12.4, CYAN, 1.0, 3)]),
+  dict(set="circuit", camera=[[51.6, 1.4, 11.6], [50, 1.0, 13.4]], mood="flux",
+       cast=[at("jax_suit", 50, 13.4, (47, 13.4), "Crouch_Idle", 0)], props=[light(50.4, 1.2, 12.6, CYAN, 3, 3)]),
+ ],
+ "a2_end": [
+  dict(set="place:pit_garage", camera=[[16.6, 1.6, 0.6], [13.8, 0.9, -3.0]],
+       cast=[at("nova", 13.4, -3.2, (15, 1), "GroundSit_Idle", 0), at("jax", 14.6, -0.8, (13.4, -3.2), "Idle", 0)],
+       variants=[dict({"if": "flag:nova_stopped"}, cast=[at("nova", 13.4, -3.2, (15, 1), "GroundSit_Idle", 0), at("jax_suit", 14.6, -0.8, (13.4, -3.2), "Idle_Tired", 0)],
+                      props=[{"kind": "fire", "at": [16.5, 0, -3.5]}, light(16, 1.2, -3, "#ff8030", 2, 5)]),
+                 dict({"if": "flag:nova_exposed"}, cast=[at("nova", 13.4, -1.8, (0, 4), "Walk", 0), at("holloway", 14.4, -1.4, (0, 4), "Walk", 0), at("jax", 11.6, 1.2, (13.4, -1.8), "Idle", 0)],
+                      props=[light(12, 2.5, 2, "#ff2020", 3, 8), light(16, 2.5, 2, "#2050ff", 3, 8)])]),
+  dict(set="place:pit_garage", camera=[[15.4, 1.5, -1.6], [13.4, 0.9, -3.2]],
+       cast=[at("nova", 13.4, -3.2, (14.6, -0.8), "GroundSit_Idle", 0), at("jax", 14.6, -0.8, (13.4, -3.2), "Idle_Talking", 0)],
+       variants=[dict({"if": "flag:nova_stopped"}, cast=[at("nova", 13.4, -3.2, (14.6, -0.8), "GroundSit_Idle", 0), at("jax_suit", 14.6, -0.8, (13.4, -3.2), "Idle_Talking", 0)],
+                      props=[{"kind": "fire", "at": [16.5, 0, -3.5]}]),
+                 dict({"if": "flag:nova_exposed"}, camera=[[12.6, 1.7, 0.6], [14.2, 1.5, -1.6]],
+                      cast=[at("holloway", 14.2, -1.6, (12.6, 0.6), "Idle_Talking", 0), at("nova", 13.2, -2.2, (0, 4), "Idle", 0)],
+                      props=[light(12, 2.5, 2, "#ff2020", 3, 8), light(16, 2.5, 2, "#2050ff", 3, 8)])]),
+  dict(set="place:pit_garage", camera=[[12.2, 1.7, 1.6], [14, 1.2, -2.6]],
+       cast=[at("nova", 13.4, -3.2, (14.6, -0.8), "GroundSit_Idle", 0), at("jax", 14.6, -0.8, (13.4, -3.2), "Idle", 0)],
+       variants=[dict({"if": "flag:nova_stopped"}, camera=[[10, 1.7, 3], [-2, 1.2, -1]], cast=[at("nova", 6, -1, (-20, 2), "Walk", 0)]),
+                 dict({"if": "flag:nova_exposed"}, camera=[[13.6, 1.3, 0.2], [14.6, 1.0, -1.0]],
+                      cast=[at("exec", 14.6, -1.2, (12, 2), "Idle", 0)], props=[{"kind": "box", "at": [14.82, 1.0, -1.05], "size": [0.06, 0.04, 0.04], "color": "#ff1a8c", "energy": 4.0}, light(12, 2.5, 2, "#ff2020", 3, 8)])]),
+  dict(camera=[[-4.6, 1.7, -11.6], [-7.8, 1.5, -13.2]], mood="dawn", lights="lamp",
+       cast=[at("jax", -7.0, -13.2, (-8, -13.2), "Interact")],
+       props=[{"kind": "box", "at": [-7.9, 1.6, -13.2], "size": [0.05, 1.0, 1.4], "color": "#9a6a3a"},
+              {"kind": "sign", "at": [-7.85, 1.75, -13.0], "yaw": 90, "text": "NOVA", "color": "#ff60a0", "size": 0.004},
+              {"kind": "sign", "at": [-7.85, 1.45, -13.5], "yaw": 90, "text": "DOOR LOG 02:51", "color": "#202020", "size": 0.003}]),
+  dict(set="place:hospital_act2", camera=[[-1.2, 1.7, -6.8], [2.2, 1.0, -10.2]],
+       cast=[at("pip", 2.2, -10.8, (0, -8), "GroundSit_Idle", 0.6), at("doctor", 1.0, -10.0, (2.2, -10.8), "Idle_Talking", 0), at("rook", 3.9, -7.8, (2.2, -10.8), "Idle_FoldArms", 0)],
+       props=[light(3, 2, -10, "#ff2040", 2.5, 6)]),
+  dict(set="place:hospital_act2", camera=[[-1.0, 1.3, 0.2], [-3.8, 0.8, -2]],
+       cast=[at("rook", -3.8, -2, (0, -2), "GroundSit_Idle", 0)], props=[light(-3.4, 0.8, -1.6, MAGENTA, 1.0, 2)]),
+  dict(set="studio", camera=[[0, 1.5, 2.0], [0, 1.4, 0]], mood="flux", cast=[],
+       props=[{"kind": "sign", "at": [0, 1.4, 0], "text": "ROOK:  What do you need.\n\nOVERCLOCK:  Just the drawings, Rook.", "color": MAGENTA, "size": 0.004}]),
+  dict(camera=[[28, 26, 40], [0, 2, 4]], mood="dawn", cast=[],
+       props=[car(-10, 0.75, 5, neon="#ff2020"), car(-2, 0.75, 5, paint=WHITE, neon="#ff2020"), car(6, 0.75, 5, neon="#ff2020"),
+              car(14, 0.75, 11, yaw=-90, paint="#2b4f9a", neon="#ff2020"), car(4, 0.75, 11, yaw=-90, paint=WHITE, neon=MAGENTA)]),
+  dict(camera=None, cast=[]),
+  dict(set="studio", camera=[[3, 1.6, 4], [0, 1.0, 0]], mood="flux", auto=3.0, cast=[], props=[car(0, 0.6, 0, paint=WHITE, neon=MAGENTA), light(0, 2, 1.5, MAGENTA, 3, 6)]),
+  dict(set="studio", camera=[[0.8, 1.5, 2.2], [0, 1.2, -1]], mood="fire", auto=3.0, cast=[], props=[{"kind": "forge", "at": [0, 0, 0]}]),
+  dict(set="studio", camera=[[0, 1.5, 2.6], [0, 1.4, 0]], mood="flux", auto=3.0, cast=[at("rook", 0, 0, (0, 3), "Idle", 0)], props=[light(0, 2.4, 1.2, AMBER, 2, 4)]),
+ ],
 }
 
-TAG_ACTORS = {"JAX VARELA": "jax", "ROOK": "rook", "DR. ILSE MARR": "marr", "CORSO VEY": "vey", "HEX": "hex", "WARDEN UNIT": "trooper",
-              "SOL VARELA": "sol", "CORIN ASHE": "corin", "NOVA": "nova"}
+# The narrated videos, by title.
+VIDEO_STAGING = {
+ "Neon Harbor": NEON_HARBOR,
+ "First Light": FIRST_LIGHT,
+ "Previously on ARC//DRIVE": [
+  dict(camera=[[-2.6, 12.0, -7.4], [3, 11.6, 6]], cast=[], cameras="white"),
+  dict(set="circuit", camera=[[64, 1.0, -7], [52, 0.8, 0]], cast=[], mood="red", props=NINE_CARS),
+  dict(camera=[[5.0, 1.7, -9.2], [6.6, 1.4, -10.6]], lights="lamp", core="bright", cast=[at("jax", 6.3, -11.0, CORE, "Idle_Torch")]),
+  dict(camera=[[-5.5, 1.6, -14.8], [-5.5, 1.3, -17.15]], lights="lamp", screen="overclock", screen_text="FORTY MILLION CREDITS", cast=[]),
+  dict(camera=[[1.6, 1.6, -7.4], [-0.6, 1.0, -10]], lights="blackout", hide=["Garage/ShutterRolled"],
+       cast=[at("vey", -1.6, -10, (2, -10), "GroundSit_Idle"), at("jax_suit", 0.6, -10.2, (-1.6, -10), "Idle_Tired")],
+       props=[{"kind": "debris", "at": [0, F, -8]}, light(0, 2, -9, "#ffb070", 2, 6)]),
+  dict(camera=[[-4.0, 1.6, -15.2], [-5.5, 1.35, -17.1]], lights="lamp", screen_text="02:51  SHUTTER  OPENED\nVALID CODE", cast=[]),
+  dict(set="studio", camera=[[0, 1.5, 2.0], [0, 1.4, 0]], mood="flux", cast=[],
+       props=[{"kind": "sign", "at": [0, 1.4, 0], "text": "Pip's treatment at Helix Mercy\ncan start tomorrow.\nFully covered.", "color": MAGENTA, "size": 0.004}]),
+ ],
+ "The Crucible": [
+  dict(set="place:marr_lockup", camera=[[0, 1.7, 2.6], [0.6, 1.5, -1.0]],
+       cast=[at("marr", 1.0, -1.4, (0, 3), "Idle_FoldArms", 0), at("jax", -0.6, 1.4, (1, -1.4), "Idle", 0)],
+       props=[{"kind": "box", "at": [0, 0.5, -0.2], "size": [1.3, 1.0, 1.3], "color": "#c8c0b0"}]),
+  dict(set="place:marr_lockup", camera=[[1.6, 1.6, 1.6], [0, 0.7, -0.2]],
+       cast=[at("marr", 1.0, -1.4, (0, -0.2), "Idle", 0)], props=[{"kind": "crucible", "at": [0, 0, -0.2]}]),
+  dict(set="place:marr_lockup", camera=[[0.4, 1.35, 0.9], [0, 0.95, -0.2]], cast=[], props=[{"kind": "crucible", "at": [0, 0, -0.2]}]),
+  dict(set="place:marr_lockup", camera=[[-1.4, 1.6, 1.2], [0.3, 0.9, -0.6]],
+       cast=[at("marr", 1.0, -1.4, (0, -0.2), "Interact", 0)], props=[{"kind": "crucible", "at": [0, 0, -0.2], "glow": "#ff8a30"}]),
+  dict(set="place:marr_lockup", camera=[[2.0, 1.7, 1.8], [0, 1.3, -0.8]],
+       cast=[at("marr", 1.0, -1.4, (-0.6, 1.4), "Idle_Talking", 0), at("jax", -0.6, 1.4, (1, -1.4), "Idle", 0)],
+       props=[{"kind": "crucible", "at": [0, 0, -0.2], "glow": "#ff8a30"}]),
+  dict(camera=[[-11, 1.7, 3], [-14, 1.4, -4]], cast=[at("marr", -14, -3.6, (-12, 2), "Idle_FoldArms", 0.15), at("jax", -12.4, -1.0, (-6, 1), "Walk", 0.15)],
+       props=[{"kind": "box", "at": [-14, 1.3, -4.25], "size": [1.2, 2.3, 0.1], "color": "#1f5a35"}, {"kind": "crucible", "at": [-12.4, 0.15, 0.2]},
+              light(-14, 2.6, -3.6, "#ffd08a", 2, 4)]),
+ ],
+}
+
+
+def EPISODE_TITLE(number, name):
+    return {"place": "", "notes": [], "sfx": "", "tags": [], "map_labels": [], "video": True, "camera": None, "cast": [],
+            "lines": [{"speaker": "TITLE", "text": "ARC//DRIVE"}, {"speaker": "SUBTITLE", "text": "Episode %d · %s" % (number, name)}]}
+
+TAG_ACTORS = {"JAX VARELA": "jax", "JAX": "jax", "ROOK": "rook", "DR. ILSE MARR": "marr", "CORSO VEY": "vey", "HEX": "hex", "WARDEN UNIT": "trooper",
+              "SOL VARELA": "sol", "CORIN ASHE": "corin", "NOVA": "nova", "VESNA KADE": "kade", "DEX VARGA": "dex", "PIP": "pip"}
 CAPTION_KINDS = ("CAPTION", "ON-SCREEN", "BIG SCREEN", "SMALL PRINT", "TITLE", "SUBTITLE")
 
 
@@ -231,20 +375,33 @@ def place_name(header):
     # "INT. GARAGE, CLOSE ON JAX · 2:45 A.M." -> "GARAGE · 2:45 A.M."
     parts = []
     for part in header.split(" · "):
-        # Video shots carry their running time, such as "0:06–0:14".
-        if re.match(r"^\d+:\d+", part):
+        # Video shots carry their running time, such as "0:06–0:14", and Act 2 panels say who is in frame.
+        if re.match(r"^\d+:\d+", part) or part.startswith("In frame"):
             continue
         part = re.sub(r"^(INT|EXT)\. ", "", part)
         part = re.sub(r", (CLOSE ON .*|WIDE)$", "", part)
         if part in ("SPLASH PANEL", "TITLE CARD", "THREE DOORS") or (part.startswith("CLOSE ON") and " · " in header):
             continue
         parts.append(part)
-    return " · ".join(parts)
+    return " · ".join(parts).strip()
+
+
+# Lines that only play after a choice: "If Jax stopped — DEX: ..." in the script.
+CHOICES = {"Jax stopped": "flag:helped_dex", "Jax kept racing": "!flag:helped_dex",
+           "Convince": "flag:nova_convinced", "Stop": "flag:nova_stopped", "Expose": "flag:nova_exposed"}
 
 
 def parse_rows(panel, rows):
     for row in rows:
-        if row.startswith("#") or row.startswith("Panels ") or row == "---":
+        if row.startswith("#") or row.startswith("Panels ") or row in ("---", "(no dialogue)") or row.startswith("(Cut to"):
+            continue
+        choice = None
+        found = re.match(r"^If (.+?)( — |: )(.*)$", row)
+        if found and found.group(1) in CHOICES:
+            choice = CHOICES[found.group(1)]
+            row = found.group(3)
+        if row.startswith("*") and row.endswith("*"):
+            panel["notes"].append(row.strip("*"))
             continue
         if row.startswith("(") and row.endswith(")"):
             panel["lines"].append({"speaker": "CAPTION", "text": row.strip("()")})
@@ -254,7 +411,7 @@ def parse_rows(panel, rows):
             panel["notes"].append(row)
         elif speaker in ("SFX", "SOUND"):
             panel["sfx"] = (panel["sfx"] + " " + words).strip()
-        elif speaker == "NAME TAG":
+        elif speaker in ("NAME TAG", "NAME TAG / CARD"):
             name, _, role = words.partition(" / ")
             panel["tags"].append({"name": name, "role": role})
         elif speaker.startswith("MAP LABEL"):
@@ -265,36 +422,34 @@ def parse_rows(panel, rows):
             if note and condition(note.group(1)):
                 line["if"] = condition(note.group(1))
                 line["speaker"] = speaker[:note.start()].strip()
+            if choice:
+                line["if"] = choice
             panel["lines"].append(line)
 
 
-def parse_video(title, staging):
-    block = videos_text[videos_text.index(title):]
-    # Stop at the next heading, so the next video's introduction isn't read as a line.
-    block = block[:block.find("\n### ")] if "\n### " in block else block
-    shots = re.split(r"^Shot \d+ · ", block, flags=re.M)[1:len(staging) + 1]
+def parse_video(body, staging):
+    shots = re.split(r"^Shot \d+ · ", body, flags=re.M)[1:]
+    assert len(shots) == len(staging), (len(shots), len(staging))
     panels = []
     for chunk, stage in zip(shots, staging):
         rows = [r.strip() for r in chunk.strip().split("\n") if r.strip()]
         panel = {"place": place_name(rows[0]), "notes": [], "sfx": "", "tags": [], "lines": [], "map_labels": [], "video": True}
-        parse_rows(panel, [r for r in rows[1:] if not r.startswith("###") and not r.startswith("(Cut to")])
+        parse_rows(panel, rows[1:])
         panel.update(stage)
+        label_actors(panel)
         panels.append(panel)
-    assert len(panels) == len(staging), (title, len(panels))
     return panels
 
 
-cutscenes = {}
-for block in re.split(r"^### Cutscene ", script, flags=re.M)[1:]:
-    head, *rest = block.split("\n")
-    cid = head.split(" ")[0].strip("`")
-    title = re.search(r"“(.+?)”", head).group(1)
+def parse_cutscene(cid, body):
     panels = []
-    for chunk in re.split(r"^Panel \d+ · |^Panel \d+: ", "\n".join(rest), flags=re.M)[1:]:
+    for chunk in re.split(r"^Panel \d+ · |^Panel \d+: ", body, flags=re.M)[1:]:
         rows = [r.strip() for r in chunk.strip().split("\n") if r.strip()]
         panel = {"place": "", "notes": [], "sfx": "", "tags": [], "lines": [], "map_labels": []}
         if " · " in rows[0] or rows[0].isupper():
             panel["place"] = place_name(rows[0])
+            if panel["place"].startswith("Same") and panels:
+                panel["place"] = panels[-1]["place"]
             parse_rows(panel, rows[1:])
         else:
             # A "Next time" panel: one line of description, maybe with a caption at the end.
@@ -308,16 +463,35 @@ for block in re.split(r"^### Cutscene ", script, flags=re.M)[1:]:
     assert len(staging) == len(panels), (cid, len(staging), len(panels))
     for panel, stage in zip(panels, staging):
         panel.update(stage)
-        for tag in panel["tags"]:
-            for actor in panel["cast"]:
-                # Only the first matching actor is labelled, so a crowd of Wardens gets one tag.
-                if TAG_ACTORS.get(tag["name"]) == actor["who"].replace("_suit", ""):
-                    actor["label"] = tag["name"]
-                    break
-    if cid == "intro":
-        # The videos replace panels 1 to 9 and 11 to 15.
-        panels = parse_video("Neon Harbor", NEON_HARBOR) + panels[9:10] + parse_video("First Light", FIRST_LIGHT) + panels[15:]
-    cutscenes[cid] = {"title": title, "panels": panels}
+        label_actors(panel)
+    return panels
+
+
+def label_actors(panel):
+    for tag in panel["tags"]:
+        for actor in panel["cast"]:
+            # Only the first matching actor is labelled, so a crowd of Wardens gets one tag.
+            if TAG_ACTORS.get(tag["name"]) == actor["who"].replace("_suit", ""):
+                actor["label"] = tag["name"]
+                break
+
+
+videos = {}
+cutscenes = {}
+for path in sys.argv[1:]:
+    for heading, body in sections(read_script(path)):
+        title = re.search(r"“(.+?)”", heading)
+        if heading.startswith("Video") and title:
+            videos[title.group(1)] = parse_video(body, VIDEO_STAGING[title.group(1)])
+        elif heading.startswith("Cutscene ") and title:
+            cid = heading.split(" ")[1].strip("`")
+            cutscenes[cid] = {"title": title.group(1), "panels": parse_cutscene(cid, body)}
+
+# Videos replace some panels: in the intro, panels 1 to 9 and 11 to 15.
+intro = cutscenes["intro"]["panels"]
+cutscenes["intro"]["panels"] = videos["Neon Harbor"] + intro[9:10] + videos["First Light"] + intro[15:]
+cutscenes["a2_static"]["panels"] = videos["Previously on ARC//DRIVE"] + [EPISODE_TITLE(2, "Glitch")] + cutscenes["a2_static"]["panels"]
+cutscenes["crucible"] = {"title": "The Crucible", "panels": videos["The Crucible"]}
 
 out = "/Users/floaredecolt/Projects/arc-drive/story/cutscenes.json"
 json.dump(cutscenes, open(out, "w"), indent=1, ensure_ascii=False)

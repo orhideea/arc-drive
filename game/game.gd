@@ -11,9 +11,14 @@ const RACE := "res://levels/circuit/circuit.tscn"
 const FIGHT := "res://levels/arena/arena.tscn"
 const SUIT_TEST := "res://levels/training/suit_test.tscn"
 const PLACE := "res://places/place.tscn"
+const HUNTED := "res://levels/hunted/hunted.tscn"
 const CREDITS := "res://ui/credits.tscn"
 
-## The Act 1 story, played in order. Races and fights start from the garage.
+## The whole story, played in order. Races and fights start from the garage or a place.
+## "explore" steps happen on Kettle Street and in places: the "goals" list what to do next
+## (flag, where the marker points, what the HUD says), and the step ends once "done_flag" is set.
+## A step with "only_if" is skipped unless that flag is set.
+## "gives" and "takes" hand over or take away a part when the step is done.
 const STORY := [
 	{"kind": "cutscene", "id": "intro"},
 	{
@@ -24,7 +29,7 @@ const STORY := [
 		"tip": "",
 		"objective": "Finish in the top 3.",
 	},
-	{"kind": "cutscene", "id": "invitation"},
+	{"kind": "cutscene", "id": "invitation", "gives": "stable_core"},
 	{"kind": "fight", "id": "suit_test", "scene": SUIT_TEST, "title": "SUIT TEST"},
 	{
 		"kind": "race", "id": "grand_prix", "laps": 3, "rival_skill": 1.05, "rigged": true,
@@ -37,6 +42,95 @@ const STORY := [
 	{"kind": "cutscene", "id": "ambush"},
 	{"kind": "fight", "id": "ambush", "title": "AMBUSH AT THE GARAGE", "objective": "Hold the garage. Protect the core."},
 	{"kind": "cutscene", "id": "ending"},
+	{"kind": "credits"},
+
+	# Act 2: Glitch.
+	{"kind": "cutscene", "id": "a2_static", "takes": "frost_titanium_frame"},
+	{
+		"kind": "explore", "id": "lantern_market", "title": "THE LANTERN MARKET", "done_flag": "bought_frame",
+		"goals": [
+			["seen_lantern_market", "MagRailStation", "Find the Lantern Market (mag-rail, Lantern Market stop)"],
+			["bought_frame", "MagRailStation", "Buy the Frost frame back from Vesna Kade"],
+		],
+	},
+	{"kind": "cutscene", "id": "a2_market", "gives": "frost_titanium_frame"},
+	{
+		"kind": "explore", "id": "marr_lockup", "title": "MARR'S LOCK-UP", "done_flag": "at_marr_lockup",
+		"goals": [["at_marr_lockup", "door:marr_lockup", "Marr wants you at her lock-up. Green door, two down"]],
+	},
+	{"kind": "cutscene", "id": "crucible", "gives": "ember_titanium_frame"},
+	{
+		"kind": "race", "id": "undertow", "laps": 2, "rival_skill": 1.0, "rigged": false, "ramming": true,
+		"venue": "lantern_market", "prize_part": "undertow_plating",
+		"title": "UNDERTOW RUN",
+		"subtitle": "Kade's underground race  ·  2 laps  ·  No rules",
+		"body": "Kade's race. No rules, no refunds. Rivals are allowed to ram you, and you're allowed to ram back. Win and Kade names whoever is buying your designs.",
+		"tip": "Ram from the side, not the back. A red flash behind you means someone's about to hit you.",
+		"objective": "Finish first. Ramming is allowed.",
+		"goals": [["", "MagRailStation", "Undertow Run starts at midnight. Back to the Lantern Market"]],
+		"talk": {
+			"start": ["KADE: No rules, no refunds, no crying. Go when the lights go.", "ROOK: I hate this. I want it on record. I hate this.",
+					"KESTREL: Jax. Car one. That's Nova's chassis number.", "JAX: Nova doesn't race underground.", "KESTREL: Nova does tonight."],
+			"lap_2": ["ROOK: Okay, quick lesson. Hit them from the side, not the back. From the back you just bounce."],
+			"won": ["KADE: Lovely. Come see me, sweetheart. Bring a coat. My office is cold.",
+					"KADE: Your buyer's got a pit-lane pass at Kettle Circuit. Helix team. Somebody who knows your car's sound."],
+			"lost": ["KADE: Unlucky. I'll tell you anyway, because I like you. Don't tell anyone I like you.",
+					"KADE: Your buyer's got a pit-lane pass at Kettle Circuit. Helix team. Somebody who knows your car's sound."],
+		},
+	},
+	{
+		"kind": "race", "id": "sky_lanes", "laps": 2, "rival_skill": 1.0, "rigged": false,
+		"venue": "sky_lanes", "win_place": 3, "crash": {"car": "Dex", "lap": 2, "flag": "helped_dex"},
+		"title": "SKY LANES CLASSIC",
+		"subtitle": "Mag-rails between the towers  ·  2 laps",
+		"body": "The first sanctioned race of the season, 300 metres up between the towers. Dex Varga is back and bet you a dinner he beats you.",
+		"tip": "Lean into the corners. Boost on the straights.",
+		"objective": "Finish in the top 3.",
+		"goals": [["", "MagRailStation", "Sky Lanes Classic. Mag-rail, Sky Lanes stop"]],
+		"talk": {
+			"start": ["DEX: Jax! Brother! Bet you a dinner I beat you down the Spiral.", "JAX: You're on.", "DEX: Loser pays, winner picks. I pick expensive."],
+			"crash": ["OVERCLOCK: Lane adjustment.", "KESTREL: Dex is down. Dex is down, the car's on fire...",
+					"ROOK: Keep going, Spark, the marshals will... there's no marshals. Where are the marshals?"],
+			"helped": ["DEX: Don't... don't look at it. Don't look at it.", "JAX: I'm not looking. I'm looking at you. Stay with me.",
+					"KESTREL: Medical drone is ninety seconds out. It's Helix. It's the only one."],
+			"kept_going": ["ROOK: Spark? ...Spark, okay. Okay. Drive.", "KESTREL: ...I'm logging that you kept going."],
+		},
+	},
+	{"kind": "cutscene", "id": "a2_dex"},
+	{
+		"kind": "explore", "id": "garage_logs", "title": "GARAGE LOGS", "done_flag": "clue_scanner",
+		"clues": ["clue_door_log", "clue_scanner", "clue_uplink"],
+		"goals": [
+			["clue_door_log", "Garage/Terminal", "Check the door log on the garage terminal"],
+			["clue_scanner", "MagRailStation", "Search your pit garage at Kettle Circuit (mag-rail)"],
+		],
+	},
+	{"kind": "cutscene", "id": "a2_hex"},
+	{"kind": "fight", "id": "hunted", "scene": HUNTED, "title": "HUNTED", "objective": "Survive 90 seconds.", "gives": "volt_jammer"},
+	{
+		"kind": "explore", "id": "nova_bay", "title": "PIT LANE, 2 A.M.", "done_flag": "confronted_nova",
+		"clues": ["clue_door_log", "clue_scanner", "clue_uplink"],
+		"goals": [
+			["clue_uplink", "Garage/Terminal", "Trace the scanner's signal from the garage terminal"],
+			["confronted_nova", "MagRailStation", "Nova's bay. Kettle Circuit, 2 a.m. (mag-rail)"],
+		],
+	},
+	{
+		"kind": "race", "id": "nova_chase", "only_if": "nova_stopped", "laps": 1, "rival_skill": 1.08, "rigged": false,
+		"rivals": ["Nova"], "venue": "pit_garage", "start_now": true,
+		"title": "STOP NOVA",
+		"subtitle": "Kettle Circuit  ·  1 lap  ·  Chase",
+		"body": "Nova's running for the car. Catch Nova before the lap is out.",
+		"tip": "",
+		"objective": "Finish ahead of Nova.",
+		"goals": [["", "MagRailStation", "Nova's running. Get to the car (mag-rail, Kettle Circuit)"]],
+		"talk": {
+			"start": ["NOVA: Sorry, Jax.", "KESTREL: One lap. Get in front and stay there."],
+			"won": ["KESTREL: Got you."],
+			"lost": ["KESTREL: Gone. Nova knows this track better than we do."],
+		},
+	},
+	{"kind": "cutscene", "id": "a2_end"},
 	{"kind": "credits"},
 ]
 
@@ -201,6 +295,8 @@ func continue_story() -> void:
 			Loading.go_to(CREDITS)
 		"fight":
 			Loading.go_to(current_step().get("scene", FIGHT))
+		"race" when current_step().get("start_now", false):
+			Loading.go_to(RACE)
 		_:
 			Loading.go_to(HUB)
 
@@ -209,11 +305,36 @@ func complete_step() -> void:
 	var step := current_step()
 	if step.kind == "cutscene":
 		unlock_story_codex(step.id)
-		if step.id == "invitation":
-			give_part("stable_core")
+	if step.has("gives"):
+		give_part(step.gives)
+	if step.has("takes"):
+		take_part(step.takes)
 	story_step += 1
+	# Skip steps that only happen after a choice the player didn't make.
+	while story_step < STORY.size() - 1 and current_step().has("only_if") and not has_flag(current_step().only_if):
+		story_step += 1
+	objective = ""
 	save_game()
 	continue_story()
+
+
+## Ends an "explore" step once its done flag is set. Places and the hub call this when a
+## scene or screen finishes, so the story never moves on in the middle of a conversation.
+func check_step_done() -> bool:
+	var step := current_step()
+	if step.kind == "explore" and has_flag(step.done_flag):
+		complete_step()
+		return true
+	return false
+
+
+## How many of the current step's clues have been found.
+func clues_found() -> int:
+	var found := 0
+	for flag: String in current_step().get("clues", []):
+		if has_flag(flag):
+			found += 1
+	return found
 
 
 func go_to_place(id: String, place_name: String, subtitle: String) -> void:
@@ -280,6 +401,17 @@ func equipped_parts() -> Array[Part]:
 	for slot in equipped:
 		parts.append(get_part(equipped[slot]))
 	return parts
+
+
+## Takes a part away, fitting the slot's starting part if it was fitted.
+func take_part(id: String) -> void:
+	owned_parts.erase(id)
+	var part := get_part(id)
+	if equipped.get(part.slot) == id:
+		for starting_id in STARTING_PARTS:
+			if get_part(starting_id).slot == part.slot:
+				equipped[part.slot] = starting_id
+	save_game()
 
 
 func give_part(id: String) -> void:

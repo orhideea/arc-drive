@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "pit_scanner"
+display_name = "Pit Scanner (Nova's)"
+slot = "module"
+description = "Reads a rival's car data at close range, so you know when they'll boost. Turned around to work for you."
+flavour = "Helix-made. Turned around."
+price = 1800
+boost_power = 400.0
+boost_refill = 0.04

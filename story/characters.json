@@ -61,5 +61,33 @@
   "who": "The voice of every Helix race, on every screen in the city.",
   "wants": "Good ratings, happy sponsors.",
   "to_jax": "Background noise. Useful for knowing what the city is being told."
+ },
+ "VESNA KADE": {
+  "name": "VESNA KADE",
+  "details": "56  ·  Black-market boss",
+  "who": "Runs the Lantern Market, a bazaar hidden in an old Guild reservoir under Kettle Street. Used to buy parts for Helix for twenty years.",
+  "wants": "Profit. Also to keep the list she took from Helix: everyone there who ever took a bribe.",
+  "to_jax": "Will sell you anything. Will sell anything about you, too."
+ },
+ "DEX VARGA": {
+  "name": "DEX VARGA",
+  "details": "25  ·  Rival racer, #33",
+  "who": "A Kettle Street kid like Jax, racing hover bikes and cars on borrowed money. Loud, cheerful, always broke.",
+  "wants": "One big win, and a dinner he doesn’t have to pay for.",
+  "to_jax": "A friendly rival. Calls everyone “brother”."
+ },
+ "SGT. TAMSIN HOLLOWAY": {
+  "name": "SGT. TAMSIN HOLLOWAY",
+  "details": "49  ·  Aegis Unit police",
+  "who": "A sergeant in the Aegis Unit, the city police. Paid by the city, equipped by Helix. Tired and mostly honest.",
+  "wants": "To get through one week without a Helix “incident”.",
+  "to_jax": "The one cop who answers when you call. Calls Jax “Kettle”."
+ },
+ "HEX": {
+  "name": "HEX",
+  "details": "Unknown  ·  Overclock’s assassin",
+  "who": "A tall killer that is mostly machine. Only the jaw, throat and part of the brain are human. Has a faded “9” on one shoulder.",
+  "wants": "Says it wants to “see what you do with your hands”.",
+  "to_jax": "Sent by Overclock. It says it “used to race”."
  }
 }
