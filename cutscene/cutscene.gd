@@ -7,21 +7,17 @@ extends Control
 const CUTSCENES_PATH := "res://story/cutscenes.json"
 const SET_SCENE := "res://hub/hub.tscn"
 
-## Camera position and the point it looks at, for each named shot.
-const SHOTS := {
-	"city": [Vector3(-30, 2, 22), Vector3(10, 16, -60)],
-	"garage": [Vector3(5, 3.5, -5.5), Vector3(-3, 1, -12)],
-	"bench": [Vector3(5, 1.9, -9), Vector3(7.1, 1.1, -11)],
-	"core": [Vector3(6.3, 1.6, -9.4), Vector3(7.1, 1.25, -10.2)],
-	"terminal": [Vector3(-5.5, 1.6, -14.8), Vector3(-5.5, 1.3, -17.15)],
-	"street": [Vector3(8, 1.8, 14), Vector3(0, 2, -4)],
-	"doorway": [Vector3(0, 2.2, -14), Vector3(0, 1.5, -4)],
-	"traffic_camera": [Vector3(4, 5, 16), Vector3(0, 1, -4)],
-	"car": [Vector3(-0.5, 1.6, -7), Vector3(-3, 1, -11)],
-	"exosuit": [Vector3(3.5, 1.7, -13.5), Vector3(5.8, 1, -16)],
-	"overpass": [Vector3(-10, 1.5, 18), Vector3(0, 10, 8)],
-	"tower": [Vector3(0, 1, 20), Vector3(0, 40, -80)],
+## The people who can be put on set, by the name the cutscene data uses.
+const ACTORS := {
+	"jax": preload("res://characters/jax.tscn"),
+	"jax_suit": preload("res://characters/jax_suit.tscn"),
+	"rook": preload("res://characters/rook.tscn"),
+	"marr": preload("res://characters/marr.tscn"),
+	"vey": preload("res://characters/vey.tscn"),
+	"trooper": preload("res://characters/trooper.tscn"),
+	"hex": preload("res://characters/hex.tscn"),
 }
+const OVERCLOCK_SCREEN := Color(1, 0.1, 0.5)
 const SPEAKER_COLORS := {
 	"KESTREL": Color(0, 0.9, 1),
 	"OVERCLOCK": Color(1, 0.15, 0.7),
@@ -30,6 +26,8 @@ const SPEAKER_COLORS := {
 	"ROOK": Color(0.5, 1, 0.5),
 	"MARR": Color(0.8, 0.7, 1),
 	"VEY": Color(1, 0.35, 0.3),
+	"NOVA": Color(1, 0.4, 0.7),
+	"HEX": Color(1, 0.15, 0.5),
 }
 
 var panels: Array = []
@@ -38,6 +36,9 @@ var lines: Array = []
 var line_index := 0
 var wants_skip := false
 var camera_tween: Tween
+## Garage lights that go dark when a panel says the power is out.
+var garage_lights: Array[Node] = []
+var terminal_material: StandardMaterial3D
 
 @onready var camera: Camera3D = %Camera
 @onready var set_root: Node3D = %Set
@@ -56,13 +57,20 @@ func _ready() -> void:
 	open_panel(0, 0)
 
 
-## Uses Kettle Street as the film set, without the player, HUD or hub script.
+## Uses Kettle Street as the film set, without the player, HUD, hub script or
+## Rook at his bench: the people in each panel are placed by the cutscene.
 func build_set() -> void:
 	var street: Node3D = load(SET_SCENE).instantiate()
 	street.set_script(null)
-	for node_name in ["Player", "HubHud", "ChaseCamera"]:
+	for node_name in ["Player", "HubHud", "ChaseCamera", "Garage/Rook"]:
 		street.get_node(node_name).free()
 	set_root.add_child(street)
+	for light in street.get_node("Garage").find_children("*", "OmniLight3D"):
+		if light.name != "CoreLight" and light.name != "GlyphLight":
+			garage_lights.append(light)
+	terminal_material = StandardMaterial3D.new()
+	terminal_material.emission_enabled = true
+	street.get_node("Garage/TerminalScreen").material_override = terminal_material
 
 
 func open_panel(index: int, first_line: int) -> void:
@@ -72,7 +80,16 @@ func open_panel(index: int, first_line: int) -> void:
 	line_index = clampi(first_line, 0, maxi(lines.size() - 1, 0))
 	%Page.text = "%d / %d" % [panel_index + 1, panels.size()]
 	%Sound.text = panel.sfx.to_upper()
-	show_shot(panel.shot)
+	%Place.text = panel.place
+	show_shot(panel.camera)
+	stage_cast(panel.cast)
+	show_tags(panel.tags)
+	for light in garage_lights:
+		light.visible = panel.get("lights", "on") == "on"
+	var screen_color := OVERCLOCK_SCREEN if panel.get("screen", "") == "overclock" else Color(0, 0.9, 1)
+	terminal_material.albedo_color = screen_color
+	terminal_material.emission = screen_color
+	terminal_material.emission_energy_multiplier = 3.0
 	show_line()
 
 
@@ -89,13 +106,13 @@ func should_show_line(line: Dictionary) -> bool:
 	return true
 
 
-func show_shot(shot_name: String) -> void:
-	%View.visible = SHOTS.has(shot_name)
-	if not %View.visible:
+## Points the camera from `shot[0]` at `shot[1]`. A panel with no shot is a plain black card.
+func show_shot(shot) -> void:
+	%View.visible = shot != null
+	if shot == null:
 		return
-	var shot: Array = SHOTS[shot_name]
-	var start: Vector3 = shot[0]
-	var focus: Vector3 = shot[1]
+	var start := array_to_vector(shot[0])
+	var focus := array_to_vector(shot[1])
 	# A slow push towards the subject keeps the still panel alive.
 	var end := start.lerp(focus, 0.08)
 	if camera_tween:
@@ -107,22 +124,67 @@ func show_shot(shot_name: String) -> void:
 	create_tween().tween_property(%View, "modulate", Color.WHITE, 0.3)
 
 
+## Puts the panel's people on set, each in a pose, facing a point.
+## Anyone introduced in this panel gets their name floating over their head.
+func stage_cast(cast: Array) -> void:
+	for actor in %Actors.get_children():
+		actor.free()
+	for info in cast:
+		var person: Person = ACTORS[info.who].instantiate()
+		person.idle_animation = info.pose
+		%Actors.add_child(person)
+		person.position = array_to_vector(info.at)
+		var look := Vector3(info.look[0], person.position.y, info.look[1])
+		# People face -Z, so looking_at turns them towards the point.
+		person.basis = Basis.looking_at(look - person.position)
+		if info.has("label"):
+			var label := Label3D.new()
+			label.text = info.label
+			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			label.no_depth_test = true
+			label.fixed_size = true
+			label.pixel_size = 0.0012
+			label.font_size = 28
+			label.outline_size = 8
+			label.modulate = SPEAKER_COLORS.get(info.label.get_slice(" ", 0), Color.WHITE)
+			label.position = Vector3(0, 2.1, 0)
+			person.add_child(label)
+
+
+## Name cards in the top right corner of the panel: who someone is, the first time we see them.
+func show_tags(tags: Array) -> void:
+	for card in %Tags.get_children():
+		card.free()
+	for tag in tags:
+		var card := Label.new()
+		card.text = "%s\n%s" % [tag.name, tag.role] if tag.role != "" else tag.name
+		card.add_theme_font_size_override("font_size", 18)
+		card.add_theme_color_override("font_color", Color.WHITE)
+		card.add_theme_color_override("font_outline_color", Color.BLACK)
+		card.add_theme_constant_override("outline_size", 8)
+		card.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		%Tags.add_child(card)
+
+
+static func array_to_vector(values: Array) -> Vector3:
+	return Vector3(values[0], values[1], values[2])
+
+
 func show_line() -> void:
 	%Caption.hide()
 	%Speech.hide()
 	%Back.disabled = panel_index == 0 and line_index == 0
 	if lines.is_empty():
 		return
-	var text: String = lines[line_index].text
-	var speaker := text.get_slice(":", 0)
-	var words := text.substr(speaker.length() + 1).strip_edges()
-	if speaker == "CAPTION":
+	var speaker: String = lines[line_index].speaker
+	var words: String = lines[line_index].text
+	if speaker == "CAPTION" or speaker == "ON-SCREEN TEXT":
 		%Caption.show()
 		%CaptionText.text = words
 	else:
 		%Speech.show()
 		%Speaker.text = speaker
-		%Speaker.modulate = SPEAKER_COLORS.get(speaker, Color.WHITE)
+		%Speaker.modulate = SPEAKER_COLORS.get(speaker.get_slice(" ", 0), Color.WHITE)
 		%SpeechText.text = words
 
 
