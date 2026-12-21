@@ -32,6 +32,7 @@ const ACTORS := {
 	"father": preload("res://characters/ad_father.tscn"),
 	"mother": preload("res://characters/ad_mother.tscn"),
 	"child": preload("res://characters/ad_child.tscn"),
+	"guild": preload("res://characters/guild_worker.tscn"),
 }
 const OVERCLOCK_COLOR := Color(1, 0.1, 0.5)
 const KESTREL_COLOR := Color(0, 0.9, 1)
@@ -62,6 +63,8 @@ var lines: Array = []
 var line_index := 0
 var wants_skip := false
 var camera_tween: Tween
+## Counts lines shown, so a video line's timer knows if the player has already moved on.
+var lines_shown := 0
 var sets := {}
 var current_set: Node3D
 ## Things a panel changed on the street set, put back before the next panel.
@@ -130,6 +133,8 @@ func open_panel(index: int, first_line: int) -> void:
 	lines = panel.lines.filter(should_show_line)
 	line_index = clampi(first_line, 0, maxi(lines.size() - 1, 0))
 	%Page.text = "%d / %d" % [panel_index + 1, panels.size()]
+	if panel.get("video", false):
+		%Page.text += "   ▶ plays by itself, click to go faster"
 	%Sound.text = panel.sfx.to_upper()
 	%Place.text = panel.place
 	use_set(panel.get("set", "street"))
@@ -235,13 +240,14 @@ func show_shot(shot) -> void:
 		return
 	var start := array_to_vector(shot[0])
 	var focus := array_to_vector(shot[1])
-	# A slow push towards the subject keeps the still panel alive.
-	var end := start.lerp(focus, 0.08)
+	# A slow push towards the subject keeps the still panel alive. Video shots move further.
+	var is_video: bool = panels[panel_index].get("video", false)
+	var end := start.lerp(focus, 0.22 if is_video else 0.08)
 	if camera_tween:
 		camera_tween.kill()
 	camera.look_at_from_position(start, focus)
 	camera_tween = create_tween()
-	camera_tween.tween_property(camera, "position", end, 8.0).set_trans(Tween.TRANS_SINE)
+	camera_tween.tween_property(camera, "position", end, 14.0 if is_video else 8.0).set_trans(Tween.TRANS_SINE)
 	%View.modulate = Color(3, 3, 3)
 	create_tween().tween_property(%View, "modulate", Color.WHITE, 0.3)
 
@@ -318,6 +324,13 @@ func set_mood(mood: String) -> void:
 			environment.ambient_light_energy = 0.6
 			environment.fog_light_color = Color(0.4, 0.15, 0.05)
 			environment.fog_density = 0.012
+		"flux":
+			# Black, so only glowing things show: the Flux veins, the plaque.
+			environment.background_mode = Environment.BG_COLOR
+			environment.background_color = Color.BLACK
+			environment.ambient_light_color = Color(0.2, 0.25, 0.35)
+			environment.ambient_light_energy = 0.3
+			environment.fog_enabled = false
 		"dawn":
 			sky.sky_top_color = Color(0.3, 0.35, 0.5)
 			sky.sky_horizon_color = Color(0.85, 0.6, 0.55)
@@ -374,6 +387,9 @@ func show_line() -> void:
 	%Caption.hide()
 	%Speech.hide()
 	%Back.disabled = panel_index == 0 and line_index == 0
+	lines_shown += 1
+	if panels[panel_index].get("video", false):
+		play_on(lines_shown)
 	# A title card shows all its words at once.
 	if %Card.visible:
 		var words := PackedStringArray()
@@ -393,6 +409,20 @@ func show_line() -> void:
 		%Speaker.text = speaker
 		%Speaker.modulate = SPEAKER_COLORS.get(speaker.get_slice(" ", 0), Color.WHITE)
 		%SpeechText.text = words
+
+
+## Videos play by themselves: each line stays up long enough to read, then the next one
+## comes. Clicking still moves on sooner.
+func play_on(line_number: int) -> void:
+	var words := 0
+	if %Card.visible:
+		for line in lines:
+			words += line.text.length()
+	elif not lines.is_empty():
+		words = lines[line_index].text.length()
+	await get_tree().create_timer(clampf(1.5 + words * 0.055, 3.0, 12.0)).timeout
+	if line_number == lines_shown and is_inside_tree():
+		advance()
 
 
 func advance() -> void:

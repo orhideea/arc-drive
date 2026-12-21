@@ -1,10 +1,15 @@
-# Turns the Act 1 script (exported from the script doc as plain text) into story/cutscenes.json,
-# adding the set, camera, cast, props and lighting for each panel.
-# Run: python3 tools/build_cutscenes.py story/act1_script.txt
+# Turns the Act 1 script (exported from the script doc as Markdown) into story/cutscenes.json,
+# adding the set, camera, cast, props and lighting for each panel and video shot.
+# Run: python3 tools/build_cutscenes.py story/act1_script.md
 import json, re, sys
 
 text = open(sys.argv[1]).read()
-script = text[text.index("### Cutscene intro"):text.index("## Missions")]
+# Drop the Markdown: bold, escapes, list bullets and sub-headings.
+text = text.replace("**", "").replace("\\", "")
+text = re.sub(r"^- ", "", text, flags=re.M)
+text = re.sub(r"^#### .*$", "", text, flags=re.M)
+script = text[text.index("### Cutscene intro"):text.index("## Places to explore")]
+videos_text = text[text.index("### Video 1"):text.index("### Cutscene intro")]
 
 F = 0.3      # garage floor height
 ROOF = 10.5  # top of the garage roof
@@ -43,6 +48,42 @@ WRECKS = [car(48, 0.8, -8, yaw=150, pitch=0, roll=20), car(52, 0.8, -6.5, yaw=40
           car(56, 1.6, -11.5, yaw=110, roll=160, paint=GOLD), car(44, 0.6, -5, yaw=200, paint="#3b3b3f"),
           {"kind": "fire", "at": [50, 0, -9]}, {"kind": "fire", "at": [56, 0, -12]}, {"kind": "pit_desk", "at": [57, 0, -13.5], "roll": 25}]
 TROOPERS_STREET = [at("trooper", x, z, (0, -4), "Pistol_Idle", 0.15) for x, z in ((-2.5, 4.5), (3, 4.8), (-4.2, 6.2), (4.6, 6.6), (-0.8, 6.0), (1.4, 7.4))]
+
+# The two narrated videos. "Neon Harbor" explains the world; "First Light" is the core ignition.
+NEON_HARBOR = [
+  dict(camera=None, cast=[]),
+  dict(set="studio", camera=[[0, 1.6, 6.5], [0, 1.4, -2]], mood="flux", cast=[], props=[{"kind": "flux_veins", "at": [0, 0, 0]}]),
+  dict(set="studio", camera=[[4.5, 2.4, 6], [0, 1.2, -1]], mood="fire",
+       cast=[at("guild", -1.8, 0.9, (-1.8, 0.2), "Interact", 0), at("guild", 0.9, 1.5, (0.9, 0.8), "Idle", 0), at("guild", 3.0, 0.2, (2.4, -0.6), "Counter_Idle", 0)],
+       props=[{"kind": "forge", "at": [0, 0, 0]}]),
+  dict(set="street", camera=[[-14, 3.5, 22], [2, 4, -4]], mood="fire", lights="blackout", cast=[],
+       props=[{"kind": "fire", "at": [x, 0.15, z]} for x, z in ((-8, 6), (-2, 10), (5, 4), (12, 9), (-14, 12), (18, 6))]),
+  dict(set="street", camera=[[0, 2, 30], [12, 30, -60]], mood="dawn", cast=[],
+       props=[{"kind": "sign", "at": [12, 42, -80], "text": "HELIX", "color": "#ffffff", "size": 0.2}]),
+  dict(set="street", camera=[[-2.6, 12.0, -7.4], [3, 11.6, 6]], cast=[], cameras="white", label_at=[[0.55, 0.12], [0.08, 0.78]]),
+  dict(set="circuit", camera=[[10, 9, 14], [50, 3, -2]], mood="day", overlay="tv",
+       cast=[at("warden_white", x, 8.6, (x, 0), "Idle", 0) for x in (24, 25.2, 44, 45.2)],
+       props=[car(12 + i * 11, 0.6, lane, paint=WHITE, neon="#ffffff") for i in range(7) for lane in (-6, -2, 2, 6)] + [{"kind": "logo", "at": [46, 11, -4], "yaw": -20}]),
+  dict(set="street", camera=[[28, 26, 40], [0, 2, 4]], cast=[]),
+  dict(set="circuit", camera=[[49.5, 1.7, -14.5], [55, 1.3, -9]], mood="red", cast=[at("sol", 53.3, -13.2, (54, -5), "Idle_Talking", 0), at("corin", 55.6, -6.8, (53.3, -13.2), "Idle_FoldArms", 0)],
+       props=[{"kind": "pit_desk", "at": [53, 0, -13.6], "yaw": 180}, car(54, 0.6, -5, paint=GOLD, neon=MAGENTA), car(62, 0.6, -5, paint="#9a2b2b", neon=MAGENTA), car(46, 0.6, -5, paint="#2b4f9a", neon=MAGENTA)]),
+  dict(set="studio", camera=[[0, 1.5, 2.6], [0, 1.4, 0]], mood="flux", cast=[],
+       props=[{"kind": "sign", "at": [0, 1.4, 0], "text": "KETTLE CIRCUIT  ·  2041\n\n#4  SOL VARELA\n#9  CORIN ASHE\nand seven more", "color": "#c08a3a", "size": 0.006},
+              light(0, 2, 1.5, AMBER, 2.0, 4)]),
+  dict(camera=None, cast=[]),
+]
+FIRST_LIGHT = [
+  dict(camera=[[-1.5, 4.2, -3.8], [2, 1.2, -14]], lights="lamp", core="dark", cameras="white", cast=[at("jax", 6.4, -11, CORE, "Counter_Idle")]),
+  dict(camera=[[6.0, 2.6, -12.3], [7.6, 2.5, -10.8]], lights="lamp", core="dark", cameras="white", cast=[at("jax", 6.4, -10.4, (7.6, -11), "Idle_Talking")],
+       props=[light(7.4, 2.5, -10.9, MAGENTA, 1.5, 2)]),
+  dict(camera=[[6.2, 1.8, -8.7], [7.1, 1.15, -9.7]], lights="lamp", core="dark", cameras="white", cast=[at("jax", 6.3, -10.5, (7.1, -9.6), "Interact")],
+       props=[light(7.2, 1.3, -9.3, AMBER, 1.5, 2.0)]),
+  dict(camera=[[6.5, 1.5, -9.0], [7.1, 1.15, -9.7]], lights="lamp", core="dark", cameras="white", cast=[at("jax", 6.3, -10.5, (7.1, -9.6), "Interact")],
+       props=[light(7.2, 1.3, -9.3, AMBER, 3.0, 2.5), {"kind": "fire", "at": [7.1, 1.1, -9.6]}]),
+  dict(camera=[[2.4, 2.0, -7.2], [6.8, 1.6, -10.6]], lights="off", core="bright", cameras="white", cast=[at("jax", 6.3, -10.9, CORE, "Idle")]),
+  dict(camera=[[5.0, 1.7, -9.2], [6.6, 1.4, -10.6]], lights="lamp", core="bright", cameras="white", cast=[at("jax", 6.3, -11.0, CORE, "Idle_Torch")]),
+  dict(camera=[[-3.4, 1.7, -14.3], [-5.4, 1.4, -16.9]], lights="lamp", cameras="white", cast=[at("jax", -5.0, -15.6, (-5.5, -17), "Idle")]),
+]
 
 STAGING = {
  "intro": [
@@ -190,9 +231,12 @@ def place_name(header):
     # "INT. GARAGE, CLOSE ON JAX · 2:45 A.M." -> "GARAGE · 2:45 A.M."
     parts = []
     for part in header.split(" · "):
+        # Video shots carry their running time, such as "0:06–0:14".
+        if re.match(r"^\d+:\d+", part):
+            continue
         part = re.sub(r"^(INT|EXT)\. ", "", part)
         part = re.sub(r", (CLOSE ON .*|WIDE)$", "", part)
-        if part in ("SPLASH PANEL", "TITLE CARD", "THREE DOORS") or part.startswith("CLOSE ON"):
+        if part in ("SPLASH PANEL", "TITLE CARD", "THREE DOORS") or (part.startswith("CLOSE ON") and " · " in header):
             continue
         parts.append(part)
     return " · ".join(parts)
@@ -200,15 +244,15 @@ def place_name(header):
 
 def parse_rows(panel, rows):
     for row in rows:
-        if row.startswith("#") or row.startswith("Panels "):
+        if row.startswith("#") or row.startswith("Panels ") or row == "---":
             continue
         if row.startswith("(") and row.endswith(")"):
             panel["lines"].append({"speaker": "CAPTION", "text": row.strip("()")})
             continue
         speaker, _, words = row.partition(": ")
-        if speaker in ("SET", "LIGHT", "IN FRAME"):
+        if speaker in ("SET", "LIGHT", "IN FRAME", "PICTURE"):
             panel["notes"].append(row)
-        elif speaker == "SFX":
+        elif speaker in ("SFX", "SOUND"):
             panel["sfx"] = (panel["sfx"] + " " + words).strip()
         elif speaker == "NAME TAG":
             name, _, role = words.partition(" / ")
@@ -224,10 +268,26 @@ def parse_rows(panel, rows):
             panel["lines"].append(line)
 
 
+def parse_video(title, staging):
+    block = videos_text[videos_text.index(title):]
+    # Stop at the next heading, so the next video's introduction isn't read as a line.
+    block = block[:block.find("\n### ")] if "\n### " in block else block
+    shots = re.split(r"^Shot \d+ · ", block, flags=re.M)[1:len(staging) + 1]
+    panels = []
+    for chunk, stage in zip(shots, staging):
+        rows = [r.strip() for r in chunk.strip().split("\n") if r.strip()]
+        panel = {"place": place_name(rows[0]), "notes": [], "sfx": "", "tags": [], "lines": [], "map_labels": [], "video": True}
+        parse_rows(panel, [r for r in rows[1:] if not r.startswith("###") and not r.startswith("(Cut to")])
+        panel.update(stage)
+        panels.append(panel)
+    assert len(panels) == len(staging), (title, len(panels))
+    return panels
+
+
 cutscenes = {}
 for block in re.split(r"^### Cutscene ", script, flags=re.M)[1:]:
     head, *rest = block.split("\n")
-    cid = head.split(" ")[0]
+    cid = head.split(" ")[0].strip("`")
     title = re.search(r"“(.+?)”", head).group(1)
     panels = []
     for chunk in re.split(r"^Panel \d+ · |^Panel \d+: ", "\n".join(rest), flags=re.M)[1:]:
@@ -254,6 +314,9 @@ for block in re.split(r"^### Cutscene ", script, flags=re.M)[1:]:
                 if TAG_ACTORS.get(tag["name"]) == actor["who"].replace("_suit", ""):
                     actor["label"] = tag["name"]
                     break
+    if cid == "intro":
+        # The videos replace panels 1 to 9 and 11 to 15.
+        panels = parse_video("Neon Harbor", NEON_HARBOR) + panels[9:10] + parse_video("First Light", FIRST_LIGHT) + panels[15:]
     cutscenes[cid] = {"title": title, "panels": panels}
 
 out = "/Users/floaredecolt/Projects/arc-drive/story/cutscenes.json"

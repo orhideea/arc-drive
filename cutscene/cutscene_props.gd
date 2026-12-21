@@ -45,6 +45,10 @@ static func make(info: Dictionary) -> Node3D:
 			prop = kitchen(Color.html(info.get("cell", "#ffd980")))
 		"signals":
 			prop = signals(info.get("count", 10), info.get("spacing", 6.0))
+		"flux_veins":
+			prop = flux_veins()
+		"forge":
+			prop = forge()
 	prop.position = Vector3(info.at[0], info.at[1], info.at[2])
 	prop.rotation_degrees = Vector3(info.get("pitch", 0.0), info.get("yaw", 0.0), info.get("roll", 0.0))
 	return prop
@@ -259,3 +263,49 @@ static func signals(count: int, spacing: float) -> Node3D:
 		light.add_to_group("wave")
 		light.set_meta("delay", i * 0.15)
 	return result
+
+
+## Flux under the harbour: veins of liquid light, cyan and gold, running through dark rock.
+static func flux_veins() -> Node3D:
+	var rock := Node3D.new()
+	add_box(rock, Vector3(14, 6, 1), Vector3(0, 1.5, -2.5), Color(0.06, 0.06, 0.08))
+	var veins := [
+		[Vector3(-4, 0.2, -1.9), Vector3(3.5, 0.08, 0.1), 25.0, Color(0, 0.9, 1)],
+		[Vector3(-1, 1.4, -1.9), Vector3(4.5, 0.06, 0.1), -15.0, Color(1, 0.75, 0.2)],
+		[Vector3(2.5, 0.6, -1.9), Vector3(3.0, 0.07, 0.1), 40.0, Color(0, 0.9, 1)],
+		[Vector3(0.5, 2.6, -1.9), Vector3(5.0, 0.05, 0.1), 8.0, Color(0, 0.9, 1)],
+		[Vector3(-3, 2.2, -1.9), Vector3(2.5, 0.06, 0.1), -35.0, Color(1, 0.75, 0.2)],
+		[Vector3(4, 2.0, -1.9), Vector3(2.0, 0.05, 0.1), -20.0, Color(1, 0.75, 0.2)],
+	]
+	for vein in veins:
+		var piece := add_box(rock, vein[1], vein[0], vein[3], 6.0)
+		piece.rotation_degrees.z = vein[2]
+	add_light(rock, Vector3(-1, 1.2, -1.2), Color(0, 0.9, 1), 3.0, 6.0)
+	add_light(rock, Vector3(1.5, 1.8, -1.2), Color(1, 0.7, 0.2), 2.0, 5.0)
+	# Dark water above the rock.
+	add_box(rock, Vector3(14, 0.05, 6), Vector3(0, 4.6, 0), Color(0.02, 0.06, 0.1, 0.8), 0.3)
+	return rock
+
+
+## The Foundry Guild's forge hall: brass furnaces, crucibles of glowing Flux, gold sigils.
+static func forge() -> Node3D:
+	var hall := Node3D.new()
+	add_box(hall, Vector3(16, 0.1, 12), Vector3(0, -0.05, 0), Color(0.18, 0.12, 0.08))
+	add_box(hall, Vector3(16, 8, 0.4), Vector3(0, 4, -5), Color(0.35, 0.24, 0.12))
+	for x in [-5.0, 0.0, 5.0]:
+		add_box(hall, Vector3(2.2, 3.5, 1.6), Vector3(x, 1.75, -3.8), Color(0.55, 0.38, 0.15))
+		add_box(hall, Vector3(1.2, 0.9, 0.1), Vector3(x, 1.2, -2.95), Color(1, 0.55, 0.1), 5.0)
+		add_box(hall, Vector3(0.6, 0.6, 0.02), Vector3(x, 2.8, -2.98), Color(1, 0.8, 0.3), 3.0)
+		add_light(hall, Vector3(x, 1.4, -2.4), Color(1, 0.55, 0.15), 4.0, 6.0)
+	for spot in [Vector3(-1.8, 0, 0.2), Vector3(0.9, 0, 0.8), Vector3(2.4, 0, -0.6)]:
+		var crucible := MeshInstance3D.new()
+		var pot := CylinderMesh.new()
+		pot.top_radius = 0.35
+		pot.bottom_radius = 0.25
+		pot.height = 0.5
+		pot.material = material(Color(0.5, 0.35, 0.12))
+		crucible.mesh = pot
+		crucible.position = spot + Vector3(0, 0.25, 0)
+		hall.add_child(crucible)
+		add_box(hall, Vector3(0.5, 0.02, 0.5), spot + Vector3(0, 0.5, 0), Color(0, 0.9, 1), 6.0)
+	return hall

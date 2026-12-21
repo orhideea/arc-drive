@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/person.gd" id="1_person"]
+
+[node name="GuildWorker" type="Node3D"]
+script = ExtResource("1_person")
+hair = "beanie"
+gear = PackedStringArray("apron", "goggles")
+skin_color = Color(0.7, 0.5, 0.38, 1)
+hand_color = Color(0.3, 0.2, 0.12, 1)
+top_color = Color(0.42, 0.26, 0.12, 1)
+sleeve_color = Color(0.42, 0.26, 0.12, 1)
+bottom_color = Color(0.25, 0.17, 0.1, 1)
+shoe_color = Color(0.15, 0.1, 0.06, 1)
+seam_color = Color(1, 0.7, 0.2, 1)
+hair_color = Color(0.3, 0.2, 0.1, 1)
+accent_color = Color(1, 0.75, 0.25, 1)
+top_pattern = "stripe"
