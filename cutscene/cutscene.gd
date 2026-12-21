@@ -210,7 +210,11 @@ func dress_street(panel: Dictionary) -> void:
 	for node in hidden_nodes:
 		node.show()
 	hidden_nodes.clear()
-	for path in panel.get("hide", []):
+	var hide_paths: Array = panel.get("hide", []).duplicate()
+	# Panels that roll the shutter up also need the new garage door out of the way.
+	if hide_paths.has("Garage/ShutterRolled") and current_set.has_node("Garage/GarageDoor"):
+		hide_paths.append("Garage/GarageDoor")
+	for path in hide_paths:
 		var node: Node3D = current_set.get_node(path)
 		node.hide()
 		hidden_nodes.append(node)

@@ -48,7 +48,7 @@ const STEP_GREETINGS := {
 	"nova_chase": ["KESTREL: Nova's running for the car. Kettle Circuit, now."],
 }
 ## Places with their own door on Kettle Street, built from story/places.json.
-const DOOR_SIZE := Vector3(1.2, 2.3, 0.1)
+const DOOR_SIZE := Vector2(1.2, 2.3)
 
 ## What to do next in the garage, in order, for each race. Each goal is done once its flag
 ## is set: [flag, the thing to go to, what the HUD says].
@@ -106,7 +106,9 @@ func _ready() -> void:
 	$BackCourt/CreditChipPickup.interacted.connect(_on_credit_chip)
 	$BackCourt/CreditChip.visible = not Game.has_flag("found_credit_chip")
 	$MagRailStation/Gate.interacted.connect(open_station)
-	$RookDoor/Entrance.interacted.connect(go_to_place.bind("rook_flat"))
+	var rook_door := add_door($RookDoor, Color(0.25, 0.2, 0.17))
+	$RookDoor/Entrance.interacted.connect(enter.bind("rook_flat", rook_door))
+	$Garage/SideDoorLook.interacted.connect(toggle_side_door)
 	add_doors()
 	if Game.has_flag("has_crucible"):
 		add_crucible()
@@ -190,6 +192,7 @@ func greet(step: Dictionary) -> void:
 
 
 ## A door on the street for each place that has one in places.json, such as Marr's lock-up.
+## Auntie Shu's has a stool at the counter instead.
 func add_doors() -> void:
 	var places := Place.load_places()
 	for id: String in places:
@@ -199,21 +202,18 @@ func add_doors() -> void:
 		var door := Node3D.new()
 		door.position = Place.to_vector(info.at)
 		add_child(door)
-		var mesh := MeshInstance3D.new()
-		mesh.mesh = BoxMesh.new()
-		mesh.mesh.size = DOOR_SIZE
-		var paint := StandardMaterial3D.new()
-		paint.albedo_color = Color.html(info.color)
-		mesh.mesh.material = paint
-		mesh.position.y = DOOR_SIZE.y / 2.0
-		door.add_child(mesh)
+		var swinging: Door = null
+		if info.get("seat", false):
+			door.add_child(Furniture.make("stoolBar", 0.75, Color(0.6, 0.45, 0.35)))
+		else:
+			swinging = add_door(door, Color.html(info.color))
 		var sign_label := Label3D.new()
 		sign_label.text = info.sign
 		sign_label.pixel_size = 0.006
 		sign_label.font_size = 64
 		sign_label.outline_size = 0
 		sign_label.modulate = Color.html(info.get("sign_color", "#ffffff"))
-		sign_label.position = Vector3(0, 2.6, 0.08)
+		sign_label.position = Vector3(0, 2.65, 0.05)
 		door.add_child(sign_label)
 		var entrance := Interactable.new()
 		entrance.prompt = info.prompt
@@ -225,9 +225,37 @@ func add_doors() -> void:
 		shape.shape.radius = 1.4
 		entrance.add_child(shape)
 		entrance.position = Vector3(0, 1, 0.8)
-		entrance.interacted.connect(go_to_place.bind(id))
+		entrance.interacted.connect(enter.bind(id, swinging))
 		door.add_child(entrance)
 		doors[id] = door
+
+
+## A door in a frame, opening out onto the street.
+func add_door(parent: Node3D, color: Color) -> Door:
+	var door := Door.new()
+	door.size = DOOR_SIZE
+	door.color = color
+	parent.add_child(door)
+	return door
+
+
+## Swings the door open, if there is one and the place is open, then goes in.
+func enter(id: String, door: Door) -> void:
+	if door and Place.is_open(Place.load_places()[id], Game):
+		player.can_move = false
+		door.open()
+		await door.tween.finished
+	go_to_place(id)
+
+
+## The garage's steel side door opens and shuts. The first time, Jax thinks about it.
+func toggle_side_door() -> void:
+	var look: Interactable = $Garage/SideDoorLook
+	if look.times_used == 1:
+		Messages.play_conversation(Array(look.first_look))
+	var door: Door = $Garage/SideDoor/Door
+	door.toggle()
+	look.prompt = "Close the side door" if door.is_open else "Open the side door"
 
 
 ## Marr's Crucible, by the workbench once Jax brings it home in Act 2.

@@ -15,6 +15,8 @@ const WALL_HEIGHT := 4.0
 
 var data: Dictionary
 var people := {}
+## The door Jax leaves by, in rooms that are left through a door.
+var exit_door: Door
 var scenes_waiting: Array = []
 
 @onready var player: Player = $Player
@@ -284,6 +286,17 @@ func build_room() -> void:
 		short_wall.get_node("Mesh").visible = not outdoor
 	if not outdoor:
 		add_box(Vector3(size.x, 0.2, size.z), Vector3(0, size.y + 0.1, 0), wall_color.darkened(0.3))
+		if not data.get("exit", {}).get("spot", "station") in ["station", "manhole"]:
+			add_exit_door(half.z)
+
+
+## A door in the far wall behind the exit, facing into the room. It swings open as Jax leaves.
+func add_exit_door(wall_z: float) -> void:
+	exit_door = Door.new()
+	exit_door.color = Color(0.3, 0.24, 0.2)
+	exit_door.position = Vector3(data.exit.at[0], 0, wall_z - 0.05)
+	exit_door.rotation.y = PI
+	add_child(exit_door)
 
 
 func add_prop(prop: Dictionary) -> void:
@@ -404,6 +417,10 @@ func _on_race() -> void:
 
 
 func leave() -> void:
+	if exit_door:
+		player.can_move = false
+		exit_door.open()
+		await exit_door.tween.finished
 	Game.arrive_at = data.exit.spot
 	Loading.go_to(Game.HUB)
 

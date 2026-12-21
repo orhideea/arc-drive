@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" path="res://assets/city/Building_Medium_2_001.gltf" id="27_r"]
 [ext_resource type="PackedScene" path="res://assets/city/Building_Small_1.gltf" id="28_r"]
 [ext_resource type="PackedScene" path="res://assets/city/Prop_ACUnit.gltf" id="29_r"]
+[ext_resource type="Script" path="res://hub/kettle_dressing.gd" id="30_r"]
 
 [sub_resource type="StandardMaterial3D" id="Concrete"]
 albedo_color = Color(0.55, 0.55, 0.58, 1)
@@ -48,9 +49,14 @@ uv1_triplanar = true
 uv1_scale = Vector3(0.35, 0.35, 0.35)
 
 [sub_resource type="StandardMaterial3D" id="Floor"]
-albedo_color = Color(0.14, 0.14, 0.16, 1)
+albedo_color = Color(0.32, 0.3, 0.28, 1)
+albedo_texture = ExtResource("12_r")
+normal_enabled = true
+normal_texture = ExtResource("13_r")
 metallic = 0.0
-roughness = 0.3
+roughness = 0.75
+uv1_triplanar = true
+uv1_scale = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="Asphalt"]
 albedo_color = Color(0.06, 0.06, 0.08, 1)
@@ -1103,10 +1109,10 @@ radius = 1.6
 
 [sub_resource type="BoxMesh" id="BoxMesh_168"]
 material = SubResource("Wood")
-size = Vector3(1.2, 1, 4)
+size = Vector3(0.9, 1, 4)
 
 [sub_resource type="BoxShape3D" id="BoxShape_168"]
-size = Vector3(1.2, 1, 4)
+size = Vector3(0.9, 1, 4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_169"]
 material = SubResource("Wood")
@@ -2203,146 +2209,6 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 5, 9.9, 20.05)
 
 [node name="ACUnit7" parent="Buildings" instance=ExtResource("29_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 30, 3.5, 20.05)
-
-[node name="Skyline" type="Node3D" parent="."]
-
-[node name="Tower1" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(-2.6652, 0, -0.2019, 0, 2.6729, 0, 0.2019, 0, -2.6652, 10.7388, 0, 149.738)
-
-[node name="Tower2" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(-0.5447, 0, 3.3117, 0, 3.3562, 0, -3.3117, 0, -0.5447, -144.054, 0, 31.6949)
-
-[node name="Tower3" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(-4.4796, 0, 0.2636, 0, 4.4874, 0, -0.2636, 0, -4.4796, -6.4381, 0, 117.415)
-
-[node name="Tower4" parent="Skyline" instance=ExtResource("28_r")]
-transform = Transform3D(0.7006, 0, 2.661, 0, 2.7517, 0, -2.661, 0, 0.7006, -138.008, 0, -28.336)
-
-[node name="Tower5" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(-4.2573, 0, -0.4857, 0, 4.2849, 0, 0.4857, 0, -4.2573, 11.4386, 0, 108.27)
-
-[node name="Tower6" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(1.783, 0, 0.0981, 0, 1.7857, 0, -0.0981, 0, 1.783, -8.5428, 0, -147.263)
-
-[node name="Tower7" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(-1.0594, 0, -3.8451, 0, 3.9884, 0, 3.8451, 0, -1.0594, 160.912, 0, 52.3348)
-
-[node name="Tower8" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(-0.7069, 0, 4.0879, 0, 4.1486, 0, -4.0879, 0, -0.7069, -158.13, 0, 35.3431)
-
-[node name="Tower9" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(3.6057, 0, -0.8802, 0, 3.7116, 0, 0.8802, 0, 3.6057, 30.7905, 0, -118.124)
-
-[node name="Tower10" parent="Skyline" instance=ExtResource("28_r")]
-transform = Transform3D(-1.4146, 0, 3.9001, 0, 4.1487, 0, -3.9001, 0, -1.4146, -172.256, 0, 70.4795)
-
-[node name="Tower11" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(-0.525, 0, -2.2887, 0, 2.3481, 0, 2.2887, 0, -0.525, 133.496, 0, 38.6217)
-
-[node name="Tower12" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(-0.9655, 0, 2.2767, 0, 2.473, 0, -2.2767, 0, -0.9655, -138.829, 0, 66.8772)
-
-[node name="Tower13" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(2.7256, 0, -1.5769, 0, 3.1489, 0, 1.5769, 0, 2.7256, 72.7498, 0, -117.744)
-
-[node name="Tower14" parent="Skyline" instance=ExtResource("28_r")]
-transform = Transform3D(1.8067, 0, 3.088, 0, 3.5777, 0, -3.088, 0, 1.8067, -155.312, 0, -82.8684)
-
-[node name="Tower15" parent="Skyline" instance=ExtResource("28_r")]
-transform = Transform3D(2.7832, 0, -2.1984, 0, 3.5467, 0, 2.1984, 0, 2.7832, 117.183, 0, -140.356)
-
-[node name="Tower16" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(3.0073, 0, 1.0061, 0, 3.1711, 0, -1.0061, 0, 3.0073, -37.8419, 0, -105.109)
-
-[node name="Tower17" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(0.9307, 0, 2.007, 0, 2.2123, 0, -2.007, 0, 0.9307, -145.107, 0, -59.2911)
-
-[node name="Tower18" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(-2.9805, 0, 0.3212, 0, 2.9978, 0, -0.3212, 0, -2.9805, -10.5069, 0, 105.501)
-
-[node name="Tower19" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(0.251, 0, -3.9137, 0, 3.9217, 0, 3.9137, 0, 0.251, 94.101, 0, 1.9645)
-
-[node name="Tower20" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(1.7102, 0, -2.2657, 0, 2.8387, 0, 2.2657, 0, 1.7102, 69.5301, 0, -44.4811)
-
-[node name="Tower21" parent="Skyline" instance=ExtResource("28_r")]
-transform = Transform3D(2.4249, 0, -2.3577, 0, 3.3821, 0, 2.3577, 0, 2.4249, 62.4895, 0, -56.2681)
-
-[node name="Tower22" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(-2.2208, 0, 2.3004, 0, 3.1975, 0, -2.3004, 0, -2.2208, -105.451, 0, 109.798)
-
-[node name="Tower23" parent="Skyline" instance=ExtResource("28_r")]
-transform = Transform3D(0.0851, 0, 2.4966, 0, 2.498, 0, -2.4966, 0, 0.0851, -189.733, 0, 1.5357)
-
-[node name="Tower24" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(-2.7341, 0, -3.3857, 0, 4.3518, 0, 3.3857, 0, -2.7341, 109.88, 0, 96.7348)
-
-[node name="Tower25" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(-3.4779, 0, 0.9306, 0, 3.6002, 0, -0.9306, 0, -3.4779, -29.1199, 0, 116.826)
-
-[node name="Tower26" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(-3.867, 0, 1.6398, 0, 4.2003, 0, -1.6398, 0, -3.867, -72.4802, 0, 178.927)
-
-[node name="Tower27" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(-1.902, 0, 1.9443, 0, 2.72, 0, -1.9443, 0, -1.902, -126.055, 0, 131.311)
-
-[node name="Tower28" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(4.012, 0, 1.8581, 0, 4.4214, 0, -1.8581, 0, 4.012, -40.2476, 0, -78.9025)
-
-[node name="Tower29" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(-3.6424, 0, 0.4904, 0, 3.6753, 0, -0.4904, 0, -3.6424, -20.2291, 0, 158.245)
-
-[node name="Tower30" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(-0.9493, 0, 2.2897, 0, 2.4787, 0, -2.2897, 0, -0.9493, -103.566, 0, 50.9396)
-
-[node name="Tower31" parent="Skyline" instance=ExtResource("28_r")]
-transform = Transform3D(-0.2361, 0, -3.2734, 0, 3.2819, 0, 3.2734, 0, -0.2361, 128.264, 0, 17.2496)
-
-[node name="Tower32" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(-1.3912, 0, 1.418, 0, 1.9865, 0, -1.418, 0, -1.3912, -104.835, 0, 110.856)
-
-[node name="Tower33" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(2.5612, 0, 2.4869, 0, 3.5699, 0, -2.4869, 0, 2.5612, -93.3179, 0, -88.1044)
-
-[node name="Tower34" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(1.9081, 0, 2.3403, 0, 3.0196, 0, -2.3403, 0, 1.9081, -88.5775, 0, -64.2189)
-
-[node name="Tower35" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(-1.6322, 0, -4.0792, 0, 4.3936, 0, 4.0792, 0, -1.6322, 144.82, 0, 65.9461)
-
-[node name="Tower36" parent="Skyline" instance=ExtResource("28_r")]
-transform = Transform3D(2.4084, 0, 2.3202, 0, 3.3442, 0, -2.3202, 0, 2.4084, -80.7274, 0, -75.7973)
-
-[node name="Tower37" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(-2.0148, 0, 1.7529, 0, 2.6705, 0, -1.7529, 0, -2.0148, -77.3407, 0, 96.8956)
-
-[node name="Tower38" parent="Skyline" instance=ExtResource("28_r")]
-transform = Transform3D(-1.8966, 0, 0.1689, 0, 1.9041, 0, -0.1689, 0, -1.8966, -14.8737, 0, 175.006)
-
-[node name="Tower39" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(0.3544, 0, -1.9492, 0, 1.9811, 0, 1.9492, 0, 0.3544, 154.263, 0, -20.0487)
-
-[node name="Tower40" parent="Skyline" instance=ExtResource("28_r")]
-transform = Transform3D(-2.2582, 0, -0.3936, 0, 2.2922, 0, 0.3936, 0, -2.2582, 29.0851, 0, 174.884)
-
-[node name="Tower41" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(1.6924, 0, 0.8217, 0, 1.8814, 0, -0.8217, 0, 1.6924, -66.9118, 0, -129.817)
-
-[node name="Tower42" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(-3.6135, 0, 1.7552, 0, 4.0173, 0, -1.7552, 0, -3.6135, -52.4501, 0, 115.98)
-
-[node name="Tower43" parent="Skyline" instance=ExtResource("26_r")]
-transform = Transform3D(1.7042, 0, -0.6718, 0, 1.8319, 0, 0.6718, 0, 1.7042, 68.169, 0, -164.921)
-
-[node name="Tower44" parent="Skyline" instance=ExtResource("28_r")]
-transform = Transform3D(2.3553, 0, 1.706, 0, 2.9082, 0, -1.706, 0, 2.3553, -104.365, 0, -136.088)
-
-[node name="Tower45" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(4.2592, 0, -1.0086, 0, 4.377, 0, 1.0086, 0, 4.2592, 20.4071, 0, -78.1771)
-
-[node name="Tower46" parent="Skyline" instance=ExtResource("27_r")]
-transform = Transform3D(1.9981, 0, -0.7447, 0, 2.1324, 0, 0.7447, 0, 1.9981, 60.4296, 0, -154.145)
 
 [node name="OverpassDeck" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 11, 8)
@@ -3636,22 +3502,13 @@ mesh = SubResource("BoxMesh_136")
 [node name="SideDoor" type="Node3D" parent="Garage"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8, 0, -15.6)
 
-[node name="Slab" type="StaticBody3D" parent="Garage/SideDoor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.15, 0.6)
-
-[node name="Shape" type="CollisionShape3D" parent="Garage/SideDoor/Slab"]
-shape = SubResource("BoxShape_137")
-
-[node name="Mesh" type="MeshInstance3D" parent="Garage/SideDoor/Slab"]
-mesh = SubResource("BoxMesh_137")
-
 [node name="SideDoorLook" type="Area3D" parent="Garage"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.3, 1, -15)
 collision_layer = 8
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_r")
-prompt = "Examine the side door"
+prompt = "Open the side door"
 first_look = PackedStringArray("The side door to the alley. Rook's the only one who uses it. Rook's the only one with a key.")
 
 [node name="Shape" type="CollisionShape3D" parent="Garage/SideDoorLook"]
@@ -3950,7 +3807,7 @@ first_look = PackedStringArray("Three wrecks, one car. She doesn't have a name y
 shape = SubResource("Sphere_CarOnLift")
 
 [node name="Workbench" type="StaticBody3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.1, 0.5, -11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.25, 0.5, -11)
 
 [node name="Shape" type="CollisionShape3D" parent="Garage/Workbench"]
 shape = SubResource("BoxShape_168")
@@ -4197,46 +4054,6 @@ shape = SubResource("Sphere_SigilInspect")
 [node name="ToolBoard" type="MeshInstance3D" parent="Garage"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.7, 1.8, -11)
 mesh = SubResource("BoxMesh_175")
-
-[node name="Tool1" type="MeshInstance3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.6, 1.7937, -12.7)
-mesh = SubResource("BoxMesh_176")
-
-[node name="Tool2" type="MeshInstance3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.6, 1.5874, -12.32)
-mesh = SubResource("BoxMesh_177")
-
-[node name="Tool3" type="MeshInstance3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.6, 1.6979, -11.94)
-mesh = SubResource("BoxMesh_178")
-
-[node name="Tool4" type="MeshInstance3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.6, 1.7965, -11.56)
-mesh = SubResource("BoxMesh_179")
-
-[node name="Tool5" type="MeshInstance3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.6, 1.7016, -11.18)
-mesh = SubResource("BoxMesh_180")
-
-[node name="Tool6" type="MeshInstance3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.6, 1.4369, -10.8)
-mesh = SubResource("BoxMesh_181")
-
-[node name="Tool7" type="MeshInstance3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.6, 1.8502, -10.42)
-mesh = SubResource("BoxMesh_182")
-
-[node name="Tool8" type="MeshInstance3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.6, 2.2865, -10.04)
-mesh = SubResource("BoxMesh_183")
-
-[node name="Tool9" type="MeshInstance3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.6, 1.6804, -9.66)
-mesh = SubResource("BoxMesh_184")
-
-[node name="Tool10" type="MeshInstance3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.6, 1.383, -9.28)
-mesh = SubResource("BoxMesh_185")
 
 [node name="ToolWall" type="Area3D" parent="Garage"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7, 1, -11)
@@ -5134,14 +4951,10 @@ prompt = "Take the mag-rail"
 shape = SubResource("Sphere_Doorway")
 
 [node name="RookDoor" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -27, 0.15, -4.25)
-
-[node name="Door" type="MeshInstance3D" parent="RookDoor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.15, 0)
-mesh = SubResource("BoxMesh_RookDoor")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -27, 0.15, -3.95)
 
 [node name="Sign" type="Label3D" parent="RookDoor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.6, 0.08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.65, 0.05)
 pixel_size = 0.006
 modulate = Color(1, 0.75, 0.3, 1)
 text = "STAIRS  ·  FLATS 1-9
@@ -5159,6 +4972,9 @@ prompt = "Go up to Rook's flat"
 
 [node name="Shape" type="CollisionShape3D" parent="RookDoor/Entrance"]
 shape = SubResource("Sphere_Doorway")
+
+[node name="KettleDressing" type="Node3D" parent="."]
+script = ExtResource("30_r")
 
 [node name="ObjectiveMarker" type="Node3D" parent="."]
 
