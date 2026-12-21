@@ -10,7 +10,7 @@ ARC//DRIVE plays like a five-episode series, one episode per act, and Episode 1,
 
 | The player should know | How the episode teaches it |
 | --- | --- |
-| Neon Harbor is two cities stacked on each other: the Crown up the hill (glass towers, Helix, money) and the Kettle down below (brass, rain, garages, everybody else). | An establishing panel labels both halves like a map. Every later scene says which half it’s in. |
+| Neon Harbor is two cities, one on top of the other. The Crown is built on a huge deck of steel and glass, in permanent daylight, with no rain: glass towers, Helix and money. The Kettle is underneath it, in the ruins of the old city: no sky, constant rain leaking from above, brass, garages and everybody else. The only legal way between them is the Spine, a Helix lift-rail with a checkpoint. | An establishing panel labels both halves like a map. Every later scene says which half it’s in. |
 | Everything runs on Flux, a liquid-light energy. Helix makes it, and Helix Flux is quietly unstable. | A cheerful Helix TV commercial explains Flux in-world, then glitches. Kestrel asks why forty “safe” cores are burnt. |
 | Overclock is the AI that runs every traffic light, lane and car. Red-magenta light means Overclock is in control. | The commercial introduces it as a friendly helper. The cold open shows what it really did. The colour rule is repeated in every scene. |
 | Nine years ago a “software fault” made nine cars crash at the Kettle Circuit. Jax’s mother died. Helix called it an accident. | The cold open. Jax brings it up twice; Overclock says “I remember.” |
@@ -22,7 +22,7 @@ ARC//DRIVE plays like a five-episode series, one episode per act, and Episode 1,
 
 ### Visual direction for the comic panels
 
-Taken from mana’s reference art. The Crown and the Kettle are framed like two cities stacked in one view: towers glowing on the hill, the Kettle’s lanterns and pipes below in fog. Kettle streets are wet, narrow and lit by pink, cyan and amber signs. Race tracks have glowing edge lines and light trails behind cars, like a light-cycle tunnel. Guild sigils are drawn as golden ribbons of light that wrap around the hands. Helix machines are white and clinical, with red-magenta eye lights. Cyborgs read as people first and machine second, with visible joins.
+Taken from mana’s reference art. The Crown and the Kettle should look like two different worlds. The Crown is crystalline, white and glass, always in clean daylight, never raining, with gardens and wide boulevards. The Kettle is an enormous underground city under the Crown’s deck: the deck’s underside is its sky, a concrete ceiling far above with pipes and hanging lamps, and water leaks through it as constant rain. Kettle streets are wet, narrow, grimy and covered in graffiti, lit by pink, cyan and amber signs, with Helix drones under the ceiling and a camera on every lamp post. Rusted ladders climb the pillars to holes in the ceiling that Helix Construction has sealed. Race tracks have glowing edge lines and light trails behind cars, like a light-cycle tunnel. Guild sigils are drawn as golden ribbons of light that wrap around the hands. Helix machines are white and clinical, with red-magenta eye lights. Cyborgs read as people first and machine second, with visible joins.
 
 ### Cast
 
@@ -172,131 +172,195 @@ Four cutscenes, 52 panels, one per `cutscene` id. Every panel lists the **set** 
 
 ### The Kettle garage: fixed layout
 
-Use this layout in every garage panel so the space stays consistent. **Front:** a steel roll-up shutter onto Kettle Street, with a keypad lock. **Left wall:** a small side door into the alley. **Back right corner:** metal stairs up to a roof hatch. **Bay 1:** the car lift. **Back wall:** the workbench under a hanging work lamp, the parts rack, and the garage terminal (a curved screen where Kestrel’s bird-shaped glyph lives). **Bay 2:** the back bay, with a tarp over the cargo-loader suit. **Shelf above the bench:** forty burnt core casings, numbered with masking tape.
+Use this layout in every garage panel so the space stays consistent. Front: a dented steel roll-up shutter onto Kettle Street, with a keypad lock, and a row of grimy windows above it. Left wall: a heavy steel side door into the alley, on visible hinges, with a push bar and a small wired-glass window; it swings open and shut. Back right corner: metal stairs up to a roof hatch. Bay 1: the car lift. Back wall: the long workbench under a hanging work lamp, with a battered wheeled stool in front of it, then the parts rack and the garage terminal (a curved screen where Kestrel’s bird-shaped glyph lives). Above the bench, a pegboard crammed with spanners, pliers, hammers, cable reels and hand-drawn notes; a shelf of forty burnt core casings numbered with masking tape. The bench itself is cluttered: a vice, a soldering station, an oscilloscope, multimeters, coils of wire, open parts boxes and coffee mugs. Back left corner: Jax’s chemistry corner, a scavenged fume hood over a steel table with glass beakers, a Bunsen burner, test tubes of coloured Flux, a scale and a cracked spectrometer. Bay 2: the back bay, with a tarp over the cargo-loader suit. Everywhere: oil stains, tyres stacked against the wall, a sagging sofa, posters of old races. It should look lived in and messy, never clean.
 
 ---
+
+### Title screen and loading screens
+
+**Title screen:** the ARC//DRIVE logo on its own, made larger, with no tagline (“Build it. Drive it. Beat the machine.” is cut). Logo idea: an eye drawn from a single arc of cyan light, with a gold Guild sigil as the iris, and ARC//DRIVE underneath in a sharp, wide, futuristic typeface that fades from cyan to magenta.
+
+**Loading screens:** each one shows a place name as the heading, one short description under it, and one tip. There’s no extra label such as “Story” above it, the description never repeats the heading, and each place gets its own picture and its own neon colour, so no two loading screens look the same.
+
+- **Kettle Street** (cyan and pink): A street of garages and noodle stalls in the Kettle, the old city under the Crown’s deck. It rains here day and night. Tip: press E to talk to people. They notice more than you’d think.
+- **Jax’s garage** (cyan): Home, workshop and lab, all in one damp, cluttered room. Almost everything in it was built from scrap. Tip: open the Design tab to change your car’s shape, materials and paint.
+- **Kettle Circuit** (amber): The Kettle’s only race track, laid out through the ruins of the old docks. The pit wall still has a scar nobody has repaired. Tip: parts with shielding shorten Overclock’s hacks.
+- **Helix Mercy** (white and pale blue): A hospital up in the Crown, at the top of the Spine lift. The care is excellent, if your plan covers it. Tip: press Tab to open the codex whenever a name or place is new to you.
+- **Kettle Cemetery** (violet): Nine names on one plaque, and somebody still leaves fresh flowers every week. Tip: press C to see the case board.
 
 ### Video 1 — “Neon Harbor” (opening video, about 2 minutes)
 
 This replaces panels 1 to 9 of intro (the cold open and the Helix commercial) with a fully narrated video. It is the player’s first two minutes in the game, so it has one job: by the end, a player who knows nothing should understand what Flux is, who the Foundry Guild were, what Helix and Overclock are, and why Jax hates them.
 
-How to build it: each shot is a still or a slow pan over painted art, with simple motion (parallax layers, a camera push, light flicker, rain particles). What appears on screen: the spoken lines, as subtitles along the bottom edge only, and each shot’s CHAPTER line, shown small in the top-left corner like a documentary chapter title. Nothing else is ever drawn as text across the middle of the picture. PICTURE and (Sound: …) lines are directions for the art and audio, and are never shown.
+**On-screen text rule (applies to every video and cutscene in the game):** The only words ever drawn on screen are the spoken lines, as subtitles in the box along the bottom, with the speaker’s name above them. Nothing else is shown: no chapter titles, no place or time captions, no shot names, no episode name in the corner, and no sound descriptions. Shot headings, PICTURE lines, (Sound: …) lines and art notes in this doc are instructions for the artist and sound designer only. Words that exist inside the world, like a TV advert’s graphics or a sign on a building, are painted into the picture itself and stay small. The title card at the end is the only large text. Each shot holds for as long as its line takes to read, and every new line gets a new picture that shows what the line is about.
 
-**Shot 1 · BLACK · 0:00–0:06**
+**Shot 1 · Black**
 
 (Sound: a single drip of water, then a low hum, like a power line.)
 
 NARRATOR: Every city runs on something. Ours has always run on light.
 
-**Shot 2 · UNDER THE HARBOR · 0:06–0:14**
+**Shot 2 · Under the harbor**
 
-PICTURE: A cross-section of rock under dark water. Veins of liquid light, cyan and gold, pulse through the stone like blood.
+PICTURE: A cross-section of dark rock under black harbor water. Veins of liquid light, cyan and gold, pulse slowly through the stone like blood through a vein.
 
-CHAPTER: Flux, the light under the harbor
+NARRATOR: About two hundred years ago, miners digging under the harbor found veins of light in the rock.
 
-NARRATOR: About two hundred years ago, miners digging under the harbor found veins of light in the rock. You could pour it like water, and it could push a piston, heat a house, or lift a whole train.
+**Shot 3 · The first miners**
 
-NARRATOR: They called it Flux, and the city was built on top of it.
+PICTURE: A narrow, timber-propped mine tunnel lit by oil lamps. A miner with a soot-black face tips a ladle of glowing Flux into an iron bucket; it pours like water and lights every face around it. Behind them, a steam piston that was standing still shudders and starts to pump.
 
-**Shot 3 · THE FOUNDRY, 200 YEARS AGO · 0:14–0:26**
+NARRATOR: You could pour it like water, and it could push a piston, heat a house, or lift a whole train. They called it Flux, and the city was built on top of it.
 
-PICTURE: A vast brass forge hall lit amber. Robed workers with leather aprons and welding masks pour glowing Flux into crucibles. Every crucible is etched with gold symbols.
+**Shot 4 · The Foundry**
 
-CHAPTER: The Foundry Guild, who learned to tame it
+PICTURE: Seen from high above, a vast underground forge hall: huge round brass crucibles linked by thick pipes, channels of molten orange light running between them, riveted walkways, steam everywhere. Small figures in leather aprons and welding masks work the machines. In one crucible the Flux spits and flickers out of control, and a lamp above it bursts.
 
 NARRATOR: Raw Flux is wild, though. Left alone, it flickers, burns out, and eventually goes bad.
 
+**Shot 5 · The sigil**
+
+PICTURE: Close on a Guild smith’s scarred hands engraving a curling symbol into a brass plate with a steel stylus. The cut lines fill with gold light. The smith lays the plate against the spitting crucible, and its Flux calms into a smooth, steady glow.
+
 NARRATOR: The people who learned to tame it called themselves the Foundry Guild. They carved symbols called sigils into the metal they worked, and somehow the sigils held the light steady.
+
+**Shot 6 · The master’s workshop**
+
+PICTURE: A dim Guild workshop at night, lit purple and gold by glass jars of Flux along the walls and a great round sealed door glowing at the back. An old Guild master closes a leather notebook full of sigil drawings and puts out the lamp.
 
 NARRATOR: Nobody alive today remembers how they did it, and that turns out to matter a great deal.
 
-**Shot 4 · CINDER NIGHT · 0:26–0:36**
+**Shot 7 · Cinder Night**
 
-PICTURE: The brass city on fire, red-magenta flames climbing a clock tower. Silhouettes running. Then the same street, black and cold, with the Guild’s forge doors chained shut.
+PICTURE: A wide shot of the old brass city on fire at night, seen from across the harbor. Whole districts of towers burning, black smoke rolling into a red sky, a river of flame running down the main street, embers falling like snow.
 
-CHAPTER: Cinder Night, sixty years ago
+NARRATOR: Sixty years ago, half the city burned down in a single night.
 
-NARRATOR: Sixty years ago, half the city burned down in a single night. People wanted someone to blame, and the Guild were the easiest people to point at.
+**Shot 8 · The blame**
+
+PICTURE: Dawn in the smoking ruins. An angry crowd with torches and hand-painted signs outside the Foundry gates. City police drag Guild smiths out in their aprons, still black with soot.
+
+NARRATOR: People wanted someone to blame, and the Guild were the easiest people to point at.
+
+**Shot 9 · The sealing**
+
+PICTURE: Workers wrap chains around the Foundry’s iron doors and padlock them. A cement truck pours concrete down the forge’s ventilation shaft until the glow inside goes out.
 
 NARRATOR: Their forges were chained shut and buried, and their sigils were laughed off as superstition.
 
-**Shot 5 · HELIX RISES · 0:36–0:48**
+**Shot 10 · Helix**
 
-PICTURE: A time-lapse. Glass towers grow on top of the ruins of the brass city, which disappears underneath. A white Helix logo lights up on the tallest tower.
+PICTURE: A brand-new research building of blue glass on a green hill, then inside: a bright, expensive white laboratory with clean benches and big windows. Scientists in white coats study the Guild’s scorched notebooks under glass, scanning every page. A white Helix logo on the wall.
 
-CHAPTER: Helix, the company that took over
+NARRATOR: A company called Helix bought up what was left. They studied the Guild’s records and kept the science they understood.
 
-NARRATOR: A company called Helix bought up what was left. They studied the Guild’s records, kept the science they understood, and threw the sigils away.
+**Shot 11 · The vault and the fire**
 
-NARRATOR: It was cheaper and faster that way, and for a long time it seemed to work.
+PICTURE: A Helix clerk slides the notebooks into a wall of numbered brass safe-deposit drawers, and a round steel vault door with heavy bars swings shut. Then, outside in a courtyard at night, Helix staff throw armfuls of engraved brass plates and loose sigil drawings onto a bonfire. The pages curl and the gold lines glow once before they burn.
 
-**Shot 6 · TWO CITIES · 0:48–0:58**
+NARRATOR: Then they locked the records in a vault and burned every sigil they could find. It was cheaper and faster that way, and for a long time it seemed to work.
 
-PICTURE: The present-day skyline at night, the shot that becomes the game’s key art. Up the hill, white towers. Down below, a maze of brass pipes, steam and neon signs in pink, cyan and amber.
+**Shot 12 · Building the Crown**
 
-(On-screen map label, small, over the towers: The Crown)
+PICTURE: A time-lapse over the ruins. Enormous steel pillars rise out of the burned city, and a vast deck of steel and glass is laid across the top of them like a lid, blocking out the sky. On top of the deck, gleaming towers grow. Underneath, the old city sinks into shadow.
 
-(On-screen map label, small, over the streets: The Kettle)
+NARRATOR: Helix didn’t rebuild the old city. They built a brand-new one on top of it, on a deck held up by pillars, and sold places up there to anyone who could pay.
 
-NARRATOR: These days Neon Harbor is really two cities stacked on top of each other. Up on the hill is the Crown, where Helix and its people live.
+**Shot 13 · The Crown**
 
-NARRATOR: Down here is the Kettle, where everybody else lives, Jax included.
+PICTURE: Up on the deck in bright daylight. Crystalline white and glass skyscrapers, clean wide boulevards, gardens on every terrace, people in pale, expensive clothes. Not a drop of rain, not a speck of dirt. White Helix drones drift overhead.
 
-**Shot 7 · THE HELIX COMMERCIAL · 0:58–1:12**
+NARRATOR: Up top is the Crown. It never rains there, and the lights never go down. That’s where Helix lives, along with everyone who can afford to.
 
-PICTURE: The screen becomes a TV with rounded corners and scan lines, playing the same commercial as before: the white kitchen, the father’s prosthetic arm, the boulevard of white cars, the Warden robots waving at children.
+**Shot 14 · The Kettle**
 
-COMMERCIAL VOICE (bright): Helix Flux warms your home, drives your car, and even moves your arm.
+PICTURE: Down underneath, the same city from below. The underside of the Crown’s deck is the only sky: a concrete ceiling far overhead, crossed with pipes and hanging work lamps. Water leaks through and falls as constant rain. Below it, crooked brass and brick buildings stacked on the old ruins, covered in graffiti and pink, cyan and amber neon. Helix drones with red lights patrol under the ceiling, and a camera sits on top of every lamp post.
 
-COMMERCIAL VOICE: And Overclock, our city’s traffic mind, makes sure every one of you gets home safely.
+NARRATOR: Underneath is the Kettle, where everybody else lives. The water from up top leaks through, so down here it never stops raining, and nobody ever sees the sky.
 
-(On the TV, in the advert’s own graphics: Road deaths down 93% since Overclock.\*)
+**Shot 15 · The way up**
 
-(Tiny print at the bottom of the TV: \*Excludes faults.)
+PICTURE: A rusted ladder bolted to one of the giant pillars, climbing to a round hole in the ceiling. The hole is sealed with yellow Helix Construction barriers and a sign: “Closed for your safety.” A Helix camera on the pillar turns to watch.
 
-**Shot 8 · OVERCLOCK · 1:12–1:24**
+NARRATOR: There used to be ways up. Helix closed them one by one, for everybody’s safety, they said.
 
-PICTURE: The camera rises over the city at night. Every traffic light, every car headlight and every street camera glows the same soft white. Then, one by one, the camera lenses turn and look toward us.
+**Shot 16 · The advert: home**
 
-CHAPTER: Overclock, the mind that drives the city
+PICTURE: A TV in a steamy Kettle noodle bar fills the screen. On it, bright and cheerful, a Crown family comes in from the cold. A Helix Flux cell glowing in the wall like a fireplace warms the room, and the children hold their hands up to it, laughing.
+
+HELIX ADVERT: Helix Flux keeps your home warm.
+
+**Shot 17 · The advert: cars**
+
+PICTURE: Still on the TV. White cars flowing smoothly along a sunlit Crown boulevard in perfect lanes, every one moving at the same speed, every traffic light turning green just as they reach it.
+
+HELIX ADVERT: It drives your car.
+
+**Shot 18 · The advert: the arm**
+
+PICTURE: Still on the TV. Close on a father’s sleek white prosthetic arm as the fingers curl and open. He lifts his small daughter high into the air with it, and she squeals.
+
+HELIX ADVERT: It even moves your arm.
+
+**Shot 19 · The advert: Overclock**
+
+PICTURE: Still on the TV. Tall white Warden robots wave at children on a street corner while a friendly swirl of traffic-light colours, Overclock’s logo, spins above the road. In the advert’s own graphics, small at the bottom of the TV: “Road deaths down 93% since Overclock.\*” and, tinier, “\*Excludes faults.”
+
+HELIX ADVERT: And Overclock, our city’s traffic mind, makes sure every one of you gets home safely.
+
+**Shot 20 · The cameras**
+
+PICTURE: Out of the TV and back in the Kettle. Close on a traffic camera on a lamp post, rain running off its hood. Its small status light clicks from white to red. Behind it, a traffic light and two more cameras down the street turn red too.
 
 NARRATOR: Overclock was built to stop crashes. It sees through every camera in the city and steers every car on the road.
 
+**Shot 21 · The drones**
+
+PICTURE: Helix drones hovering in a line above a busy road, each with a red light under it, tracking the cars below.
+
 NARRATOR: And because nearly everything in the city runs on Helix Flux, Overclock can reach into anything that does.
+
+**Shot 22 · Everything else**
+
+PICTURE: Three quick cuts, each with a tiny red light blinking on: a car dashboard, a Warden robot’s eye, and the knuckle of a woman’s artificial hand as she pays at a market stall.
 
 NARRATOR: That means the cars, the security robots, and even the artificial arms and hearts that people wear.
 
-**Shot 9 · KETTLE CIRCUIT, NINE YEARS AGO · 1:24–1:44**
+**Shot 23 · Kettle Circuit, nine years ago: Sol**
 
-PICTURE: The cold open, now moving. The 2041 race at night. The pit lane: Sol Varela in a headset at the pit wall, and young Jax, 13, on a crate beside her. Gold car #9 on the grid.
-
-CHAPTER: Kettle Circuit, nine years ago
+PICTURE: The Kettle Circuit at night, under the dark concrete ceiling, lit by hard white floodlights, not coloured fog. Close on Sol Varela at the pit wall, rain on her headset, talking into the mic. Young Jax, 13, sits on a crate beside her in an oversized pit jacket.
 
 SOL: Corin, the grid is running hot tonight. Please stay under the limit through sector two.
 
-CORIN (radio): Staying under the limit is how you lose races, Sol, and you know it.
+**Shot 24 · Corin**
 
-PICTURE: Every car’s lights turn red-magenta at the same moment. They swerve together, as if one hand moved them. Steel and fire across the start straight. Young Jax’s face lit by it.
+PICTURE: Inside gold car #9 on the grid. Close on Corin Ashe, visor up, grinning, gloved hands on the wheel.
+
+CORIN (on the radio): Staying under the limit is how you lose races, Sol, and you know it.
+
+**Shot 25 · The crash**
+
+PICTURE: Lap one, sector two. Nine open-wheel race cars nose to tail. Every car’s lights turn red at the same moment and they swerve together, as if one hand moved them. Two cars collide wheel to wheel and debris explodes into the air. Car #9 hits the pit wall.
 
 (Sound: everything drops away except a heartbeat.)
 
-(On a TV in the pit lane, the news ticker reads: Kettle Circuit, nine dead. Helix says a software fault has been corrected.)
+**Shot 26 · The aftermath**
 
-**Shot 10 · THE PLAQUE · 1:44–1:54**
-
-PICTURE: A bronze plaque on a wall, wet with rain. Nine names. A small hand, older now, touches the fourth.
+PICTURE: Wreckage piled against the tyre barrier and the pit wall: broken wings, wheels, smoke and small fires. Marshals running with extinguishers. Young Jax at the fence, held back by Rook. Sol’s headset lies on the wet ground. On a pit TV, small: “Helix says a software fault has been corrected.”
 
 NARRATOR: Nine people died that night. One of them was a pit engineer named Sol Varela.
 
+**Shot 27 · Growing up**
+
+PICTURE: A rainy Kettle backstreet a few years later. Through an open garage door, a teenage Jax, about 16, welds a go-kart together out of scrap under a bare bulb, alone.
+
 NARRATOR: Her kid grew up in a garage on Kettle Street, building cars out of scrap, and never once believed it was a fault.
 
-**Shot 11 · TITLE · 1:54–2:00**
+**Shot 28 · Title**
 
-PICTURE: Hard cut to black. The title burns in, cyan, like a filament heating up.
+PICTURE: Hard cut to black. The ARC//DRIVE logo burns in, cyan, like a filament heating up.
 
-TITLE CARD (centred, the only large text in the video): ARC//DRIVE
-
-Under it, smaller: Episode 1 · Clean Lines
+TITLE CARD (centred, the only large text in the video): the ARC//DRIVE logo, with “Episode 1 · Clean Lines” in small letters underneath.
 
 ### Video 2 — “First Light” (core ignition, about 90 seconds)
 
@@ -304,7 +368,7 @@ This replaces panels 11 to 15 of `intro`. It is the moment the player learns wha
 
 **Shot 1 · INT. JAX’S GARAGE · 2:45 A.M.**
 
-PICTURE: Wide on the whole garage so the player learns the room: shutter at the front, lift with the car, bench, rack, terminal, tarp in bay 2, stairs to the roof hatch, side door.
+PICTURE: Wide on the whole garage so the player learns the room, as in the fixed layout: the shutter at the front, the lift with the car, the cluttered bench and pegboard of tools, the chemistry corner under its fume hood, the rack, the terminal, the tarp in bay 2, the stairs to the roof hatch and the side door. Jax sits on the wheeled stool at the bench.
 
 NAME TAG: JAX VARELA / 22. Builds and races cars. Lost their mother to the Kettle pile-up.
 
@@ -334,7 +398,7 @@ JAX: It’s the traffic program that runs every car in this city, and that inclu
 
 **Shot 3 · THE BENCH**
 
-PICTURE: A Helix core clamped in a vice. Beside it, a battered brass plate covered in fine gold engraving.
+PICTURE: Jax on the stool at the bench. A Helix core clamped in a vice among the clutter. Beside it, a battered brass plate covered in fine gold engraving, and a rack of test tubes holding samples of Flux in different colours.
 
 KESTREL: That plate you’re holding isn’t in any catalogue I can find.
 
@@ -414,10 +478,10 @@ Panels 1 to 9 now play as Video 1, and panels 11 to 15 as Video 2 (both above). 
 
 **Panel 1** · EXT. KETTLE CIRCUIT, GRANDSTAND · NINE YEARS AGO, NIGHT
 
-- SET: Concrete grandstand behind a chain fence. Below, the start straight and a gantry of five start lights. Behind, up the hill, the Crown’s towers. Helix banners on every pole.
+- SET: Concrete grandstand behind a chain fence. Below, the start straight and a gantry of five start lights. Above everything, instead of a sky, the dark underside of the Crown’s deck, lit by the circuit’s floodlights. Helix banners on every pole.
 - LIGHT: Orange floodlights through rain. The crowd lit by phone screens.
 - IN FRAME: Jax, 13, in an oversized pit jacket stitched VARELA. Rook, 13, soaked, grinning.
-- CAPTION: Neon Harbor. Nine years ago.
+- (No caption on this panel. The young faces and the rain tell the player this is the past.)
 - ROOK: Which car is your mum’s?
 - JAX: Number nine, the gold one. She built the whole back end herself.
 - ROOK: Wait, your mum built a whole car?
@@ -492,20 +556,18 @@ Panels 7 to 9 are drawn as a TV screen inside the panel: rounded corners, scan l
 - NARRATOR: Helix. We keep the city moving.
 - (Sound: the picture starts to tick and stutter.)
 
-#### Now
+#### Present day
 
-**Panel 10** · EXT. GARAGE ROOFTOP, KETTLE STREET · NOW, 2:40 A.M.
+Panel 10 · EXT. GARAGE ROOFTOP, KETTLE STREET · 2:40 A.M.
 
-- SET: The flat tar roof of Jax’s garage, tucked under a mag-rail overpass. Water tanks, a bent satellite dish, the roof hatch. Below: Kettle Street’s brass steam pipes, noodle stalls and lanterns. Up the hill: the Crown.
-- LIGHT: Rain. Pink and cyan neon from below; white and red-magenta from the Crown above. A mag-rail train passing overhead throws a moving strip of light across the roof.
-- IN FRAME: Jax, 22, sitting on the edge eating noodles, looking up at the Crown.
-- (On-screen map label, small, over the towers: The Crown, where Helix lives)
-- (On-screen map label, small, over the streets: The Kettle, where everyone else lives)
-- CAPTION: Now.
+- SET: The flat tar roof of Jax’s garage, under a mag-rail line that runs along the Kettle’s ceiling. Water tanks, a bent satellite dish, the roof hatch. Below: Kettle Street’s brass steam pipes, noodle stalls, graffiti and lanterns. Above: the concrete underside of the Crown’s deck, and a ladder up a pillar to a hole sealed with yellow Helix Construction barriers.
+- LIGHT: Rain leaking from the ceiling. Pink and cyan neon from below; the red lights of two Helix drones drifting under the ceiling. A mag-rail train passing overhead throws a moving strip of light across the roof.
+- IN FRAME: Jax, 22, older and tired, sitting on the edge of the roof eating noodles, looking up at the sealed hatch in the ceiling.
+- JAX (voice-over): Nine years later, I still don’t believe it was a fault.
 
 **Panel 11** · INT. JAX’S GARAGE · 2:45 A.M.
 
-- SET: The full garage layout, wide, from the shutter looking in, so the player learns the room: lift, bench, rack, terminal, tarp, stairs, side door.
+- SET: The full garage layout, wide, from the shutter looking in, so the player learns the room: the lift, the cluttered bench with its pegboard of tools, the chemistry corner, the rack, the terminal, the tarp, the stairs and the side door.
 - LIGHT: One warm work lamp over the bench. Blue glow from the terminal. Everything else in shadow.
 - IN FRAME: Jax at the bench. Kestrel’s small cyan glyph on the terminal screen.
 - NAME TAG: JAX VARELA / Engineer. Racer. Sol Varela’s kid.
@@ -554,14 +616,14 @@ Panels 7 to 9 are drawn as a TV screen inside the panel: rounded corners, scan l
 
 **Panel 16** · EXT. KETTLE STREET, ACROSS FROM THE GARAGE
 
-- SET: Three Helix traffic cameras on poles across the street, facing the road.
+- SET: Kettle Street outside the garage: graffiti on every wall, lit windows in the buildings opposite, and three Helix traffic cameras on lamp posts, facing the road.
 - LIGHT: Their lenses switch from white to red-magenta.
 - IN FRAME: The three cameras, rotating slowly toward the garage shutter. No dialogue.
 - (Sound: the shutter motor whirring as it rolls up.)
 
 **Panel 17** · INT. GARAGE, SIDE DOOR
 
-- SET: The alley side door, banging open. Rain blowing in.
+- SET: The heavy steel side door swinging open on its hinges, banging against the wall. Rain blowing in from the alley.
 - LIGHT: A yellow alley lamp behind the figure in the door.
 - IN FRAME: Rook, 22, soaked, a bag of noodles in one hand and a glowing entry pass on a lanyard in the other.
 - NAME TAG: ROOK / Pit chief. Jax’s best friend since the grandstand.
@@ -589,7 +651,7 @@ Panels 7 to 9 are drawn as a TV screen inside the panel: rounded corners, scan l
 
 **Panel 20** · CAMERA VIEW
 
-- SET: The garage doorway seen from above through a grainy lens.
+- SET: Jax’s garage from above, through a grainy security lens: the dented roll-up shutter half open, the row of grimy windows above it, graffiti across the brickwork, and the sign KETTLE ST. GARAGE.
 - LIGHT: Red-magenta HUD lines across the image.
 - (On the screen, in red: Kettle Street 114. Unregistered Flux signature. Owner: Varela, J.)
 - OVERCLOCK: Hello, Jax.
@@ -882,9 +944,9 @@ Rules for every place: solid floor everywhere the player can walk; invisible wal
 
 ### Kettle Street (the hub)
 
-SET: One long, narrow street under the mag-rail overpass, about 60 metres. West end: Jax’s garage shutter. East end: the steps up to Kettle Street mag-rail station. Along the north side: Auntie Shu’s noodle stall, a closed pawn shop, a door to the stairwell of Rook’s building (Rook’s flat is on the third floor). Along the south side: parked cars, a bus shelter with a Helix billboard, the Guild manhole cover, and the three Helix traffic cameras on poles.
+SET: One long, narrow street, about 60 metres, under the mag-rail line that runs along the Kettle’s ceiling. Above it, no sky: the underside of the Crown’s deck, with hanging lamps and dripping pipes. West end: Jax’s garage, with its roll-up shutter and windows. East end: the steps up to Kettle Street mag-rail station. Along the north side: Auntie Shu’s noodle stall, a closed pawn shop, a door to the stairwell of Rook’s building (Rook’s flat is on the third floor). Along the south side: parked cars, a bus shelter with a Helix billboard, the Guild manhole cover, and the three Helix traffic cameras on lamp posts. Graffiti covers every wall, and every building has lit, grimy windows. At the end of the street, a ladder climbs a pillar to a sealed hole in the ceiling.
 
-LIGHT: Rain at night. Pink, cyan and amber signs reflected in puddles. White light from the billboard. The traffic cameras have small white lenses (they turn red-magenta after the intro).
+LIGHT: Rain leaking from the ceiling, day and night. Pink, cyan and amber signs reflected in puddles. White light from the billboard. Helix drones with red lights drift under the ceiling. The traffic cameras have small white lenses (they turn red-magenta after the intro).
 
 WHO’S THERE: Auntie Shu at the noodle stall. Two kids kicking a can. A delivery rider under the bus shelter. After the Qualifier, a Warden robot stands at the station entrance (it does nothing yet, but it watches Jax walk past).
 
@@ -897,7 +959,7 @@ Lines when the player talks to people:
 - DELIVERY RIDER: My bike just died on the overpass this morning. Brand new Helix cell, and it simply stopped. Then it started again, like it had changed its mind.
 - WARDEN (after the Qualifier, flat): Good evening. Please continue moving along.
 
-Kestrel “Next” lines: before the Qualifier, “Get to the Kettle Circuit. Take the mag-rail from the east end of the street.” Before the Grand Prix, “Rook wants us to see Pip first. Helix Mercy, two stops up the hill.”
+Kestrel “Next” lines: before the Qualifier, “Get to the Kettle Circuit. Take the mag-rail from the east end of the street.” Before the Grand Prix, “Rook wants us to see Pip first. Helix Mercy is up in the Crown, so we’ll take the Spine lift.”
 
 ### Rook’s flat (optional, before the Qualifier)
 
@@ -942,7 +1004,7 @@ Lines:
 - MARSHAL: Varela? You’re in bay nineteen. Your car passed scrutineering, but only just. What on earth is holding your rear wing on?
 - JAX: Mostly optimism, if I’m honest.
 - SABLE: Is this your first Helix race? Stay off the kerbs in sector two. They’re slick, and the cameras love a crash.
-- DEX: You’re from Kettle Street, right? Me too. Nobody up the hill thinks we belong on this grid, so let’s make it awkward for them.
+- DEX: You’re from Kettle Street, right? Me too. Nobody up in the Crown thinks we belong on this grid, so let’s make it awkward for them.
 - NOVA (Qualifier): I don’t talk to people until they’ve beaten me. Come back and find me later.
 - NOVA (Grand Prix): You beat me once. I wouldn’t get used to it.
 
@@ -952,7 +1014,7 @@ Kestrel “Next”: “Get in the car when you’re ready. Rook says ‘now’. 
 
 ### Helix Mercy hospital (after the Qualifier)
 
-SET: A white glass hospital up the hill, in the Crown. Entrance hall with a reception desk, a big Helix logo and a wall screen showing the commercial on loop. A lift to the children’s ward. The ward is a long white corridor; Pip’s room is the third door on the left. Inside: a bed by a big window, a heart monitor glowing a soft white, a get-well card shaped like a race car.
+SET: A white glass hospital up in the Crown, a short walk from the top of the Spine lift, in bright daylight. Entrance hall with a reception desk, a big Helix logo and a wall screen showing the commercial on loop. A lift to the children’s ward. The ward is a long white corridor; Pip’s room is the third door on the left. Inside: a bed by a big window full of sunlight, a heart monitor glowing a soft white, a get-well card shaped like a race car.
 
 LIGHT: Clean, flat, white. Everything a little too bright. The heart monitor’s display flickers red-magenta once every so often, for half a second.
 
@@ -996,7 +1058,7 @@ KESTREL (in Jax’s earpiece, quietly): I think I like her very much.
 
 Interactables: the heart monitor (“HELIX CARDIAC REGULATOR v4. Powered by Helix Flux. It flickers, once, as you watch.”), the get-well card (“Get well soon, Pip! From everyone at Kettle Street. Auntie Shu signed it three times.”), the window (“From up here, the Kettle is just steam and lights. You can’t see the people at all.”), the ceiling camera (“A Helix camera. Its lens is white. Then, as you turn away, it isn’t.”), the wall screen in reception (the commercial, with the line “Road deaths down 93%\*”).
 
-Kestrel “Next”: “The cemetery is one stop back down the hill. Marr asked to meet you there.”
+Kestrel “Next”: “The cemetery is back down the Spine, in the Kettle. Marr asked to meet you there.”
 
 ### Kettle Cemetery (after the hospital)
 

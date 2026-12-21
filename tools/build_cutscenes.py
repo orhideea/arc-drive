@@ -56,28 +56,111 @@ WRECKS = [car(48, 0.8, -8, yaw=150, pitch=0, roll=20), car(52, 0.8, -6.5, yaw=40
           {"kind": "fire", "at": [50, 0, -9]}, {"kind": "fire", "at": [56, 0, -12]}, {"kind": "pit_desk", "at": [57, 0, -13.5], "roll": 25}]
 TROOPERS_STREET = [at("trooper", x, z, (0, -4), "Pistol_Idle", 0.15) for x, z in ((-2.5, 4.5), (3, 4.8), (-4.2, 6.2), (4.6, 6.6), (-0.8, 6.0), (1.4, 7.4))]
 
-# The two narrated videos. "Neon Harbor" explains the world; "First Light" is the core ignition.
+def rain(x, z, width=30, height=14):
+    return {"kind": "rain", "at": [x, 0, z], "size": [width, height, width]}
+
+
+def red_light(x, y, z):
+    return {"kind": "box", "at": [x, y, z], "size": [0.05, 0.05, 0.05], "color": "#ff1020", "energy": 8.0}
+
+
+# The Crown's boulevard: white cars in perfect lanes, driving in both directions.
+CROWN_TRAFFIC = [car(x, 0.95, -70 + i * 16 + (x % 5), yaw=180 if x < 0 else 0, paint=WHITE, neon="#ffffff", move=[0, 0, -12 if x < 0 else 12])
+                 for x in (-9.75, -3.25, 3.25, 9.75) for i in range(5)]
+KETTLE_TRAFFIC = [car(x, 0.6, -40 + i * 14, yaw=180 if x < 0 else 0, paint=p, neon=n, move=[0, 0, -8 if x < 0 else 8])
+                  for i, (x, p, n) in enumerate([(-3, "#9a2b2b", CYAN), (3, "#2b4f9a", MAGENTA), (-3, "#3b3b3f", AMBER), (3, "#2b8a5d", CYAN)])]
+CIRCUIT_NIGHT = [{"kind": "floodlight", "at": [46, 0, -18]}, {"kind": "floodlight", "at": [62, 0, -18]}, rain(54, -8, 24)]
+
+# The two narrated videos. "Neon Harbor" explains the world, one picture for each line.
+# None of it happens in the garage or on today's street: those don't exist yet.
+# "First Light" is the core ignition, in the garage.
 NEON_HARBOR = [
   dict(camera=None, cast=[]),
-  dict(set="studio", camera=[[0, 1.6, 6.5], [0, 1.4, -2]], mood="flux", cast=[], props=[{"kind": "flux_veins", "at": [0, 0, 0]}]),
-  dict(set="studio", camera=[[4.5, 2.4, 6], [0, 1.2, -1]], mood="fire",
-       cast=[at("guild", -1.8, 0.9, (-1.8, 0.2), "Interact", 0), at("guild", 0.9, 1.5, (0.9, 0.8), "Idle", 0), at("guild", 3.0, 0.2, (2.4, -0.6), "Counter_Idle", 0)],
-       props=[{"kind": "forge", "at": [0, 0, 0]}]),
-  dict(set="street", camera=[[-14, 3.5, 22], [2, 4, -4]], mood="fire", lights="blackout", cast=[],
-       props=[{"kind": "fire", "at": [x, 0.15, z]} for x, z in ((-8, 6), (-2, 10), (5, 4), (12, 9), (-14, 12), (18, 6))]),
-  dict(set="street", camera=[[0, 2, 30], [12, 30, -60]], mood="dawn", cast=[],
-       props=[{"kind": "sign", "at": [12, 42, -80], "text": "HELIX", "color": "#ffffff", "size": 0.2}]),
-  dict(set="street", camera=[[-2.6, 12.0, -7.4], [3, 11.6, 6]], cast=[], cameras="white", label_at=[[0.55, 0.12], [0.08, 0.78]]),
-  dict(set="circuit", camera=[[10, 9, 14], [50, 3, -2]], mood="day", overlay="tv",
-       cast=[at("warden_white", x, 8.6, (x, 0), "Idle", 0) for x in (24, 25.2, 44, 45.2)],
-       props=[car(12 + i * 11, 0.6, lane, paint=WHITE, neon="#ffffff") for i in range(7) for lane in (-6, -2, 2, 6)] + [{"kind": "logo", "at": [46, 11, -4], "yaw": -20}]),
-  dict(set="street", camera=[[28, 26, 40], [0, 2, 4]], cast=[]),
-  dict(set="circuit", camera=[[49.5, 1.7, -14.5], [55, 1.3, -9]], mood="red", cast=[at("sol", 53.3, -13.2, (54, -5), "Idle_Talking", 0), at("corin", 55.6, -6.8, (53.3, -13.2), "Idle_FoldArms", 0)],
-       props=[{"kind": "pit_desk", "at": [53, 0, -13.6], "yaw": 180}, car(54, 0.6, -5, paint=GOLD, neon=MAGENTA), car(62, 0.6, -5, paint="#9a2b2b", neon=MAGENTA), car(46, 0.6, -5, paint="#2b4f9a", neon=MAGENTA)]),
-  dict(set="studio", camera=[[0, 1.5, 2.6], [0, 1.4, 0]], mood="flux", cast=[],
-       props=[{"kind": "sign", "at": [0, 1.4, 0], "text": "KETTLE CIRCUIT  ·  2041\n\n#4  SOL VARELA\n#9  CORIN ASHE\nand seven more", "color": "#c08a3a", "size": 0.006},
-              light(0, 2, 1.5, AMBER, 2.0, 4)]),
-  dict(camera=None, cast=[]),
+  # Flux under the harbour.
+  dict(set="studio", camera=[[0, 2.8, 9], [0, 2.6, -2]], mood="flux", cast=[], props=[{"kind": "flux_veins", "at": [0, 0, 0]}]),
+  dict(set="studio", camera=[[1.4, 1.6, 2.4], [-0.4, 1.0, -5]], mood="mine", props=[{"kind": "mine", "at": [0, 0, 0]}],
+       cast=[at("miner", 0.9, -2.6, (0.3, -2.6), "Interact", 0), at("miner", -1.6, -4.6, (-2.6, -4.6), "Mining", 0),
+             at("miner", 1.2, -6.2, (0, -4), "Idle_Lantern", 0), at("miner", -0.6, -2.0, (0.3, -2.6), "Fixing_Kneeling", 0)]),
+  # The Foundry Guild.
+  dict(set="studio", camera=[[16, 17, 14], [0, 2, -16]], mood="forge", props=[{"kind": "forge_hall", "at": [0, 0, 0]}],
+       cast=[at("guild", -6, -5.5, (-10, -8), "Push", 0), at("guild", 4, -10.5, (0, -8), "Mining", 0), at("guild", -3, -20, (-3, -30), "Walk_Carry", 0),
+             at("guild", 7.5, -21.5, (10, -24), "Interact", 0), at("guild", 12.5, -4.5, (10, -8), "Surprise", 0), at("guild", -12.5, -14, (-10, -8), "Idle_Torch", 0)]),
+  dict(set="studio", camera=[[-3.2, 1.55, 3.6], [-4.3, 1.0, 1.6]], mood="forge",
+       cast=[at("guild", -4.4, 0.9, (-4.3, 1.9), "Interact", 0)],
+       props=[{"kind": "forge_hall", "at": [0, 0, 0]}, {"kind": "box", "at": [-4.3, 0.45, 1.7], "size": [1.6, 0.9, 0.8], "color": "#4a3420"},
+              {"kind": "box", "at": [-4.3, 0.91, 1.75], "size": [0.5, 0.02, 0.5], "color": "#9e6e2b"},
+              {"kind": "sigil", "at": [-4.3, 0.93, 1.75], "pitch": -90, "radius": 0.22},
+              {"kind": "crucible", "at": [-2.8, 0, 1.4], "glow": "#40e0ff"}, light(-4.3, 1.4, 2.2, AMBER, 2.0, 3)]),
+  dict(set="studio", camera=[[-2.6, 1.7, 3.4], [0.4, 1.6, -3.5]], mood="mine", props=[{"kind": "workshop", "at": [0, 0, 0]}],
+       cast=[at("guild", 1.7, -0.8, (1.4, -1.5), "Interact", 0)]),
+  # Cinder Night.
+  dict(set="studio", camera=[[-14, 9, 32], [0, 20, -80]], mood="fire", cast=[], props=[{"kind": "burning_city", "at": [0, 0, 0]}]),
+  dict(set="studio", camera=[[-7, 2.4, 7], [1, 2, -10]], mood="dawn", props=[{"kind": "ruins", "at": [0, 0, 0]}] +
+       [{"kind": "torch", "at": [x + 0.35, 2.2, z + 0.25]} for x, z in ((-4, -4), (-1.5, -3.6), (3.8, -4.2))],
+       cast=[at("father", -4, -4, (0, -11), "Idle_No", 0), at("mother", -1.5, -3.6, (0, -11), "Idle_Talking", 0), at("miner", 1, -3.2, (0, -11), "Idle_No", 0),
+             at("father", 3.8, -4.2, (0, -11), "Idle", 0), at("guild", 2.5, -9.5, (0, -4), "Idle_Tired", 0), at("trooper", 3.3, -8.9, (2.5, -9.5), "Push", 0),
+             at("guild", -2.2, -10, (0, -4), "Hit_Chest", 0), at("trooper", -1.5, -9.3, (-2.2, -10), "Push", 0)]),
+  dict(set="studio", camera=[[3, 2.2, 7], [0, 2, -5]], mood="cold", props=[{"kind": "sealed_forge", "at": [0, 0, 0]}],
+       cast=[at("miner", -4.8, -5.2, (-3, -5.8), "Interact", 0), at("miner", -1.4, -5.0, (-3, -5.8), "Push", 0), at("trooper", 1, -2, (-3, -5), "Idle_FoldArms", 0)]),
+  # Helix: the lab, then the vault and the bonfire of sigils.
+  dict(set="studio", camera=[[-7, 2.3, 4.5], [2, 1.3, -8]], mood="lab", props=[{"kind": "lab", "at": [0, 0, 0]}],
+       cast=[at("scientist", -4.8, -2.2, (-5.3, -3), "Interact", 0), at("scientist", 3.5, -2.2, (3.5, -3), "Counter_Idle", 0),
+             at("scientist", -4.2, -7.2, (-4.5, -8), "Interact", 0), at("scientist", 6.5, -6, (3.5, -8), "Idle_Talking", 0), at("exec", 0, -5.5, (-4, -3), "Idle_FoldArms", 0)]),
+  dict(set="studio", camera=[[-1.5, 1.8, 5], [-1, 1.5, -8]], mood="night", props=[{"kind": "vault_yard", "at": [0, 0, 0]}],
+       cast=[at("scientist", 3.0, -4.2, (1.5, -3), "OverhandThrow", 0), at("exec", -0.4, -4.6, (1.5, -3), "Idle_FoldArms", 0),
+             at("scientist", -4, -12.8, (-4, -14.4), "Walk_Carry", 0)]),
+  # The Crown is built on top of the old city, and the Kettle is what's left underneath.
+  dict(set="studio", camera=[[-30, 40, 150], [0, 62, -80]], mood="crown", cast=[],
+       props=[{"kind": "pillars", "at": [0, 0, 0]}, {"kind": "crown", "at": [0, 60, 0]}]),
+  dict(set="studio", camera=[[5, 1.7, 40], [0, 60, -150]], mood="crown", props=[{"kind": "crown", "at": [0, 0, 0]}] +
+       [{"kind": "drone", "at": [x, 22, z], "color": "#ffffff", "move": [0, 0, -2]} for x, z in ((-8, 0), (6, -20), (-2, -45))],
+       cast=[at("exec", 2, 30, (2, 0), "Walk", 0.35), at("mother", -3.5, 26, (-3.5, 40), "Walk", 0.35), at("father", -2.6, 25.6, (-2.6, 40), "Walk", 0.35),
+             at("scientist", 4.5, 22, (4.5, 0), "Walk", 0.35)]),
+  dict(set="studio", camera=[[3, 12, 26], [0, 22, -110]], mood="kettle", cast=[], props=[{"kind": "kettle", "at": [0, 0, 0]}] + KETTLE_TRAFFIC),
+  dict(set="studio", camera=[[-4, 6, -42], [-14, 34, -60]], mood="kettle", cast=[], props=[{"kind": "kettle", "at": [0, 0, 0]}]),
+  # The Helix advert, on a TV: a warm home, cars driving, an arm moving, Overclock.
+  dict(set="studio", camera=[[2.6, 1.5, 3.2], [-0.2, 1.0, -2.5]], mood="day", overlay="tv", props=[{"kind": "home", "at": [0, 0, 0]}],
+       cast=[at("father", -1.6, -1.2, (0, -2.4), "Yes", 0), at("mother", 1.4, -1.4, (0, -2.4), "Idle_Talking", 0),
+             at("child", 0.2, -2.4, (0, -3.4), "Celebration", 0, 0.6), at("child", -0.5, -2.3, (0, -3.4), "Dance", 0, 0.55)]),
+  dict(set="studio", camera=[[16, 3, 20], [0, 1, -20]], mood="crown", overlay="tv", cast=[], props=[{"kind": "crown", "at": [0, 0, 0]}] + CROWN_TRAFFIC),
+  dict(set="studio", camera=[[0.75, 1.3, 1.75], [0.55, 1.2, 1.0]], mood="day", overlay="tv",
+       props=[{"kind": "home", "at": [0, 0, 0]}, {"kind": "arm", "at": [0.3, 1.2, 1.0]}],
+       cast=[at("father", 0.0, 0.4, (2, 0.4), "Idle", 0), at("child", 1.3, 0.6, (0, 0.6), "Celebration", 0, 0.6)]),
+  dict(set="studio", camera=[[10, 2.2, 26], [0, 5, 0]], mood="crown", overlay="tv",
+       props=[{"kind": "crown", "at": [0, 0, 0]}, {"kind": "logo", "at": [0, 12, -10]},
+              {"kind": "sign", "at": [8.6, 1.35, 23.5], "text": "Road deaths down 93% since Overclock.*\n*Excludes faults.", "color": "#304050", "size": 0.0012}] + CROWN_TRAFFIC,
+       cast=[at("warden_white", 9, 8, (7, 12), "Yes", 0.35), at("warden_white", 10.5, 8.5, (7.6, 12.6), "Idle", 0.35),
+             at("child", 7, 12, (9, 8), "Celebration", 0.35, 0.6), at("child", 7.6, 12.6, (10.5, 8.5), "Celebration", 0.35, 0.55)]),
+  # Overclock: cameras, drones, everything with a red light in it.
+  dict(set="studio", camera=[[3.8, 6.4, 8.2], [2.3, 6.1, 6]], mood="kettle", cast=[],
+       props=[{"kind": "kettle", "at": [0, 0, 0]}, {"kind": "traffic_camera", "at": [2, 0, 6]}]),
+  dict(set="studio", camera=[[-6, 5, 12], [0, 10, -8]], mood="kettle", cast=[],
+       props=[{"kind": "kettle", "at": [0, 0, 0]}] + [{"kind": "drone", "at": [x, 12, -6 + abs(x)], "color": "#ff1020", "move": [0, 0, -1]} for x in (-6, -3, 0, 3, 6)] + KETTLE_TRAFFIC),
+  dict(set="studio", camera=[[1.5, 1.7, 7.5], [-0.5, 1.3, 1]], mood="kettle",
+       props=[{"kind": "kettle", "at": [0, 0, 0]}, {"kind": "market_stall", "at": [-3, 0, 2], "yaw": 90}, red_light(-2.35, 1.05, 2.1),
+              car(3.5, 0.6, 4, yaw=180, paint="#3b3b3f", neon="#ff1020"), red_light(3.5, 0.9, 4.5), red_light(2.62, 1.7, -0.75)],
+       cast=[at("mother", -1.8, 2, (-3, 2), "Interact", 0), at("warden_white", 2.5, -1, (0, 4), "Idle", 0)]),
+  # Kettle Circuit, nine years ago.
+  dict(set="circuit", camera=[[54.6, 1.65, -10.4], [52.8, 1.45, -12.6]], mood="night",
+       cast=[at("sol", 53.0, -12.6, (53, -5), "Idle_Talking", 0), at("jax", 51.7, -12.6, (53, -12.6), "GroundSit_Idle", 0.5, 0.75)],
+       props=[{"kind": "pit_desk", "at": [53, 0, -13.6], "yaw": 180}, {"kind": "box", "at": [51.7, 0.25, -12.6], "size": [0.6, 0.5, 0.6], "color": "#5a4a30"},
+              car(54, 0.6, -5, paint=GOLD)] + CIRCUIT_NIGHT),
+  dict(set="circuit", camera=[[56.4, 1.55, -1.6], [54.3, 1.35, -3.4]], mood="night",
+       cast=[at("corin", 54.2, -3.3, (56.5, -1.5), "Idle_Talking", 0)], props=[car(54, 0.6, -5, paint=GOLD), car(62, 0.6, -5, paint="#9a2b2b")] + CIRCUIT_NIGHT),
+  dict(set="circuit", camera=[[72, 1.2, 8], [58, 0.8, -2]], mood="night", cast=[],
+       props=[car(48 + i * 4.5, 0.6, (-1) ** i * 1.5, yaw=90 + (i % 3 - 1) * 25, paint=GOLD if i == 4 else p, neon="#ff1020", roll=12 if i in (3, 4) else 0)
+              for i, p in enumerate(["#9a2b2b", "#2b4f9a", "#3b3b3f", "#5d2b8a", GOLD, "#2b8a5d", "#8a7a2b", "#2b2b8a", "#8a2b6a"])] +
+             [{"kind": "sparks", "at": [61.5, 0.8, 0], "color": "#ffd080"}, {"kind": "sparks", "at": [66, 0.6, 1], "color": "#ffb060"}] +
+             [{"kind": "box", "at": [62 + i * 0.6, 1.4 + i * 0.4, -0.5 + i * 0.3], "size": [0.4, 0.05, 0.2], "color": "#202024", "roll": i * 30} for i in range(5)] + CIRCUIT_NIGHT),
+  dict(set="circuit", camera=[[48, 2.0, 0.5], [54, 1.0, -10]], mood="night",
+       cast=[at("marshal", 49, -7, (54, -10), "Sprint", 0), at("marshal", 58, -6, (55, -10), "Sprint", 0),
+             at("jax", 50.5, -3.2, (54, -10), "Climb_Idle", 0, 0.75), at("rook", 50.2, -2.4, (50.5, -3.2), "Push", 0, 0.75)],
+       props=[{"kind": "crash_pile", "at": [54, 0, -11]}, {"kind": "fence", "at": [50, 0, -4], "length": 14},
+              {"kind": "box", "at": [52, 0.05, -6], "size": [0.22, 0.06, 0.08], "color": "#151518"},
+              {"kind": "sign", "at": [57, 2.2, -9], "text": "Helix says a software fault has been corrected.", "color": "#e8e8ec", "size": 0.0025}] + CIRCUIT_NIGHT),
+  dict(set="studio", camera=[[1.2, 1.6, 5.5], [0.1, 0.9, -4.5]], mood="kettle", props=[{"kind": "backstreet", "at": [0, 0, 0]}],
+       cast=[at("jax", 1.4, -5.4, (0.3, -5.6), "Fixing_Kneeling", 0, 0.88)]),
+  dict(camera=None, cast=[], lines=[{"speaker": "TITLE", "text": "ARC//DRIVE"}, {"speaker": "SUBTITLE", "text": "Episode 1 · Clean Lines"}]),
 ]
 FIRST_LIGHT = [
   dict(camera=[[-1.5, 4.2, -3.8], [2, 1.2, -14]], lights="lamp", core="dark", cameras="white", cast=[at("jax", 6.4, -11, CORE, "Counter_Idle")]),
@@ -116,9 +199,8 @@ STAGING = {
   dict(set="studio", camera=[[1.4, 1.7, 2.6], [1.6, 1.8, -3]], mood="day", overlay="tv",
        cast=[at("father", 0.6, -1.2, (1, 3), "Celebration", 0), at("mother", 1.8, -1.3, (1, 3), "Celebration", 0), at("child", 1.2, -0.6, (1, 3), "Celebration", 0, 0.6)],
        props=[{"kind": "kitchen", "at": [0, 0, 0], "cell": "#ff1a8c"}]),
-  # Now.
-  dict(camera=[[-2.6, 12.0, -7.4], [3, 11.6, 6]], cast=[at("jax", -0.5, -4.6, (8, 30), "GroundSit_Idle", ROOF)], cameras="white",
-       label_at=[[0.55, 0.12], [0.08, 0.78]]),
+  # Present day.
+  dict(camera=[[-2.6, 12.0, -7.4], [3, 11.6, 6]], cast=[at("jax", -0.5, -4.6, (8, 30), "GroundSit_Idle", ROOF)], cameras="white"),
   dict(camera=[[0, 2.6, -3.6], [1.5, 1.3, -14]], lights="lamp", core="dark", cameras="white",
        cast=[at("jax", 6.4, -11, CORE, "Counter_Idle")]),
   dict(camera=[[6.0, 2.6, -12.3], [7.6, 2.5, -10.8]], lights="lamp", core="dark", cameras="white",
@@ -436,11 +518,15 @@ def parse_rows(panel, rows):
             panel["lines"].append(line)
 
 
-def parse_video(body, staging):
+# Lines read aloud in the videos, with recordings made by tools/make_voices.py.
+VOICED = ("NARRATOR", "HELIX ADVERT")
+
+
+def parse_video(title, body, staging):
     shots = re.split(r"^Shot \d+ · ", body, flags=re.M)[1:]
     assert len(shots) == len(staging), (len(shots), len(staging))
     panels = []
-    for chunk, stage in zip(shots, staging):
+    for number, (chunk, stage) in enumerate(zip(shots, staging), 1):
         rows = [r.strip() for r in chunk.strip().split("\n") if r.strip()]
         panel = {"place": place_name(rows[0]), "notes": [], "sfx": "", "tags": [], "lines": [], "map_labels": [], "video": True}
         parse_rows(panel, rows[1:])
@@ -451,6 +537,10 @@ def parse_video(body, staging):
                 line["speaker"] = "TITLE"
             elif line["speaker"] == "Under it, smaller":
                 line["speaker"] = "SUBTITLE"
+        for index, line in enumerate(panel["lines"], 1):
+            if line["speaker"].startswith(VOICED):
+                name = re.sub(r"[^a-z]+", "_", title.lower()).strip("_")
+                line["voice"] = "res://audio/voice/%s_%02d_%d.wav" % (name, number, index)
         panel.update(stage)
         label_actors(panel)
         panels.append(panel)
@@ -506,7 +596,7 @@ for path in sys.argv[1:]:
     for heading, body in sections(read_script(path)):
         title = re.search(r"“(.+?)”", heading)
         if heading.startswith("Video") and title:
-            videos[title.group(1)] = parse_video(body, VIDEO_STAGING[title.group(1)])
+            videos[title.group(1)] = parse_video(title.group(1), body, VIDEO_STAGING[title.group(1)])
         elif heading.startswith("Cutscene ") and title:
             cid = heading.split(" ")[1].strip("`")
             cutscenes[cid] = {"title": title.group(1), "panels": parse_cutscene(cid, body)}

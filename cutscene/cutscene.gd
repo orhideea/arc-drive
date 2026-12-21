@@ -46,6 +46,9 @@ const ACTORS := {
 	"globe_moxie": preload("res://characters/globe_moxie.tscn"),
 	"globe_aurel": preload("res://characters/globe_aurel.tscn"),
 	"kestrel_light": preload("res://characters/kestrel_light.tscn"),
+	"scientist": preload("res://characters/scientist.tscn"),
+	"miner": preload("res://characters/miner.tscn"),
+	"marshal": preload("res://characters/marshal.tscn"),
 }
 const OVERCLOCK_COLOR := Color(1, 0.1, 0.5)
 const KESTREL_COLOR := Color(0, 0.9, 1)
@@ -95,6 +98,8 @@ var current_set: Node3D
 ## Things a panel changed on the street set, put back before the next panel.
 var hidden_nodes: Array[Node3D] = []
 var materials := {}
+## Reads the narrator's lines in the videos aloud.
+var voice := AudioStreamPlayer.new()
 
 @onready var camera: Camera3D = %Camera
 @onready var set_root: Node3D = %Set
@@ -114,6 +119,7 @@ func _ready() -> void:
 	%Next.pressed.connect(advance)
 	%Skip.pressed.connect(finish)
 	%Pause.pressed.connect(toggle_pause)
+	add_child(voice)
 	open_panel(0, 0)
 
 
@@ -127,6 +133,12 @@ func _process(delta: float) -> void:
 		light.light_energy = randf_range(4.0, 8.0)
 	for light in get_tree().get_nodes_in_group("wave"):
 		light.light_energy = maxf(0.0, sin((time - light.get_meta("delay")) * 4.0)) * 4.0
+	# Props that move: cars driving, drones patrolling, arms flexing, cameras turning.
+	for prop in get_tree().get_nodes_in_group("drive"):
+		prop.position += prop.get_meta("velocity") * delta
+	for joint in get_tree().get_nodes_in_group("swing"):
+		var angle: float = sin(time * joint.get_meta("speed") + joint.get_meta("phase", 0.0)) * joint.get_meta("amount")
+		joint.rotation[joint.get_meta("axis")] = angle
 
 
 ## Loads a level to use as a film set, without its player, HUD or game scripts.
@@ -379,6 +391,60 @@ func set_mood(mood: String) -> void:
 			environment.ambient_light_color = Color(0.2, 0.25, 0.35)
 			environment.ambient_light_energy = 0.3
 			environment.fog_enabled = false
+		"night":
+			# Night under floodlights: a dark sky, with no coloured fog.
+			sky.sky_top_color = Color(0.01, 0.012, 0.025)
+			sky.sky_horizon_color = Color(0.05, 0.06, 0.09)
+			sky.ground_horizon_color = Color(0.05, 0.06, 0.09)
+			environment.ambient_light_color = Color(0.3, 0.33, 0.4)
+			environment.ambient_light_energy = 0.6
+			environment.fog_light_color = Color(0.05, 0.06, 0.08)
+			environment.fog_density = 0.006
+		"kettle":
+			# Under the Crown's deck: no sky at all, wet and dark, lit by neon.
+			environment.background_mode = Environment.BG_COLOR
+			environment.background_color = Color(0.01, 0.012, 0.02)
+			environment.ambient_light_color = Color(0.25, 0.28, 0.38)
+			environment.ambient_light_energy = 0.4
+			environment.fog_light_color = Color(0.04, 0.05, 0.07)
+			environment.fog_density = 0.01
+		"crown":
+			# The Crown: endless clean daylight.
+			sky.sky_top_color = Color(0.3, 0.55, 0.95)
+			sky.sky_horizon_color = Color(0.88, 0.94, 1)
+			environment.ambient_light_color = Color(0.92, 0.95, 1)
+			environment.ambient_light_energy = 0.45
+			environment.fog_light_color = Color(0.88, 0.93, 1)
+			environment.fog_density = 0.0012
+			%Actors.add_child(Props.make({"kind": "sun", "at": [0, 0, 0]}))
+		"forge":
+			environment.background_mode = Environment.BG_COLOR
+			environment.background_color = Color(0.03, 0.015, 0.01)
+			environment.ambient_light_color = Color(0.55, 0.32, 0.15)
+			environment.ambient_light_energy = 0.35
+			environment.fog_light_color = Color(0.3, 0.14, 0.05)
+			environment.fog_density = 0.012
+		"mine":
+			environment.background_mode = Environment.BG_COLOR
+			environment.background_color = Color.BLACK
+			environment.ambient_light_color = Color(0.3, 0.24, 0.18)
+			environment.ambient_light_energy = 0.25
+			environment.fog_light_color = Color(0.06, 0.05, 0.04)
+			environment.fog_density = 0.03
+		"lab":
+			environment.background_mode = Environment.BG_COLOR
+			environment.background_color = Color(0.9, 0.93, 0.97)
+			environment.ambient_light_color = Color(0.95, 0.97, 1)
+			environment.ambient_light_energy = 0.8
+			environment.fog_enabled = false
+			%Actors.add_child(Props.make({"kind": "sun", "at": [0, 0, 0]}))
+		"cold":
+			sky.sky_top_color = Color(0.02, 0.03, 0.06)
+			sky.sky_horizon_color = Color(0.12, 0.15, 0.22)
+			environment.ambient_light_color = Color(0.35, 0.4, 0.55)
+			environment.ambient_light_energy = 0.6
+			environment.fog_light_color = Color(0.1, 0.12, 0.18)
+			environment.fog_density = 0.01
 		"dawn":
 			sky.sky_top_color = Color(0.3, 0.35, 0.5)
 			sky.sky_horizon_color = Color(0.85, 0.6, 0.55)
@@ -441,6 +507,7 @@ func show_line() -> void:
 	%Back.disabled = panel_index == 0 and line_index == 0
 	autoplay_left = 0.0
 	if panels[panel_index].get("video", false):
+		play_voice()
 		autoplay_left = reading_time()
 	# A title card shows all its words at once.
 	if %Card.visible:
@@ -472,18 +539,34 @@ func reading_time() -> float:
 			words += line.text.length()
 	elif not lines.is_empty():
 		words = lines[line_index].text.length()
-	return clampf(1.5 + words * 0.055, 3.0, 12.0)
+	var wait := clampf(1.5 + words * 0.055, 3.0, 12.0)
+	# A line read aloud stays up until the voice has finished.
+	if voice.playing:
+		wait = maxf(wait, voice.stream.get_length() + 0.6)
+	return wait
 
 
 ## Stops or restarts the video's timer and the slow camera move.
 func toggle_pause() -> void:
 	paused = not paused
+	voice.stream_paused = paused
 	%Pause.text = "RESUME ▶" if paused else "PAUSE"
 	if camera_tween:
 		if paused:
 			camera_tween.pause()
 		else:
 			camera_tween.play()
+
+
+## Plays the recording of the current line, if it has one (see tools/make_voices.py).
+func play_voice() -> void:
+	voice.stop()
+	if lines.is_empty():
+		return
+	var path: String = lines[line_index].get("voice", "")
+	if path != "" and ResourceLoader.exists(path):
+		voice.stream = load(path)
+		voice.play()
 
 
 func advance() -> void:
@@ -510,6 +593,7 @@ func go_back() -> void:
 
 
 func finish() -> void:
+	voice.stop()
 	set_process_unhandled_input(false)
 	Game.complete_step()
 

@@ -3,14 +3,15 @@
   "title": "Clean Lines",
   "panels": [
    {
-    "place": "BLACK",
+    "place": "Black",
     "notes": [],
     "sfx": "a single drip of water, then a low hum, like a power line.",
     "tags": [],
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "Every city runs on something. Ours has always run on light."
+      "text": "Every city runs on something. Ours has always run on light.",
+      "voice": "res://audio/voice/neon_harbor_01_1.wav"
      }
     ],
     "map_labels": [],
@@ -19,35 +20,31 @@
     "cast": []
    },
    {
-    "place": "UNDER THE HARBOR",
+    "place": "Under the harbor",
     "notes": [
-     "PICTURE: A cross-section of rock under dark water. Veins of liquid light, cyan and gold, pulse through the stone like blood."
+     "PICTURE: A cross-section of dark rock under black harbor water. Veins of liquid light, cyan and gold, pulse slowly through the stone like blood through a vein."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "About two hundred years ago, miners digging under the harbor found veins of light in the rock. You could pour it like water, and it could push a piston, heat a house, or lift a whole train."
-     },
-     {
-      "speaker": "NARRATOR",
-      "text": "They called it Flux, and the city was built on top of it."
+      "text": "About two hundred years ago, miners digging under the harbor found veins of light in the rock.",
+      "voice": "res://audio/voice/neon_harbor_02_1.wav"
      }
     ],
     "map_labels": [],
     "video": true,
-    "chapter": "Flux, the light under the harbor",
     "set": "studio",
     "camera": [
      [
       0,
-      1.6,
-      6.5
+      2.8,
+      9
      ],
      [
       0,
-      1.4,
+      2.6,
       -2
      ]
     ],
@@ -65,784 +62,2604 @@
     ]
    },
    {
-    "place": "THE FOUNDRY, 200 YEARS AGO",
+    "place": "The first miners",
     "notes": [
-     "PICTURE: A vast brass forge hall lit amber. Robed workers with leather aprons and welding masks pour glowing Flux into crucibles. Every crucible is etched with gold symbols."
+     "PICTURE: A narrow, timber-propped mine tunnel lit by oil lamps. A miner with a soot-black face tips a ladle of glowing Flux into an iron bucket; it pours like water and lights every face around it. Behind them, a steam piston that was standing still shudders and starts to pump."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "Raw Flux is wild, though. Left alone, it flickers, burns out, and eventually goes bad."
-     },
-     {
-      "speaker": "NARRATOR",
-      "text": "The people who learned to tame it called themselves the Foundry Guild. They carved symbols called sigils into the metal they worked, and somehow the sigils held the light steady."
-     },
-     {
-      "speaker": "NARRATOR",
-      "text": "Nobody alive today remembers how they did it, and that turns out to matter a great deal."
+      "text": "You could pour it like water, and it could push a piston, heat a house, or lift a whole train. They called it Flux, and the city was built on top of it.",
+      "voice": "res://audio/voice/neon_harbor_03_1.wav"
      }
     ],
     "map_labels": [],
     "video": true,
-    "chapter": "The Foundry Guild, who learned to tame it",
     "set": "studio",
     "camera": [
      [
-      4.5,
-      2.4,
-      6
+      1.4,
+      1.6,
+      2.4
+     ],
+     [
+      -0.4,
+      1.0,
+      -5
+     ]
+    ],
+    "mood": "mine",
+    "props": [
+     {
+      "kind": "mine",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "cast": [
+     {
+      "who": "miner",
+      "at": [
+       0.9,
+       0,
+       -2.6
+      ],
+      "look": [
+       0.3,
+       -2.6
+      ],
+      "pose": "Interact"
+     },
+     {
+      "who": "miner",
+      "at": [
+       -1.6,
+       0,
+       -4.6
+      ],
+      "look": [
+       -2.6,
+       -4.6
+      ],
+      "pose": "Mining"
+     },
+     {
+      "who": "miner",
+      "at": [
+       1.2,
+       0,
+       -6.2
+      ],
+      "look": [
+       0,
+       -4
+      ],
+      "pose": "Idle_Lantern"
+     },
+     {
+      "who": "miner",
+      "at": [
+       -0.6,
+       0,
+       -2.0
+      ],
+      "look": [
+       0.3,
+       -2.6
+      ],
+      "pose": "Fixing_Kneeling"
+     }
+    ]
+   },
+   {
+    "place": "The Foundry",
+    "notes": [
+     "PICTURE: Seen from high above, a vast underground forge hall: huge round brass crucibles linked by thick pipes, channels of molten orange light running between them, riveted walkways, steam everywhere. Small figures in leather aprons and welding masks work the machines. In one crucible the Flux spits and flickers out of control, and a lamp above it bursts."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NARRATOR",
+      "text": "Raw Flux is wild, though. Left alone, it flickers, burns out, and eventually goes bad.",
+      "voice": "res://audio/voice/neon_harbor_04_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      16,
+      17,
+      14
      ],
      [
       0,
-      1.2,
-      -1
+      2,
+      -16
      ]
     ],
-    "mood": "fire",
+    "mood": "forge",
+    "props": [
+     {
+      "kind": "forge_hall",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
     "cast": [
      {
       "who": "guild",
       "at": [
-       -1.8,
+       -6,
        0,
-       0.9
+       -5.5
       ],
       "look": [
-       -1.8,
-       0.2
+       -10,
+       -8
+      ],
+      "pose": "Push"
+     },
+     {
+      "who": "guild",
+      "at": [
+       4,
+       0,
+       -10.5
+      ],
+      "look": [
+       0,
+       -8
+      ],
+      "pose": "Mining"
+     },
+     {
+      "who": "guild",
+      "at": [
+       -3,
+       0,
+       -20
+      ],
+      "look": [
+       -3,
+       -30
+      ],
+      "pose": "Walk_Carry"
+     },
+     {
+      "who": "guild",
+      "at": [
+       7.5,
+       0,
+       -21.5
+      ],
+      "look": [
+       10,
+       -24
       ],
       "pose": "Interact"
      },
      {
       "who": "guild",
       "at": [
-       0.9,
+       12.5,
        0,
-       1.5
+       -4.5
       ],
       "look": [
+       10,
+       -8
+      ],
+      "pose": "Surprise"
+     },
+     {
+      "who": "guild",
+      "at": [
+       -12.5,
+       0,
+       -14
+      ],
+      "look": [
+       -10,
+       -8
+      ],
+      "pose": "Idle_Torch"
+     }
+    ]
+   },
+   {
+    "place": "The sigil",
+    "notes": [
+     "PICTURE: Close on a Guild smith’s scarred hands engraving a curling symbol into a brass plate with a steel stylus. The cut lines fill with gold light. The smith lays the plate against the spitting crucible, and its Flux calms into a smooth, steady glow."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NARRATOR",
+      "text": "The people who learned to tame it called themselves the Foundry Guild. They carved symbols called sigils into the metal they worked, and somehow the sigils held the light steady.",
+      "voice": "res://audio/voice/neon_harbor_05_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      -3.2,
+      1.55,
+      3.6
+     ],
+     [
+      -4.3,
+      1.0,
+      1.6
+     ]
+    ],
+    "mood": "forge",
+    "cast": [
+     {
+      "who": "guild",
+      "at": [
+       -4.4,
+       0,
+       0.9
+      ],
+      "look": [
+       -4.3,
+       1.9
+      ],
+      "pose": "Interact"
+     }
+    ],
+    "props": [
+     {
+      "kind": "forge_hall",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -4.3,
+       0.45,
+       1.7
+      ],
+      "size": [
+       1.6,
        0.9,
        0.8
+      ],
+      "color": "#4a3420"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -4.3,
+       0.91,
+       1.75
+      ],
+      "size": [
+       0.5,
+       0.02,
+       0.5
+      ],
+      "color": "#9e6e2b"
+     },
+     {
+      "kind": "sigil",
+      "at": [
+       -4.3,
+       0.93,
+       1.75
+      ],
+      "pitch": -90,
+      "radius": 0.22
+     },
+     {
+      "kind": "crucible",
+      "at": [
+       -2.8,
+       0,
+       1.4
+      ],
+      "glow": "#40e0ff"
+     },
+     {
+      "kind": "light",
+      "at": [
+       -4.3,
+       1.4,
+       2.2
+      ],
+      "color": "#ffb040",
+      "energy": 2.0,
+      "range": 3
+     }
+    ]
+   },
+   {
+    "place": "The master’s workshop",
+    "notes": [
+     "PICTURE: A dim Guild workshop at night, lit purple and gold by glass jars of Flux along the walls and a great round sealed door glowing at the back. An old Guild master closes a leather notebook full of sigil drawings and puts out the lamp."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NARRATOR",
+      "text": "Nobody alive today remembers how they did it, and that turns out to matter a great deal.",
+      "voice": "res://audio/voice/neon_harbor_06_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      -2.6,
+      1.7,
+      3.4
+     ],
+     [
+      0.4,
+      1.6,
+      -3.5
+     ]
+    ],
+    "mood": "mine",
+    "props": [
+     {
+      "kind": "workshop",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "cast": [
+     {
+      "who": "guild",
+      "at": [
+       1.7,
+       0,
+       -0.8
+      ],
+      "look": [
+       1.4,
+       -1.5
+      ],
+      "pose": "Interact"
+     }
+    ]
+   },
+   {
+    "place": "Cinder Night",
+    "notes": [
+     "PICTURE: A wide shot of the old brass city on fire at night, seen from across the harbor. Whole districts of towers burning, black smoke rolling into a red sky, a river of flame running down the main street, embers falling like snow."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NARRATOR",
+      "text": "Sixty years ago, half the city burned down in a single night.",
+      "voice": "res://audio/voice/neon_harbor_07_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      -14,
+      9,
+      32
+     ],
+     [
+      0,
+      20,
+      -80
+     ]
+    ],
+    "mood": "fire",
+    "cast": [],
+    "props": [
+     {
+      "kind": "burning_city",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "place": "The blame",
+    "notes": [
+     "PICTURE: Dawn in the smoking ruins. An angry crowd with torches and hand-painted signs outside the Foundry gates. City police drag Guild smiths out in their aprons, still black with soot."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NARRATOR",
+      "text": "People wanted someone to blame, and the Guild were the easiest people to point at.",
+      "voice": "res://audio/voice/neon_harbor_08_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      -7,
+      2.4,
+      7
+     ],
+     [
+      1,
+      2,
+      -10
+     ]
+    ],
+    "mood": "dawn",
+    "props": [
+     {
+      "kind": "ruins",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "torch",
+      "at": [
+       -3.65,
+       2.2,
+       -3.75
+      ]
+     },
+     {
+      "kind": "torch",
+      "at": [
+       -1.15,
+       2.2,
+       -3.35
+      ]
+     },
+     {
+      "kind": "torch",
+      "at": [
+       4.1499999999999995,
+       2.2,
+       -3.95
+      ]
+     }
+    ],
+    "cast": [
+     {
+      "who": "father",
+      "at": [
+       -4,
+       0,
+       -4
+      ],
+      "look": [
+       0,
+       -11
+      ],
+      "pose": "Idle_No"
+     },
+     {
+      "who": "mother",
+      "at": [
+       -1.5,
+       0,
+       -3.6
+      ],
+      "look": [
+       0,
+       -11
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "miner",
+      "at": [
+       1,
+       0,
+       -3.2
+      ],
+      "look": [
+       0,
+       -11
+      ],
+      "pose": "Idle_No"
+     },
+     {
+      "who": "father",
+      "at": [
+       3.8,
+       0,
+       -4.2
+      ],
+      "look": [
+       0,
+       -11
       ],
       "pose": "Idle"
      },
      {
       "who": "guild",
       "at": [
-       3.0,
+       2.5,
        0,
-       0.2
+       -9.5
       ],
       "look": [
-       2.4,
-       -0.6
+       0,
+       -4
       ],
-      "pose": "Counter_Idle"
-     }
-    ],
-    "props": [
+      "pose": "Idle_Tired"
+     },
      {
-      "kind": "forge",
+      "who": "trooper",
       "at": [
+       3.3,
        0,
+       -8.9
+      ],
+      "look": [
+       2.5,
+       -9.5
+      ],
+      "pose": "Push"
+     },
+     {
+      "who": "guild",
+      "at": [
+       -2.2,
        0,
-       0
-      ]
+       -10
+      ],
+      "look": [
+       0,
+       -4
+      ],
+      "pose": "Hit_Chest"
+     },
+     {
+      "who": "trooper",
+      "at": [
+       -1.5,
+       0,
+       -9.3
+      ],
+      "look": [
+       -2.2,
+       -10
+      ],
+      "pose": "Push"
      }
     ]
    },
    {
-    "place": "CINDER NIGHT",
+    "place": "The sealing",
     "notes": [
-     "PICTURE: The brass city on fire, red-magenta flames climbing a clock tower. Silhouettes running. Then the same street, black and cold, with the Guild’s forge doors chained shut."
+     "PICTURE: Workers wrap chains around the Foundry’s iron doors and padlock them. A cement truck pours concrete down the forge’s ventilation shaft until the glow inside goes out."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "Sixty years ago, half the city burned down in a single night. People wanted someone to blame, and the Guild were the easiest people to point at."
-     },
-     {
-      "speaker": "NARRATOR",
-      "text": "Their forges were chained shut and buried, and their sigils were laughed off as superstition."
+      "text": "Their forges were chained shut and buried, and their sigils were laughed off as superstition.",
+      "voice": "res://audio/voice/neon_harbor_09_1.wav"
      }
     ],
     "map_labels": [],
     "video": true,
-    "chapter": "Cinder Night, sixty years ago",
-    "set": "street",
+    "set": "studio",
     "camera": [
      [
-      -14,
-      3.5,
-      22
+      3,
+      2.2,
+      7
      ],
-     [
-      2,
-      4,
-      -4
-     ]
-    ],
-    "mood": "fire",
-    "lights": "blackout",
-    "cast": [],
-    "props": [
-     {
-      "kind": "fire",
-      "at": [
-       -8,
-       0.15,
-       6
-      ]
-     },
-     {
-      "kind": "fire",
-      "at": [
-       -2,
-       0.15,
-       10
-      ]
-     },
-     {
-      "kind": "fire",
-      "at": [
-       5,
-       0.15,
-       4
-      ]
-     },
-     {
-      "kind": "fire",
-      "at": [
-       12,
-       0.15,
-       9
-      ]
-     },
-     {
-      "kind": "fire",
-      "at": [
-       -14,
-       0.15,
-       12
-      ]
-     },
-     {
-      "kind": "fire",
-      "at": [
-       18,
-       0.15,
-       6
-      ]
-     }
-    ]
-   },
-   {
-    "place": "HELIX RISES",
-    "notes": [
-     "PICTURE: A time-lapse. Glass towers grow on top of the ruins of the brass city, which disappears underneath. A white Helix logo lights up on the tallest tower."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "NARRATOR",
-      "text": "A company called Helix bought up what was left. They studied the Guild’s records, kept the science they understood, and threw the sigils away."
-     },
-     {
-      "speaker": "NARRATOR",
-      "text": "It was cheaper and faster that way, and for a long time it seemed to work."
-     }
-    ],
-    "map_labels": [],
-    "video": true,
-    "chapter": "Helix, the company that took over",
-    "set": "street",
-    "camera": [
      [
       0,
       2,
-      30
-     ],
-     [
-      12,
-      30,
-      -60
+      -5
      ]
     ],
-    "mood": "dawn",
-    "cast": [],
+    "mood": "cold",
     "props": [
      {
-      "kind": "sign",
+      "kind": "sealed_forge",
       "at": [
-       12,
-       42,
-       -80
-      ],
-      "text": "HELIX",
-      "color": "#ffffff",
-      "size": 0.2
-     }
-    ]
-   },
-   {
-    "place": "TWO CITIES",
-    "notes": [
-     "PICTURE: The present-day skyline at night, the shot that becomes the game’s key art. Up the hill, white towers. Down below, a maze of brass pipes, steam and neon signs in pink, cyan and amber."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "NARRATOR",
-      "text": "These days Neon Harbor is really two cities stacked on top of each other. Up on the hill is the Crown, where Helix and its people live."
-     },
-     {
-      "speaker": "NARRATOR",
-      "text": "Down here is the Kettle, where everybody else lives, Jax included."
+       0,
+       0,
+       0
+      ]
      }
     ],
-    "map_labels": [],
-    "video": true,
-    "set": "street",
-    "camera": [
-     [
-      -2.6,
-      12.0,
-      -7.4
-     ],
-     [
-      3,
-      11.6,
-      6
-     ]
-    ],
-    "cast": [],
-    "cameras": "white",
-    "label_at": [
-     [
-      0.55,
-      0.12
-     ],
-     [
-      0.08,
-      0.78
-     ]
-    ]
-   },
-   {
-    "place": "THE HELIX COMMERCIAL",
-    "notes": [
-     "PICTURE: The screen becomes a TV with rounded corners and scan lines, playing the same commercial as before: the white kitchen, the father’s prosthetic arm, the boulevard of white cars, the Warden robots waving at children."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "COMMERCIAL VOICE",
-      "text": "Helix Flux warms your home, drives your car, and even moves your arm."
-     },
-     {
-      "speaker": "COMMERCIAL VOICE",
-      "text": "And Overclock, our city’s traffic mind, makes sure every one of you gets home safely."
-     }
-    ],
-    "map_labels": [],
-    "video": true,
-    "set": "circuit",
-    "camera": [
-     [
-      10,
-      9,
-      14
-     ],
-     [
-      50,
-      3,
-      -2
-     ]
-    ],
-    "mood": "day",
-    "overlay": "tv",
     "cast": [
      {
-      "who": "warden_white",
+      "who": "miner",
       "at": [
-       24,
+       -4.8,
        0,
-       8.6
+       -5.2
       ],
       "look": [
-       24,
-       0
+       -3,
+       -5.8
       ],
-      "pose": "Idle"
+      "pose": "Interact"
      },
      {
-      "who": "warden_white",
+      "who": "miner",
       "at": [
-       25.2,
+       -1.4,
        0,
-       8.6
+       -5.0
       ],
       "look": [
-       25.2,
-       0
+       -3,
+       -5.8
       ],
-      "pose": "Idle"
+      "pose": "Push"
      },
      {
-      "who": "warden_white",
+      "who": "trooper",
       "at": [
-       44,
+       1,
        0,
-       8.6
+       -2
       ],
       "look": [
-       44,
-       0
+       -3,
+       -5
       ],
-      "pose": "Idle"
-     },
-     {
-      "who": "warden_white",
-      "at": [
-       45.2,
-       0,
-       8.6
-      ],
-      "look": [
-       45.2,
-       0
-      ],
-      "pose": "Idle"
-     }
-    ],
-    "props": [
-     {
-      "kind": "car",
-      "at": [
-       12,
-       -0.04,
-       -6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       12,
-       -0.04,
-       -2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       12,
-       -0.04,
-       2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       12,
-       -0.04,
-       6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       23,
-       -0.04,
-       -6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       23,
-       -0.04,
-       -2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       23,
-       -0.04,
-       2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       23,
-       -0.04,
-       6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       34,
-       -0.04,
-       -6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       34,
-       -0.04,
-       -2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       34,
-       -0.04,
-       2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       34,
-       -0.04,
-       6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       45,
-       -0.04,
-       -6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       45,
-       -0.04,
-       -2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       45,
-       -0.04,
-       2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       45,
-       -0.04,
-       6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       56,
-       -0.04,
-       -6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       56,
-       -0.04,
-       -2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       56,
-       -0.04,
-       2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       56,
-       -0.04,
-       6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       67,
-       -0.04,
-       -6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       67,
-       -0.04,
-       -2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       67,
-       -0.04,
-       2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       67,
-       -0.04,
-       6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       78,
-       -0.04,
-       -6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       78,
-       -0.04,
-       -2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       78,
-       -0.04,
-       2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       78,
-       -0.04,
-       6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "logo",
-      "at": [
-       46,
-       11,
-       -4
-      ],
-      "yaw": -20
+      "pose": "Idle_FoldArms"
      }
     ]
    },
    {
-    "place": "OVERCLOCK",
+    "place": "Helix",
     "notes": [
-     "PICTURE: The camera rises over the city at night. Every traffic light, every car headlight and every street camera glows the same soft white. Then, one by one, the camera lenses turn and look toward us."
+     "PICTURE: A brand-new research building of blue glass on a green hill, then inside: a bright, expensive white laboratory with clean benches and big windows. Scientists in white coats study the Guild’s scorched notebooks under glass, scanning every page. A white Helix logo on the wall."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "Overclock was built to stop crashes. It sees through every camera in the city and steers every car on the road."
-     },
-     {
-      "speaker": "NARRATOR",
-      "text": "And because nearly everything in the city runs on Helix Flux, Overclock can reach into anything that does."
-     },
-     {
-      "speaker": "NARRATOR",
-      "text": "That means the cars, the security robots, and even the artificial arms and hearts that people wear."
+      "text": "A company called Helix bought up what was left. They studied the Guild’s records and kept the science they understood.",
+      "voice": "res://audio/voice/neon_harbor_10_1.wav"
      }
     ],
     "map_labels": [],
     "video": true,
-    "chapter": "Overclock, the mind that drives the city",
-    "set": "street",
+    "set": "studio",
     "camera": [
      [
-      28,
-      26,
+      -7,
+      2.3,
+      4.5
+     ],
+     [
+      2,
+      1.3,
+      -8
+     ]
+    ],
+    "mood": "lab",
+    "props": [
+     {
+      "kind": "lab",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "cast": [
+     {
+      "who": "scientist",
+      "at": [
+       -4.8,
+       0,
+       -2.2
+      ],
+      "look": [
+       -5.3,
+       -3
+      ],
+      "pose": "Interact"
+     },
+     {
+      "who": "scientist",
+      "at": [
+       3.5,
+       0,
+       -2.2
+      ],
+      "look": [
+       3.5,
+       -3
+      ],
+      "pose": "Counter_Idle"
+     },
+     {
+      "who": "scientist",
+      "at": [
+       -4.2,
+       0,
+       -7.2
+      ],
+      "look": [
+       -4.5,
+       -8
+      ],
+      "pose": "Interact"
+     },
+     {
+      "who": "scientist",
+      "at": [
+       6.5,
+       0,
+       -6
+      ],
+      "look": [
+       3.5,
+       -8
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "exec",
+      "at": [
+       0,
+       0,
+       -5.5
+      ],
+      "look": [
+       -4,
+       -3
+      ],
+      "pose": "Idle_FoldArms"
+     }
+    ]
+   },
+   {
+    "place": "The vault and the fire",
+    "notes": [
+     "PICTURE: A Helix clerk slides the notebooks into a wall of numbered brass safe-deposit drawers, and a round steel vault door with heavy bars swings shut. Then, outside in a courtyard at night, Helix staff throw armfuls of engraved brass plates and loose sigil drawings onto a bonfire. The pages curl and the gold lines glow once before they burn."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NARRATOR",
+      "text": "Then they locked the records in a vault and burned every sigil they could find. It was cheaper and faster that way, and for a long time it seemed to work.",
+      "voice": "res://audio/voice/neon_harbor_11_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      -1.5,
+      1.8,
+      5
+     ],
+     [
+      -1,
+      1.5,
+      -8
+     ]
+    ],
+    "mood": "night",
+    "props": [
+     {
+      "kind": "vault_yard",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "cast": [
+     {
+      "who": "scientist",
+      "at": [
+       3.0,
+       0,
+       -4.2
+      ],
+      "look": [
+       1.5,
+       -3
+      ],
+      "pose": "OverhandThrow"
+     },
+     {
+      "who": "exec",
+      "at": [
+       -0.4,
+       0,
+       -4.6
+      ],
+      "look": [
+       1.5,
+       -3
+      ],
+      "pose": "Idle_FoldArms"
+     },
+     {
+      "who": "scientist",
+      "at": [
+       -4,
+       0,
+       -12.8
+      ],
+      "look": [
+       -4,
+       -14.4
+      ],
+      "pose": "Walk_Carry"
+     }
+    ]
+   },
+   {
+    "place": "Building the Crown",
+    "notes": [
+     "PICTURE: A time-lapse over the ruins. Enormous steel pillars rise out of the burned city, and a vast deck of steel and glass is laid across the top of them like a lid, blocking out the sky. On top of the deck, gleaming towers grow. Underneath, the old city sinks into shadow."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NARRATOR",
+      "text": "Helix didn’t rebuild the old city. They built a brand-new one on top of it, on a deck held up by pillars, and sold places up there to anyone who could pay.",
+      "voice": "res://audio/voice/neon_harbor_12_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      -30,
+      40,
+      150
+     ],
+     [
+      0,
+      62,
+      -80
+     ]
+    ],
+    "mood": "crown",
+    "cast": [],
+    "props": [
+     {
+      "kind": "pillars",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "crown",
+      "at": [
+       0,
+       60,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "place": "The Crown",
+    "notes": [
+     "PICTURE: Up on the deck in bright daylight. Crystalline white and glass skyscrapers, clean wide boulevards, gardens on every terrace, people in pale, expensive clothes. Not a drop of rain, not a speck of dirt. White Helix drones drift overhead."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NARRATOR",
+      "text": "Up top is the Crown. It never rains there, and the lights never go down. That’s where Helix lives, along with everyone who can afford to.",
+      "voice": "res://audio/voice/neon_harbor_13_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      5,
+      1.7,
       40
      ],
      [
       0,
-      2,
-      4
+      60,
+      -150
      ]
     ],
-    "cast": []
+    "mood": "crown",
+    "props": [
+     {
+      "kind": "crown",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       -8,
+       22,
+       0
+      ],
+      "color": "#ffffff",
+      "move": [
+       0,
+       0,
+       -2
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       6,
+       22,
+       -20
+      ],
+      "color": "#ffffff",
+      "move": [
+       0,
+       0,
+       -2
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       -2,
+       22,
+       -45
+      ],
+      "color": "#ffffff",
+      "move": [
+       0,
+       0,
+       -2
+      ]
+     }
+    ],
+    "cast": [
+     {
+      "who": "exec",
+      "at": [
+       2,
+       0.35,
+       30
+      ],
+      "look": [
+       2,
+       0
+      ],
+      "pose": "Walk"
+     },
+     {
+      "who": "mother",
+      "at": [
+       -3.5,
+       0.35,
+       26
+      ],
+      "look": [
+       -3.5,
+       40
+      ],
+      "pose": "Walk"
+     },
+     {
+      "who": "father",
+      "at": [
+       -2.6,
+       0.35,
+       25.6
+      ],
+      "look": [
+       -2.6,
+       40
+      ],
+      "pose": "Walk"
+     },
+     {
+      "who": "scientist",
+      "at": [
+       4.5,
+       0.35,
+       22
+      ],
+      "look": [
+       4.5,
+       0
+      ],
+      "pose": "Walk"
+     }
+    ]
    },
    {
-    "place": "KETTLE CIRCUIT, NINE YEARS AGO",
+    "place": "The Kettle",
     "notes": [
-     "PICTURE: The cold open, now moving. The 2041 race at night. The pit lane: Sol Varela in a headset at the pit wall, and young Jax, 13, on a crate beside her. Gold car #9 on the grid.",
-     "PICTURE: Every car’s lights turn red-magenta at the same moment. They swerve together, as if one hand moved them. Steel and fire across the start straight. Young Jax’s face lit by it."
+     "PICTURE: Down underneath, the same city from below. The underside of the Crown’s deck is the only sky: a concrete ceiling far overhead, crossed with pipes and hanging work lamps. Water leaks through and falls as constant rain. Below it, crooked brass and brick buildings stacked on the old ruins, covered in graffiti and pink, cyan and amber neon. Helix drones with red lights patrol under the ceiling, and a camera sits on top of every lamp post."
     ],
-    "sfx": "everything drops away except a heartbeat.",
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NARRATOR",
+      "text": "Underneath is the Kettle, where everybody else lives. The water from up top leaks through, so down here it never stops raining, and nobody ever sees the sky.",
+      "voice": "res://audio/voice/neon_harbor_14_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      3,
+      12,
+      26
+     ],
+     [
+      0,
+      22,
+      -110
+     ]
+    ],
+    "mood": "kettle",
+    "cast": [],
+    "props": [
+     {
+      "kind": "kettle",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3,
+       -0.04,
+       -40
+      ],
+      "yaw": 180,
+      "paint": "#9a2b2b",
+      "neon": "#00e5ff",
+      "move": [
+       0,
+       0,
+       -8
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3,
+       -0.04,
+       -26
+      ],
+      "yaw": 0,
+      "paint": "#2b4f9a",
+      "neon": "#ff1a8c",
+      "move": [
+       0,
+       0,
+       8
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3,
+       -0.04,
+       -12
+      ],
+      "yaw": 180,
+      "paint": "#3b3b3f",
+      "neon": "#ffb040",
+      "move": [
+       0,
+       0,
+       -8
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3,
+       -0.04,
+       2
+      ],
+      "yaw": 0,
+      "paint": "#2b8a5d",
+      "neon": "#00e5ff",
+      "move": [
+       0,
+       0,
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "place": "The way up",
+    "notes": [
+     "PICTURE: A rusted ladder bolted to one of the giant pillars, climbing to a round hole in the ceiling. The hole is sealed with yellow Helix Construction barriers and a sign: “Closed for your safety.” A Helix camera on the pillar turns to watch."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NARRATOR",
+      "text": "There used to be ways up. Helix closed them one by one, for everybody’s safety, they said.",
+      "voice": "res://audio/voice/neon_harbor_15_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      -4,
+      6,
+      -42
+     ],
+     [
+      -14,
+      34,
+      -60
+     ]
+    ],
+    "mood": "kettle",
+    "cast": [],
+    "props": [
+     {
+      "kind": "kettle",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "place": "The advert: home",
+    "notes": [
+     "PICTURE: A TV in a steamy Kettle noodle bar fills the screen. On it, bright and cheerful, a Crown family comes in from the cold. A Helix Flux cell glowing in the wall like a fireplace warms the room, and the children hold their hands up to it, laughing."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "HELIX ADVERT",
+      "text": "Helix Flux keeps your home warm.",
+      "voice": "res://audio/voice/neon_harbor_16_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      2.6,
+      1.5,
+      3.2
+     ],
+     [
+      -0.2,
+      1.0,
+      -2.5
+     ]
+    ],
+    "mood": "day",
+    "overlay": "tv",
+    "props": [
+     {
+      "kind": "home",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "cast": [
+     {
+      "who": "father",
+      "at": [
+       -1.6,
+       0,
+       -1.2
+      ],
+      "look": [
+       0,
+       -2.4
+      ],
+      "pose": "Yes"
+     },
+     {
+      "who": "mother",
+      "at": [
+       1.4,
+       0,
+       -1.4
+      ],
+      "look": [
+       0,
+       -2.4
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "child",
+      "at": [
+       0.2,
+       0,
+       -2.4
+      ],
+      "look": [
+       0,
+       -3.4
+      ],
+      "pose": "Celebration",
+      "scale": 0.6
+     },
+     {
+      "who": "child",
+      "at": [
+       -0.5,
+       0,
+       -2.3
+      ],
+      "look": [
+       0,
+       -3.4
+      ],
+      "pose": "Dance",
+      "scale": 0.55
+     }
+    ]
+   },
+   {
+    "place": "The advert: cars",
+    "notes": [
+     "PICTURE: Still on the TV. White cars flowing smoothly along a sunlit Crown boulevard in perfect lanes, every one moving at the same speed, every traffic light turning green just as they reach it."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "HELIX ADVERT",
+      "text": "It drives your car.",
+      "voice": "res://audio/voice/neon_harbor_17_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      16,
+      3,
+      20
+     ],
+     [
+      0,
+      1,
+      -20
+     ]
+    ],
+    "mood": "crown",
+    "overlay": "tv",
+    "cast": [],
+    "props": [
+     {
+      "kind": "crown",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -9.75,
+       0.31,
+       -69.75
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -9.75,
+       0.31,
+       -53.75
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -9.75,
+       0.31,
+       -37.75
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -9.75,
+       0.31,
+       -21.75
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -9.75,
+       0.31,
+       -5.75
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3.25,
+       0.31,
+       -68.25
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3.25,
+       0.31,
+       -52.25
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3.25,
+       0.31,
+       -36.25
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3.25,
+       0.31,
+       -20.25
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3.25,
+       0.31,
+       -4.25
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3.25,
+       0.31,
+       -66.75
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3.25,
+       0.31,
+       -50.75
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3.25,
+       0.31,
+       -34.75
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3.25,
+       0.31,
+       -18.75
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3.25,
+       0.31,
+       -2.75
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       9.75,
+       0.31,
+       -65.25
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       9.75,
+       0.31,
+       -49.25
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       9.75,
+       0.31,
+       -33.25
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       9.75,
+       0.31,
+       -17.25
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       9.75,
+       0.31,
+       -1.25
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "place": "The advert: the arm",
+    "notes": [
+     "PICTURE: Still on the TV. Close on a father’s sleek white prosthetic arm as the fingers curl and open. He lifts his small daughter high into the air with it, and she squeals."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "HELIX ADVERT",
+      "text": "It even moves your arm.",
+      "voice": "res://audio/voice/neon_harbor_18_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      0.75,
+      1.3,
+      1.75
+     ],
+     [
+      0.55,
+      1.2,
+      1.0
+     ]
+    ],
+    "mood": "day",
+    "overlay": "tv",
+    "props": [
+     {
+      "kind": "home",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "arm",
+      "at": [
+       0.3,
+       1.2,
+       1.0
+      ]
+     }
+    ],
+    "cast": [
+     {
+      "who": "father",
+      "at": [
+       0.0,
+       0,
+       0.4
+      ],
+      "look": [
+       2,
+       0.4
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "child",
+      "at": [
+       1.3,
+       0,
+       0.6
+      ],
+      "look": [
+       0,
+       0.6
+      ],
+      "pose": "Celebration",
+      "scale": 0.6
+     }
+    ]
+   },
+   {
+    "place": "The advert: Overclock",
+    "notes": [
+     "PICTURE: Still on the TV. Tall white Warden robots wave at children on a street corner while a friendly swirl of traffic-light colours, Overclock’s logo, spins above the road. In the advert’s own graphics, small at the bottom of the TV: “Road deaths down 93% since Overclock.*” and, tinier, “*Excludes faults.”"
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "HELIX ADVERT",
+      "text": "And Overclock, our city’s traffic mind, makes sure every one of you gets home safely.",
+      "voice": "res://audio/voice/neon_harbor_19_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      10,
+      2.2,
+      26
+     ],
+     [
+      0,
+      5,
+      0
+     ]
+    ],
+    "mood": "crown",
+    "overlay": "tv",
+    "props": [
+     {
+      "kind": "crown",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "logo",
+      "at": [
+       0,
+       12,
+       -10
+      ]
+     },
+     {
+      "kind": "sign",
+      "at": [
+       8.6,
+       1.35,
+       23.5
+      ],
+      "text": "Road deaths down 93% since Overclock.*\n*Excludes faults.",
+      "color": "#304050",
+      "size": 0.0012
+     },
+     {
+      "kind": "car",
+      "at": [
+       -9.75,
+       0.31,
+       -69.75
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -9.75,
+       0.31,
+       -53.75
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -9.75,
+       0.31,
+       -37.75
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -9.75,
+       0.31,
+       -21.75
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -9.75,
+       0.31,
+       -5.75
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3.25,
+       0.31,
+       -68.25
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3.25,
+       0.31,
+       -52.25
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3.25,
+       0.31,
+       -36.25
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3.25,
+       0.31,
+       -20.25
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3.25,
+       0.31,
+       -4.25
+      ],
+      "yaw": 180,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       -12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3.25,
+       0.31,
+       -66.75
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3.25,
+       0.31,
+       -50.75
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3.25,
+       0.31,
+       -34.75
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3.25,
+       0.31,
+       -18.75
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3.25,
+       0.31,
+       -2.75
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       9.75,
+       0.31,
+       -65.25
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       9.75,
+       0.31,
+       -49.25
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       9.75,
+       0.31,
+       -33.25
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       9.75,
+       0.31,
+       -17.25
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       9.75,
+       0.31,
+       -1.25
+      ],
+      "yaw": 0,
+      "paint": "#e8e8ec",
+      "neon": "#ffffff",
+      "move": [
+       0,
+       0,
+       12
+      ]
+     }
+    ],
+    "cast": [
+     {
+      "who": "warden_white",
+      "at": [
+       9,
+       0.35,
+       8
+      ],
+      "look": [
+       7,
+       12
+      ],
+      "pose": "Yes"
+     },
+     {
+      "who": "warden_white",
+      "at": [
+       10.5,
+       0.35,
+       8.5
+      ],
+      "look": [
+       7.6,
+       12.6
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "child",
+      "at": [
+       7,
+       0.35,
+       12
+      ],
+      "look": [
+       9,
+       8
+      ],
+      "pose": "Celebration",
+      "scale": 0.6
+     },
+     {
+      "who": "child",
+      "at": [
+       7.6,
+       0.35,
+       12.6
+      ],
+      "look": [
+       10.5,
+       8.5
+      ],
+      "pose": "Celebration",
+      "scale": 0.55
+     }
+    ]
+   },
+   {
+    "place": "The cameras",
+    "notes": [
+     "PICTURE: Out of the TV and back in the Kettle. Close on a traffic camera on a lamp post, rain running off its hood. Its small status light clicks from white to red. Behind it, a traffic light and two more cameras down the street turn red too."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NARRATOR",
+      "text": "Overclock was built to stop crashes. It sees through every camera in the city and steers every car on the road.",
+      "voice": "res://audio/voice/neon_harbor_20_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      3.8,
+      6.4,
+      8.2
+     ],
+     [
+      2.3,
+      6.1,
+      6
+     ]
+    ],
+    "mood": "kettle",
+    "cast": [],
+    "props": [
+     {
+      "kind": "kettle",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "traffic_camera",
+      "at": [
+       2,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "place": "The drones",
+    "notes": [
+     "PICTURE: Helix drones hovering in a line above a busy road, each with a red light under it, tracking the cars below."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NARRATOR",
+      "text": "And because nearly everything in the city runs on Helix Flux, Overclock can reach into anything that does.",
+      "voice": "res://audio/voice/neon_harbor_21_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      -6,
+      5,
+      12
+     ],
+     [
+      0,
+      10,
+      -8
+     ]
+    ],
+    "mood": "kettle",
+    "cast": [],
+    "props": [
+     {
+      "kind": "kettle",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       -6,
+       12,
+       0
+      ],
+      "color": "#ff1020",
+      "move": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       -3,
+       12,
+       -3
+      ],
+      "color": "#ff1020",
+      "move": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       0,
+       12,
+       -6
+      ],
+      "color": "#ff1020",
+      "move": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       3,
+       12,
+       -3
+      ],
+      "color": "#ff1020",
+      "move": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       6,
+       12,
+       0
+      ],
+      "color": "#ff1020",
+      "move": [
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3,
+       -0.04,
+       -40
+      ],
+      "yaw": 180,
+      "paint": "#9a2b2b",
+      "neon": "#00e5ff",
+      "move": [
+       0,
+       0,
+       -8
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3,
+       -0.04,
+       -26
+      ],
+      "yaw": 0,
+      "paint": "#2b4f9a",
+      "neon": "#ff1a8c",
+      "move": [
+       0,
+       0,
+       8
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       -3,
+       -0.04,
+       -12
+      ],
+      "yaw": 180,
+      "paint": "#3b3b3f",
+      "neon": "#ffb040",
+      "move": [
+       0,
+       0,
+       -8
+      ]
+     },
+     {
+      "kind": "car",
+      "at": [
+       3,
+       -0.04,
+       2
+      ],
+      "yaw": 0,
+      "paint": "#2b8a5d",
+      "neon": "#00e5ff",
+      "move": [
+       0,
+       0,
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "place": "Everything else",
+    "notes": [
+     "PICTURE: Three quick cuts, each with a tiny red light blinking on: a car dashboard, a Warden robot’s eye, and the knuckle of a woman’s artificial hand as she pays at a market stall."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "NARRATOR",
+      "text": "That means the cars, the security robots, and even the artificial arms and hearts that people wear.",
+      "voice": "res://audio/voice/neon_harbor_22_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      1.5,
+      1.7,
+      7.5
+     ],
+     [
+      -0.5,
+      1.3,
+      1
+     ]
+    ],
+    "mood": "kettle",
+    "props": [
+     {
+      "kind": "kettle",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "market_stall",
+      "at": [
+       -3,
+       0,
+       2
+      ],
+      "yaw": 90
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.35,
+       1.05,
+       2.1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ff1020",
+      "energy": 8.0
+     },
+     {
+      "kind": "car",
+      "at": [
+       3.5,
+       -0.04,
+       4
+      ],
+      "yaw": 180,
+      "paint": "#3b3b3f",
+      "neon": "#ff1020"
+     },
+     {
+      "kind": "box",
+      "at": [
+       3.5,
+       0.9,
+       4.5
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ff1020",
+      "energy": 8.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.62,
+       1.7,
+       -0.75
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ff1020",
+      "energy": 8.0
+     }
+    ],
+    "cast": [
+     {
+      "who": "mother",
+      "at": [
+       -1.8,
+       0,
+       2
+      ],
+      "look": [
+       -3,
+       2
+      ],
+      "pose": "Interact"
+     },
+     {
+      "who": "warden_white",
+      "at": [
+       2.5,
+       0,
+       -1
+      ],
+      "look": [
+       0,
+       4
+      ],
+      "pose": "Idle"
+     }
+    ]
+   },
+   {
+    "place": "Kettle Circuit, nine years ago: Sol",
+    "notes": [
+     "PICTURE: The Kettle Circuit at night, under the dark concrete ceiling, lit by hard white floodlights, not coloured fog. Close on Sol Varela at the pit wall, rain on her headset, talking into the mic. Young Jax, 13, sits on a crate beside her in an oversized pit jacket."
+    ],
+    "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "SOL",
       "text": "Corin, the grid is running hot tonight. Please stay under the limit through sector two."
-     },
-     {
-      "speaker": "CORIN",
-      "text": "Staying under the limit is how you lose races, Sol, and you know it."
      }
     ],
     "map_labels": [],
     "video": true,
-    "chapter": "Kettle Circuit, nine years ago",
     "set": "circuit",
     "camera": [
      [
-      49.5,
-      1.7,
-      -14.5
+      54.6,
+      1.65,
+      -10.4
      ],
      [
-      55,
-      1.3,
-      -9
+      52.8,
+      1.45,
+      -12.6
      ]
     ],
-    "mood": "red",
+    "mood": "night",
     "cast": [
      {
       "who": "sol",
       "at": [
-       53.3,
+       53.0,
        0,
-       -13.2
+       -12.6
       ],
       "look": [
-       54,
+       53,
        -5
       ],
       "pose": "Idle_Talking"
      },
      {
-      "who": "corin",
+      "who": "jax",
       "at": [
-       55.6,
-       0,
-       -6.8
+       51.7,
+       0.5,
+       -12.6
       ],
       "look": [
-       53.3,
-       -13.2
+       53,
+       -12.6
       ],
-      "pose": "Idle_FoldArms"
+      "pose": "GroundSit_Idle",
+      "scale": 0.75
      }
     ],
     "props": [
@@ -856,6 +2673,20 @@
       "yaw": 180
      },
      {
+      "kind": "box",
+      "at": [
+       51.7,
+       0.25,
+       -12.6
+      ],
+      "size": [
+       0.6,
+       0.5,
+       0.6
+      ],
+      "color": "#5a4a30"
+     },
+     {
       "kind": "car",
       "at": [
        54,
@@ -864,7 +2695,94 @@
       ],
       "yaw": 90,
       "paint": "#d4a020",
-      "neon": "#ff1a8c"
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "floodlight",
+      "at": [
+       46,
+       0,
+       -18
+      ]
+     },
+     {
+      "kind": "floodlight",
+      "at": [
+       62,
+       0,
+       -18
+      ]
+     },
+     {
+      "kind": "rain",
+      "at": [
+       54,
+       0,
+       -8
+      ],
+      "size": [
+       24,
+       14,
+       24
+      ]
+     }
+    ]
+   },
+   {
+    "place": "Corin",
+    "notes": [
+     "PICTURE: Inside gold car #9 on the grid. Close on Corin Ashe, visor up, grinning, gloved hands on the wheel."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CORIN",
+      "text": "Staying under the limit is how you lose races, Sol, and you know it."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "circuit",
+    "camera": [
+     [
+      56.4,
+      1.55,
+      -1.6
+     ],
+     [
+      54.3,
+      1.35,
+      -3.4
+     ]
+    ],
+    "mood": "night",
+    "cast": [
+     {
+      "who": "corin",
+      "at": [
+       54.2,
+       0,
+       -3.3
+      ],
+      "look": [
+       56.5,
+       -1.5
+      ],
+      "pose": "Idle_Talking"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       54,
+       -0.04,
+       -5
+      ],
+      "yaw": 90,
+      "paint": "#d4a020",
+      "neon": "#00e5ff"
      },
      {
       "kind": "car",
@@ -875,36 +2793,469 @@
       ],
       "yaw": 90,
       "paint": "#9a2b2b",
-      "neon": "#ff1a8c"
+      "neon": "#00e5ff"
      },
      {
-      "kind": "car",
+      "kind": "floodlight",
       "at": [
        46,
-       -0.04,
-       -5
+       0,
+       -18
+      ]
+     },
+     {
+      "kind": "floodlight",
+      "at": [
+       62,
+       0,
+       -18
+      ]
+     },
+     {
+      "kind": "rain",
+      "at": [
+       54,
+       0,
+       -8
       ],
-      "yaw": 90,
-      "paint": "#2b4f9a",
-      "neon": "#ff1a8c"
+      "size": [
+       24,
+       14,
+       24
+      ]
      }
     ]
    },
    {
-    "place": "THE PLAQUE",
+    "place": "The crash",
     "notes": [
-     "PICTURE: A bronze plaque on a wall, wet with rain. Nine names. A small hand, older now, touches the fourth."
+     "PICTURE: Lap one, sector two. Nine open-wheel race cars nose to tail. Every car’s lights turn red at the same moment and they swerve together, as if one hand moved them. Two cars collide wheel to wheel and debris explodes into the air. Car #9 hits the pit wall."
+    ],
+    "sfx": "everything drops away except a heartbeat.",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "video": true,
+    "set": "circuit",
+    "camera": [
+     [
+      72,
+      1.2,
+      8
+     ],
+     [
+      58,
+      0.8,
+      -2
+     ]
+    ],
+    "mood": "night",
+    "cast": [],
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       48.0,
+       -0.04,
+       1.5
+      ],
+      "yaw": 65,
+      "paint": "#9a2b2b",
+      "neon": "#ff1020",
+      "roll": 0
+     },
+     {
+      "kind": "car",
+      "at": [
+       52.5,
+       -0.04,
+       -1.5
+      ],
+      "yaw": 90,
+      "paint": "#2b4f9a",
+      "neon": "#ff1020",
+      "roll": 0
+     },
+     {
+      "kind": "car",
+      "at": [
+       57.0,
+       -0.04,
+       1.5
+      ],
+      "yaw": 115,
+      "paint": "#3b3b3f",
+      "neon": "#ff1020",
+      "roll": 0
+     },
+     {
+      "kind": "car",
+      "at": [
+       61.5,
+       -0.04,
+       -1.5
+      ],
+      "yaw": 65,
+      "paint": "#5d2b8a",
+      "neon": "#ff1020",
+      "roll": 12
+     },
+     {
+      "kind": "car",
+      "at": [
+       66.0,
+       -0.04,
+       1.5
+      ],
+      "yaw": 90,
+      "paint": "#d4a020",
+      "neon": "#ff1020",
+      "roll": 12
+     },
+     {
+      "kind": "car",
+      "at": [
+       70.5,
+       -0.04,
+       -1.5
+      ],
+      "yaw": 115,
+      "paint": "#2b8a5d",
+      "neon": "#ff1020",
+      "roll": 0
+     },
+     {
+      "kind": "car",
+      "at": [
+       75.0,
+       -0.04,
+       1.5
+      ],
+      "yaw": 65,
+      "paint": "#8a7a2b",
+      "neon": "#ff1020",
+      "roll": 0
+     },
+     {
+      "kind": "car",
+      "at": [
+       79.5,
+       -0.04,
+       -1.5
+      ],
+      "yaw": 90,
+      "paint": "#2b2b8a",
+      "neon": "#ff1020",
+      "roll": 0
+     },
+     {
+      "kind": "car",
+      "at": [
+       84.0,
+       -0.04,
+       1.5
+      ],
+      "yaw": 115,
+      "paint": "#8a2b6a",
+      "neon": "#ff1020",
+      "roll": 0
+     },
+     {
+      "kind": "sparks",
+      "at": [
+       61.5,
+       0.8,
+       0
+      ],
+      "color": "#ffd080"
+     },
+     {
+      "kind": "sparks",
+      "at": [
+       66,
+       0.6,
+       1
+      ],
+      "color": "#ffb060"
+     },
+     {
+      "kind": "box",
+      "at": [
+       62.0,
+       1.4,
+       -0.5
+      ],
+      "size": [
+       0.4,
+       0.05,
+       0.2
+      ],
+      "color": "#202024",
+      "roll": 0
+     },
+     {
+      "kind": "box",
+      "at": [
+       62.6,
+       1.7999999999999998,
+       -0.2
+      ],
+      "size": [
+       0.4,
+       0.05,
+       0.2
+      ],
+      "color": "#202024",
+      "roll": 30
+     },
+     {
+      "kind": "box",
+      "at": [
+       63.2,
+       2.2,
+       0.09999999999999998
+      ],
+      "size": [
+       0.4,
+       0.05,
+       0.2
+      ],
+      "color": "#202024",
+      "roll": 60
+     },
+     {
+      "kind": "box",
+      "at": [
+       63.8,
+       2.6,
+       0.3999999999999999
+      ],
+      "size": [
+       0.4,
+       0.05,
+       0.2
+      ],
+      "color": "#202024",
+      "roll": 90
+     },
+     {
+      "kind": "box",
+      "at": [
+       64.4,
+       3.0,
+       0.7
+      ],
+      "size": [
+       0.4,
+       0.05,
+       0.2
+      ],
+      "color": "#202024",
+      "roll": 120
+     },
+     {
+      "kind": "floodlight",
+      "at": [
+       46,
+       0,
+       -18
+      ]
+     },
+     {
+      "kind": "floodlight",
+      "at": [
+       62,
+       0,
+       -18
+      ]
+     },
+     {
+      "kind": "rain",
+      "at": [
+       54,
+       0,
+       -8
+      ],
+      "size": [
+       24,
+       14,
+       24
+      ]
+     }
+    ]
+   },
+   {
+    "place": "The aftermath",
+    "notes": [
+     "PICTURE: Wreckage piled against the tyre barrier and the pit wall: broken wings, wheels, smoke and small fires. Marshals running with extinguishers. Young Jax at the fence, held back by Rook. Sol’s headset lies on the wet ground. On a pit TV, small: “Helix says a software fault has been corrected.”"
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "Nine people died that night. One of them was a pit engineer named Sol Varela."
+      "text": "Nine people died that night. One of them was a pit engineer named Sol Varela.",
+      "voice": "res://audio/voice/neon_harbor_26_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "circuit",
+    "camera": [
+     [
+      48,
+      2.0,
+      0.5
+     ],
+     [
+      54,
+      1.0,
+      -10
+     ]
+    ],
+    "mood": "night",
+    "cast": [
+     {
+      "who": "marshal",
+      "at": [
+       49,
+       0,
+       -7
+      ],
+      "look": [
+       54,
+       -10
+      ],
+      "pose": "Sprint"
      },
      {
+      "who": "marshal",
+      "at": [
+       58,
+       0,
+       -6
+      ],
+      "look": [
+       55,
+       -10
+      ],
+      "pose": "Sprint"
+     },
+     {
+      "who": "jax",
+      "at": [
+       50.5,
+       0,
+       -3.2
+      ],
+      "look": [
+       54,
+       -10
+      ],
+      "pose": "Climb_Idle",
+      "scale": 0.75
+     },
+     {
+      "who": "rook",
+      "at": [
+       50.2,
+       0,
+       -2.4
+      ],
+      "look": [
+       50.5,
+       -3.2
+      ],
+      "pose": "Push",
+      "scale": 0.75
+     }
+    ],
+    "props": [
+     {
+      "kind": "crash_pile",
+      "at": [
+       54,
+       0,
+       -11
+      ]
+     },
+     {
+      "kind": "fence",
+      "at": [
+       50,
+       0,
+       -4
+      ],
+      "length": 14
+     },
+     {
+      "kind": "box",
+      "at": [
+       52,
+       0.05,
+       -6
+      ],
+      "size": [
+       0.22,
+       0.06,
+       0.08
+      ],
+      "color": "#151518"
+     },
+     {
+      "kind": "sign",
+      "at": [
+       57,
+       2.2,
+       -9
+      ],
+      "text": "Helix says a software fault has been corrected.",
+      "color": "#e8e8ec",
+      "size": 0.0025
+     },
+     {
+      "kind": "floodlight",
+      "at": [
+       46,
+       0,
+       -18
+      ]
+     },
+     {
+      "kind": "floodlight",
+      "at": [
+       62,
+       0,
+       -18
+      ]
+     },
+     {
+      "kind": "rain",
+      "at": [
+       54,
+       0,
+       -8
+      ],
+      "size": [
+       24,
+       14,
+       24
+      ]
+     }
+    ]
+   },
+   {
+    "place": "Growing up",
+    "notes": [
+     "PICTURE: A rainy Kettle backstreet a few years later. Through an open garage door, a teenage Jax, about 16, welds a go-kart together out of scrap under a bare bulb, alone."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
       "speaker": "NARRATOR",
-      "text": "Her kid grew up in a garage on Kettle Street, building cars out of scrap, and never once believed it was a fault."
+      "text": "Her kid grew up in a garage on Kettle Street, building cars out of scrap, and never once believed it was a fault.",
+      "voice": "res://audio/voice/neon_harbor_27_1.wav"
      }
     ],
     "map_labels": [],
@@ -912,47 +3263,48 @@
     "set": "studio",
     "camera": [
      [
-      0,
-      1.5,
-      2.6
+      1.2,
+      1.6,
+      5.5
      ],
      [
-      0,
-      1.4,
-      0
+      0.1,
+      0.9,
+      -4.5
      ]
     ],
-    "mood": "flux",
-    "cast": [],
+    "mood": "kettle",
     "props": [
      {
-      "kind": "sign",
+      "kind": "backstreet",
       "at": [
        0,
-       1.4,
+       0,
        0
-      ],
-      "text": "KETTLE CIRCUIT  ·  2041\n\n#4  SOL VARELA\n#9  CORIN ASHE\nand seven more",
-      "color": "#c08a3a",
-      "size": 0.006
-     },
+      ]
+     }
+    ],
+    "cast": [
      {
-      "kind": "light",
+      "who": "jax",
       "at": [
+       1.4,
        0,
-       2,
-       1.5
+       -5.4
       ],
-      "color": "#ffb040",
-      "energy": 2.0,
-      "range": 4
+      "look": [
+       0.3,
+       -5.6
+      ],
+      "pose": "Fixing_Kneeling",
+      "scale": 0.88
      }
     ]
    },
    {
-    "place": "TITLE",
+    "place": "Title",
     "notes": [
-     "PICTURE: Hard cut to black. The title burns in, cyan, like a filament heating up."
+     "PICTURE: Hard cut to black. The ARC//DRIVE logo burns in, cyan, like a filament heating up."
     ],
     "sfx": "",
     "tags": [],
@@ -972,26 +3324,18 @@
     "cast": []
    },
    {
-    "place": "GARAGE ROOFTOP, KETTLE STREET · NOW, 2:40 A.M.",
+    "place": "GARAGE ROOFTOP, KETTLE STREET",
     "notes": [
-     "SET: The flat tar roof of Jax’s garage, tucked under a mag-rail overpass. Water tanks, a bent satellite dish, the roof hatch. Below: Kettle Street’s brass steam pipes, noodle stalls and lanterns. Up the hill: the Crown.",
-     "LIGHT: Rain. Pink and cyan neon from below; white and red-magenta from the Crown above. A mag-rail train passing overhead throws a moving strip of light across the roof.",
-     "IN FRAME: Jax, 22, sitting on the edge eating noodles, looking up at the Crown."
+     "SET: The flat tar roof of Jax’s garage, under a mag-rail line that runs along the Kettle’s ceiling. Water tanks, a bent satellite dish, the roof hatch. Below: Kettle Street’s brass steam pipes, noodle stalls, graffiti and lanterns. Above: the concrete underside of the Crown’s deck, and a ladder up a pillar to a hole sealed with yellow Helix Construction barriers.",
+     "LIGHT: Rain leaking from the ceiling. Pink and cyan neon from below; the red lights of two Helix drones drifting under the ceiling. A mag-rail train passing overhead throws a moving strip of light across the roof.",
+     "IN FRAME: Jax, 22, older and tired, sitting on the edge of the roof eating noodles, looking up at the sealed hatch in the ceiling."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
-      "speaker": "CAPTION",
-      "text": "On-screen map label, small, over the towers: The Crown, where Helix lives"
-     },
-     {
-      "speaker": "CAPTION",
-      "text": "On-screen map label, small, over the streets: The Kettle, where everyone else lives"
-     },
-     {
-      "speaker": "CAPTION",
-      "text": "Now."
+      "speaker": "JAX",
+      "text": "Nine years later, I still don’t believe it was a fault."
      }
     ],
     "map_labels": [],
@@ -1022,22 +3366,12 @@
       "pose": "GroundSit_Idle"
      }
     ],
-    "cameras": "white",
-    "label_at": [
-     [
-      0.55,
-      0.12
-     ],
-     [
-      0.08,
-      0.78
-     ]
-    ]
+    "cameras": "white"
    },
    {
     "place": "JAX’S GARAGE",
     "notes": [
-     "PICTURE: Wide on the whole garage so the player learns the room: shutter at the front, lift with the car, bench, rack, terminal, tarp in bay 2, stairs to the roof hatch, side door."
+     "PICTURE: Wide on the whole garage so the player learns the room, as in the fixed layout: the shutter at the front, the lift with the car, the cluttered bench and pegboard of tools, the chemistry corner under its fume hood, the rack, the terminal, the tarp in bay 2, the stairs to the roof hatch and the side door. Jax sits on the wheeled stool at the bench."
     ],
     "sfx": "",
     "tags": [
@@ -1180,7 +3514,7 @@
    {
     "place": "THE BENCH",
     "notes": [
-     "PICTURE: A Helix core clamped in a vice. Beside it, a battered brass plate covered in fine gold engraving."
+     "PICTURE: Jax on the stool at the bench. A Helix core clamped in a vice among the clutter. Beside it, a battered brass plate covered in fine gold engraving, and a rack of test tubes holding samples of Flux in different colours."
     ],
     "sfx": "",
     "tags": [],
@@ -1523,7 +3857,7 @@
    {
     "place": "KETTLE STREET, ACROSS FROM THE GARAGE",
     "notes": [
-     "SET: Three Helix traffic cameras on poles across the street, facing the road.",
+     "SET: Kettle Street outside the garage: graffiti on every wall, lit windows in the buildings opposite, and three Helix traffic cameras on lamp posts, facing the road.",
      "LIGHT: Their lenses switch from white to red-magenta.",
      "IN FRAME: The three cameras, rotating slowly toward the garage shutter. No dialogue."
     ],
@@ -1549,7 +3883,7 @@
    {
     "place": "GARAGE, SIDE DOOR",
     "notes": [
-     "SET: The alley side door, banging open. Rain blowing in.",
+     "SET: The heavy steel side door swinging open on its hinges, banging against the wall. Rain blowing in from the alley.",
      "LIGHT: A yellow alley lamp behind the figure in the door.",
      "IN FRAME: Rook, 22, soaked, a bag of noodles in one hand and a glowing entry pass on a lanyard in the other."
     ],
@@ -1771,7 +4105,7 @@
    {
     "place": "CAMERA VIEW",
     "notes": [
-     "SET: The garage doorway seen from above through a grainy lens.",
+     "SET: Jax’s garage from above, through a grainy security lens: the dented roll-up shutter half open, the row of grimy windows above it, graffiti across the brickwork, and the sign KETTLE ST. GARAGE.",
      "LIGHT: Red-magenta HUD lines across the image."
     ],
     "sfx": "",
