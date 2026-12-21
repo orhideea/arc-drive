@@ -116,7 +116,7 @@ PATROL = ext_res("Script", "res://props/patrol.gd")
 sub("StandardMaterial3D", "Concrete", {"albedo_color": "Color(0.55, 0.55, 0.58, 1)", "albedo_texture": f'ExtResource("{CONCRETE}")', "normal_enabled": "true", "normal_texture": f'ExtResource("{CONCRETE_NORMAL}")', "roughness": "0.85", "uv1_triplanar": "true", "uv1_scale": "Vector3(0.3, 0.3, 0.3)"})
 sub("StandardMaterial3D", "Brick", {"albedo_texture": f'ExtResource("{BRICK}")', "normal_enabled": "true", "normal_texture": f'ExtResource("{BRICK_NORMAL}")', "roughness": "0.85", "uv1_triplanar": "true", "uv1_scale": "Vector3(0.35, 0.35, 0.35)"})
 mat("Floor", "Color(0.14, 0.14, 0.16, 1)", rough=0.3)
-mat("Asphalt", "Color(0.07, 0.07, 0.09, 1)", rough=0.2)
+mat("Asphalt", "Color(0.06, 0.06, 0.08, 1)", metallic=0.3, rough=0.08)
 mat("Metal", "Color(0.2, 0.2, 0.23, 1)", metallic=0.8, rough=0.3)
 mat("DarkMetal", "Color(0.08, 0.08, 0.1, 1)", metallic=0.7, rough=0.4)
 mat("Brass", "Color(0.75, 0.55, 0.25, 1)", metallic=0.9, rough=0.3)
@@ -301,6 +301,41 @@ box("Body", "AegisDrone", (0.9, 0.3, 0.9), (0, 0, 0), "DarkMetal", collide=False
 box("Eye", "AegisDrone", (0.3, 0.1, 0.05), (0, 0, -0.46), "GlowMagenta", collide=False)
 light("Light", "AegisDrone", (0, -0.4, 0), "Color(1, 0.3, 0.4, 1)", 1.5, 5)
 interactable("Inspect", "AegisDrone", (0, -3.5, 0), "Examine Aegis drone", ["Aegis on paper. Helix in the wiring."], codex="Aegis Unit", radius=2.5)
+
+# ---------- Neon signs and lanterns ----------
+# Blade signs stick out from the building fronts so they can be read from down the street.
+SIGN_WORDS = ["NOODLE", "REPAIR", "FLUX 24", "HOTEL", "PAWN", "KARAOKE", "GEARS", "TEA", "CHROME", "DUMPLING", "BATTERY", "SALVAGE"]
+SIGN_COLORS = [CYAN, MAGENTA, AMBER, "Color(0.5, 1, 0.4, 1)", "Color(0.7, 0.4, 1, 1)"]
+SIGN_SPOTS = [(-12, True), (-22, True), (-36, True), (-52, True), (12, True), (20, True), (31, True), (45, True),
+              (-48, False), (-30, False), (-6, False), (8, False), (22, False), (40, False)]
+for i, (x, north) in enumerate(SIGN_SPOTS):
+    color = SIGN_COLORS[i % len(SIGN_COLORS)]
+    word = SIGN_WORDS[i % len(SIGN_WORDS)]
+    z = -3.4 if north else 19.4
+    height = 0.42 * len(word) + 0.6
+    mat(f"SignGlow{i+1}", color, color, 2.5)
+    box(f"Sign{i+1}", "Street", (0.18, height, 1.0), (x, 4.2 + height / 2, z), "DarkMetal", collide=False)
+    box(f"SignEdge{i+1}", "Street", (0.2, height + 0.1, 0.06), (x, 4.2 + height / 2, z + (0.5 if north else -0.5)), f"SignGlow{i+1}", collide=False)
+    for side in (1, -1):
+        label(f"SignText{i+1}{'A' if side > 0 else 'B'}", "Street", (x + side * 0.1, 4.2 + height / 2, z),
+              "\n".join(word), color, 0.008, yaw=side * math.pi / 2, font=48)
+    light(f"SignLight{i+1}", "Street", (x, 4.5 + height / 2, z + (1.2 if north else -1.2)), color, 1.2, 7)
+
+# Strings of lanterns across the street.
+for row, x in enumerate((-40, -20, 20, 40)):
+    for k in range(12):
+        z = -3 + k * 2.0
+        y = 7.5 - math.sin(k / 11 * math.pi) * 1.2
+        node(f"Lantern{row * 12 + k + 1}", "MeshInstance3D", "Street", {"transform": tf(x, y, z), "mesh": 'SubResource("LanternMesh")'})
+mat("LanternGlow", "Color(1, 0.35, 0.2, 1)", "Color(1, 0.35, 0.2, 1)", 3.0)
+sub("SphereMesh", "LanternMesh", {"material": 'SubResource("LanternGlow")', "radius": "0.18", "height": "0.4"})
+
+# Puddles along the curbs catch the signs.
+mat("Puddle", "Color(0.02, 0.02, 0.03, 1)", metallic=0.6, rough=0.0)
+random.seed(7)
+for i in range(16):
+    box(f"Puddle{i+1}", "Street", (random.uniform(1.5, 4), 0.01, random.uniform(0.8, 2)),
+        (random.uniform(-55, 55), 0.005, random.choice([0.5, 1.5, 14.5, 15.5])), "Puddle", collide=False, yaw=random.uniform(0, math.pi))
 
 # ---------- Garage ----------
 node("Garage", "Node3D", ".")
