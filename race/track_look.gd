@@ -17,6 +17,8 @@ static func apply(circuit: Node3D, look: String) -> void:
 			make_sky(circuit, dressing)
 		"tunnels":
 			make_tunnels(circuit, dressing)
+		"sim":
+			make_sim(circuit, dressing)
 	circuit.add_child.call_deferred(dressing)
 
 
@@ -89,6 +91,49 @@ static func make_tunnels(circuit: Node3D, dressing: Node3D) -> void:
 			light.position = Vector3(0, 6, 0)
 			arch.add_child(light)
 		distance += 12.0
+		number += 1
+
+
+## "sim", Act 5's Globe: a perfect, sunny day that never moves, with the track's edges glowing
+## white, and now and then a building that is only drawn as lines.
+static func make_sim(circuit: Node3D, dressing: Node3D) -> void:
+	circuit.get_node("Moonlight").hide()
+	var environment: Environment = circuit.get_node("WorldEnvironment").environment.duplicate(true)
+	var sky_material: ProceduralSkyMaterial = environment.sky.sky_material
+	sky_material.sky_top_color = Color(0.3, 0.6, 1)
+	sky_material.sky_horizon_color = Color(0.85, 0.92, 1)
+	sky_material.ground_horizon_color = Color(0.85, 0.92, 1)
+	sky_material.ground_bottom_color = Color(0.6, 0.65, 0.7)
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color(1, 0.95, 0.85)
+	environment.ambient_light_energy = 1.2
+	environment.fog_light_color = Color(0.9, 0.93, 1)
+	environment.fog_density = 0.002
+	circuit.get_node("WorldEnvironment").environment = environment
+	var sun := DirectionalLight3D.new()
+	sun.light_color = Color(1, 0.95, 0.85)
+	sun.light_energy = 1.4
+	sun.rotation_degrees = Vector3(-50, 30, 0)
+	dressing.add_child(sun)
+
+	var path: Path3D = circuit.get_node("RaceLine")
+	var length := path.curve.get_baked_length()
+	var distance := 0.0
+	var number := 0
+	while distance < length:
+		var spot := path.curve.sample_baked_with_rotation(distance)
+		var edge := Node3D.new()
+		edge.transform = spot
+		dressing.add_child(edge)
+		add_box(edge, Vector3(0.3, 0.15, 7), Vector3(-10.5, 0.1, 0), Color.WHITE, 3.0)
+		add_box(edge, Vector3(0.3, 0.15, 7), Vector3(10.5, 0.1, 0), Color.WHITE, 3.0)
+		# A building that hasn't been filled in: just its corner lines, in cyan.
+		var away := spot.origin + spot.basis.x * 45.0 * (1 if number % 2 == 0 else -1)
+		var clear := path.curve.get_closest_point(away).distance_to(away) > 30.0
+		if number % 6 == 0 and clear:
+			for corner in [Vector3(-6, 0, -6), Vector3(6, 0, -6), Vector3(-6, 0, 6), Vector3(6, 0, 6)]:
+				add_box(dressing, Vector3(0.3, 40, 0.3), away + corner + Vector3(0, 20, 0), Color(0, 0.9, 1), 4.0)
+		distance += 8.0
 		number += 1
 
 

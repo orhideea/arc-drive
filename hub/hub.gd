@@ -122,6 +122,11 @@ func _ready() -> void:
 		terminal.puzzle_id = "uplink"
 		$Garage/Terminal.prompt = "Use terminal (trace the scanner)"
 		$Garage/Terminal.interacted.connect(open_screen.bind(terminal))
+	elif step.has("routes") and not Game.has_flag("kernel_step_4"):
+		# Act 5: the Rewrite escape route is a terminal puzzle.
+		terminal.puzzle_id = "kernel"
+		$Garage/Terminal.prompt = "Use terminal (rewrite the Globe's rules)"
+		$Garage/Terminal.interacted.connect(open_screen.bind(terminal))
 
 	update_credits()
 	update_goal()
@@ -157,6 +162,9 @@ func update_goal() -> void:
 			var text: String = goal[2]
 			if step.has("clues"):
 				text += "\nClues found: %d / %d" % [Game.clues_found(), step.clues.size()]
+			if step.has("routes"):
+				var routes_done: int = step.routes.filter(Game.has_flag).size()
+				text += "\nEscape routes done: %d / %d" % [routes_done, step.routes.size()]
 			$HubHud/Info/Objective.text = "%s\n%s" % [step.get("title", ""), text]
 			Game.objective = goal[2]
 			return

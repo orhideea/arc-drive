@@ -51,6 +51,8 @@ static func make(info: Dictionary) -> Node3D:
 			prop = forge()
 		"crucible":
 			prop = crucible(Color.html(info.get("glow", "#d8a040")))
+		"snowglobe":
+			prop = snowglobe(info.get("size", 0.3), info.get("cracked", false))
 		"box":
 			prop = Node3D.new()
 			var size: Array = info.size
@@ -344,4 +346,33 @@ static func crucible(glow: Color) -> Node3D:
 		var angle := i * TAU / 5.0
 		add_box(result, Vector3(0.07, 0.16, 0.07), Vector3(cos(angle) * 0.45, 0.98, sin(angle) * 0.45), vial_colors[i], 3.0)
 	add_light(result, Vector3(0, 1.3, 0), glow, 1.5, 3.0)
+	return result
+
+
+## Act 5's snowglobe: a glass ball with a tiny glowing city inside, on a dark base.
+## "size" is the ball's radius. A cracked one shows lines of cyan light on the glass.
+static func snowglobe(size: float, cracked: bool) -> Node3D:
+	var result := Node3D.new()
+	add_box(result, Vector3(size * 1.6, size * 0.4, size * 1.6), Vector3(0, size * 0.2, 0), Color(0.08, 0.08, 0.1))
+	var ball := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = size
+	sphere.height = size * 2.0
+	sphere.material = material(Color(0.85, 0.95, 1, 0.25), 0.5)
+	ball.mesh = sphere
+	ball.position.y = size * 1.3
+	result.add_child(ball)
+	# The city inside: a few towers, the tallest one red-magenta like Helix Tower.
+	for i in 7:
+		var angle := i * TAU / 7.0
+		var height := size * (0.25 + (i % 3) * 0.15)
+		var spot := Vector3(cos(angle) * size * 0.45, size * 0.55 + height / 2.0, sin(angle) * size * 0.45)
+		add_box(result, Vector3(size * 0.14, height, size * 0.14), spot, Color(1, 0.85, 0.6), 2.0)
+	add_box(result, Vector3(size * 0.16, size * 0.7, size * 0.16), Vector3(0, size * 0.9, 0), MAGENTA, 3.0)
+	if cracked:
+		for i in 3:
+			var crack := add_box(result, Vector3(size * 0.03, size * 1.2, size * 0.03), Vector3(0, size * 1.3, 0), CYAN, 6.0)
+			crack.rotation = Vector3(0.4 * i, i * 1.1, 0.7)
+			crack.position += Vector3(cos(i * 2.1), 0, sin(i * 2.1)) * size * 0.95
+	add_light(result, Vector3(0, size * 1.3, 0), Color(1, 1, 1), 1.5, size * 8.0)
 	return result

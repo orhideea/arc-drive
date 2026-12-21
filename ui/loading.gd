@@ -23,6 +23,8 @@ const PLACES := {
 	"res://levels/arena/arena.tscn": ["KETTLE STREET", "The garage, after midnight. Retrieval is here."],
 	"res://levels/training/suit_test.tscn": ["JAX'S GARAGE", "Bay 2. Testing the Mark One suit."],
 	"res://levels/hunted/hunted.tscn": ["CIRCUIT ROAD", "1 A.M. The cameras are looking away."],
+	"res://levels/globe_fight/globe_fight.tscn": ["THE HEART OF THE GLOBE", "The garage, drawn in lines. Overclock is waiting."],
+	"res://levels/aether_duel/aether_duel.tscn": ["THE SNOWGLOBE", "Inside the glass, as it cracks."],
 }
 
 @onready var bar: ProgressBar = %Bar

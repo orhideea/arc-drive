@@ -37,6 +37,10 @@ const ACTORS := {
 	"pip": preload("res://characters/pip.tscn"),
 	"holloway": preload("res://characters/holloway.tscn"),
 	"doctor": preload("res://characters/ad_mother.tscn"),
+	"overclock_figure": preload("res://characters/overclock_figure.tscn"),
+	"globe_moxie": preload("res://characters/globe_moxie.tscn"),
+	"globe_aurel": preload("res://characters/globe_aurel.tscn"),
+	"kestrel_light": preload("res://characters/kestrel_light.tscn"),
 }
 const OVERCLOCK_COLOR := Color(1, 0.1, 0.5)
 const KESTREL_COLOR := Color(0, 0.9, 1)
