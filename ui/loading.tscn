@@ -2,46 +2,107 @@
 
 [ext_resource type="Script" path="res://ui/loading.gd" id="1_script"]
 [ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://ui/skyline.gd" id="3_skyline"]
 
 [node name="Loading" type="CanvasLayer"]
 process_mode = 3
 layer = 20
 script = ExtResource("1_script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Root" type="Control" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.01, 0.015, 0.035, 1)
-
-[node name="Title" type="Label" parent="."]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 64.0
-offset_top = -168.0
-offset_right = 464.0
-offset_bottom = -128.0
-grow_vertical = 0
 theme = ExtResource("2_theme")
-theme_override_colors/font_color = Color(0, 0.9, 1, 1)
-theme_override_font_sizes/font_size = 28
-text = "LOADING"
 
-[node name="Tip" type="Label" parent="."]
+[node name="Skyline" type="Control" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_skyline")
+
+[node name="Shade" type="ColorRect" parent="Root"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -260.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Place" type="Label" parent="Root"]
+unique_name_in_owner = true
+offset_left = 64.0
+offset_top = 48.0
+offset_right = 900.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 56
+text = "KETTLE STREET"
+
+[node name="Detail" type="Label" parent="Root"]
+unique_name_in_owner = true
+offset_left = 66.0
+offset_top = 118.0
+offset_right = 900.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(1, 0.8, 0.45, 1)
+theme_override_font_sizes/font_size = 22
+text = "Jax's garage"
+
+[node name="Fact" type="Label" parent="Root"]
+unique_name_in_owner = true
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 64.0
-offset_top = -120.0
+offset_top = -236.0
 offset_right = -64.0
-offset_bottom = -72.0
+offset_bottom = -128.0
 grow_horizontal = 2
 grow_vertical = 0
-theme = ExtResource("2_theme")
-theme_override_font_sizes/font_size = 22
-text = "Tip"
+theme_override_font_sizes/font_size = 20
+text = "FLUX
+Energy that looks like liquid light."
 autowrap_mode = 3
+
+[node name="Tip" type="Label" parent="Root"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -116.0
+offset_right = -64.0
+offset_bottom = -76.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.7, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "TIP"
+autowrap_mode = 3
+
+[node name="Bar" type="ProgressBar" parent="Root"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -52.0
+offset_right = -64.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 0
+max_value = 1.0
+show_percentage = false

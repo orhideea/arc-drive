@@ -44,6 +44,8 @@ func _ready() -> void:
 		car.race_line = race_line
 		car.can_drive = false
 		car.item_used.connect(_on_item_used)
+		car.item_picked.connect(_on_item_picked)
+		car.boosted.connect(_on_boosted)
 		if car.player_controlled:
 			player_racer = racer
 			car.apply_parts(Game.equipped_parts())
@@ -52,6 +54,7 @@ func _ready() -> void:
 			car.engine_power *= rival_skill
 
 	hud.continue_pressed.connect(_on_continue_pressed)
+	hud.get_node("TrackMap").setup.call_deferred(self)
 
 
 func _physics_process(delta: float) -> void:
@@ -74,6 +77,8 @@ func _physics_process(delta: float) -> void:
 	hud.show_status(standings.find(player_racer) + 1, racers.size(), player_racer.lap, laps, race_time)
 	hud.show_speed(player_car.get_speed() * 3.6, player_car.boost)
 	hud.show_item(player_car)
+	var distance_done := (player_racer.lap - 1) * track_length + player_racer.offset
+	hud.show_progress(clampf(distance_done / (laps * track_length), 0.0, 1.0))
 
 
 func start_race() -> void:
@@ -114,8 +119,27 @@ func is_in_slipstream(car: Car) -> bool:
 	return false
 
 
+const ITEM_HELP := {
+	"NITRO": "NITRO  -  press F for a burst of speed",
+	"SHIELD": "SHIELD  -  press F to block hacks and EMPs",
+	"EMP": "EMP  -  press F to knock out the car ahead",
+}
+
+
+func _on_item_picked(car: Car, item: String) -> void:
+	if car == player_racer.car:
+		hud.show_message(ITEM_HELP[item], 2.0, Color(1, 0.75, 0.2))
+
+
+func _on_boosted(car: Car) -> void:
+	if car == player_racer.car:
+		hud.show_message("BOOST", 0.6, Color(0.3, 0.9, 1))
+
+
 ## Pickups that reach other cars. Nitro and shield work on the car itself.
 func _on_item_used(car: Car, item: String) -> void:
+	if car == player_racer.car and item != "EMP":
+		hud.show_message("%s!" % item, 1.0, Color(1, 0.75, 0.2))
 	if item != "EMP":
 		return
 	# The EMP knocks out the engine of the nearest car ahead, within 60 metres.

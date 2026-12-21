@@ -1,7 +1,8 @@
 extends HBoxContainer
 ## The garage's DESIGN tab: shape, armour, material, paint and neon for Jax's car,
 ## with a turning preview of the car that updates as the player changes things.
-## Changes are saved to Game.car_design as they happen.
+## Drag the preview to turn the car, scroll to zoom. Changes go straight onto
+## the car on the lift and are saved to Game.car_design.
 
 const CAR_SCENE := preload("res://vehicles/car/car.tscn")
 
@@ -23,7 +24,11 @@ const MATERIAL_NOTES := {
 
 var preview_car: Car
 var turntable: Node3D
+var preview_camera: Camera3D
+var camera_distance := 6.5
 var stats_label: Label
+## Seconds since the player last dragged the car; it starts turning by itself again after a while.
+var time_since_drag := 10.0
 
 
 func _ready() -> void:
@@ -34,8 +39,26 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if visible:
+	time_since_drag += delta
+	if visible and time_since_drag > 3.0:
 		turntable.rotate_y(delta * 0.4)
+
+
+func _on_preview_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		turntable.rotate_y(event.relative.x * 0.01)
+		time_since_drag = 0.0
+	elif event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			camera_distance = maxf(camera_distance - 0.4, 4.0)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			camera_distance = minf(camera_distance + 0.4, 10.0)
+		place_camera()
+
+
+func place_camera() -> void:
+	var direction := Vector3(1, 0.45, 1).normalized()
+	preview_camera.look_at_from_position(direction * camera_distance + Vector3(0, 0.3, 0), Vector3(0, 0.6, 0))
 
 
 ## A small 3D stage with its own world, lights and camera, showing the car on a turntable.
@@ -44,6 +67,8 @@ func make_preview() -> Control:
 	container.stretch = true
 	container.custom_minimum_size = Vector2(300, 240)
 	container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	container.gui_input.connect(_on_preview_input)
+	container.tooltip_text = "Drag to turn the car. Scroll to zoom."
 
 	var viewport := SubViewport.new()
 	viewport.own_world_3d = true
@@ -91,12 +116,12 @@ func make_preview() -> Control:
 	preview_car.freeze = true
 	turntable.add_child(preview_car)
 
-	var camera := Camera3D.new()
-	camera.fov = 50.0
+	preview_camera = Camera3D.new()
+	preview_camera.fov = 50.0
 	# Keep the whole car in frame however narrow the panel gets.
-	camera.keep_aspect = Camera3D.KEEP_WIDTH
-	viewport.add_child(camera)
-	camera.look_at_from_position(Vector3(4.6, 2.2, 4.6), Vector3(0, 0.6, 0))
+	preview_camera.keep_aspect = Camera3D.KEEP_WIDTH
+	viewport.add_child(preview_camera)
+	place_camera()
 	return container
 
 
@@ -109,6 +134,11 @@ func make_controls() -> Control:
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 4)
 	scroll.add_child(column)
+	var hint := Label.new()
+	hint.text = "Drag the car to turn it. Scroll over it to zoom."
+	hint.add_theme_font_size_override("font_size", 14)
+	hint.modulate = Color(1, 1, 1, 0.65)
+	column.add_child(hint)
 
 	for info in SLIDERS:
 		var key: String = info[0]
@@ -192,6 +222,10 @@ func reset_design() -> void:
 func update_preview() -> void:
 	var design: Dictionary = Game.car_design
 	preview_car.apply_design(design)
+	# The car on the garage lift changes too, so the edit is on the real car.
+	var scene := get_tree().current_scene
+	if scene and scene.has_node("Garage/ProjectCar"):
+		scene.get_node("Garage/ProjectCar").apply_design(design)
 	var weight := Car.design_mass_change(design)
 	stats_label.text = "%s\nWeight %s%d kg     Grip %s%.1f" % [
 		MATERIAL_NOTES[design.material],

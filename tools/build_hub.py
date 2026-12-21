@@ -157,6 +157,7 @@ for i, x in enumerate(range(-54, 56, 12)):
     place(f"Drain{i+1}", "Street", "Prop_Drain", (x, 0.01, 1.5))
 for i, x in enumerate((-10, -9, 9, 10)):
     place(f"Bollard{i+1}", "Street", "Prop_Bollard", (x, 0.15, -0.6))
+    solid(f"BollardSolid{i+1}", "Street", (0.25, 0.9, 0.25), (x, 0.6, -0.6))
 
 # ---------- Buildings ----------
 # Each kit building has its facade at local z 0.3. North buildings face +Z, south ones are turned to face -Z.
@@ -255,7 +256,7 @@ for px in (-2.2, 2.2):
     box(f"Post{int(px*10)+30}", "NoodleStall", (0.12, 2.6, 0.12), (px, 1.3, 1.4), "Wood", collide=False)
 label("StallSign", "NoodleStall", (0, 3.1, -0.3), "AUNTIE SHU'S", "Color(1.8, 0.9, 0.4, 1)", 0.012, yaw=math.pi)
 light("StallLight", "NoodleStall", (0, 2.2, -0.5), AMBER, 2.5, 6)
-node("AuntieShu", None, "NoodleStall", {"transform": tf(0, 0, 1.0, yaw=math.pi)}, instance=AUNTIE_SHU)
+node("AuntieShu", None, "NoodleStall", {"transform": tf(0, 0, 1.0, yaw=math.pi), "solid": "true"}, instance=AUNTIE_SHU)
 interactable("Noodles", "NoodleStall", (0, 1, -1.0), "Talk to Auntie Shu",
              ["Auntie Shu's. Open till four. Best broth under any overpass in the city."], radius=1.6)
 
@@ -397,7 +398,7 @@ label("EventBoardText", "Garage", (-7.66, 1.8, -6.5), "NEXT\nEVENT", "Color(0.05
 interactable("Board", "Garage", (-7.0, 1.2, -6.5), "Check the event board", ["Next event."], radius=1.0)
 
 # Rook
-node("Rook", None, "Garage", {"transform": tf(-0.5, 0.3, -12, yaw=-math.pi / 2)}, instance=ROOK)
+node("Rook", None, "Garage", {"transform": tf(-0.5, 0.3, -12, yaw=-math.pi / 2), "solid": "true"}, instance=ROOK)
 interactable("RookTalk", "Garage", (-0.5, 1, -12), "Talk to Rook", ["ROOK: Spark."], radius=1.2)
 
 # ---------- Snowglobes: hidden memories ----------
@@ -423,12 +424,12 @@ LOOKS = [
 node("Pedestrians", "Node3D", ".")
 for i, (x, z, distance, speed) in enumerate([(-30, -2.0, 22, 1.3), (20, -2.4, 26, 1.5), (-20, 18.6, 30, 1.2), (30, 17.8, 18, 1.6), (0, 18.9, 40, 1.4), (-45, -1.6, 10, 1.1)]):
     node(f"Walker{i+1}", "Node3D", "Pedestrians", {"transform": tf(x, 0.15, z), "script": f'ExtResource("{WALKER}")', "distance": r(distance), "speed": r(speed)})
-    props = {"script": f'ExtResource("{PERSON}")'}
+    props = {"script": f'ExtResource("{PERSON}")', "solid": "true"}
     props.update(LOOKS[i % len(LOOKS)])
     node("Person", "Node3D", f"Pedestrians/Walker{i+1}", props)
 # People standing about: chatting by the karaoke bar, waiting at the clinic.
 for i, (x, z, yaw, pose, look) in enumerate([(-27, 19.0, 0.3, '"Idle_Talking"', 1), (-25.8, 18.8, -2.6, '"Idle_FoldArms"', 2), (12, 19.2, 0.0, '"Idle_TalkingPhone"', 4), (36, -3.0, math.pi, '"Idle_LookAround"', 3)]):
-    props = {"transform": tf(x, 0.15, z, yaw=yaw), "script": f'ExtResource("{PERSON}")', "idle_animation": pose}
+    props = {"transform": tf(x, 0.15, z, yaw=yaw), "script": f'ExtResource("{PERSON}")', "idle_animation": pose, "solid": "true"}
     props.update(LOOKS[look])
     node(f"Bystander{i+1}", "Node3D", "Pedestrians", props)
 

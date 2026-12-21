@@ -47,6 +47,11 @@ func show_status(place: int, car_count: int, lap: int, laps: int, time: float) -
 	time_label.text = format_time(time)
 
 
+## How far through the whole race the player is, from 0 to 1.
+func show_progress(fraction: float) -> void:
+	$Progress/Bar.value = fraction
+
+
 func glitch(duration: float) -> void:
 	glitch_time_left = duration
 

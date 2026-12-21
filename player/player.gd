@@ -24,6 +24,7 @@ var start_position := Vector3.ZERO
 
 
 func _ready() -> void:
+	add_to_group("player")
 	start_position = global_position
 
 
@@ -79,9 +80,10 @@ func get_move_direction() -> Vector3:
 
 
 func face_towards(direction: Vector3, delta: float) -> void:
-	# The model faces -Z, so this yaw points it along `direction`.
+	# The model faces -Z, so this world yaw points it along `direction`.
+	# Global rotation is used because the player itself may be placed turned around.
 	var yaw := atan2(-direction.x, -direction.z)
-	model.rotation.y = lerp_angle(model.rotation.y, yaw, minf(12.0 * delta, 1.0))
+	model.global_rotation.y = lerp_angle(model.global_rotation.y, yaw, minf(12.0 * delta, 1.0))
 
 
 func get_facing() -> Vector3:

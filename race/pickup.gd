@@ -17,6 +17,7 @@ func _on_body_entered(body: Node3D) -> void:
 	if not visible or not body is Car or body.held_item != "":
 		return
 	body.held_item = Car.ITEMS.pick_random()
+	body.item_picked.emit(body, body.held_item)
 	hide()
 	set_deferred("monitoring", false)
 	await get_tree().create_timer(respawn_time).timeout

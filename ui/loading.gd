@@ -1,5 +1,6 @@
 extends CanvasLayer
-## Shows a tip while the next scene loads in the background.
+## The loading screen: where you are going, one thing about Neon Harbor, a tip,
+## and a progress bar that follows the real load.
 ## Added to the project as the "Loading" autoload.
 
 const TIPS := [
@@ -12,6 +13,16 @@ const TIPS := [
 	"Kestrel cannot be hacked. Kestrel would like you to know that.",
 	"Rook's advice: never fight a man with a hydraulic arm. Rook's other advice: if you have to, aim for the arm.",
 ]
+## Name and one line for each place the game loads.
+const PLACES := {
+	"res://hub/hub.tscn": ["KETTLE STREET", "Jax's garage, under the old overpass"],
+	"res://levels/circuit/circuit.tscn": ["KETTLE CIRCUIT", "Street racing, Helix rules"],
+	"res://cutscene/cutscene.tscn": ["NEON HARBOR", "Story"],
+	"res://ui/main_menu.tscn": ["ARC//DRIVE", "Main menu"],
+	"res://ui/credits.tscn": ["ARC//DRIVE", "Credits"],
+}
+
+@onready var bar: ProgressBar = %Bar
 
 
 func _ready() -> void:
@@ -19,15 +30,41 @@ func _ready() -> void:
 
 
 func go_to(path: String) -> void:
-	$Tip.text = TIPS.pick_random()
+	var place: Array = PLACES.get(path, ["NEON HARBOR", ""])
+	%Place.text = place[0]
+	%Detail.text = place[1]
+	if path == "res://levels/circuit/circuit.tscn":
+		%Detail.text = Game.current_step().get("title", place[1])
+	%Tip.text = "TIP   " + TIPS.pick_random()
+	show_world_fact()
+	bar.value = 0.0
 	show()
 	get_tree().paused = false
 	Messages.clear()
-	# Draw the tip before the game stops to load the next scene.
 	await get_tree().process_frame
+
+	# Load in the background so the bar can move, then swap scenes.
+	ResourceLoader.load_threaded_request(path)
+	var progress := []
+	while ResourceLoader.load_threaded_get_status(path, progress) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		bar.value = maxf(bar.value, progress[0])
+		await get_tree().process_frame
+	bar.value = 1.0
+	var scene: PackedScene = ResourceLoader.load_threaded_get(path)
 	await get_tree().process_frame
-	get_tree().change_scene_to_file(path)
-	# Give the new scene a couple of frames to draw before the tip disappears.
+	get_tree().change_scene_to_packed(scene)
+	# Give the new scene a couple of frames to draw before the loading screen goes.
 	await get_tree().process_frame
 	await get_tree().process_frame
 	hide()
+
+
+## One codex entry the player has unlocked, so every load teaches a little about the world.
+func show_world_fact() -> void:
+	var entries: Array = Game.load_codex().filter(func(entry: Dictionary) -> bool:
+		return entry.unlocks == "Start" or Game.codex.has(entry.title))
+	if entries.is_empty():
+		%Fact.text = ""
+		return
+	var entry: Dictionary = entries.pick_random()
+	%Fact.text = "%s\n%s" % [entry.title.to_upper(), entry.text]

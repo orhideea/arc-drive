@@ -71,6 +71,8 @@ const REGION_COUNT := 8.0
 		rebuild()
 ## Looping animation to play when standing still, for example "Idle_FoldArms".
 @export var idle_animation := "Idle"
+## Gives the person a body that others bump into. Off for the player, who has their own.
+@export var solid := false
 
 static var painted_meshes := {}
 static var animation_libraries: Array[AnimationLibrary] = []
@@ -84,6 +86,21 @@ var current_loop := ""
 
 func _ready() -> void:
 	rebuild()
+	if solid and not Engine.is_editor_hint():
+		add_solid_body()
+
+
+## A capsule that moves with the person, so the player can't walk through them.
+func add_solid_body() -> void:
+	var solid_body := AnimatableBody3D.new()
+	var shape := CollisionShape3D.new()
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.3
+	capsule.height = 1.8
+	shape.shape = capsule
+	shape.position.y = 0.9
+	solid_body.add_child(shape)
+	add_child(solid_body)
 
 
 ## Builds the body, clothes and gear from the settings above.

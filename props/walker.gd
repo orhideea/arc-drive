@@ -17,6 +17,13 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# Stop and wait rather than walk into the player.
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if player:
+		var to_player := player.global_position - global_position
+		if absf(to_player.z) < 1.0 and to_player.x * direction > 0.0 and absf(to_player.x) < 1.6:
+			person.animate(0.0, true, delta)
+			return
 	position.x += direction * speed * delta
 	if absf(position.x - start_x) > distance:
 		position.x = start_x + signf(position.x - start_x) * distance

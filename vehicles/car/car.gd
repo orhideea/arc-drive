@@ -5,12 +5,15 @@ extends VehicleBody3D
 
 ## Sent when the car fires a pickup, so the race can apply effects that reach other cars.
 signal item_used(car: Car, item: String)
+## Sent when the car drives through a pickup box, and when it hits a boost pad.
+signal item_picked(car: Car, item: String)
+signal boosted(car: Car)
 
 const ITEMS := ["NITRO", "SHIELD", "EMP"]
 
 @export var player_controlled := true
 @export var neon_color := Color(0, 0.9, 1)
-@export var engine_power := 2500.0
+@export var engine_power := 4500.0
 @export var boost_power := 2500.0
 ## How fast boost drains while held, and refills while not, per second.
 @export var boost_drain := 0.4
@@ -21,6 +24,15 @@ const ITEMS := ["NITRO", "SHIELD", "EMP"]
 ## Speed in m/s where steering reaches high_speed_steer_angle.
 @export var high_speed := 30.0
 @export var steer_speed := 2.5
+## How fast the wheels straighten when the steering key is let go. Faster than turning in,
+## so the car settles instead of drifting on after a turn.
+@export var steer_return_speed := 5.0
+## Brake force when S is held while still rolling forward. S only reverses once nearly stopped.
+@export var brake_power := 30.0
+## Pushes the car into the road harder the faster it goes, for grip in fast corners.
+@export var downforce := 1.2
+## Air resistance. Together with engine power it sets the top speed.
+@export var drag := 1.0
 @export var handbrake_power := 40.0
 ## Rear wheel grip while the handbrake is held. Lower values slide more.
 @export var drift_grip := 2.0
@@ -57,7 +69,19 @@ var in_slipstream := false
 
 
 func _ready() -> void:
+	var details := preload("res://vehicles/car/car_details.gd").new()
+	details.name = "Details"
+	add_child(details)
+	place_details(Game.DEFAULT_DESIGN)
 	set_neon_color(neon_color)
+
+
+## Fits the lamps, door lines and mirrors to the body's current shape.
+func place_details(design: Dictionary) -> void:
+	var sections: Array = $Body.BODY_SECTIONS
+	var nose_stretch := lerpf(0.92, 1.12, design.nose)
+	var width := 0.93 * lerpf(0.92, 1.08, design.width) + lerpf(0.0, 0.07, design.armour)
+	$Details.build(sections[0][0] * nose_stretch, sections[-1][0], width)
 
 
 func _physics_process(delta: float) -> void:
@@ -87,7 +111,14 @@ func _physics_process(delta: float) -> void:
 		var refill := boost_refill * (2.5 if in_slipstream else 1.0)
 		boost = minf(boost + refill * delta, 1.0)
 
-	engine_force = throttle * engine_power
+	# S brakes while the car is rolling forward and only reverses once it has almost stopped.
+	var forward_speed := global_basis.z.dot(linear_velocity)
+	var braking := throttle < 0.0 and forward_speed > 1.5
+	engine_force = 0.0 if braking else throttle * engine_power
+	for wheel in [$FrontLeft, $FrontRight]:
+		wheel.brake = brake_power if braking else 0.0
+	apply_central_force(-global_basis.y * downforce * forward_speed * forward_speed)
+	apply_central_force(-linear_velocity * linear_velocity.length() * drag)
 	if is_boosting:
 		engine_force += boost_power
 	if nitro_time > 0.0:
@@ -97,10 +128,11 @@ func _physics_process(delta: float) -> void:
 
 	var speed_ratio := clampf(get_speed() / high_speed, 0.0, 1.0)
 	var steer_limit := lerpf(max_steer_angle, high_speed_steer_angle, speed_ratio)
-	steering = move_toward(steering, steer_input * steer_limit, steer_speed * delta)
+	var steer_rate := steer_return_speed if absf(steer_input) < absf(steering / maxf(steer_limit, 0.01)) else steer_speed
+	steering = move_toward(steering, steer_input * steer_limit, steer_rate * delta)
 
-	rear_left.brake = handbrake_power if handbrake else 0.0
-	rear_right.brake = handbrake_power if handbrake else 0.0
+	rear_left.brake = handbrake_power if handbrake else (brake_power if braking else 0.0)
+	rear_right.brake = handbrake_power if handbrake else (brake_power if braking else 0.0)
 	rear_left.wheel_friction_slip = drift_grip if handbrake else normal_grip
 	rear_right.wheel_friction_slip = drift_grip if handbrake else normal_grip
 
@@ -149,13 +181,16 @@ func use_item() -> void:
 
 ## A kick forward from a boost pad on the road.
 func speed_burst() -> void:
-	apply_central_impulse(global_basis.z * mass * 5.0)
+	apply_central_impulse(global_basis.z * mass * 6.0)
 	boost = minf(boost + 0.25, 1.0)
+	nitro_time = maxf(nitro_time, 0.6)
+	boosted.emit(self)
 
 
 ## Shapes, paints and weighs the car from a garage design (see Game.DEFAULT_DESIGN).
 func apply_design(design: Dictionary) -> void:
 	$Body.build(design)
+	place_details(design)
 
 	var paint := StandardMaterial3D.new()
 	paint.albedo_color = design.paint
