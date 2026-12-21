@@ -1,4 +1,4 @@
-# ARC//DRIVE Script and Narrative Content
+# ARC//DRIVE Script and Narrative Content: needs to be modified to match and to better work with user UI and user experience. 
 
 
 Dec 20, 2026 · 
@@ -508,8 +508,10 @@ Panels 10 to 12 · NEXT TIME ON ARC//DRIVE (silent, quick cuts)
 Panel 10: A street of traffic lights blinking in a rolling wave, like breathing.
 Panel 11: Rook at a market stall, handing over something wrapped in cloth, looking over their shoulder.
 Panel 12: Hex dropping from a lamp post onto a dark road, landing without a sound. CAPTION: Episode 2 — Glitch.
+
 ## Missions
 Act 1 has three playable missions, matching the three non-cutscene story steps. Each has a briefing card shown in the garage before it starts, an objective line for the HUD, and radio lines. Radio lines play as subtitles at the bottom of the screen with the speaker’s name; pick one at random from each pool and don’t repeat a line within a race. Radio should sound like a real pit wall: clipped, practical, occasionally stepping on each other.
+
 ### Mission 1: Helix Qualifier
 Briefing card
 Title: HELIX QUALIFIER
@@ -549,6 +551,7 @@ Results
 2nd — ROOK: Second. On a street build. We’re in, Spark. We’re in.
 3rd — ROOK: Third. That’s a seat. That’s a Grand Prix seat!
 4th — ROOK: Fourth. Okay. Okay. Give me a minute. I know a guy.
+
 ### Mission 2: Neon Harbor Grand Prix
 Briefing card
 Title: NEON HARBOR GRAND PRIX
@@ -602,6 +605,7 @@ Results
 2nd or 3rd — ROOK: Podium. On a rigged track. Nobody’s laughing at Kettle Street tonight.
 4th — ROOK: Everyone saw that. Everyone. That’s worth something. Not money. But something.
 Any place — NOVA: Next time it’s just you and me. No help. Deal?
+
 ### Mission 3: Ambush at the Garage
 No briefing card; the ambush cutscene leads straight in. Title card on load: AMBUSH AT THE GARAGE — Helix sent Corso Vey and his Warden robots for the core. Hold the garage.
 HUD objectives in order
@@ -648,8 +652,10 @@ Corso Vey, final blow: Jax catches the clamp on a parry, tears the hydraulic arm
 Failure and retry
 On defeat — VEY: Told you. Overtime.
 Retry prompt — KESTREL: I’ve patched what I can. Again?
+
 ## Tutorial prompts
 Prompts use the keyboard and mouse bindings already in the project’s README. Each shows once, in a small holographic box at the top centre, with the key in square brackets, and clears when the player does the action or after 8 seconds. Kestrel “says” them, so they use Kestrel’s voice.
+
 ### Garage (first visit, before the Qualifier)
 When
  | Prompt
@@ -1142,6 +1148,7 @@ Iron
 Aether
  | LOCKED. A margin note in a Guild hand: “The fifth is not a fire. It is the light all fires remember.”
  | 
+
 ## Act 2 hook, menus and UI strings
 ### The hook into Act 2
 Act 1 ends on three open threads, all planted in the ending cutscene, which lead straight into Act 2, “Glitch”:
@@ -1150,6 +1157,7 @@ Rook’s offer. Overclock offers to cover Pip’s treatment at Helix Mercy in ex
 Hex. Overclock has stopped negotiating. Hex is watching the garage and will strike first in Act 2’s ambush.
 Act 2 also brings Wave 1, Glitch: on the first night of Act 2, Kettle Street’s lights blink in a pattern, an ad screen shows Jax’s face for one frame, and a traffic light turns red-magenta and stays that way.
 Post-credits sting (optional, one panel). The Kettle Street traffic camera, lens cracked, slowly turning back to face the garage. Red-magenta text across the bottom: “OVERCLOCK: Version 2.0 deploying. See you soon, Jax.”
+
 ### Title and main menu
 Game title: ARC//DRIVE
 Tagline under the title: Build it. Drive it. Beat the machine.
@@ -1157,21 +1165,26 @@ Press-start prompt: Press any key
 Menu buttons: NEW GAME · CONTINUE · SETTINGS · CREDITS · QUIT
 New game over a save: Start a new game? Your current progress will be lost. [START] [CANCEL]
 Quit confirmation: Leave Neon Harbor? [QUIT] [STAY]
+
 ### Pause menu
 Header: PAUSED
 Buttons: RESUME · RESTART EVENT · SETTINGS · QUIT TO GARAGE · QUIT TO MENU
 Restart confirmation: Restart this event? [RESTART] [CANCEL]
+
 ### Settings labels
 MASTER VOLUME · MUSIC · EFFECTS · VOICE · MOUSE SENSITIVITY · INVERT MOUSE Y · FULLSCREEN · SUBTITLES · BACK
+
 ### Race HUD
 LAP 1 / 3 · POSITION 2 / 4 · BOOST · FINAL LAP · WRONG WAY · FINISHED 1ST · FIREWALL HELD · SIGNAL LOST (shown during a telemetry hack)
 Countdown: 3 · 2 · 1 · GO
+
 ### Fight HUD
 JAX · HEAT · OVERHEATED · WAVE 1 / 3 · CORSO VEY · PARRY! · STAGGERED · FINISHER
 ### Results screen
 Race: RESULTS · PLACE · TIME · BEST LAP · CREDITS EARNED · [CONTINUE] [RETRY]
 Fight: GARAGE HELD · TIME · CREDITS EARNED · [CONTINUE]
 Fight lost: SUIT DOWN · [RETRY FROM WAVE] [QUIT TO MENU]
+
 ### Loading screen tips (one at random)
 Drift into a corner, boost out of it.
 Sit in a rival’s slipstream to gain speed without spending boost.
@@ -1181,8 +1194,10 @@ A parried enemy is an open enemy.
 Heat is power. Too much heat is a nap you take in the middle of a fight.
 Kestrel cannot be hacked. Kestrel would like you to know that.
 Rook’s advice: never fight a man with a hydraulic arm. Rook’s other advice: if you have to, aim for the arm.
+
 ### Credits screen
-Use the credits table already in the design doc (Created by Beatrice; Design, story and art direction: Beatrice; Special thanks: Claude), then the personal message, which Beatrice is still writing. Closing line under the message: Thanks for driving.
+Use the credits table already in the design doc (Created by Beatrice; Design, story and art direction: Beatrice; Special thanks: Claude), then the personal message (Merry Christmas to my 17th favorite brother!). Closing line under the message is still in progress. 
+
 ### Notes for the build
 Every line is plain text with no markup, so it can go straight into GDScript strings or a resource file.
 Lines marked “(if Jax won)” or “(if Jax lost)” need the race result stored by the time the next cutscene plays. If that isn’t wired up, use the “won” versions; they still read fine.
