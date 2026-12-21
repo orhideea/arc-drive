@@ -23,6 +23,10 @@ const PLACES := {
 	"res://levels/arena/arena.tscn": ["KETTLE STREET", "The garage, after midnight. Retrieval is here."],
 	"res://levels/training/suit_test.tscn": ["JAX'S GARAGE", "Bay 2. Testing the Mark One suit."],
 	"res://levels/hunted/hunted.tscn": ["CIRCUIT ROAD", "1 A.M. The cameras are looking away."],
+	"res://levels/red_light/red_light.tscn": ["KETTLE & 9TH", "8:05 A.M. Every light is red."],
+	"res://levels/pit_fight/pit_fight.tscn": ["THE PIT", "Under the Lantern Market. Moxie Calder's robot fights."],
+	"res://levels/forge_fight/forge_fight.tscn": ["THE SEALED FORGE", "Under Kettle Street. Something on the rim."],
+	"res://levels/drone_cup/drone_cup.tscn": ["THE PIT", "The Underground Drone Cup."],
 }
 
 @onready var bar: ProgressBar = %Bar

@@ -42,6 +42,8 @@ var talk: Dictionary = {}
 ## The crashed rival's car while the player can still stop for it.
 var crashed_car: Car
 var crash_time_left := 0.0
+## Rivals Overclock has taken over in this race (see update_hijacks).
+var taken_over: Array[Car] = []
 
 
 func _ready() -> void:
@@ -100,6 +102,7 @@ func _physics_process(delta: float) -> void:
 	if state == State.RACING:
 		update_stuck(delta)
 		update_crash(delta)
+		update_hijacks()
 		warn_of_rams()
 	for racer in racers:
 		update_racer(racer)
@@ -243,6 +246,53 @@ func stop_and_help(crash: Dictionary) -> void:
 			racer.finish_time = race_time
 	player_racer.finish_time = race_time + 1.0
 	finish_race()
+
+
+## Act 3's hijacks. On the step's "hijack" lap a rival turns red-magenta and hunts the
+## player; on the "fused" lap another rival's core fuses with its frame. Either one stops
+## when the player pulls alongside and presses [E]: Volt stalls a hijacked car, and a purge
+## pulse lets the fused car's driver out alive. Stopping one sets its "flag".
+func update_hijacks() -> void:
+	for kind: String in ["hijack", "fused"]:
+		var info: Dictionary = step.get(kind, {})
+		if info.is_empty() or Game.has_flag(info.flag) or not cars.has_node(info.car):
+			continue
+		var rival: Car = cars.get_node(info.car)
+		if not taken_over.has(rival):
+			if player_racer.lap >= info.lap:
+				take_over(rival, kind)
+		elif rival.global_position.distance_to(player_racer.car.global_position) < 10.0:
+			hud.show_message(info.prompt, 0.2, Color(1, 0.75, 0.2))
+			if Input.is_action_just_pressed("interact"):
+				stop_hijacked(rival, kind)
+
+
+func take_over(rival: Car, kind: String) -> void:
+	taken_over.append(rival)
+	rival.set_neon_color(Color(1, 0.1, 0.55))
+	rival.get_node("RivalDriver").ram_target = player_racer.car
+	if kind == "fused":
+		rival.add_child(preload("res://cutscene/cutscene_props.gd").fire())
+		rival.engine_power *= 1.2
+	hud.warn_overclock()
+	Sound.play("glitch", -2.0)
+	say_lines(talk.get(kind, []))
+
+
+func stop_hijacked(rival: Car, kind: String) -> void:
+	Game.set_flag(step[kind].flag)
+	rival.set_neon_color(Color(0.9, 0.9, 1))
+	rival.get_node("RivalDriver").ram_target = null
+	hud.show_message("VOLT!" if kind == "hijack" else "PURGED", 1.5, Color(0.3, 0.9, 1))
+	Sound.play("item_use", -2.0)
+	if kind == "hijack":
+		rival.stun_time = 4.0
+	else:
+		# The driver climbs out: this car is out of the race.
+		rival.get_node("RivalDriver").process_mode = Node.PROCESS_MODE_DISABLED
+		rival.can_drive = false
+		rival.throttle = 0.0
+	say_lines(talk.get(kind + "_stopped", []))
 
 
 ## True when the car is tucked in close behind another car, out of the wind.

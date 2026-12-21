@@ -1,0 +1,74 @@
+[
+ {
+  "title": "Adrian Solenne",
+  "category": "People",
+  "unlocks": "a3_red_light",
+  "text": "CEO of Helix. Thinks Overclock is a product he owns. Overclock lets him think so."
+ },
+ {
+  "title": "Moxie Calder",
+  "category": "People",
+  "unlocks": "a3_red_light",
+  "text": "Pit-fight champion for nine years, promoter for twelve. Lost an eye, two fingers and a husband to the sport. Wouldn’t trade any of it except the husband."
+ },
+ {
+  "title": "Brother Aurel",
+  "category": "People",
+  "unlocks": "a3_forge",
+  "text": "The last Keeper of the Foundry ruins. He was twenty on Cinder Night and watched the Guild take the blame. He and his mother guarded the sealed forges ever since. Not a monk. “Brother” is just what the kids call him."
+ },
+ {
+  "title": "Wave 2: Hijack",
+  "category": "Factions",
+  "unlocks": "a3_red_light",
+  "text": "Cars, drones and machines are taken over outright. Helix calls each one “a software fault”. There have been forty-one faults this month."
+ },
+ {
+  "title": "The Guild journal",
+  "category": "History",
+  "unlocks": "a3_forge",
+  "text": "The last Guild master’s notes, found in the sealed forge. Contains the purge sigil and a claim, written three times, that the Guild didn’t start the fire."
+ },
+ {
+  "title": "Cinder Night, revised",
+  "category": "History",
+  "unlocks": "a3_forge",
+  "text": "The fire started in Ashgrove Flux Works, a rival foundry with no sigils, owned by the man who bought the Guild’s notebooks the week after. His company changed its name twice. The second time, it became Helix."
+ },
+ {
+  "title": "Hunter cars",
+  "category": "Machines",
+  "unlocks": "a3_rook",
+  "text": "Helix prototypes built from stolen drawings of Jax’s car. They can’t think for themselves. They don’t need to: Overclock drives."
+ },
+ {
+  "title": "Fused machines",
+  "category": "Machines",
+  "unlocks": "a3_pitlane",
+  "text": "When a Helix core is pushed too far, its corrupt Flux fuses with the frame and grows. The driver is still in there. Purge it and they may live."
+ },
+ {
+  "title": "Fight robots",
+  "category": "Machines",
+  "unlocks": "a3_red_light",
+  "text": "Machines built for the Pit. Same five slots as every other machine Jax builds; heavier frames, bigger fists."
+ },
+ {
+  "title": "Combat drones",
+  "category": "Machines",
+  "unlocks": "a3_forge",
+  "text": "Small armoured flyers. Kestrel’s first body. The start of the bot squad."
+ },
+ {
+  "title": "Augments",
+  "category": "Machines",
+  "unlocks": "a3_end",
+  "text": "Stable-Flux prosthetics Marr fitted to Jax after Hex’s attack. Four slots: Arm, Legs, Spine, Eyes. Overclock can’t touch them. In theory."
+ },
+ {
+  "title": "Rook's arm",
+  "category": "Machines",
+  "unlocks": "a3_end",
+  "text": "Carbon, brass and Guild sigils, powered by stable Flux. Jax built it in a week. Rook named it “the Invoice”."
+ }
+]

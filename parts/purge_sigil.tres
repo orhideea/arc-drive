@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "purge_sigil"
+display_name = "Purge Sigil"
+slot = "module"
+description = "The Guild's purge mark, etched on a brass plate. Corrupt Flux that touches the car remembers what it was, and lets go."
+flavour = "\"It reminds the light what it was.\""
+price = 3000
+shielding = 0.6

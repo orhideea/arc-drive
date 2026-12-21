@@ -16,6 +16,9 @@ const PORTRAITS := {
 	"VESNA KADE": "res://characters/kade.tscn",
 	"DEX VARGA": "res://characters/dex.tscn",
 	"SGT. TAMSIN HOLLOWAY": "res://characters/holloway.tscn",
+	"ADRIAN SOLENNE": "res://characters/solenne.tscn",
+	"MOXIE CALDER": "res://characters/moxie.tscn",
+	"BROTHER AUREL": "res://characters/aurel.tscn",
 }
 const CARD_COLOR := Color(0, 0.9, 1)
 

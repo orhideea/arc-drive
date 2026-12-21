@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "pit_brawler_frame"
+display_name = "Pit Brawler Frame"
+slot = "frame"
+description = "Built for Moxie's fight robots: wide stance, slow to turn, very hard to knock off line."
+flavour = "Moxie's spare. She wants it back. She won't get it back."
+price = 2400
+mass = 220.0
+grip = 0.8
+shielding = 0.1

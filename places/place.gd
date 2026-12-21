@@ -9,6 +9,7 @@ extends Node3D
 const CHARACTER_FOLDER := "res://characters/%s.tscn"
 const PROPS := preload("res://cutscene/cutscene_props.gd")
 const NIGHT := preload("res://levels/night_environment.tres")
+const SIGIL_CARD := preload("res://ui/sigil_card.gd")
 ## How tall the invisible walls around an open-air place are.
 const WALL_HEIGHT := 4.0
 
@@ -84,6 +85,9 @@ func _ready() -> void:
 		add_spot(data.buy.at, data.buy.prompt).interacted.connect(_on_buy)
 	if data.has("race_at"):
 		add_spot(data.race_at.at, data.race_at.prompt).interacted.connect(_on_race)
+	for pad: Dictionary in data.get("sigils", []):
+		if not Game.has_flag(pad.flag) and is_for_now(pad, false):
+			add_spot(pad.at, pad.prompt).interacted.connect(_on_sigil.bind(pad))
 	add_spot(data.exit.at, data.exit.prompt).interacted.connect(leave)
 
 	player.position = to_vector(data.spawn)
@@ -195,6 +199,29 @@ func _on_choice(choice: Dictionary) -> void:
 		Game.give_part(option.gives)
 	if Game.check_step_done():
 		return
+	player.can_move = true
+
+
+## A Guild sigil pad, such as the three on the sealed forge's door: the player traces its
+## shape on the sigil card. A pad with "after_flag" waits until the one before it is done.
+func _on_sigil(pad: Dictionary) -> void:
+	if Game.has_flag(pad.flag):
+		Messages.say(pad.get("done_note", "The sigil glows, already traced."))
+		return
+	if not is_for_now(pad):
+		Messages.say(pad.get("not_yet", "Not this one yet."))
+		return
+	player.can_move = false
+	Messages.play_conversation(pad.get("intro", []))
+	await Messages.conversation_finished
+	var card: Node = SIGIL_CARD.open_over(self, pad.shape, "AUREL")
+	var traced: bool = await card.finished
+	if traced:
+		Game.set_flag(pad.flag)
+		Messages.play_conversation(pad.lines)
+		await Messages.conversation_finished
+		if Game.check_step_done():
+			return
 	player.can_move = true
 
 

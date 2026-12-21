@@ -122,6 +122,7 @@ func _ready() -> void:
 		terminal.puzzle_id = "uplink"
 		$Garage/Terminal.prompt = "Use terminal (trace the scanner)"
 		$Garage/Terminal.interacted.connect(open_screen.bind(terminal))
+	set_up_act_3(step)
 
 	update_credits()
 	update_goal()
@@ -254,6 +255,8 @@ func open_crucible() -> void:
 func arrival_spot(spot: String) -> Vector3:
 	if spot.begins_with("door:"):
 		return doors[spot.trim_prefix("door:")].position + Vector3(0, 0.25, 1.6)
+	if spot == "manhole":
+		return $ManholeInspect.position + Vector3(0, 0, 1.5)
 	return ARRIVAL_SPOTS[spot]
 
 
@@ -368,3 +371,43 @@ func _on_rook_talk() -> void:
 	if rook_talks > 1:
 		lines = ROOK_LATER_LINES.get(step_id, lines)
 	Messages.play_conversation(lines)
+
+
+## Act 3: the Guild manhole opens while the Foundry ruins are open, Rook's choice is made
+## in the garage, and Rook is only in the garage for the Kettle 500 if Jax kept them.
+func set_up_act_3(step: Dictionary) -> void:
+	var places := Place.load_places()
+	if places.has("foundry_ruins") and Place.is_open(places.foundry_ruins, Game):
+		$ManholeInspect.prompt = "Climb down the Guild manhole"
+		$ManholeInspect.interacted.connect(go_to_place.bind("foundry_ruins"))
+	if step.has("choice") and not Game.has_flag(step.choice.flag):
+		$Garage/RookTalk.prompt = step.choice.prompt
+		$Garage/RookTalk.interacted.disconnect(_on_rook_talk)
+		$Garage/RookTalk.interacted.connect(make_choice.bind(step.choice))
+	if step.has("rook_away_unless") and not Game.has_flag(step.rook_away_unless):
+		$Garage/Rook.queue_free()
+		$Garage/RookTalk.queue_free()
+
+
+## A decision on a card in the garage, such as what to do about Rook.
+func make_choice(choice: Dictionary) -> void:
+	player.can_move = false
+	Messages.play_conversation(choice.intro)
+	await Messages.conversation_finished
+	var card := ChoiceCard.new()
+	card.add_text(choice.title, 34, Color(0.2, 0.9, 1))
+	for option: Dictionary in choice.options:
+		card.add_choice(option.id, option.label, true, option.get("note", ""))
+	add_child(card)
+	var picked: String = await card.chosen
+	if picked == "":
+		player.can_move = true
+		return
+	var option := Place.find_option(choice, picked)
+	Messages.play_conversation(option.lines)
+	await Messages.conversation_finished
+	Game.set_flag(option.sets)
+	Game.set_flag(choice.flag)
+	if Game.check_step_done():
+		return
+	player.can_move = true
