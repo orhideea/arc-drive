@@ -5,6 +5,7 @@ signal closed
 
 
 func _ready() -> void:
+	add_to_group("menu_screens")
 	%Back.pressed.connect(close)
 	%Start.pressed.connect(_on_start_pressed)
 	%Garage.pressed.connect(_on_garage_pressed)
@@ -26,7 +27,6 @@ func open() -> void:
 
 func close() -> void:
 	hide()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	closed.emit()
 
 
@@ -37,7 +37,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_start_pressed() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Game.start_event()
 
 

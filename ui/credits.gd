@@ -11,6 +11,7 @@ const FAST_SCROLL_SPEED := 400.0
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	text.position.y = size.y
+	$Back.pressed.connect(finish)
 
 
 func _process(delta: float) -> void:

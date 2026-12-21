@@ -2,6 +2,9 @@ extends Node
 ## Keeps the player's progress between scenes: credits, parts, the story, settings.
 ## Added to the project as the "Game" autoload.
 
+## Sent when a keyboard shortcut changes a setting, so an open settings screen can update.
+signal settings_changed
+
 const SAVE_PATH := "user://save.cfg"
 const SETTINGS_PATH := "user://settings.cfg"
 const MAIN_MENU := "res://ui/main_menu.tscn"
@@ -173,6 +176,7 @@ const DEFAULT_SETTINGS := {
 	"invert_mouse_y": false,
 	"fullscreen": true,
 	"subtitles": true,
+	"muted": false,
 }
 
 var credits := STARTING_CREDITS
@@ -197,6 +201,8 @@ var objective := ""
 
 
 func _ready() -> void:
+	# The M and F11 shortcuts work in every menu, including while the game is paused.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	reset_progress()
 	load_game()
 	load_settings()
@@ -247,6 +253,21 @@ func load_game() -> void:
 	car_design.merge(file.get_value("progress", "car_design", {}), true)
 
 
+## M mutes and unmutes, F11 switches full screen on and off. Text fields get their keys first.
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	if event.keycode == KEY_M:
+		settings.muted = not settings.muted
+	elif event.keycode == KEY_F11:
+		settings.fullscreen = not settings.fullscreen
+	else:
+		return
+	get_viewport().set_input_as_handled()
+	save_settings()
+	settings_changed.emit()
+
+
 func save_settings() -> void:
 	var file := ConfigFile.new()
 	for key in settings:
@@ -264,6 +285,7 @@ func load_settings() -> void:
 
 
 func apply_settings() -> void:
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), settings.muted)
 	set_bus_volume("Master", settings.master_volume)
 	set_bus_volume("Music", settings.music_volume)
 	set_bus_volume("Effects", settings.effects_volume)

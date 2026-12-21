@@ -25,8 +25,9 @@ Open the folder in Godot 4.8 and press F5. The game starts in the test track.
 | Handbrake (drift) | Space | B |
 | Boost | Shift | A |
 | Reset car | R | Back |
-| Look around | Mouse | Right stick |
-| Free the mouse | Escape | |
+| Look around | Hold right mouse and drag, two-finger drag, or Z and X | Right stick |
+| Pause | Escape or the II button | Start |
+| Mute, full screen | M, F11 | |
 
 These are also mapped for the suit, ready for later steps:
 

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://ui/pause_menu.gd" id="1_script"]
 [ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://ui/settings_screen.tscn" id="3_settings"]
+[ext_resource type="Script" path="res://ui/fit_scroll.gd" id="4_fit"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -25,20 +26,24 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_theme")
 
-[node name="Buttons" type="VBoxContainer" parent="Center"]
+[node name="Scroll" type="ScrollContainer" parent="Center"]
+layout_mode = 2
+script = ExtResource("4_fit")
+
+[node name="Buttons" type="VBoxContainer" parent="Center/Scroll"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Center/Buttons"]
+[node name="Title" type="Label" parent="Center/Scroll/Buttons"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.9, 1, 1)
 theme_override_font_sizes/font_size = 44
 text = "PAUSED"
 horizontal_alignment = 1
 
-[node name="Next" type="Label" parent="Center/Buttons"]
+[node name="Next" type="Label" parent="Center/Scroll/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(520, 0)
 layout_mode = 2
@@ -47,32 +52,32 @@ theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Resume" type="Button" parent="Center/Buttons"]
+[node name="Resume" type="Button" parent="Center/Scroll/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "RESUME"
 
-[node name="Restart" type="Button" parent="Center/Buttons"]
+[node name="Restart" type="Button" parent="Center/Scroll/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "RESTART EVENT"
 
-[node name="SkipTraining" type="Button" parent="Center/Buttons"]
+[node name="SkipTraining" type="Button" parent="Center/Scroll/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "SKIP TRAINING"
 
-[node name="Settings" type="Button" parent="Center/Buttons"]
+[node name="Settings" type="Button" parent="Center/Scroll/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "SETTINGS"
 
-[node name="QuitToGarage" type="Button" parent="Center/Buttons"]
+[node name="QuitToGarage" type="Button" parent="Center/Scroll/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "QUIT TO GARAGE"
 
-[node name="QuitToMenu" type="Button" parent="Center/Buttons"]
+[node name="QuitToMenu" type="Button" parent="Center/Scroll/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "QUIT TO MENU"

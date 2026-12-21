@@ -2,7 +2,7 @@ extends CanvasLayer
 ## Esc pauses the game in the garage, in races and in fights.
 ## Added to the project as the "PauseMenu" autoload.
 
-var mouse_mode_before_pause := Input.MOUSE_MODE_CAPTURED
+var mouse_mode_before_pause := Input.MOUSE_MODE_VISIBLE
 var confirm_action := Callable()
 ## A pause button in the top right corner, for players who don't know about Esc.
 var pause_button: Button
@@ -57,7 +57,9 @@ func add_pause_button() -> void:
 
 
 func _process(_delta: float) -> void:
-	pause_button.visible = can_pause() and not get_tree().paused
+	# The buttons would sit on top of the garage, codex and other full screens.
+	var screen_open := get_tree().get_nodes_in_group("menu_screens").any(func(screen: Control) -> bool: return screen.visible)
+	pause_button.visible = can_pause() and not get_tree().paused and not screen_open
 	view_button.visible = pause_button.visible
 
 

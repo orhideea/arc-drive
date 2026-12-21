@@ -11,6 +11,7 @@ var entries: Array = []
 
 
 func _ready() -> void:
+	add_to_group("menu_screens")
 	list.item_selected.connect(_on_item_selected)
 	%Back.pressed.connect(close)
 	hide()

@@ -19,7 +19,7 @@ func _init() -> void:
 	layer = 50
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var dim := ColorRect.new()
-	dim.color = Color(0.01, 0.02, 0.05, 0.88)
+	dim.color = Color(0.01, 0.02, 0.05, 0.92)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 	var center := CenterContainer.new()

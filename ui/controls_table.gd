@@ -4,6 +4,12 @@ extends GridContainer
 ## Used by the settings screen and by the controls cards shown before each new kind of play.
 
 const SECTIONS := {
+	"shortcuts": ["KEYBOARD SHORTCUTS", [
+		["M", "Mute or unmute"],
+		["F11", "Full screen on or off"],
+		["Esc", "Back, or pause"],
+		["Space", "Pause or resume a cutscene"],
+	]],
 	"driving": ["DRIVING", [
 		["W  or  Up", "Accelerate"],
 		["S  or  Down", "Brake, then reverse"],
@@ -13,10 +19,11 @@ const SECTIONS := {
 		["F", "Use a pickup"],
 		["R", "Back on the track if stuck"],
 		["V  or  middle mouse", "Change the camera (first person too)"],
+		["Right mouse drag  or  Z X", "Turn the camera (trackpad: two-finger drag)"],
 	]],
 	"on_foot": ["ON FOOT", [
 		["W A S D  or  arrows", "Walk"],
-		["Mouse", "Look around"],
+		["Right mouse drag  or  Z X", "Turn the camera (trackpad: two-finger drag)"],
 		["E", "Use, talk, open"],
 		["Space", "Jump"],
 		["Shift", "Dodge"],
@@ -27,7 +34,7 @@ const SECTIONS := {
 	"fight": ["SUIT FIGHT", [
 		["W A S D", "Move. The suit faces the nearest enemy"],
 		["Left mouse  or  J", "Light attack"],
-		["Right mouse  or  K", "Heavy attack, staggers"],
+		["Right mouse  or  K", "Heavy attack, staggers. Drag with it to turn the camera"],
 		["F  or  L", "Parry: tap just before a hit"],
 		["Space", "Dodge when an enemy glows"],
 		["E", "Grab a staggered enemy"],
@@ -37,7 +44,7 @@ const SECTIONS := {
 		["Esc  or  II button", "Pause"],
 		["Mouse wheel", "Zoom the camera"],
 		["V  or  VIEW button", "Change the camera"],
-		["Hold Alt", "Free the mouse pointer to click buttons"],
+		["Mouse pointer", "Always on screen: click the II and VIEW buttons"],
 	]],
 }
 const KEY_COLOR := Color(0, 0.9, 1)
