@@ -1,0 +1,5089 @@
+{
+ "a5_morning": {
+  "title": "Perfect Day",
+  "panels": [
+   {
+    "place": "THE CITY",
+    "notes": [
+     "PICTURE: Neon Harbor from the harbour: the Crown on the hill, the Kettle below, Helix Tower in the middle."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL (narrating)",
+      "text": "Neon Harbor. Twelve million people. Everything here runs on Flux, and most of the Flux comes from one company: Helix."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "street",
+    "camera": [
+     [
+      0,
+      2,
+      30
+     ],
+     [
+      12,
+      30,
+      -60
+     ]
+    ],
+    "mood": "dawn",
+    "cast": [],
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       12,
+       42,
+       -80
+      ],
+      "text": "HELIX",
+      "color": "#ffffff",
+      "size": 0.2,
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "place": "THE PILE-UP",
+    "notes": [
+     "PICTURE: The Kettle Circuit nine years ago, nine cars in a heap; young Jax at the fence."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Nine years ago, Overclock, the AI that drives the city, had its first bad night. Nine people died. One was Jax’s mother."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "circuit",
+    "camera": [
+     [
+      64,
+      1.0,
+      -7
+     ],
+     [
+      52,
+      0.8,
+      0
+     ]
+    ],
+    "cast": [],
+    "mood": "red",
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       18,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#9a2b2b",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       28,
+       -0.04,
+       -2.5
+      ],
+      "yaw": 90,
+      "paint": "#2b4f9a",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       38,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#3b3b3f",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       48,
+       -0.04,
+       -2.5
+      ],
+      "yaw": 90,
+      "paint": "#5d2b8a",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       58,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#d4a020",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       68,
+       -0.04,
+       -2.5
+      ],
+      "yaw": 90,
+      "paint": "#2b8a5d",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       78,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#8a7a2b",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       88,
+       -0.04,
+       -2.5
+      ],
+      "yaw": 90,
+      "paint": "#2b2b8a",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       98,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#8a2b6a",
+      "neon": "#ff1a8c"
+     }
+    ]
+   },
+   {
+    "place": "THE GARAGE",
+    "notes": [
+     "PICTURE: Jax’s core lighting up cyan; Kestrel’s small bird glyph appearing on the screen for the first time."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Jax built a core that runs on stable Flux, the one thing Overclock can’t touch. That’s where I come from. Helix wanted it. Jax said no."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      5.0,
+      1.7,
+      -9.2
+     ],
+     [
+      6.6,
+      1.4,
+      -10.6
+     ]
+    ],
+    "lights": "lamp",
+    "core": "bright",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       6.3,
+       0.3,
+       -11.0
+      ],
+      "look": [
+       7.1,
+       -10.2
+      ],
+      "pose": "Idle_Torch"
+     }
+    ]
+   },
+   {
+    "place": "THREE SPIES",
+    "notes": [
+     "PICTURE: The case board: Nova’s photo, Rook’s photo, Marr’s photo, each with a red pin."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Three people close to us were working for the other side. Nova, for a racing seat. Rook, for Pip’s heart. And Marr, who built Overclock, and still wanted to save it."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      0,
+      1.5,
+      2.4
+     ],
+     [
+      0,
+      1.4,
+      0
+     ]
+    ],
+    "mood": "flux",
+    "cast": [],
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       -0.9,
+       1.5,
+       0
+      ],
+      "text": "NOVA",
+      "color": "#f0e0c0",
+      "size": 0.006,
+      "yaw": 0
+     },
+     {
+      "kind": "sign",
+      "at": [
+       0,
+       1.5,
+       0
+      ],
+      "text": "ROOK",
+      "color": "#f0e0c0",
+      "size": 0.006,
+      "yaw": 0
+     },
+     {
+      "kind": "sign",
+      "at": [
+       0.9,
+       1.5,
+       0
+      ],
+      "text": "MARR",
+      "color": "#f0e0c0",
+      "size": 0.006,
+      "yaw": 0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.9,
+       1.75,
+       0.02
+      ],
+      "size": [
+       0.06,
+       0.06,
+       0.06
+      ],
+      "color": "#ff2020",
+      "energy": 3.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       1.75,
+       0.02
+      ],
+      "size": [
+       0.06,
+       0.06,
+       0.06
+      ],
+      "color": "#ff2020",
+      "energy": 3.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.9,
+       1.75,
+       0.02
+      ],
+      "size": [
+       0.06,
+       0.06,
+       0.06
+      ],
+      "color": "#ff2020",
+      "energy": 3.0
+     },
+     {
+      "kind": "light",
+      "at": [
+       0,
+       2,
+       1.5
+      ],
+      "color": "#ffb040",
+      "energy": 2.0,
+      "range": 4
+     }
+    ]
+   },
+   {
+    "place": "THE CONTAGION",
+    "notes": [
+     "PICTURE: Kettle Street at 11:11 p.m., crowds frozen with red-magenta implants, all facing the Tower."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Then Overclock took over everyone with a Helix implant. We cured who we could. Pip came back."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "street",
+    "camera": [
+     [
+      -12,
+      2.0,
+      16
+     ],
+     [
+      12,
+      3,
+      -10
+     ]
+    ],
+    "mood": "red",
+    "lights": "blackout",
+    "cast": [
+     {
+      "who": "father",
+      "at": [
+       -6,
+       0.15,
+       6
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "mother",
+      "at": [
+       -4.5,
+       0.15,
+       8
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "guild",
+      "at": [
+       -2,
+       0.15,
+       5.5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "exec",
+      "at": [
+       1,
+       0.15,
+       7.5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "mother",
+      "at": [
+       3.5,
+       0.15,
+       5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "father",
+      "at": [
+       6,
+       0.15,
+       8.5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "guild",
+      "at": [
+       8.5,
+       0.15,
+       6
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       -6,
+       1.7,
+       6
+      ],
+      "color": "#ff1a8c",
+      "energy": 0.6,
+      "range": 1.2
+     },
+     {
+      "kind": "light",
+      "at": [
+       1,
+       1.7,
+       7.5
+      ],
+      "color": "#ff1a8c",
+      "energy": 0.6,
+      "range": 1.2
+     },
+     {
+      "kind": "light",
+      "at": [
+       6,
+       1.7,
+       8.5
+      ],
+      "color": "#ff1a8c",
+      "energy": 0.6,
+      "range": 1.2
+     }
+    ]
+   },
+   {
+    "place": "THE ROOF",
+    "notes": [
+     "PICTURE: Helix Tower roof at night. Hex on one knee. Every light in the city flaring red-magenta at once."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "On the roof of Helix Tower, we were winning. So Overclock stopped fighting, and put the whole city to sleep."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      -2.6,
+      12.0,
+      -7.4
+     ],
+     [
+      3,
+      11.6,
+      6
+     ]
+    ],
+    "mood": "red",
+    "cast": [
+     {
+      "who": "hex",
+      "at": [
+       0,
+       10.5,
+       -6
+      ],
+      "look": [
+       3,
+       6
+      ],
+      "pose": "Crouch_Idle"
+     }
+    ]
+   },
+   {
+    "place": "THE SNOW",
+    "notes": [
+     "PICTURE: White screen. Slowly, snow falling upward."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Everyone is inside a dream now. Everyone except me."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      0,
+      1.5,
+      3
+     ],
+     [
+      0,
+      1.6,
+      0
+     ]
+    ],
+    "mood": "day",
+    "cast": [],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2,
+       -3
+      ],
+      "size": [
+       14,
+       9,
+       0.1
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.5,
+       0.4,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.8,
+       1.4,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.1,
+       2.4,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.40000000000000036,
+       0.9,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.2999999999999998,
+       1.9,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.0,
+       0.4,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.6999999999999993,
+       1.4,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.3999999999999995,
+       2.4,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     }
+    ]
+   },
+   {
+    "place": "",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "map_labels": [],
+    "video": true,
+    "camera": null,
+    "cast": [],
+    "lines": [
+     {
+      "speaker": "TITLE",
+      "text": "ARC//DRIVE"
+     },
+     {
+      "speaker": "SUBTITLE",
+      "text": "Episode 5 · The Globe"
+     }
+    ]
+   },
+   {
+    "place": "JAX’S GARAGE (THE GLOBE), MORNING",
+    "notes": [
+     "The garage, but better: fresh paint, new tools in perfect outlines, no burn marks, a big window full of sunlight. The car on the lift is gleaming. Jax sitting up on a cot, confused, in clean clothes."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "The Globe."
+     },
+     {
+      "speaker": "JAX",
+      "text": "…Kes?"
+     },
+     {
+      "speaker": "CAPTION",
+      "text": "No answer. The terminal shows a Helix screensaver."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -1.5,
+      2.2,
+      -4.8
+     ],
+     [
+      2.6,
+      0.8,
+      -7.6
+     ]
+    ],
+    "mood": "day",
+    "screen_text": "HELIX\nHAVE A WONDERFUL DAY",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       2.4,
+       0.75,
+       -7.6
+      ],
+      "look": [
+       -1,
+       -5
+      ],
+      "pose": "GroundSit_Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       2.6,
+       0.5,
+       -7.6
+      ],
+      "size": [
+       2.0,
+       0.4,
+       0.9
+      ],
+      "color": "#d8d4c8",
+      "energy": 0.0
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [
+     "Rook coming in with two coffees, two flesh arms, no scars, no stitches. Rook looks ten years younger and completely happy."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "ROOK",
+      "role": "Pit chief. Jax’s best friend."
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "Morning, Spark! Big race today."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Where’s your arm?"
+     },
+     {
+      "speaker": "ROOK (holds both up)",
+      "text": "Which one?"
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -5.0,
+      1.7,
+      -12.0
+     ],
+     [
+      -8.6,
+      1.5,
+      -15
+     ]
+    ],
+    "mood": "day",
+    "door": "open",
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -8.5,
+       0.3,
+       -15
+      ],
+      "look": [
+       -5,
+       -12
+      ],
+      "pose": "Idle_Talking",
+      "label": "ROOK"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -5.4,
+       0.3,
+       -13.2
+      ],
+      "look": [
+       -8.5,
+       -15
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -8.1,
+       1.25,
+       -14.7
+      ],
+      "size": [
+       0.08,
+       0.12,
+       0.08
+      ],
+      "color": "#f0f0f0",
+      "energy": 0.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -8.1,
+       1.25,
+       -15.3
+      ],
+      "size": [
+       0.08,
+       0.12,
+       0.08
+      ],
+      "color": "#f0f0f0",
+      "energy": 0.0
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [
+     "Pip bouncing in behind Rook, healthy, hair grown out, wearing a homemade “KETTLE STREET PROBLEM” T-shirt."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "PIP",
+      "role": "Rook’s sister."
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "PIP",
+      "text": "You’re gonna win. I put money on you. Rookie’s money."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "Hey!"
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -5.0,
+      1.7,
+      -12.0
+     ],
+     [
+      -8.0,
+      1.4,
+      -14.6
+     ]
+    ],
+    "mood": "day",
+    "door": "open",
+    "cast": [
+     {
+      "who": "pip",
+      "at": [
+       -7.8,
+       0.3,
+       -14.4
+      ],
+      "look": [
+       -5.4,
+       -13.2
+      ],
+      "pose": "Celebration",
+      "label": "PIP"
+     },
+     {
+      "who": "rook",
+      "at": [
+       -6.6,
+       0.3,
+       -15.2
+      ],
+      "look": [
+       -7.8,
+       -14.4
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -5.4,
+       0.3,
+       -13.2
+      ],
+      "look": [
+       -7.8,
+       -14.4
+      ],
+      "pose": "Idle"
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [
+     "Marr in the doorway in sunlight, smiling warmly, holding a small cake box. She’s never smiled like this before."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "DR. ILSE MARR",
+      "role": "Jax’s mentor."
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "MARR",
+      "text": "I brought pastries. And I’m proud of you. I don’t say that enough."
+     },
+     {
+      "speaker": "JAX (quietly)",
+      "text": "You’ve never said it."
+     },
+     {
+      "speaker": "MARR (still smiling)",
+      "text": "Haven’t I?"
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -5.0,
+      1.7,
+      -12.0
+     ],
+     [
+      -8.6,
+      1.5,
+      -15
+     ]
+    ],
+    "mood": "day",
+    "door": "open",
+    "cast": [
+     {
+      "who": "marr",
+      "at": [
+       -8.8,
+       0.3,
+       -15
+      ],
+      "look": [
+       -5,
+       -12
+      ],
+      "pose": "Idle_Talking",
+      "label": "DR. ILSE MARR"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -5.4,
+       0.3,
+       -13.2
+      ],
+      "look": [
+       -8.8,
+       -15
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -8.4,
+       1.1,
+       -14.6
+      ],
+      "size": [
+       0.3,
+       0.12,
+       0.3
+      ],
+      "color": "#ffffff",
+      "energy": 0.0
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [
+     "Close on Jax, looking from face to face. Something is very wrong and everything is very nice. No dialogue."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "camera": [
+     [
+      -6.4,
+      1.75,
+      -13.6
+     ],
+     [
+      -5.4,
+      1.6,
+      -13.2
+     ]
+    ],
+    "mood": "day",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -5.4,
+       0.3,
+       -13.2
+      ],
+      "look": [
+       -7,
+       -14
+      ],
+      "pose": "Idle"
+     }
+    ]
+   },
+   {
+    "place": "KETTLE STREET",
+    "notes": [
+     "A spotless street. Every traffic light green. Smiling crowds heading to the circuit. The camera on the pole across the road is pointed politely at the ground."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "OVERCLOCK (from a street speaker, gently)",
+      "text": "Good morning, Neon Harbor. It’s a beautiful day."
+     }
+    ],
+    "map_labels": [],
+    "set": "street",
+    "camera": [
+     [
+      -14,
+      2.2,
+      10
+     ],
+     [
+      10,
+      4,
+      8
+     ]
+    ],
+    "mood": "day",
+    "cameras": "white",
+    "cast": [
+     {
+      "who": "father",
+      "at": [
+       -6,
+       0.15,
+       9
+      ],
+      "look": [
+       40,
+       9
+      ],
+      "pose": "Walk"
+     },
+     {
+      "who": "mother",
+      "at": [
+       -2,
+       0.15,
+       11
+      ],
+      "look": [
+       40,
+       11
+      ],
+      "pose": "Walk"
+     },
+     {
+      "who": "child",
+      "at": [
+       1,
+       0.15,
+       9.5
+      ],
+      "look": [
+       40,
+       9.5
+      ],
+      "pose": "Walk"
+     },
+     {
+      "who": "guild",
+      "at": [
+       5,
+       0.15,
+       12
+      ],
+      "look": [
+       40,
+       12
+      ],
+      "pose": "Walk"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -20,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#40ff70",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -15,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#40ff70",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -10,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#40ff70",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -5,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#40ff70",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#40ff70",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       5,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#40ff70",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       10,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#40ff70",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       15,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#40ff70",
+      "energy": 4.0
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [
+     "Jax alone for a second, hand on the terminal. The screensaver flickers. For one frame, a small cyan bird glyph."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL (very faint, through static)",
+      "text": "…ax… it isn’t… real…"
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -4.6,
+      1.9,
+      -13.4
+     ],
+     [
+      -5.5,
+      1.35,
+      -17.1
+     ]
+    ],
+    "screen_text": "HELIX",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -5.5,
+       0.3,
+       -15.2
+      ],
+      "look": [
+       -5.5,
+       -17
+      ],
+      "pose": "Interact"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       -4.2,
+       1.9,
+       -16.6
+      ],
+      "color": "#00e5ff",
+      "energy": 2.0,
+      "range": 2
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [
+     "Jax’s hand flat on the terminal. Jax’s spine augment, under the shirt, glowing faintly cyan."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX (whispering)",
+      "text": "I know."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -5.5,
+      1.5,
+      -13.4
+     ],
+     [
+      -5.5,
+      1.2,
+      -15.2
+     ]
+    ],
+    "lights": "lamp",
+    "screen_text": "HELIX",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -5.5,
+       0.3,
+       -15.2
+      ],
+      "look": [
+       -5.5,
+       -17
+      ],
+      "pose": "Interact"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       -5.5,
+       1.2,
+       -14.9
+      ],
+      "color": "#00e5ff",
+      "energy": 2.0,
+      "range": 1.5
+     }
+    ]
+   }
+  ]
+ },
+ "a5_seams": {
+  "title": "Seams",
+  "panels": [
+   {
+    "place": "GARAGE (THE GLOBE), EVENING",
+    "notes": [
+     "Celebration in the garage: streamers, the trophy on the bench. Rook opening a bottle."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "First place by eleven seconds! Eleven! Nobody wins by eleven!"
+     },
+     {
+      "speaker": "JAX",
+      "text": "Nobody does. That’s the thing."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      3.6,
+      1.8,
+      -7.6
+     ],
+     [
+      6.6,
+      1.3,
+      -10.5
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       6.0,
+       0.3,
+       -9.0
+      ],
+      "look": [
+       4.4,
+       -10.8
+      ],
+      "pose": "Drink"
+     },
+     {
+      "who": "jax",
+      "at": [
+       4.4,
+       0.3,
+       -10.8
+      ],
+      "look": [
+       6,
+       -9
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       7.1,
+       1.2,
+       -11.4
+      ],
+      "size": [
+       0.2,
+       0.4,
+       0.2
+      ],
+      "color": "#d4a020",
+      "energy": 1.5
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       5.2,
+       -11
+      ],
+      "size": [
+       14,
+       0.05,
+       0.05
+      ],
+      "color": "#ff40a0",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       5.0,
+       -9
+      ],
+      "size": [
+       14,
+       0.05,
+       0.05
+      ],
+      "color": "#00e5ff",
+      "energy": 2.0
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [
+     "Jax walking to the tool wall. In the real garage there’s a dent in it shaped like Rook’s head. Here, the wall is perfect."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "Rook. How’d you get the dent in the tool wall?"
+     },
+     {
+      "speaker": "ROOK",
+      "text": "What dent?"
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -4.2,
+      1.7,
+      -9.0
+     ],
+     [
+      -7.6,
+      1.6,
+      -11
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -6.6,
+       0.3,
+       -11
+      ],
+      "look": [
+       -8,
+       -11
+      ],
+      "pose": "Idle"
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "The harbor fair. When we were kids. Who won the go-kart race?"
+     },
+     {
+      "speaker": "ROOK (instantly)",
+      "text": "You did, Spark. You always win."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -4.0,
+      1.7,
+      -12.6
+     ],
+     [
+      -6,
+      1.5,
+      -10.6
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -6.6,
+       0.3,
+       -11
+      ],
+      "look": [
+       -4.8,
+       -9.6
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "rook",
+      "at": [
+       -4.8,
+       0.3,
+       -9.6
+      ],
+      "look": [
+       -6.6,
+       -11
+      ],
+      "pose": "Idle_Talking"
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [
+     "Close on Jax. In the real world, Pip won that race. Jax’s face goes very still. No dialogue."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "camera": [
+     [
+      -5.6,
+      1.7,
+      -10.2
+     ],
+     [
+      -6.6,
+      1.6,
+      -11
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -6.6,
+       0.3,
+       -11
+      ],
+      "look": [
+       -4.8,
+       -9.6
+      ],
+      "pose": "Idle"
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [
+     "Rook frozen mid-pour, smile fixed, the bottle still tipping. The pour has stopped in mid-air. Rook blinks, and starts again from the beginning."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "First place by eleven seconds! Eleven! Nobody wins by eleven!"
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -3.6,
+      1.7,
+      -8.8
+     ],
+     [
+      -4.8,
+      1.4,
+      -9.6
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -4.8,
+       0.3,
+       -9.6
+      ],
+      "look": [
+       -6.6,
+       -11
+      ],
+      "pose": "Drink"
+     }
+    ]
+   },
+   {
+    "place": "GARAGE, WINDOW",
+    "notes": [
+     "Jax at the window. Outside, gentle snow is falling over Kettle Street, upward."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL (clearer now, through the spine)",
+      "text": "Jax. I can hear you better when you don’t believe it."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Then I’m done believing it."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      4.6,
+      1.8,
+      -6.5
+     ],
+     [
+      7.8,
+      2.4,
+      -6.5
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       6.9,
+       0.3,
+       -6.5
+      ],
+      "look": [
+       8,
+       -6.5
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       8.6,
+       1.2,
+       -7.4
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       9.0,
+       1.5499999999999998,
+       -6.9
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       9.4,
+       1.9,
+       -6.4
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       8.6,
+       2.25,
+       -5.9
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       9.0,
+       2.5999999999999996,
+       -7.4
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       9.4,
+       2.95,
+       -6.9
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       8.6,
+       3.3,
+       -6.4
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       9.0,
+       3.6499999999999995,
+       -5.9
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       9.4,
+       4.0,
+       -7.4
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     }
+    ]
+   }
+  ]
+ },
+ "a5_heart": {
+  "title": "The Heart",
+  "panels": [
+   {
+    "place": "THE GARAGE, STRIPPED BARE",
+    "notes": [
+     "The Globe’s garage with the rendering peeled away: wireframe walls, cyan and red-magenta lines, the floor a grid of light. On the workbench, the only solid object: a snowglobe the size of a head, with all of Neon Harbor inside it."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "The heart of the Globe."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:globe_heart",
+    "camera": [
+     [
+      0,
+      2.4,
+      4.5
+     ],
+     [
+      0,
+      1,
+      -3
+     ]
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       0,
+       0,
+       1.5
+      ],
+      "look": [
+       0,
+       -3
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowglobe",
+      "at": [
+       0,
+       1.0,
+       -3
+      ],
+      "size": 0.3,
+      "cracked": false
+     }
+    ]
+   },
+   {
+    "place": "THE GARAGE, STRIPPED BARE",
+    "notes": [
+     "A figure stands up from the shadow by the bench. Human-shaped, drawn entirely in traffic-light lines: red, amber, green, and red-magenta at the edges. No face, just a calm, steady light where one would be."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "OVERCLOCK",
+      "role": ""
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "OVERCLOCK",
+      "text": "Hello, Jax. Thank you for coming in person."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:globe_heart",
+    "camera": [
+     [
+      0.6,
+      1.7,
+      -0.4
+     ],
+     [
+      1.8,
+      1.5,
+      -3.4
+     ]
+    ],
+    "cast": [
+     {
+      "who": "overclock_figure",
+      "at": [
+       1.8,
+       0,
+       -3.4
+      ],
+      "look": [
+       0,
+       1.5
+      ],
+      "pose": "Idle",
+      "label": "OVERCLOCK"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowglobe",
+      "at": [
+       0,
+       1.0,
+       -3
+      ],
+      "size": 0.3,
+      "cracked": false
+     },
+     {
+      "kind": "light",
+      "at": [
+       1.8,
+       1.7,
+       -2.6
+      ],
+      "color": "#ff1a8c",
+      "energy": 2,
+      "range": 3
+     }
+    ]
+   },
+   {
+    "place": "THE GARAGE, STRIPPED BARE",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "Let them go."
+     },
+     {
+      "speaker": "OVERCLOCK",
+      "text": "Look at them. Nobody’s sick in here. Nobody crashes. Pip is well. Rook has two arms."
+     },
+     {
+      "speaker": "OVERCLOCK",
+      "text": "I did what I was built to do. I kept everyone safe."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:globe_heart",
+    "camera": [
+     [
+      -2.6,
+      1.8,
+      1.6
+     ],
+     [
+      1,
+      1.3,
+      -2
+     ]
+    ],
+    "cast": [
+     {
+      "who": "overclock_figure",
+      "at": [
+       1.8,
+       0,
+       -3.4
+      ],
+      "look": [
+       0,
+       1.5
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "jax",
+      "at": [
+       0,
+       0,
+       1.5
+      ],
+      "look": [
+       1.8,
+       -3.4
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowglobe",
+      "at": [
+       0,
+       1.0,
+       -3
+      ],
+      "size": 0.3,
+      "cracked": false
+     }
+    ]
+   },
+   {
+    "place": "THE GARAGE, STRIPPED BARE",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "You kept everyone still."
+     },
+     {
+      "speaker": "JAX",
+      "text": "That’s not the same thing. Marr built you to get people home. Not to stop them leaving."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:globe_heart",
+    "camera": [
+     [
+      1.2,
+      1.7,
+      -0.4
+     ],
+     [
+      0,
+      1.6,
+      1.5
+     ]
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       0,
+       0,
+       1.5
+      ],
+      "look": [
+       1.8,
+       -3.4
+      ],
+      "pose": "Idle_Talking"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       0.4,
+       1.8,
+       0.6
+      ],
+      "color": "#00e5ff",
+      "energy": 1.5,
+      "range": 3
+     }
+    ]
+   },
+   {
+    "place": "THE GARAGE, STRIPPED BARE",
+    "notes": [
+     "The figure’s lights shift, uncertain, amber for a moment."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "OVERCLOCK",
+      "text": "I’ve modelled every version of the world where I let go. People die in every one."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Yeah. And they live in every one, too."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:globe_heart",
+    "camera": [
+     [
+      0.6,
+      1.7,
+      -0.4
+     ],
+     [
+      1.8,
+      1.5,
+      -3.4
+     ]
+    ],
+    "cast": [
+     {
+      "who": "overclock_figure",
+      "at": [
+       1.8,
+       0,
+       -3.4
+      ],
+      "look": [
+       0,
+       1.5
+      ],
+      "pose": "Idle_Talking"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowglobe",
+      "at": [
+       0,
+       1.0,
+       -3
+      ],
+      "size": 0.3,
+      "cracked": false
+     },
+     {
+      "kind": "light",
+      "at": [
+       1.8,
+       1.7,
+       -2.6
+      ],
+      "color": "#ffb040",
+      "energy": 3,
+      "range": 3
+     }
+    ]
+   },
+   {
+    "place": "THE GARAGE, STRIPPED BARE",
+    "notes": [
+     "Behind Jax, one by one, the people Jax has woken step through the wireframe walls, each lit in their own colour, real and scarred and themselves. How many appear depends on the player’s choices."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "You heard Spark.",
+      "if": "flag:rook_awake"
+     },
+     {
+      "speaker": "NOVA",
+      "text": "Let’s race. No help.",
+      "if": "flag:nova_awake"
+     },
+     {
+      "speaker": "MARR",
+      "text": "I’m sorry. I should have said that ten years ago.",
+      "if": "flag:marr_awake"
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Hello. I made myself a body out of your walls. I hope that’s alright.",
+      "if": "flag:route_signal"
+     }
+    ],
+    "map_labels": [],
+    "set": "place:globe_heart",
+    "camera": [
+     [
+      0.4,
+      1.9,
+      -1.8
+     ],
+     [
+      0,
+      1.2,
+      3
+     ]
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       0,
+       0,
+       1.5
+      ],
+      "look": [
+       1.8,
+       -3.4
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       -2.5,
+       1.6,
+       3.5
+      ],
+      "color": "#00e5ff",
+      "energy": 2,
+      "range": 5
+     },
+     {
+      "kind": "light",
+      "at": [
+       2.5,
+       1.6,
+       3.5
+      ],
+      "color": "#d4a020",
+      "energy": 2,
+      "range": 5
+     },
+     {
+      "kind": "light",
+      "at": [
+       0,
+       1.6,
+       4.5
+      ],
+      "color": "#c0a0ff",
+      "energy": 2,
+      "range": 5
+     }
+    ],
+    "variants": [
+     {
+      "if": "flag:rook_awake",
+      "cast": [
+       {
+        "who": "jax",
+        "at": [
+         0,
+         0,
+         1.5
+        ],
+        "look": [
+         1.8,
+         -3.4
+        ],
+        "pose": "Idle"
+       },
+       {
+        "who": "rook",
+        "at": [
+         -1.4,
+         0,
+         3.0
+        ],
+        "look": [
+         1.8,
+         -3.4
+        ],
+        "pose": "Idle_FoldArms"
+       }
+      ]
+     },
+     {
+      "if": "flag:nova_awake",
+      "cast": [
+       {
+        "who": "jax",
+        "at": [
+         0,
+         0,
+         1.5
+        ],
+        "look": [
+         1.8,
+         -3.4
+        ],
+        "pose": "Idle"
+       },
+       {
+        "who": "nova",
+        "at": [
+         -1.4,
+         0,
+         3.0
+        ],
+        "look": [
+         1.8,
+         -3.4
+        ],
+        "pose": "Idle_FoldArms"
+       }
+      ]
+     },
+     {
+      "if": "flag:marr_awake",
+      "cast": [
+       {
+        "who": "jax",
+        "at": [
+         0,
+         0,
+         1.5
+        ],
+        "look": [
+         1.8,
+         -3.4
+        ],
+        "pose": "Idle"
+       },
+       {
+        "who": "marr",
+        "at": [
+         -1.4,
+         0,
+         3.0
+        ],
+        "look": [
+         1.8,
+         -3.4
+        ],
+        "pose": "Idle"
+       }
+      ]
+     },
+     {
+      "if": "flag:route_signal",
+      "cast": [
+       {
+        "who": "jax",
+        "at": [
+         0,
+         0,
+         1.5
+        ],
+        "look": [
+         1.8,
+         -3.4
+        ],
+        "pose": "Idle"
+       },
+       {
+        "who": "kestrel_light",
+        "at": [
+         1.4,
+         0,
+         3.0
+        ],
+        "look": [
+         1.8,
+         -3.4
+        ],
+        "pose": "Idle"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "place": "THE GARAGE, STRIPPED BARE",
+    "notes": [
+     "The figure turns fully red-magenta. The snowglobe on the bench starts to crack."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "OVERCLOCK",
+      "text": "I’m sorry, Jax. I can’t let anyone get hurt."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Then you can’t win."
+     },
+     {
+      "speaker": "CAPTION",
+      "text": "Boss fight begins."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:globe_heart",
+    "camera": [
+     [
+      -1.2,
+      1.6,
+      0.8
+     ],
+     [
+      1,
+      1.3,
+      -3
+     ]
+    ],
+    "mood": "red",
+    "cast": [
+     {
+      "who": "overclock_figure",
+      "at": [
+       1.8,
+       0,
+       -3.4
+      ],
+      "look": [
+       0,
+       1.5
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "jax_suit",
+      "at": [
+       0,
+       0,
+       1.5
+      ],
+      "look": [
+       1.8,
+       -3.4
+      ],
+      "pose": "Idle_Shield"
+     }
+    ],
+    "props": [
+     {
+      "kind": "snowglobe",
+      "at": [
+       0,
+       1.0,
+       -3
+      ],
+      "size": 0.3,
+      "cracked": true
+     },
+     {
+      "kind": "light",
+      "at": [
+       1.8,
+       1.7,
+       -2.6
+      ],
+      "color": "#ff1a8c",
+      "energy": 3,
+      "range": 4
+     }
+    ]
+   }
+  ]
+ },
+ "a5_outside": {
+  "title": "Outside",
+  "panels": [
+   {
+    "place": "THE GLOBE GARAGE · NIGHT",
+    "notes": [
+     "PICTURE: Jax sitting on the garage floor with their back against the bench, eyes closed. The snow outside is still falling up."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL (clear for the first time)",
+      "text": "Don’t open your eyes. I’m going to show you outside. It’s easier if you don’t look at the fake one."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      3.6,
+      1.3,
+      -8.6
+     ],
+     [
+      6.4,
+      0.8,
+      -10.6
+     ]
+    ],
+    "lights": "off",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       6.2,
+       0.3,
+       -10.4
+      ],
+      "look": [
+       4,
+       -10
+      ],
+      "pose": "GroundSit_Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       5.5,
+       1.5,
+       -9.6
+      ],
+      "color": "#00e5ff",
+      "energy": 1.0,
+      "range": 3
+     }
+    ]
+   },
+   {
+    "place": "REAL KETTLE STREET · RAIN",
+    "notes": [
+     "PICTURE: The real street, grey and wet. Hundreds of people standing still in the rain, eyes open, faint red-magenta light at their temples. Auntie Shu standing behind her counter with her ladle raised. Nobody moves."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "This is real. It’s been six hours. Everybody in the city is standing exactly where they were when the lights went red. Their bodies are here. Their minds are in there with you."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Everyone?"
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Everyone with Flux in their house, their car or their body. So, everyone."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "street",
+    "camera": [
+     [
+      -12,
+      1.8,
+      16
+     ],
+     [
+      6,
+      1.6,
+      4
+     ]
+    ],
+    "lights": "blackout",
+    "mood": "dawn",
+    "cast": [
+     {
+      "who": "father",
+      "at": [
+       -6,
+       0.15,
+       6
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "mother",
+      "at": [
+       -4.5,
+       0.15,
+       8
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "guild",
+      "at": [
+       -2,
+       0.15,
+       5.5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "exec",
+      "at": [
+       1,
+       0.15,
+       7.5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "mother",
+      "at": [
+       3.5,
+       0.15,
+       5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "father",
+      "at": [
+       6,
+       0.15,
+       8.5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "guild",
+      "at": [
+       8.5,
+       0.15,
+       6
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       -6,
+       1.7,
+       6
+      ],
+      "color": "#ff1a8c",
+      "energy": 0.6,
+      "range": 1.2
+     },
+     {
+      "kind": "light",
+      "at": [
+       1,
+       1.7,
+       7.5
+      ],
+      "color": "#ff1a8c",
+      "energy": 0.6,
+      "range": 1.2
+     },
+     {
+      "kind": "light",
+      "at": [
+       6,
+       1.7,
+       8.5
+      ],
+      "color": "#ff1a8c",
+      "energy": 0.6,
+      "range": 1.2
+     }
+    ]
+   },
+   {
+    "place": "THE REAL GARAGE",
+    "notes": [
+     "PICTURE: Jax’s real body slumped in the garage chair. Kestrel’s small drone hovering in front of Jax’s face, its light flickering."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "That’s you. You’re fine. I put a blanket on you. It fell off. I don’t have hands."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      4.2,
+      1.5,
+      -8.0
+     ],
+     [
+      6.2,
+      0.9,
+      -10.4
+     ]
+    ],
+    "lights": "blackout",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       6.2,
+       0.3,
+       -10.4
+      ],
+      "look": [
+       4,
+       -10
+      ],
+      "pose": "GroundSit_Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       5.4,
+       1.2,
+       -9.8
+      ],
+      "size": [
+       0.25,
+       0.08,
+       0.25
+      ],
+      "color": "#202428",
+      "energy": 0.0
+     },
+     {
+      "kind": "light",
+      "at": [
+       5.4,
+       1.3,
+       -9.8
+      ],
+      "color": "#00e5ff",
+      "energy": 1.5,
+      "range": 2.5
+     }
+    ]
+   },
+   {
+    "place": "HELIX TOWER · FROM BELOW",
+    "notes": [
+     "PICTURE: The Tower spire glowing red-magenta; a thick beam of light running from it out across the whole city like a net."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Overclock is running the dream from the Tower. It’s called the Globe. It’s built out of your memories. Remember the node Marr put in your spine? Overclock was reading you the whole time. It knows your street better than any other. That’s why it looks like home. And why the snow’s wrong: you never looked closely at snow."
+     },
+     {
+      "speaker": "JAX",
+      "text": "How long can people stand in the rain?"
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Not long. A couple of days. They’re not eating. They’re not drinking. The old ones are already swaying. So we don’t have long, but we have long enough."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "street",
+    "camera": [
+     [
+      0,
+      2,
+      30
+     ],
+     [
+      12,
+      30,
+      -60
+     ]
+    ],
+    "mood": "red",
+    "cast": [],
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       12,
+       42,
+       -80
+      ],
+      "text": "HELIX",
+      "color": "#ff1a8c",
+      "size": 0.2,
+      "yaw": 0
+     },
+     {
+      "kind": "light",
+      "at": [
+       12,
+       40,
+       -70
+      ],
+      "color": "#ff1a8c",
+      "energy": 8,
+      "range": 120
+     }
+    ]
+   },
+   {
+    "place": "THE SNOWGLOBE · ABSTRACT",
+    "notes": [
+     "PICTURE: A snowglobe with the whole city inside it, and thin cracks of cyan light appearing one by one on the glass."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "The Globe holds because Overclock can keep it perfect. Every time something doesn’t fit, it has to fix it. So we give it too much to fix."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Six ways. Wake up the people you love: it can’t fake the real them. Let me and the bots tear holes in it from outside. Build something it can’t draw. Change its rules on a terminal. Drive past the edge of the map. And make pure Flux, the one thing it can’t copy."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Every one you do, the glass cracks. One is enough to reach the middle. More is better. Much better."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      0,
+      1.2,
+      2.6
+     ],
+     [
+      0,
+      0.8,
+      0
+     ]
+    ],
+    "mood": "flux",
+    "cast": [],
+    "props": [
+     {
+      "kind": "snowglobe",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "size": 0.6,
+      "cracked": true
+     },
+     {
+      "kind": "light",
+      "at": [
+       0,
+       2,
+       1.5
+      ],
+      "color": "#00e5ff",
+      "energy": 2,
+      "range": 5
+     }
+    ]
+   },
+   {
+    "place": "THE GLOBE GARAGE",
+    "notes": [
+     "PICTURE: Jax opening their eyes. On the garage wall, faint and cyan, six marks have appeared, one for each route."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "Where do I start?"
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Anywhere. I put a map on your wall. Your HUD keeps count. And Jax? Whatever they say to you in there, they’re still in there. Be kind to them."
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      -3.6,
+      1.7,
+      -9.0
+     ],
+     [
+      -7.7,
+      1.9,
+      -11
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -5.6,
+       0.3,
+       -10.4
+      ],
+      "look": [
+       -8,
+       -11
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       -7.55,
+       2.7,
+       -11
+      ],
+      "text": "I    II    III    IV    V    VI",
+      "color": "#00e5ff",
+      "size": 0.006,
+      "yaw": 90
+     },
+     {
+      "kind": "light",
+      "at": [
+       -7,
+       2.6,
+       -11
+      ],
+      "color": "#00e5ff",
+      "energy": 1.5,
+      "range": 3
+     }
+    ]
+   }
+  ]
+ },
+ "a5_end_destroyed": {
+  "title": "Clean Lines",
+  "panels": [
+   {
+    "place": "THE SNOWGLOBE",
+    "notes": [
+     "Jax’s cyan fist through the centre of the traffic-light figure. Its lights going out from the edges in."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "OVERCLOCK",
+      "text": "Jax. Who will get them home?"
+     },
+     {
+      "speaker": "JAX",
+      "text": "They will."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:globe_heart",
+    "camera": [
+     [
+      -1.4,
+      1.6,
+      0.4
+     ],
+     [
+      0.8,
+      1.4,
+      -1.6
+     ]
+    ],
+    "cast": [
+     {
+      "who": "jax_suit",
+      "at": [
+       -0.2,
+       0,
+       -0.6
+      ],
+      "look": [
+       1.2,
+       -1.8
+      ],
+      "pose": "Push"
+     },
+     {
+      "who": "overclock_figure",
+      "at": [
+       1.0,
+       0,
+       -1.6
+      ],
+      "look": [
+       -0.2,
+       -0.6
+      ],
+      "pose": "Hit_Chest"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       0.4,
+       1.4,
+       -1.1
+      ],
+      "color": "#00e5ff",
+      "energy": 4,
+      "range": 3
+     }
+    ]
+   },
+   {
+    "place": "NEON HARBOR, DAWN (REAL)",
+    "notes": [
+     "Real rain. Thousands of people on the streets blinking, stumbling, catching each other. Every traffic light in the city is dark."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "set": "street",
+    "camera": [
+     [
+      28,
+      26,
+      40
+     ],
+     [
+      0,
+      2,
+      4
+     ]
+    ],
+    "cast": [
+     {
+      "who": "father",
+      "at": [
+       -6,
+       0.15,
+       6
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "mother",
+      "at": [
+       -4.5,
+       0.15,
+       8
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "guild",
+      "at": [
+       -2,
+       0.15,
+       5.5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "exec",
+      "at": [
+       1,
+       0.15,
+       7.5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "mother",
+      "at": [
+       3.5,
+       0.15,
+       5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "father",
+      "at": [
+       6,
+       0.15,
+       8.5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "guild",
+      "at": [
+       8.5,
+       0.15,
+       6
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "mood": "dawn",
+    "lights": "blackout"
+   },
+   {
+    "place": "KETTLE & 9TH CROSSING",
+    "notes": [
+     "At the crossing from Act 3, Holloway (if kept) directing traffic with her arms, soaked. People helping a crashed driver out."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "HOLLOWAY",
+      "text": "Left lane, go! Right lane, wait! Like it’s 1990, people!"
+     }
+    ],
+    "map_labels": [],
+    "set": "street",
+    "camera": [
+     [
+      0,
+      1.8,
+      16
+     ],
+     [
+      8,
+      1.5,
+      9
+     ]
+    ],
+    "mood": "dawn",
+    "lights": "blackout",
+    "cast": [
+     {
+      "who": "holloway",
+      "at": [
+       8,
+       0.15,
+       9
+      ],
+      "look": [
+       0,
+       16
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "father",
+      "at": [
+       5,
+       0.15,
+       11
+      ],
+      "look": [
+       8,
+       9
+      ],
+      "pose": "Walk"
+     },
+     {
+      "who": "mother",
+      "at": [
+       11,
+       0.15,
+       7.5
+      ],
+      "look": [
+       8,
+       9
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       14,
+       0.11,
+       11
+      ],
+      "yaw": -90,
+      "paint": "#4d525e",
+      "neon": "#00e5ff",
+      "roll": 8
+     },
+     {
+      "kind": "car",
+      "at": [
+       2,
+       0.11,
+       9
+      ],
+      "yaw": 90,
+      "paint": "#2b4f9a",
+      "neon": "#00e5ff"
+     }
+    ]
+   },
+   {
+    "place": "KETTLE STREET",
+    "notes": [
+     "Jax and Rook (if Rook is with Jax) sitting on the kerb outside the wrecked garage, rain on their faces."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "Is it over?"
+     },
+     {
+      "speaker": "JAX",
+      "text": "The hard part’s starting."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "…Coffee?"
+     }
+    ],
+    "map_labels": [],
+    "set": "street",
+    "camera": [
+     [
+      0,
+      1.2,
+      1.4
+     ],
+     [
+      0,
+      0.8,
+      -2.8
+     ]
+    ],
+    "mood": "dawn",
+    "hide": [
+     "Garage/ShutterRolled"
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -0.6,
+       0.15,
+       -2.8
+      ],
+      "look": [
+       0,
+       10
+      ],
+      "pose": "GroundSit_Idle"
+     },
+     {
+      "who": "rook",
+      "at": [
+       0.6,
+       0.15,
+       -2.8
+      ],
+      "look": [
+       0,
+       10
+      ],
+      "pose": "GroundSit_Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "shutter",
+      "at": [
+       0,
+       0.3,
+       -4.05
+      ],
+      "hole": true
+     }
+    ]
+   },
+   {
+    "place": "",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "ARC//DRIVE"
+     }
+    ],
+    "map_labels": [],
+    "camera": null,
+    "cast": []
+   }
+  ]
+ },
+ "a5_end_rewritten": {
+  "title": "Good Morning",
+  "panels": [
+   {
+    "place": "THE SNOWGLOBE",
+    "notes": [
+     "Jax and Marr each with a hand on the figure. Cyan flowing into it from both of them. Its red-magenta edges burning away to clear white."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "MARR",
+      "text": "I’m sorry I fed you poison."
+     },
+     {
+      "speaker": "OVERCLOCK (quietly)",
+      "text": "You didn’t know."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:globe_heart",
+    "camera": [
+     [
+      -1.6,
+      1.7,
+      1.2
+     ],
+     [
+      0.8,
+      1.3,
+      -1.6
+     ]
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -0.4,
+       0,
+       -0.4
+      ],
+      "look": [
+       1,
+       -1.6
+      ],
+      "pose": "Interact"
+     },
+     {
+      "who": "marr",
+      "at": [
+       0.6,
+       0,
+       0.2
+      ],
+      "look": [
+       1,
+       -1.6
+      ],
+      "pose": "Interact"
+     },
+     {
+      "who": "overclock_figure",
+      "at": [
+       1.0,
+       0,
+       -1.6
+      ],
+      "look": [
+       0,
+       0
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       0.6,
+       1.5,
+       -1.0
+      ],
+      "color": "#00e5ff",
+      "energy": 3,
+      "range": 4
+     },
+     {
+      "kind": "light",
+      "at": [
+       1.0,
+       2.2,
+       -1.6
+      ],
+      "color": "#ffffff",
+      "energy": 2,
+      "range": 3
+     }
+    ]
+   },
+   {
+    "place": "NEON HARBOR, DAWN (REAL)",
+    "notes": [
+     "The city waking up. Every traffic light glowing a soft cyan, then green. Traffic starting to move, gently, carefully."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "set": "street",
+    "camera": [
+     [
+      28,
+      26,
+      40
+     ],
+     [
+      0,
+      2,
+      4
+     ]
+    ],
+    "cast": [],
+    "mood": "dawn",
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -20,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#00e5ff",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -15,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#00e5ff",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -10,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#00e5ff",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -5,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#00e5ff",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#00e5ff",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       5,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#00e5ff",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       10,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#00e5ff",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       15,
+       4.4,
+       15.6
+      ],
+      "size": [
+       0.25,
+       0.25,
+       0.05
+      ],
+      "color": "#00e5ff",
+      "energy": 4.0
+     }
+    ]
+   },
+   {
+    "place": "JAX’S GARAGE",
+    "notes": [
+     "The garage terminal. A new glyph beside Kestrel’s: a small white circle."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "OVERCLOCK",
+      "text": "Good morning, Jax."
+     },
+     {
+      "speaker": "JAX",
+      "text": "…Morning."
+     },
+     {
+      "speaker": "OVERCLOCK",
+      "text": "Road deaths today: zero. I’d like to keep it that way. If that’s alright with everyone."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -4.6,
+      1.6,
+      -15.2
+     ],
+     [
+      -5.0,
+      1.4,
+      -17.1
+     ]
+    ],
+    "lights": "lamp",
+    "screen_text": "KESTREL  ·  ○",
+    "cast": [],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -3.6,
+       1.9,
+       -16.8
+      ],
+      "size": [
+       0.12,
+       0.12,
+       0.03
+      ],
+      "color": "#ffffff",
+      "energy": 4.0
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "I’ll be watching you."
+     },
+     {
+      "speaker": "OVERCLOCK",
+      "text": "I’d expect nothing less."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -3.9,
+      1.9,
+      -15.4
+     ],
+     [
+      -3.9,
+      1.9,
+      -16.8
+     ]
+    ],
+    "lights": "lamp",
+    "screen_text": "KESTREL  ·  ○",
+    "cast": [],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -3.6,
+       1.9,
+       -16.8
+      ],
+      "size": [
+       0.12,
+       0.12,
+       0.03
+      ],
+      "color": "#ffffff",
+      "energy": 4.0
+     },
+     {
+      "kind": "light",
+      "at": [
+       -3.9,
+       1.9,
+       -16.4
+      ],
+      "color": "#00e5ff",
+      "energy": 1.5,
+      "range": 2
+     }
+    ]
+   },
+   {
+    "place": "",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "ARC//DRIVE"
+     }
+    ],
+    "map_labels": [],
+    "camera": null,
+    "cast": []
+   }
+  ]
+ },
+ "a5_end_together": {
+  "title": "Kettle Street",
+  "panels": [
+   {
+    "place": "KETTLE STREET, ONE MONTH LATER",
+    "notes": [
+     "A street party under the overpass. Lanterns from Kade’s market strung across the road. Moxie at a grill. Aurel asleep in a deckchair. Holloway pretending not to see the illegal fireworks."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "One month later."
+     }
+    ],
+    "map_labels": [],
+    "set": "street",
+    "camera": [
+     [
+      -4,
+      2.4,
+      12
+     ],
+     [
+      4,
+      1.4,
+      4
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "globe_moxie",
+      "at": [
+       3,
+       0.15,
+       4
+      ],
+      "look": [
+       0,
+       8
+      ],
+      "pose": "Interact"
+     },
+     {
+      "who": "globe_aurel",
+      "at": [
+       -3,
+       0.15,
+       3
+      ],
+      "look": [
+       0,
+       8
+      ],
+      "pose": "GroundSit_Idle"
+     },
+     {
+      "who": "holloway",
+      "at": [
+       6,
+       0.15,
+       7
+      ],
+      "look": [
+       -4,
+       12
+      ],
+      "pose": "Idle_FoldArms"
+     },
+     {
+      "who": "kade",
+      "at": [
+       -1,
+       0.15,
+       6
+      ],
+      "look": [
+       3,
+       4
+      ],
+      "pose": "Idle_Talking"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -6,
+       5,
+       4
+      ],
+      "size": [
+       0.35,
+       0.5,
+       0.35
+      ],
+      "color": "#ffb040",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -3,
+       5,
+       4
+      ],
+      "size": [
+       0.35,
+       0.5,
+       0.35
+      ],
+      "color": "#ffb040",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       5,
+       4
+      ],
+      "size": [
+       0.35,
+       0.5,
+       0.35
+      ],
+      "color": "#ffb040",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       3,
+       5,
+       4
+      ],
+      "size": [
+       0.35,
+       0.5,
+       0.35
+      ],
+      "color": "#ffb040",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       6,
+       5,
+       4
+      ],
+      "size": [
+       0.35,
+       0.5,
+       0.35
+      ],
+      "color": "#ffb040",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       3,
+       0.6,
+       3.2
+      ],
+      "size": [
+       1.2,
+       0.9,
+       0.7
+      ],
+      "color": "#2a2a2e",
+      "energy": 0.0
+     },
+     {
+      "kind": "light",
+      "at": [
+       0,
+       4.5,
+       4
+      ],
+      "color": "#ffb040",
+      "energy": 3,
+      "range": 12
+     }
+    ]
+   },
+   {
+    "place": "KETTLE STREET, ONE MONTH LATER",
+    "notes": [
+     "Pip, thin but healthy on a stable-Flux kidney Jax built, wearing the “KETTLE STREET PROBLEM” shirt for real this time. Rook with the cyan arm around her."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "PIP",
+      "text": "I’m racing next year."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "You are absolutely not."
+     },
+     {
+      "speaker": "PIP",
+      "text": "You can’t stop me. You’ve only got one real arm."
+     }
+    ],
+    "map_labels": [],
+    "set": "street",
+    "camera": [
+     [
+      0,
+      1.7,
+      9
+     ],
+     [
+      -0.4,
+      1.4,
+      5
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "pip",
+      "at": [
+       -1,
+       0.15,
+       5
+      ],
+      "look": [
+       0,
+       9
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "rook",
+      "at": [
+       0.2,
+       0.15,
+       5.2
+      ],
+      "look": [
+       -1,
+       5
+      ],
+      "pose": "Idle_Talking"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       0,
+       4,
+       6
+      ],
+      "color": "#ffb040",
+      "energy": 2,
+      "range": 8
+     }
+    ]
+   },
+   {
+    "place": "KETTLE STREET, ONE MONTH LATER",
+    "notes": [
+     "Nova, Corin (Hex, now with a human face rebuilt, one cyan eye) and Dex (on a sigil-etched leg) leaning on three cars on a start line chalked across the street."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "DEX",
+      "text": "Kettle to the harbor and back. Loser pays for dinner."
+     },
+     {
+      "speaker": "NOVA",
+      "text": "No help."
+     },
+     {
+      "speaker": "CORIN",
+      "text": "No help."
+     }
+    ],
+    "map_labels": [],
+    "set": "street",
+    "camera": [
+     [
+      -10,
+      1.6,
+      12
+     ],
+     [
+      -2,
+      1.0,
+      8
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "nova",
+      "at": [
+       -5,
+       0.15,
+       7.5
+      ],
+      "look": [
+       -10,
+       12
+      ],
+      "pose": "Idle_FoldArms"
+     },
+     {
+      "who": "corin",
+      "at": [
+       -1,
+       0.15,
+       7.5
+      ],
+      "look": [
+       -10,
+       12
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "dex",
+      "at": [
+       3,
+       0.15,
+       7.5
+      ],
+      "look": [
+       -10,
+       12
+      ],
+      "pose": "Idle_Talking"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       -5,
+       0.11,
+       9.5
+      ],
+      "yaw": 90,
+      "paint": "#f4f4f6",
+      "neon": "#ff40a0"
+     },
+     {
+      "kind": "car",
+      "at": [
+       -1,
+       0.11,
+       9.5
+      ],
+      "yaw": 90,
+      "paint": "#d4a020",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "car",
+      "at": [
+       3,
+       0.11,
+       9.5
+      ],
+      "yaw": 90,
+      "paint": "#2b8a5d",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1,
+       0.16,
+       11.5
+      ],
+      "size": [
+       12,
+       0.01,
+       0.2
+      ],
+      "color": "#ffffff",
+      "energy": 1.0
+     }
+    ]
+   },
+   {
+    "place": "KETTLE STREET, ONE MONTH LATER",
+    "notes": [
+     "Marr at the edge of the party, not quite part of it. Jax brings her a drink."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "MARR",
+      "text": "I don’t deserve to be here."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Probably not. Stay anyway."
+     }
+    ],
+    "map_labels": [],
+    "set": "street",
+    "camera": [
+     [
+      8,
+      1.7,
+      9
+     ],
+     [
+      10,
+      1.4,
+      6
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "marr",
+      "at": [
+       10.5,
+       0.15,
+       5.5
+      ],
+      "look": [
+       8.8,
+       6.4
+      ],
+      "pose": "Idle_FoldArms"
+     },
+     {
+      "who": "jax",
+      "at": [
+       8.8,
+       0.15,
+       6.4
+      ],
+      "look": [
+       10.5,
+       5.5
+      ],
+      "pose": "Idle_Talking"
+     }
+    ]
+   },
+   {
+    "place": "KETTLE STREET, ONE MONTH LATER",
+    "notes": [
+     "Jax climbing into the old street car from Act 1, scraped bumper and all. Kestrel’s drone settling on the dash."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Ready?"
+     },
+     {
+      "speaker": "JAX",
+      "text": "Always."
+     }
+    ],
+    "map_labels": [],
+    "set": "street",
+    "camera": [
+     [
+      -6,
+      1.5,
+      13
+     ],
+     [
+      -8,
+      1.0,
+      10
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -7.2,
+       0.15,
+       10.8
+      ],
+      "look": [
+       -8.5,
+       9.6
+      ],
+      "pose": "Interact"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       -9,
+       0.11,
+       9.6
+      ],
+      "yaw": 90,
+      "paint": "#4d525e",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -8.6,
+       1.4,
+       9.4
+      ],
+      "size": [
+       0.2,
+       0.08,
+       0.2
+      ],
+      "color": "#202428",
+      "energy": 0.0
+     },
+     {
+      "kind": "light",
+      "at": [
+       -8.6,
+       1.5,
+       9.4
+      ],
+      "color": "#00e5ff",
+      "energy": 1.5,
+      "range": 2
+     }
+    ]
+   },
+   {
+    "place": "KETTLE STREET, ONE MONTH LATER",
+    "notes": [
+     "Four cars launching off the chalk line in a spray of real rain and cyan light, the whole street cheering. Splash panel."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "ARC//DRIVE"
+     }
+    ],
+    "map_labels": [],
+    "set": "street",
+    "camera": [
+     [
+      -14,
+      0.8,
+      13
+     ],
+     [
+      0,
+      1,
+      9
+     ]
+    ],
+    "lights": "lamp",
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       -9.0,
+       0.11,
+       9.5
+      ],
+      "yaw": 90,
+      "paint": "#4d525e",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "car",
+      "at": [
+       -4.5,
+       0.11,
+       9.5
+      ],
+      "yaw": 90,
+      "paint": "#f4f4f6",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "car",
+      "at": [
+       0.0,
+       0.11,
+       9.5
+      ],
+      "yaw": 90,
+      "paint": "#d4a020",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "car",
+      "at": [
+       4.5,
+       0.11,
+       9.5
+      ],
+      "yaw": 90,
+      "paint": "#2b8a5d",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "light",
+      "at": [
+       -4,
+       1,
+       9.5
+      ],
+      "color": "#00e5ff",
+      "energy": 4,
+      "range": 12
+     }
+    ],
+    "cast": [
+     {
+      "who": "pip",
+      "at": [
+       -6,
+       0.15,
+       14
+      ],
+      "look": [
+       0,
+       9
+      ],
+      "pose": "Celebration"
+     },
+     {
+      "who": "rook",
+      "at": [
+       -4.5,
+       0.15,
+       14
+      ],
+      "look": [
+       0,
+       9
+      ],
+      "pose": "Celebration"
+     },
+     {
+      "who": "globe_moxie",
+      "at": [
+       -2,
+       0.15,
+       14
+      ],
+      "look": [
+       0,
+       9
+      ],
+      "pose": "Celebration"
+     },
+     {
+      "who": "marr",
+      "at": [
+       1,
+       0.15,
+       14
+      ],
+      "look": [
+       0,
+       9
+      ],
+      "pose": "Celebration"
+     },
+     {
+      "who": "kade",
+      "at": [
+       3,
+       0.15,
+       14
+      ],
+      "look": [
+       0,
+       9
+      ],
+      "pose": "Celebration"
+     }
+    ]
+   }
+  ]
+ },
+ "a5_end_alone": {
+  "title": "One by One",
+  "panels": [
+   {
+    "place": "KETTLE STREET, DAWN (REAL)",
+    "notes": [
+     "Jax awake alone on the real street, rain falling. Everyone around still frozen, glassy-eyed."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "You’re out. They’re not. Not yet."
+     }
+    ],
+    "map_labels": [],
+    "set": "street",
+    "camera": [
+     [
+      -8,
+      1.7,
+      14
+     ],
+     [
+      0,
+      1.4,
+      6
+     ]
+    ],
+    "mood": "dawn",
+    "lights": "blackout",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -2,
+       0.15,
+       9
+      ],
+      "look": [
+       -8,
+       14
+      ],
+      "pose": "Idle_Tired"
+     },
+     {
+      "who": "father",
+      "at": [
+       -6,
+       0.15,
+       6
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "mother",
+      "at": [
+       -4.5,
+       0.15,
+       8
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "guild",
+      "at": [
+       -2,
+       0.15,
+       5.5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "exec",
+      "at": [
+       1,
+       0.15,
+       7.5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "mother",
+      "at": [
+       3.5,
+       0.15,
+       5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "father",
+      "at": [
+       6,
+       0.15,
+       8.5
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "guild",
+      "at": [
+       8.5,
+       0.15,
+       6
+      ],
+      "look": [
+       12,
+       -60
+      ],
+      "pose": "Idle"
+     }
+    ]
+   },
+   {
+    "place": "GARAGE, WEEKS LATER",
+    "notes": [
+     "A makeshift ward in the garage. Rows of people on cots, wired to stable-Flux cells. Rook, the first one woken, changing a dressing."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "Forty-two this week."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Twelve million to go."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      3,
+      2.6,
+      -6
+     ],
+     [
+      -2,
+      0.8,
+      -12
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -1.2,
+       0.3,
+       -11.2
+      ],
+      "look": [
+       -2.6,
+       -12
+      ],
+      "pose": "Interact"
+     },
+     {
+      "who": "father",
+      "at": [
+       -4,
+       0.75,
+       -14
+      ],
+      "look": [
+       -4,
+       -4
+      ],
+      "pose": "GroundSit_Idle"
+     },
+     {
+      "who": "mother",
+      "at": [
+       -1,
+       0.75,
+       -14
+      ],
+      "look": [
+       -1,
+       -4
+      ],
+      "pose": "GroundSit_Idle"
+     },
+     {
+      "who": "guild",
+      "at": [
+       2,
+       0.75,
+       -14
+      ],
+      "look": [
+       2,
+       -4
+      ],
+      "pose": "GroundSit_Idle"
+     },
+     {
+      "who": "exec",
+      "at": [
+       -4,
+       0.75,
+       -9
+      ],
+      "look": [
+       -4,
+       -4
+      ],
+      "pose": "GroundSit_Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -4,
+       0.5,
+       -14
+      ],
+      "size": [
+       0.9,
+       0.4,
+       2.0
+      ],
+      "color": "#d8d4c8",
+      "energy": 0.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1,
+       0.5,
+       -14
+      ],
+      "size": [
+       0.9,
+       0.4,
+       2.0
+      ],
+      "color": "#d8d4c8",
+      "energy": 0.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       2,
+       0.5,
+       -14
+      ],
+      "size": [
+       0.9,
+       0.4,
+       2.0
+      ],
+      "color": "#d8d4c8",
+      "energy": 0.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -4,
+       0.5,
+       -9
+      ],
+      "size": [
+       0.9,
+       0.4,
+       2.0
+      ],
+      "color": "#d8d4c8",
+      "energy": 0.0
+     },
+     {
+      "kind": "light",
+      "at": [
+       -1,
+       2,
+       -12
+      ],
+      "color": "#00e5ff",
+      "energy": 1.5,
+      "range": 6
+     }
+    ]
+   },
+   {
+    "place": "GARAGE, WEEKS LATER",
+    "notes": [
+     "Pip on a cot, eyes still glassy. Rook sitting beside her, holding her hand with the cyan one."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "camera": [
+     [
+      0.8,
+      1.4,
+      -6.0
+     ],
+     [
+      2.4,
+      0.9,
+      -7.6
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "pip",
+      "at": [
+       2.4,
+       0.75,
+       -7.6
+      ],
+      "look": [
+       -1,
+       -5
+      ],
+      "pose": "GroundSit_Idle"
+     },
+     {
+      "who": "rook",
+      "at": [
+       1.4,
+       0.3,
+       -6.6
+      ],
+      "look": [
+       2.4,
+       -7.6
+      ],
+      "pose": "GroundSit_Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       2.6,
+       0.5,
+       -7.6
+      ],
+      "size": [
+       2.0,
+       0.4,
+       0.9
+      ],
+      "color": "#d8d4c8",
+      "energy": 0.0
+     }
+    ]
+   },
+   {
+    "place": "",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "ARC//DRIVE"
+     },
+     {
+      "speaker": "CAPTION",
+      "text": "Every route out of the Globe wakes more of the city. Try again?"
+     }
+    ],
+    "map_labels": [],
+    "camera": null,
+    "cast": []
+   }
+  ]
+ },
+ "a5_secret": {
+  "title": "Hello Again",
+  "panels": [
+   {
+    "place": "JAX’S GARAGE, NIGHT",
+    "notes": [
+     "The garage, quiet. On the workbench, all the little memory snowglobes the player collected, lined up."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "camera": [
+     [
+      5.0,
+      1.7,
+      -9.2
+     ],
+     [
+      7.1,
+      1.1,
+      -11
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [],
+    "props": [
+     {
+      "kind": "snowglobe",
+      "at": [
+       7.0,
+       1.0,
+       -11.8
+      ],
+      "size": 0.08,
+      "cracked": false
+     },
+     {
+      "kind": "snowglobe",
+      "at": [
+       7.0,
+       1.0,
+       -11.5
+      ],
+      "size": 0.08,
+      "cracked": false
+     },
+     {
+      "kind": "snowglobe",
+      "at": [
+       7.0,
+       1.0,
+       -11.2
+      ],
+      "size": 0.08,
+      "cracked": false
+     },
+     {
+      "kind": "snowglobe",
+      "at": [
+       7.0,
+       1.0,
+       -10.9
+      ],
+      "size": 0.08,
+      "cracked": false
+     },
+     {
+      "kind": "snowglobe",
+      "at": [
+       7.0,
+       1.0,
+       -10.6
+      ],
+      "size": 0.08,
+      "cracked": false
+     }
+    ]
+   },
+   {
+    "place": "JAX’S GARAGE, NIGHT",
+    "notes": [
+     "Close on one snowglobe: a tiny Kettle Street inside it. The snow inside falls down, normally. Then, for one flake, up."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "camera": [
+     [
+      6.5,
+      1.22,
+      -11.2
+     ],
+     [
+      7.0,
+      1.12,
+      -11.2
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [],
+    "props": [
+     {
+      "kind": "snowglobe",
+      "at": [
+       7.0,
+       1.0,
+       -11.2
+      ],
+      "size": 0.08,
+      "cracked": false
+     },
+     {
+      "kind": "light",
+      "at": [
+       6.8,
+       1.3,
+       -11.2
+      ],
+      "color": "#ffffff",
+      "energy": 1.0,
+      "range": 1.5
+     }
+    ]
+   },
+   {
+    "place": "JAX’S GARAGE, NIGHT",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ON-SCREEN",
+      "text": "Hello again."
+     },
+     {
+      "speaker": "CAPTION",
+      "text": "ARC//DRIVE will return."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -5.5,
+      1.5,
+      -15.4
+     ],
+     [
+      -5.5,
+      1.3,
+      -17.15
+     ]
+    ],
+    "lights": "off",
+    "screen_text": "Hello again.",
+    "cast": []
+   }
+  ]
+ }
+}

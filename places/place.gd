@@ -193,8 +193,14 @@ func _on_choice(choice: Dictionary) -> void:
 		option = find_option(choice, option.fail_to)
 	Messages.play_conversation(option.lines)
 	await Messages.conversation_finished
+	# A wrong answer that can be tried again, such as a memory the Globe can fake.
+	if option.get("retry", false):
+		player.can_move = true
+		return
 	Game.set_flag(option.sets)
 	Game.set_flag(choice.flag)
+	for flag: String in option.get("also_sets", []):
+		Game.set_flag(flag)
 	if option.has("gives"):
 		Game.give_part(option.gives)
 	if Game.check_step_done():
@@ -363,6 +369,9 @@ func add_person(info: Dictionary) -> void:
 		lines = info.talk_after_qualifier
 	# Lines for particular story steps, such as Marr after each Act 2 mission.
 	lines = info.get("talk_at", {}).get(Game.current_step().get("id", ""), lines)
+	# Someone who has changed, such as an ally woken up inside the Globe.
+	if info.has("awake_flag") and Game.has_flag(info.awake_flag):
+		lines = info.awake_talk
 	var spot := add_spot(info.at, "Talk to " + info.id.capitalize())
 	spot.position.y = 1.0
 	spot.first_look = PackedStringArray(lines)

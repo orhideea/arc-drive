@@ -34,6 +34,8 @@ const PLACES := {
 	"res://levels/puppet_fight/puppet_fight.tscn": ["HELIX TOWER", "The atrium, the hard way"],
 	"res://levels/siege/siege.tscn": ["KETTLE STREET", "Wave 4. Siege."],
 	"res://levels/hex_roof/hex_roof.tscn": ["HELIX TOWER", "The roof, at dawn"],
+	"res://levels/globe_fight/globe_fight.tscn": ["THE HEART OF THE GLOBE", "The garage, drawn in lines. Overclock is waiting."],
+	"res://levels/aether_duel/aether_duel.tscn": ["THE SNOWGLOBE", "Inside the glass, as it cracks."],
 }
 
 @onready var bar: ProgressBar = %Bar

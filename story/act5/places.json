@@ -1,0 +1,2426 @@
+{
+ "globe_circuit": {
+  "name": "KETTLE CIRCUIT (THE GLOBE)",
+  "subtitle": "A full grandstand. No rain. Perfect tarmac.",
+  "reach": "train",
+  "stop": "Kettle Circuit (the Globe)",
+  "open": {
+   "steps": [
+    "globe_routes",
+    "globe_routes_more"
+   ]
+  },
+  "closed_note": "Nobody's there.",
+  "size": [
+   40,
+   14,
+   26
+  ],
+  "floor": "#3d4046",
+  "walls": "#a8d8ff",
+  "ambient": [
+   "#fff0d0",
+   1.1
+  ],
+  "spawn": [
+   0,
+   0,
+   10
+  ],
+  "facing": 0,
+  "exit": {
+   "at": [
+    0,
+    1,
+    12.6
+   ],
+   "prompt": "Mag-rail back to Kettle Street",
+   "to": "street",
+   "spot": "station"
+  },
+  "next": "Find something that isn't right. Wake someone, or follow Kestrel's voice.",
+  "lights": [
+   {
+    "at": [
+     -10,
+     10,
+     0
+    ],
+    "color": "#fff4d8",
+    "energy": 3,
+    "range": 26
+   },
+   {
+    "at": [
+     10,
+     10,
+     0
+    ],
+    "color": "#fff4d8",
+    "energy": 3,
+    "range": 26
+   },
+   {
+    "at": [
+     0,
+     6,
+     9
+    ],
+    "color": "#ffe8c0",
+    "energy": 1.5,
+    "range": 14
+   }
+  ],
+  "props": [
+   {
+    "box": [
+     36,
+     1,
+     3
+    ],
+    "at": [
+     0,
+     0.5,
+     -11.5
+    ],
+    "color": "#c8ccd4"
+   },
+   {
+    "box": [
+     36,
+     2,
+     2.4
+    ],
+    "at": [
+     0,
+     1,
+     -12.2
+    ],
+    "color": "#b8bcc4"
+   },
+   {
+    "box": [
+     36,
+     3,
+     1.6
+    ],
+    "at": [
+     0,
+     1.5,
+     -12.6
+    ],
+    "color": "#a8acb4"
+   },
+   {
+    "grid": [
+     0.5,
+     0.9,
+     0.5
+    ],
+    "from": [
+     -17,
+     1.45,
+     -11.2
+    ],
+    "step": [
+     1.4,
+     0,
+     0
+    ],
+    "count": [
+     25,
+     1
+    ],
+    "color": "#ff9f40"
+   },
+   {
+    "grid": [
+     0.5,
+     0.9,
+     0.5
+    ],
+    "from": [
+     -16.3,
+     2.45,
+     -12.2
+    ],
+    "step": [
+     1.4,
+     0,
+     0
+    ],
+    "count": [
+     24,
+     1
+    ],
+    "color": "#40c0ff"
+   },
+   {
+    "box": [
+     36,
+     4,
+     0.4
+    ],
+    "at": [
+     0,
+     2,
+     12.8
+    ],
+    "color": "#d8dce4"
+   },
+   {
+    "car": true,
+    "at": [
+     -12,
+     -0.04,
+     9
+    ],
+    "yaw": 180,
+    "paint": "#2a3340",
+    "neon": "#00e5ff"
+   },
+   {
+    "car": true,
+    "at": [
+     14,
+     -0.04,
+     9
+    ],
+    "yaw": 180,
+    "paint": "#f4f4f6",
+    "neon": "#ff40a0"
+   },
+   {
+    "box": [
+     0.6,
+     0.02,
+     10
+    ],
+    "at": [
+     0,
+     0.01,
+     0
+    ],
+    "color": "#ffffff",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "box": [
+     3,
+     0.3,
+     1.6
+    ],
+    "at": [
+     12,
+     0.15,
+     3
+    ],
+    "color": "#4a8a3a"
+   },
+   {
+    "grid": [
+     0.25,
+     0.35,
+     0.25
+    ],
+    "from": [
+     10.8,
+     0.45,
+     2.5
+    ],
+    "step": [
+     0.6,
+     0,
+     0.5
+    ],
+    "count": [
+     5,
+     3
+    ],
+    "color": "#ff7aa8",
+    "solid": false
+   },
+   {
+    "box": [
+     0.08,
+     2.2,
+     1.2
+    ],
+    "at": [
+     -19.8,
+     1.1,
+     -4
+    ],
+    "color": "#00e5ff",
+    "glow": true,
+    "solid": false
+   }
+  ],
+  "signs": [
+   {
+    "text": "NEON HARBOR GRAND PRIX  ·  EVERYBODY WINS",
+    "at": [
+     0,
+     6.5,
+     -12.4
+    ],
+    "color": "#ff40a0",
+    "size": 0.014
+   },
+   {
+    "text": "19",
+    "at": [
+     -12,
+     3.4,
+     12.55
+    ],
+    "color": "#00e5ff",
+    "size": 0.02,
+    "yaw": 180
+   },
+   {
+    "text": "01  HELIX",
+    "at": [
+     14,
+     3.4,
+     12.55
+    ],
+    "color": "#ffffff",
+    "size": 0.02,
+    "yaw": 180
+   }
+  ],
+  "people": [
+   {
+    "id": "pip",
+    "scene": "pip",
+    "at": [
+     -6,
+     0,
+     -9
+    ],
+    "yaw": 180,
+    "talk": [
+     "PIP: I'm all better! Isn't it great? I'm all better!"
+    ],
+    "awake_flag": "pip_awake",
+    "awake_talk": [
+     "PIP: The barrier in sector two. I watched it move eleven times. I'm watching everything now."
+    ],
+    "pose": "Celebration"
+   },
+   {
+    "id": "rook",
+    "scene": "rook",
+    "at": [
+     -14,
+     0,
+     7.5
+    ],
+    "yaw": 90,
+    "talk": [
+     "ROOK: You always win, Spark!",
+     "ROOK: You always win, Spark!"
+    ],
+    "awake_flag": "rook_awake",
+    "awake_talk": [
+     "ROOK: My arm. My real arm's out there, isn't it. Let's go get it."
+    ]
+   },
+   {
+    "id": "nova",
+    "scene": "nova",
+    "at": [
+     12,
+     0,
+     7.5
+    ],
+    "yaw": 270,
+    "talk": [
+     "NOVA: Great race, Jax! Great race!"
+    ],
+    "awake_flag": "nova_awake",
+    "awake_talk": [
+     "NOVA: Get me a car. A real one. I want to lose to you properly."
+    ]
+   },
+   {
+    "id": "corin",
+    "scene": "corin",
+    "at": [
+     8,
+     0,
+     -2
+    ],
+    "yaw": 200,
+    "talk": [
+     "CORIN: I never crashed. I'm champion. Champion every year."
+    ],
+    "awake_flag": "corin_awake",
+    "awake_talk": [
+     "CORIN: It's raining in the real one, isn't it. I'd like to feel rain."
+    ],
+    "after_flag": "hex_purged",
+    "pose": "Idle_FoldArms"
+   }
+  ],
+  "choices": [
+   {
+    "flag": "pip_awake",
+    "at": [
+     -6,
+     1,
+     -7.8
+    ],
+    "prompt": "Remind Pip of something real",
+    "title": "PIP  ·  IN THE GLOBE",
+    "intro": [
+     "PIP: Jax! I'm all better! Look!",
+     "KESTREL: She's in there. Ask her something the Globe can't guess."
+    ],
+    "options": [
+     {
+      "id": "sim_0",
+      "label": "You look so well, Pip.",
+      "retry": true,
+      "lines": [
+       "PIP: I'm all better! Isn't it great? I'm all better!",
+       "KESTREL: It always guesses that you win. Think of a time somebody else did."
+      ]
+     },
+     {
+      "id": "real",
+      "label": "You watched my Grand Prix eleven times. What moved?",
+      "sets": "route_awakening",
+      "also_sets": [
+       "any_route"
+      ],
+      "lines": [
+       "PIP: ...The barrier in sector two.",
+       "PIP: Why am I not sick? Rookie... Rookie, why am I not sick?",
+       "KESTREL: She's awake. Pip will fight with us at the end."
+      ]
+     },
+     {
+      "id": "sim_1",
+      "label": "Did you see me win?",
+      "retry": true,
+      "lines": [
+       "PIP: You always win, Jax! Everybody says!",
+       "KESTREL: She watched your races more closely than anyone. Ask her about one."
+      ]
+     }
+    ]
+   },
+   {
+    "flag": "rook_awake",
+    "at": [
+     -12.8,
+     1,
+     7.5
+    ],
+    "prompt": "Remind Rook of something real",
+    "title": "ROOK  ·  IN THE GLOBE",
+    "intro": [
+     "ROOK: Spark! Eleven seconds! Nobody wins by eleven!",
+     "KESTREL: They're in there. Say something only the real Rook would know."
+    ],
+    "options": [
+     {
+      "id": "sim_0",
+      "label": "Who won the go-kart race at the harbor fair?",
+      "retry": true,
+      "lines": [
+       "ROOK: You did, Spark. You always win!",
+       "KESTREL: It always guesses that you win. Think of a time somebody else did."
+      ]
+     },
+     {
+      "id": "real",
+      "label": "Pip won the go-kart race. You cried more than she did.",
+      "sets": "route_awakening",
+      "also_sets": [
+       "any_route"
+      ],
+      "lines": [
+       "ROOK: ...She did. She rubbed it in for a year.",
+       "ROOK: Spark? Where's my arm? Where's my real arm?",
+       "JAX: Outside. With the rest of you.",
+       "KESTREL: Rook's awake. That's one I'd have picked first too."
+      ]
+     },
+     {
+      "id": "sim_1",
+      "label": "You're my best friend, Rook.",
+      "retry": true,
+      "lines": [
+       "ROOK: You always win, Spark!",
+       "KESTREL: Not something nice. Something true. Something the Globe got wrong."
+      ]
+     }
+    ]
+   },
+   {
+    "flag": "nova_awake",
+    "at": [
+     13.2,
+     1,
+     7.5
+    ],
+    "prompt": "Remind Nova of something real",
+    "title": "NOVA  ·  IN THE GLOBE",
+    "intro": [
+     "NOVA: Great race, Jax! You're the best!",
+     "JAX: ...Nova would never say that."
+    ],
+    "options": [
+     {
+      "id": "sim_0",
+      "label": "Want a rematch?",
+      "retry": true,
+      "lines": [
+       "NOVA: Great race, Jax! Great race!",
+       "KESTREL: It always guesses that you win. Think of a time somebody else did."
+      ]
+     },
+     {
+      "id": "real",
+      "label": "Did it feel like winning?",
+      "sets": "route_awakening",
+      "also_sets": [
+       "any_route"
+      ],
+      "lines": [
+       "NOVA: ...No. It never did.",
+       "NOVA: Get me a car. A real one.",
+       "KESTREL: Nova's awake."
+      ]
+     },
+     {
+      "id": "sim_1",
+      "label": "You raced well too.",
+      "retry": true,
+      "lines": [
+       "NOVA: Thanks, Jax! You're the best!",
+       "KESTREL: Nova never wanted to be told that. Nova wanted it to be true."
+      ]
+     }
+    ]
+   },
+   {
+    "flag": "corin_awake",
+    "at": [
+     8,
+     1,
+     -0.8
+    ],
+    "prompt": "Remind Corin Ashe of something real",
+    "title": "CORIN ASHE  ·  IN THE GLOBE",
+    "intro": [
+     "CORIN: Champion every year. Every single year.",
+     "KESTREL: That's Corin. The person Hex used to be. Show it something true."
+    ],
+    "options": [
+     {
+      "id": "sim_0",
+      "label": "Congratulations, champion.",
+      "retry": true,
+      "lines": [
+       "CORIN: I never crashed. I'm champion.",
+       "KESTREL: It always guesses that you win. Think of a time somebody else did."
+      ]
+     },
+     {
+      "id": "real",
+      "label": "Nine names on the plaque. Number nine.",
+      "sets": "route_awakening",
+      "also_sets": [
+       "any_route"
+      ],
+      "lines": [
+       "CORIN: ...Number nine. Corin Ashe.",
+       "CORIN: It's raining in the real one, isn't it. I'd like to feel rain.",
+       "KESTREL: Corin's awake. Human, for the first time in nine years."
+      ]
+     },
+     {
+      "id": "sim_1",
+      "label": "Race me.",
+      "retry": true,
+      "lines": [
+       "CORIN: I'd win. I always win. I never crashed.",
+       "KESTREL: Think about the plaque that used to stand by that flower bed."
+      ]
+     }
+    ]
+   },
+   {
+    "flag": "route_build",
+    "at": [
+     -12,
+     1,
+     10.4
+    ],
+    "prompt": "Build something the Globe can't draw",
+    "title": "THE IMPOSSIBLE MACHINE",
+    "intro": [
+     "KESTREL: It can't draw things it doesn't understand. It never understood the Guild.",
+     "KESTREL: Pick the build. Fill every slot with a Guild sigil, and use the Aether core."
+    ],
+    "options": [
+     {
+      "id": "helix",
+      "label": "Helix cell, Helix plating, Helix everything",
+      "retry": true,
+      "lines": [
+       "OVERCLOCK: Lovely choice. I can draw that all day.",
+       "KESTREL: Of course it can. It made those."
+      ]
+     },
+     {
+      "id": "aether",
+      "label": "Aether core, stable Flux, a Guild sigil on every slot",
+      "sets": "any_route",
+      "lines": [
+       "You fit the core. You etch a sigil onto every part, one by one. The garage lights flicker.",
+       "OVERCLOCK: That isn't a valid configuration.",
+       "JAX: It's valid. You just can't draw it.",
+       "You drive one lap. Behind you, the grandstand renders as wireframe. Then the pit wall. Then the sky.",
+       "GLOBE STABILITY: DROPPING.",
+       "KESTREL: It can't keep up with you. That's a crack. A big one."
+      ]
+     },
+     {
+      "id": "stable",
+      "label": "The stable core, and the parts you always use",
+      "retry": true,
+      "lines": [
+       "OVERCLOCK: I know this car. I've watched it every night for a year.",
+       "KESTREL: It knows your usual build. Give it something it's never seen."
+      ]
+     }
+    ]
+   }
+  ],
+  "looks": [
+   {
+    "at": [
+     12,
+     1,
+     4.4
+    ],
+    "prompt": "Stand where the memorial was",
+    "lines": [
+     "A flower bed. Pink flowers, perfectly spaced.",
+     "JAX: There were nine names here.",
+     "KESTREL: It took them out. It thinks that's kind."
+    ]
+   },
+   {
+    "at": [
+     0,
+     1,
+     -10
+    ],
+    "prompt": "Look at the crowd",
+    "lines": [
+     "Every face in the grandstand is smiling. The same smile.",
+     "Every few seconds, the whole crowd cheers at once. Nothing has happened."
+    ]
+   },
+   {
+    "at": [
+     0,
+     1,
+     11.8
+    ],
+    "prompt": "Look up",
+    "lines": [
+     "The sky is blue. Perfectly blue. You reach up and touch it. It's a wall, painted blue.",
+     "KESTREL: It never finished the sky. You never looked up."
+    ]
+   },
+   {
+    "at": [
+     -19,
+     1,
+     -4
+    ],
+    "prompt": "Touch the cyan weak spot",
+    "flag": "signal_1",
+    "lines": [
+     "A tear in the air, cyan at the edges. You put your hand through it. Rain. Real rain.",
+     "KESTREL: Every hole you open, I get louder. Keep going. I'm almost there.",
+     "KESTREL: The next weak spot is under the Lantern Market."
+    ]
+   },
+   {
+    "at": [
+     18.5,
+     0.5,
+     -10
+    ],
+    "prompt": "Pick up the tiny snowglobe",
+    "flag": "snowglobe_1",
+    "lines": [
+     "A snowglobe the size of a thumb. Inside it: the Kettle Circuit at night, in the rain, with one small person at the fence.",
+     "The snow inside falls down. Normally.",
+     "Snowglobe 1 of 5. You don't remember keeping this one."
+    ]
+   }
+  ]
+ },
+ "globe_market": {
+  "name": "THE LANTERN MARKET (THE GLOBE)",
+  "subtitle": "Everything is free today.",
+  "reach": "train",
+  "stop": "Lantern Market (the Globe)",
+  "open": {
+   "steps": [
+    "globe_routes",
+    "globe_routes_more"
+   ]
+  },
+  "closed_note": "Nobody's there.",
+  "size": [
+   24,
+   9,
+   30
+  ],
+  "floor": "#3a3028",
+  "walls": "#7a5a3a",
+  "ambient": [
+   "#ffd8a0",
+   1.0
+  ],
+  "spawn": [
+   0,
+   0,
+   12
+  ],
+  "facing": 0,
+  "exit": {
+   "at": [
+    0,
+    1,
+    14.4
+   ],
+   "prompt": "Mag-rail back to Kettle Street",
+   "to": "street",
+   "spot": "station"
+  },
+  "next": "Find something that isn't right. Wake someone, or follow Kestrel's voice.",
+  "lights": [
+   {
+    "at": [
+     -6,
+     6,
+     -6
+    ],
+    "color": "#ffd080",
+    "energy": 3,
+    "range": 14
+   },
+   {
+    "at": [
+     6,
+     6,
+     -6
+    ],
+    "color": "#ffd080",
+    "energy": 3,
+    "range": 14
+   },
+   {
+    "at": [
+     0,
+     6,
+     6
+    ],
+    "color": "#ffe0b0",
+    "energy": 2.5,
+    "range": 14
+   }
+  ],
+  "props": [
+   {
+    "grid": [
+     1.2,
+     1.0,
+     3.0
+    ],
+    "from": [
+     -8.2,
+     0.5,
+     -10
+    ],
+    "step": [
+     0,
+     0,
+     6
+    ],
+    "count": [
+     1,
+     4
+    ],
+    "color": "#6a4a2a"
+   },
+   {
+    "grid": [
+     1.2,
+     1.0,
+     3.0
+    ],
+    "from": [
+     8.2,
+     0.5,
+     -10
+    ],
+    "step": [
+     0,
+     0,
+     6
+    ],
+    "count": [
+     1,
+     4
+    ],
+    "color": "#6a4a2a"
+   },
+   {
+    "grid": [
+     0.35,
+     0.5,
+     0.35
+    ],
+    "from": [
+     -9,
+     6.5,
+     -12
+    ],
+    "step": [
+     3,
+     0,
+     4
+    ],
+    "count": [
+     7,
+     7
+    ],
+    "color": "#ffb040",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "box": [
+     3.2,
+     1.1,
+     0.8
+    ],
+    "at": [
+     0,
+     0.55,
+     -11.5
+    ],
+    "color": "#7a5030"
+   },
+   {
+    "box": [
+     2.4,
+     2.6,
+     0.2
+    ],
+    "at": [
+     0,
+     1.3,
+     -14.8
+    ],
+    "color": "#9a6a30"
+   },
+   {
+    "box": [
+     0.08,
+     2.2,
+     1.2
+    ],
+    "at": [
+     11.8,
+     1.1,
+     4
+    ],
+    "color": "#00e5ff",
+    "glow": true,
+    "solid": false
+   }
+  ],
+  "signs": [
+   {
+    "text": "FREE",
+    "at": [
+     -8.2,
+     1.3,
+     -10
+    ],
+    "color": "#40ff70",
+    "size": 0.012,
+    "yaw": 90
+   },
+   {
+    "text": "FREE",
+    "at": [
+     8.2,
+     1.3,
+     -4
+    ],
+    "color": "#40ff70",
+    "size": 0.012,
+    "yaw": -90
+   },
+   {
+    "text": "FREE",
+    "at": [
+     -8.2,
+     1.3,
+     2
+    ],
+    "color": "#40ff70",
+    "size": 0.012,
+    "yaw": 90
+   },
+   {
+    "text": "KADE  ·  TAKE ANYTHING",
+    "at": [
+     0,
+     3.2,
+     -14.6
+    ],
+    "color": "#ffd080",
+    "size": 0.012
+   }
+  ],
+  "people": [
+   {
+    "id": "kade",
+    "scene": "kade",
+    "at": [
+     0,
+     0,
+     -13
+    ],
+    "yaw": 180,
+    "talk": [
+     "KADE: Take whatever you like, sweetheart!"
+    ],
+    "awake_flag": "kade_awake",
+    "awake_talk": [
+     "KADE: Nothing's free. Write that on my headstone. Not that I'm having one."
+    ]
+   },
+   {
+    "id": "shopper",
+    "scene": "ad_mother",
+    "at": [
+     -5,
+     0,
+     3
+    ],
+    "yaw": 90,
+    "talk": [
+     "SHOPPER: Everything's free! Everything's free! Everything's free!"
+    ]
+   }
+  ],
+  "choices": [
+   {
+    "flag": "kade_awake",
+    "at": [
+     0,
+     1,
+     -10.6
+    ],
+    "prompt": "Remind Vesna Kade of something real",
+    "title": "VESNA KADE  ·  IN THE GLOBE",
+    "intro": [
+     "KADE: Take whatever you like, sweetheart! It's all free!",
+     "KESTREL: Kade has never given anything away. Remind her who she is."
+    ],
+    "options": [
+     {
+      "id": "sim_0",
+      "label": "Thanks, Kade. I'll take the frame.",
+      "retry": true,
+      "lines": [
+       "KADE: Take whatever you like, sweetheart!",
+       "KESTREL: Don't take anything. Make her name a price."
+      ]
+     },
+     {
+      "id": "real",
+      "label": "How much?",
+      "sets": "route_awakening",
+      "also_sets": [
+       "any_route"
+      ],
+      "lines": [
+       "KADE: ...Free? Nothing's free.",
+       "KADE: Oh, I hate this place.",
+       "KESTREL: Kade's awake. Invoice incoming, I expect."
+      ]
+     },
+     {
+      "id": "sim_1",
+      "label": "You're very generous today.",
+      "retry": true,
+      "lines": [
+       "KADE: I'm always generous, sweetheart!",
+       "KESTREL: It always guesses that you win. Think of a time somebody else did."
+      ]
+     }
+    ]
+   }
+  ],
+  "looks": [
+   {
+    "at": [
+     8.2,
+     1,
+     -10
+    ],
+    "prompt": "Read a price tag",
+    "lines": [
+     "Every tag says FREE. The ones on the back say FREE too.",
+     "JAX: Kade would rather die."
+    ]
+   },
+   {
+    "at": [
+     11.2,
+     1,
+     4
+    ],
+    "prompt": "Touch the cyan weak spot",
+    "flag": "signal_2",
+    "lines": [
+     "The stall wall bends inward, cyan at the seam. You push through it and hear a drone outside.",
+     "KESTREL: That's my squad. They're pulling from the other side. Next one: the Pit."
+    ],
+    "after_flag": "signal_1"
+   },
+   {
+    "at": [
+     -11,
+     0.4,
+     -14
+    ],
+    "prompt": "Pick up the tiny snowglobe",
+    "flag": "snowglobe_2",
+    "lines": [
+     "A snowglobe the size of a thumb. Inside it: the Lantern Market, and a frame on a hook with a price tag you could never afford.",
+     "The snow inside falls down. Normally.",
+     "Snowglobe 2 of 5. You don't remember keeping this one."
+    ]
+   }
+  ]
+ },
+ "globe_pit": {
+  "name": "THE PIT (THE GLOBE)",
+  "subtitle": "Clean sand. No blood. Nobody gets hurt.",
+  "reach": "train",
+  "stop": "The Pit (the Globe)",
+  "open": {
+   "steps": [
+    "globe_routes",
+    "globe_routes_more"
+   ]
+  },
+  "closed_note": "Nobody's there.",
+  "size": [
+   26,
+   10,
+   26
+  ],
+  "floor": "#d8c8a0",
+  "walls": "#5a4a40",
+  "ambient": [
+   "#ffe8c8",
+   1.0
+  ],
+  "spawn": [
+   0,
+   0,
+   11
+  ],
+  "facing": 0,
+  "exit": {
+   "at": [
+    0,
+    1,
+    12.4
+   ],
+   "prompt": "Mag-rail back to Kettle Street",
+   "to": "street",
+   "spot": "station"
+  },
+  "next": "Find something that isn't right. Wake someone, or follow Kestrel's voice.",
+  "lights": [
+   {
+    "at": [
+     0,
+     8,
+     0
+    ],
+    "color": "#fff0d8",
+    "energy": 3,
+    "range": 22
+   },
+   {
+    "at": [
+     0,
+     4,
+     9
+    ],
+    "color": "#ffd8a0",
+    "energy": 1.5,
+    "range": 10
+   }
+  ],
+  "props": [
+   {
+    "box": [
+     16,
+     1.2,
+     0.4
+    ],
+    "at": [
+     0,
+     0.6,
+     -8
+    ],
+    "color": "#7a6a5a"
+   },
+   {
+    "box": [
+     16,
+     1.2,
+     0.4
+    ],
+    "at": [
+     0,
+     0.6,
+     8
+    ],
+    "color": "#7a6a5a"
+   },
+   {
+    "box": [
+     0.4,
+     1.2,
+     16
+    ],
+    "at": [
+     -8,
+     0.6,
+     0
+    ],
+    "color": "#7a6a5a"
+   },
+   {
+    "box": [
+     0.4,
+     1.2,
+     16
+    ],
+    "at": [
+     8,
+     0.6,
+     0
+    ],
+    "color": "#7a6a5a"
+   },
+   {
+    "box": [
+     16,
+     0.02,
+     16
+    ],
+    "at": [
+     0,
+     0.01,
+     0
+    ],
+    "color": "#e8dcb8",
+    "solid": false
+   },
+   {
+    "box": [
+     0.08,
+     2.2,
+     1.2
+    ],
+    "at": [
+     -12.8,
+     1.1,
+     0
+    ],
+    "color": "#00e5ff",
+    "glow": true,
+    "solid": false
+   }
+  ],
+  "signs": [
+   {
+    "text": "THE PIT  ·  NOBODY GETS HURT",
+    "at": [
+     0,
+     6,
+     -12.8
+    ],
+    "color": "#ff8a30",
+    "size": 0.016
+   },
+   {
+    "text": "DAYS WITHOUT AN INJURY: ALL OF THEM",
+    "at": [
+     0,
+     4.5,
+     -12.8
+    ],
+    "color": "#40ff70",
+    "size": 0.01
+   }
+  ],
+  "people": [
+   {
+    "id": "moxie",
+    "scene": "globe_moxie",
+    "at": [
+     0,
+     0,
+     9.3
+    ],
+    "yaw": 180,
+    "talk": [
+     "MOXIE: Nobody gets hurt in my Pit!"
+    ],
+    "awake_flag": "moxie_awake",
+    "awake_talk": [
+     "MOXIE: Twenty years. Twenty years, and this is how they get me. A nice day."
+    ]
+   }
+  ],
+  "choices": [
+   {
+    "flag": "moxie_awake",
+    "at": [
+     1.4,
+     1,
+     10.2
+    ],
+    "prompt": "Remind Moxie Calder of something real",
+    "title": "MOXIE CALDER  ·  IN THE GLOBE",
+    "intro": [
+     "MOXIE: Welcome to the Pit! Nobody gets hurt in my Pit!",
+     "KESTREL: Moxie runs the hardest room in the city. Remind her."
+    ],
+    "options": [
+     {
+      "id": "sim_0",
+      "label": "Nice and clean in here.",
+      "retry": true,
+      "lines": [
+       "MOXIE: Nobody gets hurt in my Pit!",
+       "KESTREL: It always guesses that you win. Think of a time somebody else did."
+      ]
+     },
+     {
+      "id": "real",
+      "label": "Twenty years and nobody ever hijacked your Pit.",
+      "sets": "route_awakening",
+      "also_sets": [
+       "any_route"
+      ],
+      "lines": [
+       "MOXIE: ...Somebody hijacked my Pit.",
+       "MOXIE: Somebody hijacked my whole city!",
+       "KESTREL: Moxie's awake. I wouldn't want to be Overclock."
+      ]
+     },
+     {
+      "id": "sim_1",
+      "label": "Can I fight?",
+      "retry": true,
+      "lines": [
+       "MOXIE: Everybody wins in my Pit!",
+       "KESTREL: Moxie's proud of one thing. Nobody ever took the Pit from her."
+      ]
+     }
+    ]
+   }
+  ],
+  "looks": [
+   {
+    "at": [
+     0,
+     1,
+     -7.4
+    ],
+    "prompt": "Look at the sand",
+    "lines": [
+     "Raked smooth. No footprints. Nobody has ever stood here.",
+     "KESTREL: The real sand's got twenty years of teeth in it."
+    ]
+   },
+   {
+    "at": [
+     -12.2,
+     1,
+     0
+    ],
+    "prompt": "Touch the cyan weak spot",
+    "flag": "signal_3",
+    "lines": [
+     "The wall flickers to wireframe for a second. Cyan light pours through the gap.",
+     "KESTREL: Louder. You can hear me better, can't you? One more at the Aegis precinct."
+    ],
+    "after_flag": "signal_2"
+   },
+   {
+    "at": [
+     12.4,
+     0.4,
+     -12.4
+    ],
+    "prompt": "Pick up the tiny snowglobe",
+    "flag": "snowglobe_3",
+    "lines": [
+     "A snowglobe the size of a thumb. Inside it: a small garage, a big kid and a small kid sharing one pair of goggles.",
+     "The snow inside falls down. Normally.",
+     "Snowglobe 3 of 5. You don't remember keeping this one."
+    ]
+   }
+  ]
+ },
+ "globe_aegis": {
+  "name": "AEGIS PRECINCT (THE GLOBE)",
+  "subtitle": "Every crime solved. Every desk empty.",
+  "reach": "train",
+  "stop": "Aegis precinct (the Globe)",
+  "open": {
+   "steps": [
+    "globe_routes",
+    "globe_routes_more"
+   ]
+  },
+  "closed_note": "Nobody's there.",
+  "size": [
+   12,
+   3.2,
+   10
+  ],
+  "floor": "#c8ccd4",
+  "walls": "#e8ecf4",
+  "ambient": [
+   "#f0f4ff",
+   1.0
+  ],
+  "spawn": [
+   0,
+   0,
+   4
+  ],
+  "facing": 0,
+  "exit": {
+   "at": [
+    0,
+    1,
+    4.6
+   ],
+   "prompt": "Mag-rail back to Kettle Street",
+   "to": "street",
+   "spot": "station"
+  },
+  "next": "Find something that isn't right. Wake someone, or follow Kestrel's voice.",
+  "lights": [
+   {
+    "at": [
+     0,
+     2.9,
+     0
+    ],
+    "color": "#ffffff",
+    "energy": 2.5,
+    "range": 10
+   }
+  ],
+  "props": [
+   {
+    "box": [
+     4,
+     1.1,
+     0.8
+    ],
+    "at": [
+     -2,
+     0.55,
+     0
+    ],
+    "color": "#9aa0ac"
+   },
+   {
+    "box": [
+     2,
+     1.2,
+     0.05
+    ],
+    "at": [
+     3,
+     1.6,
+     -4.95
+    ],
+    "color": "#f8f8f0",
+    "solid": false
+   },
+   {
+    "box": [
+     1.6,
+     0.9,
+     0.8
+    ],
+    "at": [
+     -3.5,
+     0.45,
+     -3.6
+    ],
+    "color": "#9aa0ac"
+   },
+   {
+    "box": [
+     0.08,
+     2.2,
+     1.2
+    ],
+    "at": [
+     5.9,
+     1.1,
+     -1
+    ],
+    "color": "#00e5ff",
+    "glow": true,
+    "solid": false
+   }
+  ],
+  "signs": [
+   {
+    "text": "CRIMES TODAY: 0",
+    "at": [
+     3,
+     2.0,
+     -4.9
+    ],
+    "color": "#20a040",
+    "size": 0.008
+   },
+   {
+    "text": "SOLVED",
+    "at": [
+     3,
+     1.5,
+     -4.9
+    ],
+    "color": "#20a040",
+    "size": 0.008
+   }
+  ],
+  "people": [
+   {
+    "id": "holloway",
+    "scene": "holloway",
+    "at": [
+     -3,
+     0,
+     -2.8
+    ],
+    "yaw": 180,
+    "talk": [
+     "HOLLOWAY: No crime today, citizen."
+    ],
+    "awake_flag": "holloway_awake",
+    "awake_talk": [
+     "HOLLOWAY: Kettle. When we're out, remind me to arrest a building."
+    ]
+   }
+  ],
+  "choices": [
+   {
+    "flag": "holloway_awake",
+    "at": [
+     -3,
+     1,
+     -1.6
+    ],
+    "prompt": "Remind Sgt. Tamsin Holloway of something real",
+    "title": "SGT. TAMSIN HOLLOWAY  ·  IN THE GLOBE",
+    "intro": [
+     "HOLLOWAY: No crime today, citizen! Have a lovely day!",
+     "KESTREL: Holloway never trusted her own precinct. Use that."
+    ],
+    "options": [
+     {
+      "id": "sim_0",
+      "label": "Any leads on Helix?",
+      "retry": true,
+      "lines": [
+       "HOLLOWAY: No crime today, citizen.",
+       "KESTREL: It always guesses that you win. Think of a time somebody else did."
+      ]
+     },
+     {
+      "id": "real",
+      "label": "Which of your colleagues are on Helix money?",
+      "sets": "route_awakening",
+      "also_sets": [
+       "any_route"
+      ],
+      "lines": [
+       "HOLLOWAY: ...All of them in here.",
+       "HOLLOWAY: That's how I know it's fake. Kettle, get me out.",
+       "KESTREL: Holloway's awake."
+      ]
+     },
+     {
+      "id": "sim_1",
+      "label": "Good work, Sergeant.",
+      "retry": true,
+      "lines": [
+       "HOLLOWAY: Every crime solved, citizen!",
+       "KESTREL: Ask her the question she always asks herself."
+      ]
+     }
+    ]
+   }
+  ],
+  "looks": [
+   {
+    "at": [
+     3,
+     1.6,
+     -4.4
+    ],
+    "prompt": "Read the board",
+    "lines": [
+     "CRIMES TODAY: 0. Below it, every case from the last ten years, stamped SOLVED.",
+     "JAX: Not one of them was solved."
+    ]
+   },
+   {
+    "at": [
+     5.4,
+     1,
+     -1
+    ],
+    "prompt": "Touch the cyan weak spot",
+    "flag": "signal_4",
+    "lines": [
+     "The wall is thin here. Through it you see grey rain and a red-magenta glow.",
+     "KESTREL: One more. The old Helix lab. Marr's lab. It's the strongest wall left."
+    ],
+    "after_flag": "signal_3"
+   }
+  ]
+ },
+ "globe_lab": {
+  "name": "THE OLD HELIX LAB (THE GLOBE)",
+  "subtitle": "Pristine. One status light, green.",
+  "reach": "train",
+  "stop": "The old Helix lab (the Globe)",
+  "open": {
+   "steps": [
+    "globe_routes",
+    "globe_routes_more"
+   ]
+  },
+  "closed_note": "Nobody's there.",
+  "size": [
+   10,
+   3.4,
+   12
+  ],
+  "floor": "#e0e4ea",
+  "walls": "#f4f6fa",
+  "ambient": [
+   "#f4f8ff",
+   0.9
+  ],
+  "spawn": [
+   0,
+   0,
+   5
+  ],
+  "facing": 0,
+  "exit": {
+   "at": [
+    0,
+    1,
+    5.6
+   ],
+   "prompt": "Mag-rail back to Kettle Street",
+   "to": "street",
+   "spot": "station"
+  },
+  "next": "Find something that isn't right. Wake someone, or follow Kestrel's voice.",
+  "lights": [
+   {
+    "at": [
+     0,
+     3.1,
+     0
+    ],
+    "color": "#ffffff",
+    "energy": 2.5,
+    "range": 10
+   },
+   {
+    "at": [
+     0,
+     1.5,
+     -5
+    ],
+    "color": "#40ff70",
+    "energy": 1.0,
+    "range": 3
+   }
+  ],
+  "props": [
+   {
+    "box": [
+     1,
+     2.4,
+     0.8
+    ],
+    "at": [
+     0,
+     1.2,
+     -5.4
+    ],
+    "color": "#3a3e46"
+   },
+   {
+    "box": [
+     0.12,
+     0.12,
+     0.04
+    ],
+    "at": [
+     0,
+     2.1,
+     -4.98
+    ],
+    "color": "#40ff70",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "box": [
+     3,
+     0.9,
+     1
+    ],
+    "at": [
+     -3,
+     0.45,
+     -2
+    ],
+    "color": "#c8ccd4"
+   },
+   {
+    "box": [
+     0.08,
+     2.2,
+     1.2
+    ],
+    "at": [
+     4.9,
+     1.1,
+     -3
+    ],
+    "color": "#00e5ff",
+    "glow": true,
+    "solid": false
+   }
+  ],
+  "signs": [
+   {
+    "text": "OVERCLOCK  ·  v1.0  ·  ALL ROADS SAFE",
+    "at": [
+     0,
+     2.8,
+     -5.9
+    ],
+    "color": "#20a040",
+    "size": 0.008
+   }
+  ],
+  "people": [
+   {
+    "id": "marr",
+    "scene": "marr",
+    "at": [
+     1.6,
+     0,
+     -4
+    ],
+    "yaw": 220,
+    "talk": [
+     "MARR: I'm so proud of you."
+    ],
+    "awake_flag": "marr_awake",
+    "awake_talk": [
+     "MARR: I know how it thinks. I wrote how it thinks. Let me help you change it."
+    ]
+   }
+  ],
+  "choices": [
+   {
+    "flag": "marr_awake",
+    "at": [
+     1.6,
+     1,
+     -2.8
+    ],
+    "prompt": "Remind Dr. Ilse Marr of something real",
+    "title": "DR. ILSE MARR  ·  IN THE GLOBE",
+    "intro": [
+     "MARR: Jax. I'm so proud of you.",
+     "KESTREL: Marr talked to Overclock every morning for ten years. Remind her how."
+    ],
+    "options": [
+     {
+      "id": "sim_0",
+      "label": "I forgive you.",
+      "retry": true,
+      "lines": [
+       "MARR: I'm so proud of you.",
+       "KESTREL: It always guesses that you win. Think of a time somebody else did."
+      ]
+     },
+     {
+      "id": "real",
+      "label": "Say good morning to it.",
+      "sets": "route_awakening",
+      "also_sets": [
+       "any_route"
+      ],
+      "lines": [
+       "MARR: Good morning...",
+       "MARR: Oh. Oh, what have I done.",
+       "MARR: Jax. I'm sorry.",
+       "KESTREL: Marr's awake. She knows how it was built. We could rewrite it, not just break it."
+      ]
+     },
+     {
+      "id": "sim_1",
+      "label": "Tell me how to stop it.",
+      "retry": true,
+      "lines": [
+       "MARR: There's nothing to stop, Jax. Everything's perfect.",
+       "KESTREL: Something she said to it every day. Something kind."
+      ]
+     }
+    ]
+   },
+   {
+    "flag": "route_signal",
+    "at": [
+     4.4,
+     1,
+     -3
+    ],
+    "prompt": "Tear open the last weak spot",
+    "after_flag": "signal_4",
+    "title": "THE LAST HOLE",
+    "intro": [
+     "KESTREL: This is the last one. When it opens, I'm in. Ready?"
+    ],
+    "options": [
+     {
+      "id": "open",
+      "label": "Pull it open",
+      "sets": "any_route",
+      "lines": [
+       "You get your fingers into the seam and pull. The wall comes apart like wet paper.",
+       "A small cyan bird glyph flies through, and lands on your shoulder.",
+       "KESTREL: Hello. I'm in. I'm small, but I'm in."
+      ]
+     }
+    ]
+   }
+  ],
+  "looks": [
+   {
+    "at": [
+     0,
+     1.4,
+     -4.6
+    ],
+    "prompt": "Look at the server rack",
+    "lines": [
+     "One status light. Green. In the real lab, it's been red for ten years.",
+     "A label in Marr's handwriting: GOOD MORNING, OC."
+    ]
+   },
+   {
+    "at": [
+     -4.4,
+     0.4,
+     -5.4
+    ],
+    "prompt": "Pick up the tiny snowglobe",
+    "flag": "snowglobe_4",
+    "lines": [
+     "A snowglobe the size of a thumb. Inside it: a lab, very late at night, and two women in lab coats laughing.",
+     "The snow inside falls down. Normally.",
+     "Snowglobe 4 of 5. You don't remember keeping this one."
+    ]
+   }
+  ]
+ },
+ "globe_foundry": {
+  "name": "THE FOUNDRY (THE GLOBE)",
+  "subtitle": "Rebuilt. Clean. Nobody has ever worked here.",
+  "reach": "train",
+  "stop": "The Foundry (the Globe)",
+  "open": {
+   "steps": [
+    "globe_routes",
+    "globe_routes_more"
+   ]
+  },
+  "closed_note": "Nobody's there.",
+  "size": [
+   18,
+   6,
+   18
+  ],
+  "floor": "#5a4a40",
+  "walls": "#8a7a6a",
+  "ambient": [
+   "#ffd8b0",
+   0.9
+  ],
+  "spawn": [
+   0,
+   0,
+   7.5
+  ],
+  "facing": 0,
+  "exit": {
+   "at": [
+    0,
+    1,
+    8.6
+   ],
+   "prompt": "Mag-rail back to Kettle Street",
+   "to": "street",
+   "spot": "station"
+  },
+  "next": "Find something that isn't right. Wake someone, or follow Kestrel's voice.",
+  "lights": [
+   {
+    "at": [
+     0,
+     5,
+     0
+    ],
+    "color": "#ffc890",
+    "energy": 2.5,
+    "range": 16
+   },
+   {
+    "at": [
+     0,
+     1.5,
+     -4
+    ],
+    "color": "#ff8a30",
+    "energy": 1.5,
+    "range": 5
+   }
+  ],
+  "props": [
+   {
+    "box": [
+     3,
+     2.4,
+     2
+    ],
+    "at": [
+     0,
+     1.2,
+     -6.5
+    ],
+    "color": "#4a3a30"
+   },
+   {
+    "box": [
+     1.4,
+     0.8,
+     0.05
+    ],
+    "at": [
+     0,
+     1.1,
+     -5.48
+    ],
+    "color": "#ff8a30",
+    "solid": false
+   },
+   {
+    "box": [
+     1.8,
+     0.8,
+     1.0
+    ],
+    "at": [
+     -5,
+     0.4,
+     -2
+    ],
+    "color": "#6a5040"
+   }
+  ],
+  "signs": [
+   {
+    "text": "THE GUILD FORGE  ·  PLEASE DO NOT TOUCH",
+    "at": [
+     0,
+     4.4,
+     -8.8
+    ],
+    "color": "#e8d8b8",
+    "size": 0.012
+   }
+  ],
+  "people": [
+   {
+    "id": "aurel",
+    "scene": "globe_aurel",
+    "at": [
+     -5,
+     0,
+     -1
+    ],
+    "yaw": 120,
+    "talk": [
+     "AUREL: \"...and the fire was given to all.\" ...\"...and the fire was given to all.\""
+    ],
+    "awake_flag": "route_pure_light",
+    "awake_talk": [
+     "AUREL: Three days on one page. Never again. Bring me something with a plot."
+    ],
+    "pose": "Idle"
+   }
+  ],
+  "choices": [
+   {
+    "flag": "route_pure_light",
+    "at": [
+     1.6,
+     1,
+     -4.4
+    ],
+    "prompt": "Use the Crucible",
+    "title": "PURE FLUX",
+    "intro": [
+     "KESTREL: You know how to infuse a part. This time, don't pick an element.",
+     "KESTREL: Put all four in at once. That's the Aether. That's pure Flux."
+    ],
+    "options": [
+     {
+      "id": "ember",
+      "label": "EMBER",
+      "retry": true,
+      "lines": [
+       "The fire flares orange. Painted orange.",
+       "KESTREL: One element is a part. All four is the Aether."
+      ]
+     },
+     {
+      "id": "frost",
+      "label": "FROST",
+      "retry": true,
+      "lines": [
+       "Frost crawls over the bowl. It looks like a picture of frost.",
+       "KESTREL: Not one. All of them."
+      ]
+     },
+     {
+      "id": "all",
+      "label": "EMBER, FROST, VOLT AND IRON, ALL AT ONCE",
+      "sets": "any_route",
+      "lines": [
+       "You tip all four in together. The Crucible goes white. Then clear.",
+       "You trace the Aether sigil. Kestrel draws the first line for you.",
+       "Pure Flux, in your hands. The one thing it can't fake.",
+       "The Foundry flickers. For a second it shows itself as it really is: broken, burned, real.",
+       "AUREL: ...There you are. I've been reading the same page for three days.",
+       "KESTREL: Aurel's awake. And the Globe has a hole it can't patch."
+      ]
+     },
+     {
+      "id": "volt",
+      "label": "VOLT",
+      "retry": true,
+      "lines": [
+       "Sparks. Neat, tidy sparks.",
+       "KESTREL: Ember, Frost, Volt, Iron. Together."
+      ]
+     }
+    ]
+   }
+  ],
+  "looks": [
+   {
+    "at": [
+     0,
+     1,
+     -5
+    ],
+    "prompt": "Look at the forge fire",
+    "lines": [
+     "The fire doesn't flicker. You touch it. It's painted on.",
+     "KESTREL: It can copy the forge. It can't copy what the forge is for."
+    ]
+   },
+   {
+    "at": [
+     -5,
+     1,
+     -2.3
+    ],
+    "prompt": "Look at Aurel's book",
+    "lines": [
+     "The same page. Page 211. His finger hasn't moved."
+    ]
+   },
+   {
+    "at": [
+     8.2,
+     0.4,
+     -8.2
+    ],
+    "prompt": "Pick up the tiny snowglobe",
+    "flag": "snowglobe_5",
+    "lines": [
+     "A snowglobe the size of a thumb. Inside it: a workbench, two hands that are yours, and the first spark of a cyan core.",
+     "The snow inside falls down. Normally.",
+     "Snowglobe 5 of 5. You don't remember keeping this one."
+    ]
+   }
+  ]
+ },
+ "globe_edge": {
+  "name": "THE SKY LANES EDGE (THE GLOBE)",
+  "subtitle": "The road goes on past the city, and stops in white.",
+  "reach": "train",
+  "stop": "Sky Lanes edge (the Globe)",
+  "open": {
+   "steps": [
+    "globe_routes",
+    "globe_routes_more"
+   ]
+  },
+  "closed_note": "Nobody's there.",
+  "size": [
+   14,
+   12,
+   16
+  ],
+  "floor": "#3a4048",
+  "walls": "#f4f6f8",
+  "ambient": [
+   "#ffffff",
+   1.2
+  ],
+  "spawn": [
+   0,
+   0,
+   6
+  ],
+  "facing": 0,
+  "exit": {
+   "at": [
+    0,
+    1,
+    7.4
+   ],
+   "prompt": "Mag-rail back to Kettle Street",
+   "to": "street",
+   "spot": "station"
+  },
+  "next": "Find something that isn't right. Wake someone, or follow Kestrel's voice.",
+  "lights": [
+   {
+    "at": [
+     0,
+     8,
+     0
+    ],
+    "color": "#ffffff",
+    "energy": 3,
+    "range": 20
+   }
+  ],
+  "props": [
+   {
+    "box": [
+     4,
+     0.02,
+     14
+    ],
+    "at": [
+     0,
+     0.01,
+     0
+    ],
+    "color": "#e0e4ea",
+    "glow": true,
+    "solid": false
+   }
+  ],
+  "signs": [
+   {
+    "text": "END OF MAP",
+    "at": [
+     0,
+     3,
+     -7.8
+    ],
+    "color": "#c8ccd4",
+    "size": 0.01
+   }
+  ],
+  "people": [
+   {
+    "id": "dex",
+    "scene": "dex",
+    "at": [
+     2.4,
+     0,
+     -1
+    ],
+    "yaw": 200,
+    "talk": [
+     "DEX: Never better, brother! Never better!"
+    ],
+    "awake_flag": "dex_awake",
+    "awake_talk": [
+     "DEX: You owe me a dinner. The real one. Real food, real legs. Well. One real leg."
+    ]
+   }
+  ],
+  "choices": [
+   {
+    "flag": "dex_awake",
+    "at": [
+     2.4,
+     1,
+     0.2
+    ],
+    "prompt": "Remind Dex Varga of something real",
+    "title": "DEX VARGA  ·  IN THE GLOBE",
+    "intro": [
+     "DEX: Jax! Brother! Never better! Look, two legs!",
+     "KESTREL: He's in there. Remind him what you two bet on."
+    ],
+    "options": [
+     {
+      "id": "sim_0",
+      "label": "How's the leg?",
+      "retry": true,
+      "lines": [
+       "DEX: Never better, brother!",
+       "KESTREL: It always guesses that you win. Think of a time somebody else did."
+      ]
+     },
+     {
+      "id": "real",
+      "label": "You bet me dinner down the Spiral.",
+      "sets": "route_awakening",
+      "also_sets": [
+       "any_route"
+      ],
+      "lines": [
+       "DEX: And you never paid!",
+       "DEX: ...Wait. Wait, my leg.",
+       "KESTREL: Dex is awake."
+      ]
+     },
+     {
+      "id": "sim_1",
+      "label": "Race you to the end.",
+      "retry": true,
+      "lines": [
+       "DEX: You'd win, brother! You always win!",
+       "KESTREL: There was a bet. Before the crash."
+      ]
+     }
+    ]
+   },
+   {
+    "flag": "route_edge",
+    "at": [
+     -1.6,
+     1,
+     -5
+    ],
+    "prompt": "Get on the hover bike",
+    "title": "THE EDGE",
+    "intro": [
+     "A hover bike sits at the end of the road. Past it: white.",
+     "KESTREL: Ride past the end of the map. The road will try to build itself in front of you. Don't slow down.",
+     "KESTREL: Once you go, you go. Everything else waits until you're back."
+    ],
+    "options": [
+     {
+      "id": "ride",
+      "label": "RIDE PAST THE EDGE",
+      "sets": "left_routes",
+      "lines": [
+       "JAX: Don't slow down. Got it."
+      ]
+     }
+    ]
+   }
+  ],
+  "looks": [
+   {
+    "at": [
+     -4,
+     1,
+     0
+    ],
+    "prompt": "Throw something off the bridge",
+    "lines": [
+     "You toss a bolt over the rail. It lands on the sea with a click, like it hit glass, and sits there.",
+     "KESTREL: The sea's a picture of a sea. It doesn't know about water."
+    ]
+   },
+   {
+    "at": [
+     0,
+     1,
+     -6.8
+    ],
+    "prompt": "Look at the end of the road",
+    "lines": [
+     "The tarmac just stops. Past it, white. No sky, no ground. White."
+    ]
+   }
+  ]
+ },
+ "globe_heart": {
+  "name": "THE HEART OF THE GLOBE",
+  "subtitle": "The garage, with the rendering peeled away",
+  "reach": "door",
+  "door": {
+   "at": [
+    -0.5,
+    0.15,
+    -17.75
+   ],
+   "color": "#3a3f46",
+   "sign": "",
+   "prompt": "Try the back door"
+  },
+  "open": {
+   "steps": [
+    "globe_routes",
+    "globe_routes_more"
+   ],
+   "after_flag": "any_route"
+  },
+  "closed_note": "The back door won't budge. Rusted shut, or something is holding it.",
+  "size": [
+   16,
+   6,
+   14
+  ],
+  "floor": "#05080c",
+  "walls": "#05080c",
+  "ambient": [
+   "#4060a0",
+   0.4
+  ],
+  "spawn": [
+   0,
+   0,
+   5.5
+  ],
+  "facing": 0,
+  "lights": [
+   {
+    "at": [
+     0,
+     2,
+     -3
+    ],
+    "color": "#ffffff",
+    "energy": 3,
+    "range": 8
+   },
+   {
+    "at": [
+     -5,
+     3,
+     0
+    ],
+    "color": "#00e5ff",
+    "energy": 2,
+    "range": 10
+   },
+   {
+    "at": [
+     5,
+     3,
+     0
+    ],
+    "color": "#ff1a8c",
+    "energy": 2,
+    "range": 10
+   }
+  ],
+  "props": [
+   {
+    "grid": [
+     16,
+     0.02,
+     0.04
+    ],
+    "from": [
+     0,
+     0.02,
+     -6.5
+    ],
+    "step": [
+     0,
+     0,
+     1
+    ],
+    "count": [
+     1,
+     14
+    ],
+    "color": "#00e5ff",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "grid": [
+     0.04,
+     0.02,
+     14
+    ],
+    "from": [
+     -7.5,
+     0.02,
+     0
+    ],
+    "step": [
+     1,
+     0,
+     0
+    ],
+    "count": [
+     16,
+     1
+    ],
+    "color": "#ff1a8c",
+    "glow": true,
+    "solid": false
+   },
+   {
+    "box": [
+     3,
+     1,
+     1.2
+    ],
+    "at": [
+     0,
+     0.5,
+     -3
+    ],
+    "color": "#101820"
+   },
+   {
+    "box": [
+     0.7,
+     0.7,
+     0.7
+    ],
+    "at": [
+     0,
+     1.35,
+     -3
+    ],
+    "color": "#ffffff",
+    "glow": true,
+    "solid": false
+   }
+  ],
+  "signs": [
+   {
+    "text": "THE HEART OF THE GLOBE",
+    "at": [
+     0,
+     4,
+     -6.8
+    ],
+    "color": "#00e5ff",
+    "size": 0.012
+   }
+  ],
+  "choices": [
+   {
+    "flag": "entered_heart",
+    "at": [
+     0,
+     1,
+     -1.8
+    ],
+    "prompt": "Touch the snowglobe",
+    "steps": [
+     "globe_routes",
+     "globe_routes_more"
+    ],
+    "title": "THE HEART",
+    "intro": [
+     "On the bench, the only solid thing in the room: a snowglobe the size of a head, with all of Neon Harbor inside it.",
+     "KESTREL: This is the middle. Overclock is in here. Once you go in, there's no coming back for more routes.",
+     "KESTREL: Every route you did is a crack in the glass. Go now, or go back and make more."
+    ],
+    "options": [
+     {
+      "id": "go",
+      "label": "GO IN",
+      "sets": "left_routes",
+      "lines": [
+       "JAX: Let's finish it."
+      ]
+     }
+    ]
+   }
+  ],
+  "exit": {
+   "at": [
+    0,
+    1,
+    6.6
+   ],
+   "prompt": "Back into the garage",
+   "to": "street",
+   "spot": "door:globe_heart"
+  },
+  "next": "Touch the snowglobe when you're ready. Or go back for more routes."
+ }
+}

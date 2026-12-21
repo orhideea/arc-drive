@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/person.gd" id="1_person"]
+
+[node name="GlobeMoxie" type="Node3D"]
+script = ExtResource("1_person")
+female = true
+hair = "mohawk"
+gear = PackedStringArray("apron")
+skin_color = Color(0.7, 0.5, 0.38, 1)
+hand_color = Color(0.7, 0.5, 0.38, 1)
+top_color = Color(0.9, 0.9, 0.92, 1)
+sleeve_color = Color(0.7, 0.5, 0.38, 1)
+bottom_color = Color(0.2, 0.2, 0.24, 1)
+shoe_color = Color(0.1, 0.1, 0.1, 1)
+seam_color = Color(1, 0.55, 0.2, 1)
+hair_color = Color(1, 0.45, 0.15, 1)
+hair_glow = true
+accent_color = Color(1, 0.55, 0.2, 1)
+top_pattern = "stripe"
+tattoos = PackedStringArray("left_arm", "right_arm")
+tattoo_color = Color(0.1, 0.1, 0.12, 1)
+piercings = PackedStringArray("ears", "lip")

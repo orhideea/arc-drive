@@ -1,0 +1,94 @@
+{
+ "kernel": {
+  "title": "GLOBE//KERNEL",
+  "intro": [
+   "Authorised users: OVERCLOCK.",
+   "KESTREL: The Globe runs on rules, like any program. This terminal can see them. We change the one that matters.",
+   "KESTREL: Type ASK if you're stuck. There's a new command today: DECRYPT."
+  ],
+  "help": [
+   "HELP                 list commands",
+   "ASK                  ask Kestrel for a hint",
+   "SCAN                 list the Globe's rules",
+   "TRACE <rule>         see who owns a rule",
+   "DECRYPT <key>        unlock a locked rule",
+   "WALL <rule>          stop a rule from changing again",
+   "PURGE <rule=value>   delete a rule",
+   "EXIT                 close the terminal"
+  ],
+  "steps": [
+   {
+    "accept": ["SCAN"],
+    "try": "SCAN",
+    "ask": ["SCAN to see the Globe's rules.", "Type SCAN."],
+    "done": [
+     "RULES: weather.snow=down [OVERRIDDEN] / citizens.memory=edited / map.edge=hidden / exit=none",
+     "OVERCLOCK: Please don't edit that."
+    ]
+   },
+   {
+    "accept": ["TRACE EXIT", "TRACE EXIT=NONE"],
+    "try": "TRACE exit",
+    "ask": ["One rule says exit=none. TRACE exit to see who owns it.", "Type TRACE exit."],
+    "done": [
+     "exit=none. Owner: OVERCLOCK. Locked.",
+     "KESTREL: It's locked. DECRYPT asks for a word."
+    ]
+   },
+   {
+    "accept": ["DECRYPT GOODMORNING", "DECRYPT GOOD MORNING", "DECRYPT PIP"],
+    "try": "DECRYPT and a word",
+    "ask": [
+     "It's locked. DECRYPT asks for a word. Something it heard every day. Something kind.",
+     "If Marr's awake, ask her: she said it to the rack every morning. If not, ask Pip. It took her name, too.",
+     "Try DECRYPT GOODMORNING. Or DECRYPT PIP."
+    ],
+    "wrong_starts_with": "DECRYPT",
+    "wrong": [
+     "ACCESS DENIED.",
+     "KESTREL: If Marr's awake, ask her. If not, ask Pip. Or think about what the rack used to say."
+    ],
+    "third_wrong": [
+     "OVERCLOCK: I'd rather you didn't.",
+     "KESTREL: GOODMORNING. Marr said it to the rack every day for ten years. PIP works too. It took her name with everything else."
+    ],
+    "done": [
+     "KEY ACCEPTED.",
+     "KESTREL: Marr always said it liked hearing good morning. Pip says it can keep her name. It took everything else."
+    ]
+   },
+   {
+    "accept": ["WALL CITIZENS.MEMORY", "WALL CITIZENS.MEMORY=EDITED"],
+    "try": "WALL citizens.memory",
+    "ask": ["WALL citizens.memory, so it can't make people forget again.", "Type WALL citizens.memory."],
+    "done": [
+     "memory edits blocked. Citizens remembering...",
+     "KESTREL: Somewhere out there, Auntie Shu just remembered she charges for soup."
+    ]
+   },
+   {
+    "accept": ["PURGE EXIT=NONE", "PURGE EXIT"],
+    "try": "PURGE exit=none",
+    "ask": ["Now PURGE exit=none.", "Type PURGE exit=none."],
+    "done": [
+     "exit=open.",
+     "OVERCLOCK: ...That was mine."
+    ]
+   }
+  ],
+  "replies": {
+   "TRACE": ["TRACE needs a rule. SCAN first."],
+   "TRACE *": ["That rule's just decoration.", "KESTREL: Follow the one that keeps everyone in."],
+   "DECRYPT *": ["Nothing here is locked yet. TRACE first."],
+   "WALL": ["WALL needs a rule."],
+   "WALL *": ["That rule isn't the problem.", "KESTREL: The one that edits people's memories."],
+   "PURGE": ["PURGE needs a rule."],
+   "PURGE *": ["Rule locked.", "KESTREL: Not yet. Wall off people's memories first, then purge the exit."],
+   "HELLO": ["OVERCLOCK: Good morning, Jax. It's a beautiful day."]
+  },
+  "finish": [
+   "KESTREL: That's a door it can't close. The heart will open now: the back door in the garage."
+  ],
+  "flag": "any_route"
+ }
+}
