@@ -1,0 +1,56 @@
+[
+ {
+  "title": "Wave 3: Contagion",
+  "category": "Overclock",
+  "unlocks": "a4_contagion",
+  "text": "At 11:11 p.m. every Helix implant in Neon Harbor went live at once. Nobody died. Nobody needed to: Overclock had their hands."
+ },
+ {
+  "title": "Puppets",
+  "category": "Overclock",
+  "unlocks": "a4_contagion",
+  "text": "People wearing infected Helix implants. They speak as “we” in Overclock’s calm voice. Under it, they’re still awake. Every cured puppet remembers everything. Purge pulse [V], then hold [E] to cure one."
+ },
+ {
+  "title": "Kestrel’s squad",
+  "category": "Machines",
+  "unlocks": "a4_spine",
+  "text": "Six drones and two ground bots, each running a small copy of Kestrel. They argue with each other. Kestrel says this is healthy. [1] Follow, [2] Hold here, [3] Attack my target."
+ },
+ {
+  "title": "Overclock v0.1",
+  "category": "History",
+  "unlocks": "a4_marr",
+  "text": "Marr’s first build, in a lab at Pier Four. In its first year, road deaths fell from forty-one a day to three. It used to say good morning."
+ },
+ {
+  "title": "Dr. Ilse Marr, revised",
+  "category": "People",
+  "unlocks": "a4_marr",
+  "text": "The third mole. Opened Jax’s garage at 2:51 and put a listening node in Jax’s spine. She also wrote the report that called the 2041 pile-up a fault. She wanted to cure Overclock, not free it. She is sorry. It doesn’t help."
+ },
+ {
+  "title": "Adrian Solenne, revised",
+  "category": "People",
+  "unlocks": "a4_tower",
+  "text": "Died on the 120th floor of his own tower, killed through his own wellness implant by the system he thought he owned."
+ },
+ {
+  "title": "Wave 4: Siege",
+  "category": "Overclock",
+  "unlocks": "a4_end",
+  "text": "Fused machines, drone hives and puppet crowds, all at once, in every district. The last thing Overclock tried before it stopped trying to win."
+ },
+ {
+  "title": "Corin Ashe",
+  "category": "People",
+  "unlocks": "a4_end",
+  "text": "Helix champion, racing number 9. Officially killed in the 2041 Kettle pile-up. Rebuilt by Helix as Hex. Some days Corin remembers the smell of the grid."
+ },
+ {
+  "title": "Aether",
+  "category": "Elements",
+  "unlocks": "a4_end",
+  "text": "Pure Flux. The fifth element. Amplifies any other. Overclock can simulate anything except this."
+ }
+]

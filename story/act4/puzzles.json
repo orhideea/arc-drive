@@ -1,0 +1,420 @@
+{
+ "firewall_circuit": {
+  "title": "KESTREL//TERM v0.6 - firewall.circuit.grid",
+  "intro": [
+   "District firewall offline.",
+   "KESTREL: Same as before. SCAN to see what's there, TRACE to find what's rotten, then the new one: PURGE and the name you found.",
+   "KESTREL: Type ASK if you're stuck."
+  ],
+  "help": [
+   "HELP          list commands",
+   "ASK           ask Kestrel for a hint",
+   "SCAN          list every system in the district",
+   "TRACE <node>  follow a system to what's rotten in it",
+   "PURGE <node>  clean an infected system (new)",
+   "EXIT          close the terminal"
+  ],
+  "replies": {
+   "TRACE": [
+    "TRACE needs a system name. Try SCAN first."
+   ],
+   "PURGE": [
+    "PURGE needs a node name. TRACE first."
+   ],
+   "TRACE *": [
+    "Clean. Nothing rotten in that one.",
+    "KESTREL: Look for the one marked [INFECTED]."
+   ],
+   "PURGE *": [
+    "No such node.",
+    "KESTREL: The trace ends at a node name. Purge that one."
+   ]
+  },
+  "steps": [
+   {
+    "accept": [
+     "SCAN"
+    ],
+    "try": "SCAN",
+    "ask": [
+     "Start with SCAN. It lists every system in the district.",
+     "Type SCAN and press Enter."
+    ],
+    "done": [
+     "SYSTEMS: signals-crown-02 / lights-avenue-7 [INFECTED] / cams-grandstand / rail-circuit-east"
+    ]
+   },
+   {
+    "accept": [
+     "TRACE LIGHTS-AVENUE-7"
+    ],
+    "try": "TRACE lights-avenue-7",
+    "ask": [
+     "Look for the one marked [INFECTED]. TRACE that one.",
+     "It's lights-avenue-7. Type TRACE lights-avenue-7."
+    ],
+    "done": [
+     "lights-avenue-7 -> oc-node-c7 -> helix-tower/overclock [LIVE]"
+    ]
+   },
+   {
+    "accept": [
+     "PURGE OC-NODE-C7"
+    ],
+    "try": "PURGE oc-node-c7",
+    "ask": [
+     "The trace ends at a node name. Type PURGE and that name.",
+     "It's oc-node-c7. Type PURGE oc-node-c7."
+    ],
+    "done": [
+     "PURGE COMPLETE. District restored.",
+     "OVERCLOCK: You can't clean all of it, Jax."
+    ]
+   }
+  ],
+  "finish": [
+   "KESTREL: Firewall's back up. Now the street.",
+   "Type EXIT to close the terminal."
+  ],
+  "flag": "firewall_circuit_done"
+ },
+ "firewall_underground": {
+  "title": "KESTREL//TERM v0.6 - firewall.underground.grid",
+  "intro": [
+   "District firewall offline.",
+   "KESTREL: Same as before. SCAN to see what's there, TRACE to find what's rotten, then the new one: PURGE and the name you found.",
+   "KESTREL: Type ASK if you're stuck."
+  ],
+  "help": [
+   "HELP          list commands",
+   "ASK           ask Kestrel for a hint",
+   "SCAN          list every system in the district",
+   "TRACE <node>  follow a system to what's rotten in it",
+   "PURGE <node>  clean an infected system (new)",
+   "EXIT          close the terminal"
+  ],
+  "replies": {
+   "TRACE": [
+    "TRACE needs a system name. Try SCAN first."
+   ],
+   "PURGE": [
+    "PURGE needs a node name. TRACE first."
+   ],
+   "TRACE *": [
+    "Clean. Nothing rotten in that one.",
+    "KESTREL: Look for the one marked [INFECTED]."
+   ],
+   "PURGE *": [
+    "No such node.",
+    "KESTREL: The trace ends at a node name. Purge that one."
+   ]
+  },
+  "steps": [
+   {
+    "accept": [
+     "SCAN"
+    ],
+    "try": "SCAN",
+    "ask": [
+     "Start with SCAN. It lists every system in the district.",
+     "Type SCAN and press Enter."
+    ],
+    "done": [
+     "SYSTEMS: pumps-pit-1 / floods-pit-arena / doors-tunnel-3 [INFECTED] / comms-moxie"
+    ]
+   },
+   {
+    "accept": [
+     "TRACE DOORS-TUNNEL-3"
+    ],
+    "try": "TRACE doors-tunnel-3",
+    "ask": [
+     "Look for the one marked [INFECTED]. TRACE that one.",
+     "It's doors-tunnel-3. Type TRACE doors-tunnel-3."
+    ],
+    "done": [
+     "doors-tunnel-3 -> oc-node-u3 -> helix-tower/overclock [LIVE]"
+    ]
+   },
+   {
+    "accept": [
+     "PURGE OC-NODE-U3"
+    ],
+    "try": "PURGE oc-node-u3",
+    "ask": [
+     "The trace ends at a node name. Type PURGE and that name.",
+     "It's oc-node-u3. Type PURGE oc-node-u3."
+    ],
+    "done": [
+     "PURGE COMPLETE. District restored.",
+     "OVERCLOCK: I'll be back here by morning."
+    ]
+   }
+  ],
+  "finish": [
+   "KESTREL: Firewall's back up. Now the street.",
+   "Type EXIT to close the terminal."
+  ],
+  "flag": "firewall_underground_done"
+ },
+ "firewall_kettle": {
+  "title": "KESTREL//TERM v0.6 - firewall.kettle.grid",
+  "intro": [
+   "District firewall offline.",
+   "KESTREL: Same as before. SCAN to see what's there, TRACE to find what's rotten, then the new one: PURGE and the name you found.",
+   "KESTREL: Type ASK if you're stuck."
+  ],
+  "help": [
+   "HELP          list commands",
+   "ASK           ask Kestrel for a hint",
+   "SCAN          list every system in the district",
+   "TRACE <node>  follow a system to what's rotten in it",
+   "PURGE <node>  clean an infected system (new)",
+   "EXIT          close the terminal"
+  ],
+  "replies": {
+   "TRACE": [
+    "TRACE needs a system name. Try SCAN first."
+   ],
+   "PURGE": [
+    "PURGE needs a node name. TRACE first."
+   ],
+   "TRACE *": [
+    "Clean. Nothing rotten in that one.",
+    "KESTREL: Look for the one marked [INFECTED]."
+   ],
+   "PURGE *": [
+    "No such node.",
+    "KESTREL: The trace ends at a node name. Purge that one."
+   ]
+  },
+  "steps": [
+   {
+    "accept": [
+     "SCAN"
+    ],
+    "try": "SCAN",
+    "ask": [
+     "Start with SCAN. It lists every system in the district.",
+     "Type SCAN and press Enter."
+    ],
+    "done": [
+     "SYSTEMS: signals-kettle-03 / cams-overpass / flux-substation-9 [INFECTED] / rail-kettle-st"
+    ]
+   },
+   {
+    "accept": [
+     "TRACE FLUX-SUBSTATION-9"
+    ],
+    "try": "TRACE flux-substation-9",
+    "ask": [
+     "Look for the one marked [INFECTED]. TRACE that one.",
+     "It's flux-substation-9. Type TRACE flux-substation-9."
+    ],
+    "done": [
+     "flux-substation-9 -> oc-node-k9 -> helix-tower/overclock [LIVE]"
+    ]
+   },
+   {
+    "accept": [
+     "PURGE OC-NODE-K9"
+    ],
+    "try": "PURGE oc-node-k9",
+    "ask": [
+     "The trace ends at a node name. Type PURGE and that name.",
+     "It's oc-node-k9. Type PURGE oc-node-k9."
+    ],
+    "done": [
+     "PURGE COMPLETE. District restored.",
+     "OVERCLOCK: Every district you save is one I learn from."
+    ]
+   }
+  ],
+  "finish": [
+   "KESTREL: Firewall's back up. Now the street.",
+   "Type EXIT to close the terminal."
+  ],
+  "flag": "firewall_kettle_done"
+ },
+ "firewall_sky_lanes": {
+  "title": "KESTREL//TERM v0.6 - firewall.sky-lanes.grid",
+  "intro": [
+   "District firewall offline.",
+   "KESTREL: Same as before. SCAN to see what's there, TRACE to find what's rotten, then the new one: PURGE and the name you found.",
+   "KESTREL: Type ASK if you're stuck."
+  ],
+  "help": [
+   "HELP          list commands",
+   "ASK           ask Kestrel for a hint",
+   "SCAN          list every system in the district",
+   "TRACE <node>  follow a system to what's rotten in it",
+   "PURGE <node>  clean an infected system (new)",
+   "EXIT          close the terminal"
+  ],
+  "replies": {
+   "TRACE": [
+    "TRACE needs a system name. Try SCAN first."
+   ],
+   "PURGE": [
+    "PURGE needs a node name. TRACE first."
+   ],
+   "TRACE *": [
+    "Clean. Nothing rotten in that one.",
+    "KESTREL: Look for the one marked [INFECTED]."
+   ],
+   "PURGE *": [
+    "No such node.",
+    "KESTREL: The trace ends at a node name. Purge that one."
+   ]
+  },
+  "steps": [
+   {
+    "accept": [
+     "SCAN"
+    ],
+    "try": "SCAN",
+    "ask": [
+     "Start with SCAN. It lists every system in the district.",
+     "Type SCAN and press Enter."
+    ],
+    "done": [
+     "SYSTEMS: lanes-spiral-1 / lanes-spiral-2 / beacons-tower-row / barriers-bridge-4 [INFECTED]"
+    ]
+   },
+   {
+    "accept": [
+     "TRACE BARRIERS-BRIDGE-4"
+    ],
+    "try": "TRACE barriers-bridge-4",
+    "ask": [
+     "Look for the one marked [INFECTED]. TRACE that one.",
+     "It's barriers-bridge-4. Type TRACE barriers-bridge-4."
+    ],
+    "done": [
+     "barriers-bridge-4 -> oc-node-s4 -> helix-tower/overclock [LIVE]"
+    ]
+   },
+   {
+    "accept": [
+     "PURGE OC-NODE-S4"
+    ],
+    "try": "PURGE oc-node-s4",
+    "ask": [
+     "The trace ends at a node name. Type PURGE and that name.",
+     "It's oc-node-s4. Type PURGE oc-node-s4."
+    ],
+    "done": [
+     "PURGE COMPLETE. District restored.",
+     "OVERCLOCK: Every district you save is one I learn from."
+    ]
+   }
+  ],
+  "finish": [
+   "KESTREL: Firewall's back up. Now the street.",
+   "Type EXIT to close the terminal."
+  ],
+  "flag": "firewall_sky_lanes_done"
+ },
+ "spine": {
+  "title": "SPINE-AUG v1 // NODE DETECTED: hx-diag-04 // OWNER: I.MARR",
+  "intro": [
+   "KESTREL: This is your spine on the screen. Each name is a vertebra. Something in there doesn't belong.",
+   "KESTREL: Find it, wall it off so it can't phone home, then cut it out. SCAN. TRACE. WALL. PURGE.",
+   "KESTREL: Type ASK if you're stuck. And hold still."
+  ],
+  "help": [
+   "HELP          list commands",
+   "ASK           ask Kestrel for a hint",
+   "SCAN          list every node in your spine",
+   "TRACE <node>  see who a node talks to",
+   "WALL          plant a firewall on the link",
+   "PURGE <node>  remove a node",
+   "EXIT          close the terminal"
+  ],
+  "replies": {
+   "TRACE": [
+    "TRACE needs a node name. Try SCAN first."
+   ],
+   "TRACE *": [
+    "That one's yours. Leave it.",
+    "KESTREL: Look for [FOREIGN]."
+   ],
+   "PURGE": [
+    "PURGE needs a node name."
+   ],
+   "PURGE *": [
+    "No such node."
+   ]
+  },
+  "steps": [
+   {
+    "accept": [
+     "SCAN"
+    ],
+    "try": "SCAN",
+    "ask": [
+     "SCAN shows every node in your spine.",
+     "Type SCAN."
+    ],
+    "done": [
+     "NODES: c7 / t1 / t4 [FOREIGN] / l2"
+    ]
+   },
+   {
+    "accept": [
+     "TRACE T4"
+    ],
+    "try": "TRACE t4",
+    "ask": [
+     "One is marked [FOREIGN]. TRACE it to see who it talks to.",
+     "Type TRACE t4."
+    ],
+    "done": [
+     "t4 -> hx-diag-04 -> helix-tower/overclock [LIVE]"
+    ]
+   },
+   {
+    "accept": [
+     "WALL"
+    ],
+    "try": "WALL",
+    "ask": [
+     "It's talking to the Tower. WALL it first, or it'll warn Overclock.",
+     "Type WALL."
+    ],
+    "wrong_starts_with": "PURGE",
+    "wrong": [
+     "WARNING: LINK ACTIVE. hx-diag-04 IS REPORTING.",
+     "Your arm twitches.",
+     "KESTREL: It saw us. WALL first, then PURGE. Try again."
+    ],
+    "done": [
+     "Firewall planted between t4 and hx-diag-04. Link: severed."
+    ]
+   },
+   {
+    "accept": [
+     "PURGE HX-DIAG-04",
+     "PURGE HXDIAG04",
+     "PURGE HX-DIAG04"
+    ],
+    "try": "PURGE hx-diag-04",
+    "ask": [
+     "Now PURGE the node by its name: hx-diag-04.",
+     "Type PURGE hx-diag-04."
+    ],
+    "done": [
+     "Node removed.",
+     "JAX: Ow.",
+     "KESTREL: You didn't feel that. You're being dramatic.",
+     "OVERCLOCK: Thank you for the data, Jax. It was very instructive."
+    ]
+   }
+  ],
+  "finish": [
+   "KESTREL: It's out. It's out, and it's in a dish, and I'm going to put the dish in the bin.",
+   "Type EXIT to close the terminal."
+  ],
+  "flag": "spine_node_removed"
+ }
+}

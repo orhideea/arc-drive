@@ -23,6 +23,13 @@ const PLACES := {
 	"res://levels/arena/arena.tscn": ["KETTLE STREET", "The garage, after midnight. Retrieval is here."],
 	"res://levels/training/suit_test.tscn": ["JAX'S GARAGE", "Bay 2. Testing the Mark One suit."],
 	"res://levels/hunted/hunted.tscn": ["CIRCUIT ROAD", "1 A.M. The cameras are looking away."],
+	"res://levels/mercy/mercy.tscn": ["HELIX MERCY", "Floor 9. Find Pip. Hurt no one you don't have to."],
+	"res://levels/lights_out/lights_out.tscn": ["LIGHTS OUT", "Kestrel's infection map"],
+	"res://levels/inside/inside.tscn": ["JAX'S GARAGE", "The workbench. Hold still."],
+	"res://levels/marr_choice/marr_choice.tscn": ["OLD HELIX LAB", "Pier Four"],
+	"res://levels/puppet_fight/puppet_fight.tscn": ["HELIX TOWER", "The atrium, the hard way"],
+	"res://levels/siege/siege.tscn": ["KETTLE STREET", "Wave 4. Siege."],
+	"res://levels/hex_roof/hex_roof.tscn": ["HELIX TOWER", "The roof, at dawn"],
 }
 
 @onready var bar: ProgressBar = %Bar

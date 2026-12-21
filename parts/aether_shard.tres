@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "aether_shard"
+display_name = "Aether Shard"
+slot = "core"
+description = "A sliver of pure Flux. Amplifies any element. Unstable outside a sigil cage."
+flavour = "The light all fires remember."
+price = 9000
+engine_power = 900.0
+boost_power = 900.0
+boost_refill = 0.05
+shielding = 0.8

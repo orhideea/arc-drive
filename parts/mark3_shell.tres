@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mark3_shell"
+display_name = "Mark III Suit Shell"
+slot = "armor"
+description = "Iron-and-sigil plates. Heavy, and wards off hijacks."
+flavour = "Third time's the plating."
+price = 2400
+mass = 90.0
+shielding = 0.65

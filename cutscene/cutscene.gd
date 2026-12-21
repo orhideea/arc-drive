@@ -37,6 +37,9 @@ const ACTORS := {
 	"pip": preload("res://characters/pip.tscn"),
 	"holloway": preload("res://characters/holloway.tscn"),
 	"doctor": preload("res://characters/ad_mother.tscn"),
+	"auntie_shu": preload("res://characters/auntie_shu.tscn"),
+	"solenne": preload("res://characters/solenne.tscn"),
+	"puppet": preload("res://characters/puppet.tscn"),
 }
 const OVERCLOCK_COLOR := Color(1, 0.1, 0.5)
 const KESTREL_COLOR := Color(0, 0.9, 1)
@@ -61,6 +64,9 @@ const SPEAKER_COLORS := {
 	"DEX": Color(0.35, 1, 0.5),
 	"HOLLOWAY": Color(0.5, 0.7, 1),
 	"PIP": Color(0.4, 0.95, 1),
+	"AUNTIE": Color(1, 0.6, 0.35),
+	"SOLENNE": Color(0.95, 0.95, 1),
+	"PUPPETS": Color(1, 0.2, 0.6),
 }
 ## Lines shown in the yellow caption box at the top of the panel instead of as speech.
 const CAPTION_SPEAKERS := ["CAPTION", "ON-SCREEN", "BIG SCREEN", "SMALL PRINT", "SCREENS"]

@@ -20,6 +20,9 @@ const SPEAKER_COLORS := {
 	"HOLLOWAY": Color(0.5, 0.7, 1),
 	"HEX": Color(1, 0.3, 0.3),
 	"MOTH": Color(1, 0.65, 0.3),
+	"AUNTIE": Color(1, 0.6, 0.35),
+	"PUPPETS": Color(1, 0.2, 0.6),
+	"SOLENNE": Color(0.95, 0.95, 1),
 }
 const THOUGHT_COLOR := Color(0.75, 0.8, 0.85)
 const SECONDS_PER_CHARACTER := 0.06

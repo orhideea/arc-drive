@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "squad_uplink"
+display_name = "Squad Uplink"
+slot = "module"
+description = "Lets Kestrel's squad share your target lock. On the road, the drones call the corners."
+flavour = "Kestrel insisted on a better name. This was the compromise."
+price = 1800
+grip = 0.4
+shielding = 0.3

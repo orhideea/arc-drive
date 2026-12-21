@@ -8,6 +8,8 @@ extends CharacterBody3D
 ## - "broom": Rook's broom on a drill motor, for the suit test. Stands still and swings
 ##   every few seconds, glowing first, so the player can practise dodging and parrying.
 ## - "hex": Overclock's assassin in Act 2. Fast and can't be beaten; the player only has to survive.
+## - "puppet": Act 4. A person whose Helix implant Overclock has taken over. Slow, weak swings.
+## - "fused": Act 4. Machines Overclock has welded together. Big, slow and hits hard.
 
 signal died(enemy: Enemy)
 
@@ -18,11 +20,13 @@ const MODELS := {
 	"dummy": preload("res://characters/warden_white.tscn"),
 	"broom": preload("res://characters/warden_white.tscn"),
 	"hex": preload("res://characters/hex.tscn"),
+	"puppet": preload("res://characters/puppet.tscn"),
+	"fused": preload("res://characters/trooper.tscn"),
 }
 const BOLT := preload("res://enemies/shock_bolt.gd")
 const MAGENTA := Color(1, 0.1, 0.55)
 
-@export_enum("trooper", "shock", "vey", "dummy", "broom", "hex") var kind := "trooper"
+@export_enum("trooper", "shock", "vey", "dummy", "broom", "hex", "puppet", "fused") var kind := "trooper"
 
 var max_health := 40.0
 var health := 40.0
@@ -62,6 +66,8 @@ static func create(enemy_kind: String) -> Enemy:
 	body.name = "Model"
 	if enemy_kind == "vey":
 		body.scale = Vector3.ONE * 1.12
+	if enemy_kind == "fused":
+		body.scale = Vector3.ONE * 1.5
 	enemy.add_child(body)
 	var light := OmniLight3D.new()
 	light.name = "Glow"
@@ -94,6 +100,18 @@ func _ready() -> void:
 			attack_range = 2.0
 			damage = 9.0
 			windup_time = 0.55
+		"puppet":
+			max_health = 40.0
+			move_speed = 1.8
+			attack_range = 1.6
+			damage = 4.0
+			windup_time = 1.1
+		"fused":
+			max_health = 220.0
+			move_speed = 2.2
+			attack_range = 2.6
+			damage = 16.0
+			windup_time = 1.0
 		"dummy", "broom":
 			max_health = 9999.0
 			move_speed = 0.0

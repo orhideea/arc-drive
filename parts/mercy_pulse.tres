@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mercy_pulse"
+display_name = "Mercy Pulse"
+slot = "module"
+description = "A wide purge pulse. Stuns every puppet nearby, and anything Overclock is steering."
+flavour = "Pip named it. Pip wants credit."
+price = 2000
+shielding = 0.55
+boost_refill = 0.01
