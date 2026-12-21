@@ -263,6 +263,7 @@ func read_door_log() -> void:
 		Messages.say("KESTREL: Rook's code, three times this month at odd hours. I still don't like how neatly it points.")
 		return
 	Game.set_flag("clue_door_log")
+	Messages.show_tip("case_board", "Clue logged. Press [C] to open the case board and review clues.")
 	player.can_move = false
 	Messages.play_conversation([
 		"KESTREL//TERM  ·  DOOR LOG, THIS MONTH",
@@ -340,6 +341,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("codex") and player.can_move and not Messages.is_busy():
 		get_viewport().set_input_as_handled()
 		open_screen(codex_screen)
+	elif event.is_action_pressed("case_board") and player.can_move and CaseBoard.can_open():
+		get_viewport().set_input_as_handled()
+		CaseBoard.open_over(self)
 
 
 ## A small reward for exploring the back court.

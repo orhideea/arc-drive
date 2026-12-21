@@ -21,6 +21,7 @@ const SECTIONS := {
 		["Space", "Jump"],
 		["Shift", "Dodge"],
 		["Tab", "Codex (who's who, lore)"],
+		["C", "Case board (during an investigation)"],
 		["V", "Change the camera (first person too)"],
 	]],
 	"fight": ["SUIT FIGHT", [

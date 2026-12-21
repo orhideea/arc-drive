@@ -375,3 +375,9 @@ func leave() -> void:
 
 static func to_vector(values: Array) -> Vector3:
 	return Vector3(values[0], values[1], values[2])
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("case_board") and player.can_move and CaseBoard.can_open():
+		get_viewport().set_input_as_handled()
+		CaseBoard.open_over(self)
