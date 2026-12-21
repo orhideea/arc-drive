@@ -167,7 +167,7 @@ def assemble(cutscenes, videos):
     # The script puts panels 5 to 7 of "a3_forge" under the "What I Saw" video's heading.
     video_heading = [heading for heading in script if "What I Saw" in heading][0]
     video_part, _, hex_part = script[video_heading].partition("(Return to panel 5")
-    what_i_saw = parse_video(video_part, VIDEO_STAGING["What I Saw"])
+    what_i_saw = parse_video("What I Saw", video_part, VIDEO_STAGING["What I Saw"])
     cutscenes["a3_forge"]["panels"] = forge + what_i_saw + parse_cutscene("a3_forge_hex", hex_part)
 
     cutscenes["a3_red_light"]["panels"] = videos["Previously on ARC//DRIVE"] + [EPISODE_TITLE(3, "Hijack")] + cutscenes["a3_red_light"]["panels"]

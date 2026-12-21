@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/person.gd" id="1_person"]
+
+[node name="Miner" type="Node3D"]
+script = ExtResource("1_person")
+hair = "helmet"
+gear = PackedStringArray("backpack")
+skin_color = Color(0.45, 0.36, 0.3, 1)
+hand_color = Color(0.2, 0.17, 0.14, 1)
+top_color = Color(0.3, 0.26, 0.2, 1)
+sleeve_color = Color(0.3, 0.26, 0.2, 1)
+bottom_color = Color(0.2, 0.18, 0.15, 1)
+shoe_color = Color(0.1, 0.08, 0.06, 1)
+seam_color = Color(1, 0.75, 0.3, 1)
+hair_color = Color(0.55, 0.45, 0.2, 1)
+accent_color = Color(1, 0.75, 0.3, 1)
