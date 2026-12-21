@@ -114,6 +114,8 @@ func _ready() -> void:
 ## A capsule that moves with the person, so the player can't walk through them.
 func add_solid_body() -> void:
 	var solid_body := AnimatableBody3D.new()
+	# Follow the person directly as they walk. With syncing on, the body stayed where they started.
+	solid_body.sync_to_physics = false
 	var shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = 0.3

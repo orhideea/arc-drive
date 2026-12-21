@@ -4,6 +4,9 @@ extends CharacterBody3D
 ## - "trooper": a Warden robot with a stun baton. Walks up, winds up, swings. A heavy hit staggers it.
 ## - "shock": a Warden with a shock rifle. Keeps its distance and fires a charged bolt after a glowing wind-up.
 ## - "vey": Corso Vey. Slow, heavy clamp swings. A parried swing locks his arm for two seconds.
+## - "dummy": a crash test dummy for the suit test. Stands still and never attacks.
+## - "broom": Rook's broom on a drill motor, for the suit test. Stands still and swings
+##   every few seconds, glowing first, so the player can practise dodging and parrying.
 
 signal died(enemy: Enemy)
 
@@ -11,11 +14,13 @@ const MODELS := {
 	"trooper": preload("res://characters/trooper.tscn"),
 	"shock": preload("res://characters/trooper.tscn"),
 	"vey": preload("res://characters/vey.tscn"),
+	"dummy": preload("res://characters/warden_white.tscn"),
+	"broom": preload("res://characters/warden_white.tscn"),
 }
 const BOLT := preload("res://enemies/shock_bolt.gd")
 const MAGENTA := Color(1, 0.1, 0.55)
 
-@export_enum("trooper", "shock", "vey") var kind := "trooper"
+@export_enum("trooper", "shock", "vey", "dummy", "broom") var kind := "trooper"
 
 var max_health := 40.0
 var health := 40.0
@@ -81,6 +86,12 @@ func _ready() -> void:
 			attack_range = 2.4
 			damage = 20.0
 			windup_time = 0.9
+		"dummy", "broom":
+			max_health = 9999.0
+			move_speed = 0.0
+			attack_range = 2.6
+			damage = 0.0
+			windup_time = 1.0
 	health = max_health
 	model.idle_animation = "Pistol_Idle" if kind == "shock" else "Idle_Shield"
 
@@ -100,6 +111,11 @@ func _physics_process(delta: float) -> void:
 	var move := Vector3.ZERO
 
 	match state:
+		"chase" when kind == "dummy":
+			pass
+		"chase" when kind == "broom":
+			if state_time > 2.0 and distance <= attack_range:
+				start("windup")
 		"chase":
 			# Close in only once it's this enemy's turn to attack.
 			if kind != "shock" and distance < 3.5:
@@ -201,7 +217,7 @@ func strike(distance: float) -> void:
 		bolt.global_position = global_position + Vector3(0, 1.4, 0) + global_basis.z * -0.6
 		bolt.direction = (player.global_position + Vector3(0, 1.0, 0) - bolt.global_position).normalized()
 		return
-	if distance <= attack_range + 0.4 and facing_player():
+	if distance <= attack_range + 0.4 and (facing_player() or kind == "broom"):
 		player.get_node("Fighter").take_hit(damage, self)
 
 

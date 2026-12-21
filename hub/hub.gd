@@ -115,6 +115,11 @@ func greet(step: Dictionary) -> void:
 func open_screen(screen: Control) -> void:
 	if screen == garage_screen:
 		Game.set_flag("opened_garage_" + Game.current_step().get("id", ""))
+	# The terminal's reward can't be missed: Kestrel hands it over before the Grand Prix.
+	if screen == briefing and Game.current_step().get("id") == "grand_prix" and not Game.has_flag("terminal_hacked"):
+		Game.set_flag("terminal_hacked")
+		Game.give_part("volt_firewall")
+		Messages.say("KESTREL: I finished the trace while you slept. You're welcome. Firewall's in the parts rack.")
 	player.can_move = false
 	$HubHud/Info.hide()
 	Messages.show_prompt("")

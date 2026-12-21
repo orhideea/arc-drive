@@ -7,6 +7,9 @@ signal health_changed(health: float, max_health: float)
 signal heat_changed(heat: float, overheated: bool)
 signal defeated
 signal finisher_done
+## For the suit test, which counts good dodges and parries.
+signal dodged_hit
+signal parried_hit
 
 const MAX_HEALTH := 100.0
 const MAX_HEAT := 100.0
@@ -187,14 +190,18 @@ func add_heat(amount: float) -> void:
 
 ## Called by an enemy whose attack reaches Jax.
 func take_hit(amount: float, attacker: Node3D) -> void:
-	if not alive or player.is_dodging():
-		return
 	var close := attacker.global_position.distance_to(player.global_position) < 3.5
+	if alive and player.is_dodging():
+		dodged_hit.emit()
+		return
+	if not alive:
+		return
 	if parry_time > 0.0 and close and attacker is Enemy:
 		attacker.parried()
 		Sound.play_at("parry", player.global_position, 0.0)
 		player.model.play_action("Sword_Block", 0.02, 2.0)
 		Messages.show_tip("fight_parried", "Parried! A parried enemy is open. Hit it, or [E] to grab a Warden.")
+		parried_hit.emit()
 		return
 	time_since_hit = 0.0
 	health = maxf(0.0, health - amount * damage_taken_scale)

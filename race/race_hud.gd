@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Shows lap, position, time, speed and boost during a race, and the results at the end.
 
 signal continue_pressed
+signal retry_pressed
 
 @onready var place_label: Label = $Status/Place
 @onready var lap_label: Label = $Status/Lap
@@ -24,6 +25,7 @@ func _ready() -> void:
 	results_panel.hide()
 	message_label.text = ""
 	continue_button.pressed.connect(continue_pressed.emit)
+	$Results/Rows/Retry.pressed.connect(retry_pressed.emit)
 
 
 func _process(delta: float) -> void:
@@ -37,7 +39,7 @@ func _process(delta: float) -> void:
 func show_status(place: int, car_count: int, lap: int, laps: int, time: float) -> void:
 	if glitch_time_left > 0.0:
 		place_label.text = "%d / %d" % [randi_range(1, 9), randi_range(1, 9)]
-		lap_label.text = "LAP ?? / %d" % laps
+		lap_label.text = "SIGNAL LOST"
 		time_label.text = "ERR//%04X" % randi_range(0, 65535)
 		$Status.modulate = Color(1, 0.2, 0.5)
 		return
@@ -52,13 +54,28 @@ func show_progress(fraction: float) -> void:
 	$Progress/Bar.value = fraction
 
 
+func show_stuck(stuck: bool) -> void:
+	$Stuck.visible = stuck
+
+
+## The warning before every Overclock hack: a red-magenta flash at the edges,
+## a crackle of static, and its name for a second.
+func warn_overclock() -> void:
+	$Warning.show()
+	Sound.play("glitch", -8.0, 1.4)
+	var tween := create_tween()
+	$Warning.modulate.a = 1.0
+	tween.tween_property($Warning, "modulate:a", 0.0, 1.0)
+	tween.tween_callback($Warning.hide)
+
+
 func glitch(duration: float) -> void:
 	glitch_time_left = duration
 	Sound.play("glitch", -6.0)
 
 
 func show_speed(kmh: float, boost: float) -> void:
-	speed_label.text = "%d km/h" % kmh
+	speed_label.text = "%d km/h" % kmh if glitch_time_left <= 0.0 else "%d km/h" % randi_range(0, 999)
 	boost_bar.value = boost
 
 

@@ -48,6 +48,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "RESTART EVENT"
 
+[node name="SkipTraining" type="Button" parent="Center/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SKIP TRAINING"
+
 [node name="Settings" type="Button" parent="Center/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2

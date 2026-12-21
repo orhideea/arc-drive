@@ -9,6 +9,7 @@ const HUB := "res://hub/hub.tscn"
 const CUTSCENE := "res://cutscene/cutscene.tscn"
 const RACE := "res://levels/circuit/circuit.tscn"
 const FIGHT := "res://levels/arena/arena.tscn"
+const SUIT_TEST := "res://levels/training/suit_test.tscn"
 const CREDITS := "res://ui/credits.tscn"
 
 ## The Act 1 story, played in order. Races and fights start from the garage.
@@ -23,6 +24,7 @@ const STORY := [
 		"objective": "Finish in the top 3.",
 	},
 	{"kind": "cutscene", "id": "invitation"},
+	{"kind": "fight", "id": "suit_test", "scene": SUIT_TEST, "title": "SUIT TEST"},
 	{
 		"kind": "race", "id": "grand_prix", "laps": 3, "rival_skill": 1.05, "rigged": true,
 		"title": "NEON HARBOR GRAND PRIX",
@@ -187,7 +189,7 @@ func continue_story() -> void:
 		"credits":
 			Loading.go_to(CREDITS)
 		"fight":
-			Loading.go_to(FIGHT)
+			Loading.go_to(current_step().get("scene", FIGHT))
 		_:
 			Loading.go_to(HUB)
 
@@ -208,7 +210,7 @@ func start_event() -> void:
 		"race":
 			Loading.go_to(RACE)
 		"fight":
-			Loading.go_to(FIGHT)
+			Loading.go_to(current_step().get("scene", FIGHT))
 
 
 func race_finished(place: int) -> int:

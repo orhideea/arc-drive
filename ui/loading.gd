@@ -21,6 +21,7 @@ const PLACES := {
 	"res://ui/main_menu.tscn": ["ARC//DRIVE", "Main menu"],
 	"res://ui/credits.tscn": ["ARC//DRIVE", "Credits"],
 	"res://levels/arena/arena.tscn": ["KETTLE STREET", "The garage, after midnight. Retrieval is here."],
+	"res://levels/training/suit_test.tscn": ["JAX'S GARAGE", "Bay 2. Testing the Mark One suit."],
 }
 
 @onready var bar: ProgressBar = %Bar

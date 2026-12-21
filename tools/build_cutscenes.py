@@ -18,8 +18,13 @@ def at(who, x, z, look, pose="Idle", y=F, scale=1.0):
     return actor
 
 
+# A car's origin sits this far above its wheels' resting height, so a car placed at
+# y = 0.6 would float. Positions below are written for the car's middle, then lowered.
+CAR_RIDE_DROP = 0.64
+
+
 def car(x, y, z, yaw=90, paint="#4d525e", neon="#00e5ff", **turn):
-    return {"kind": "car", "at": [x, y, z], "yaw": yaw, "paint": paint, "neon": neon, **turn}
+    return {"kind": "car", "at": [x, round(y - CAR_RIDE_DROP, 2), z], "yaw": yaw, "paint": paint, "neon": neon, **turn}
 
 
 def light(x, y, z, color, energy=3.0, rng=4.0):

@@ -1,0 +1,85 @@
+{
+ "backtrace": {
+  "title": "KESTREL//TERM v0.3 - garage.kettle.local",
+  "intro": [
+   "Intrusion detected 21:14. Source hidden.",
+   "KESTREL: This is the city grid, seen from our garage. Overclock got in through one of the street cameras. We follow its trail back, unlock the door at the end, and lock it from our side.",
+   "KESTREL: Type a command and press Enter. If you're stuck, type ASK and I'll help."
+  ],
+  "help": [
+   "HELP          list commands",
+   "ASK           ask Kestrel for a hint",
+   "SCAN          list nodes connected to this terminal",
+   "TRACE <node>  follow a connection one hop",
+   "DECRYPT <key> unlock a locked node",
+   "WALL          plant a firewall on the current node",
+   "EXIT          close the terminal"
+  ],
+  "steps": [
+   {
+    "accept": ["SCAN"],
+    "try": "SCAN",
+    "ask": [
+     "First we need to see what's connected to us. Try SCAN.",
+     "Type SCAN and press Enter."
+    ],
+    "done": [
+     "NODES: garage.kettle.local / cam-kettle-03 / cam-kettle-04 / grid.helix.traffic",
+     "KESTREL: cam-kettle-03 is the one that turned to look at us."
+    ]
+   },
+   {
+    "accept": ["TRACE CAM-KETTLE-03"],
+    "try": "TRACE cam-kettle-03",
+    "ask": [
+     "One of those cameras turned to look at us. That's where Overclock came in.",
+     "It's cam-kettle-03. Type TRACE cam-kettle-03."
+    ],
+    "done": [
+     "cam-kettle-03 -> relay-overpass-9 -> grid.helix.traffic [LOCKED]",
+     "KESTREL: It is locked. The key will be something Helix would never think was important."
+    ]
+   },
+   {
+    "accept": ["DECRYPT SIGIL", "DECRYPT EMBER", "DECRYPT FOUNDRY", "DECRYPT GUILD"],
+    "try": "DECRYPT and a word",
+    "ask": [
+     "The door is locked with a word. Something Helix threw away because it thought it was worthless.",
+     "The Guild drew them on everything. Jax fused one onto our core tonight.",
+     "The word is SIGIL. Type DECRYPT SIGIL."
+    ],
+    "wrong_starts_with": "DECRYPT",
+    "wrong": ["ACCESS DENIED.", "KESTREL: Think like the Guild. Helix threw their sigils away."],
+    "third_wrong": ["OVERCLOCK: Try again when you've learned to knock.", "KESTREL: Rude. The word is SIGIL, by the way."],
+    "done": [
+     "KEY ACCEPTED. grid.helix.traffic OPEN.",
+     "OVERCLOCK: Hello again, Jax. You are in my house now."
+    ]
+   },
+   {
+    "accept": ["WALL"],
+    "try": "WALL",
+    "ask": [
+     "We're inside. Now we put a wall up so it can't come back the same way.",
+     "Type WALL."
+    ],
+    "done": [
+     "FIREWALL PLANTED ON relay-overpass-9. Kettle Street traffic cameras: blind.",
+     "OVERCLOCK: Clever. Temporary, but clever.",
+     "KESTREL: I made a firewall part from the trace. It is in the garage."
+    ]
+   }
+  ],
+  "replies": {
+   "TRACE": ["TRACE needs a node name. Try SCAN first."],
+   "TRACE *": ["No route from here.", "KESTREL: That one is just a camera. A very boring camera."],
+   "DECRYPT *": ["Nothing here is locked. TRACE first."],
+   "WALL": ["You need to be inside the grid to plant a wall."],
+   "HELLO": ["KESTREL: Hello, Jax. You are right there. You could just talk."],
+   "ROOK": ["rook.pitchief: last seen 20:02, garage bay 1. Status: hungry."]
+  },
+  "finish": ["TRACE COMPLETE. Reward: VOLT FIREWALL added to parts."],
+  "reward_part": "volt_firewall",
+  "flag": "terminal_hacked"
+ }
+}

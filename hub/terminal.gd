@@ -1,21 +1,27 @@
 extends Control
-## Kestrel's terminal and the "Backtrace" puzzle: trace Overclock's intrusion
-## through the street cameras and plant a firewall. The reward is the Volt Firewall.
+## A typed-command puzzle on Kestrel's terminal. The puzzle itself (its steps, answers,
+## hints and replies) is data in story/puzzles.json, so later acts can add puzzles
+## without new code. The player can type ASK for a hint, a hint bar always shows the
+## next command to try, and after three misses Kestrel offers to do the step.
 
 signal closed
 
-enum Stage { START, TRACED, INSIDE, DONE }
-
+const PUZZLES_PATH := "res://story/puzzles.json"
 const KESTREL_COLOR := "#33e5ff"
 const OVERCLOCK_COLOR := "#ff4088"
-const KEYS := ["SIGIL", "EMBER", "FOUNDRY", "GUILD"]
-const NODES := ["garage.kettle.local", "cam-kettle-03", "cam-kettle-04", "grid.helix.traffic"]
+const MISSES_BEFORE_OFFER := 3
 
-var stage := Stage.START
-var attempts_left := 3
+@export var puzzle_id := "backtrace"
+
+var puzzle: Dictionary
+var step_index := 0
+var misses := 0
+var asks := 0
+var offered_help := false
 
 @onready var output: RichTextLabel = %Output
 @onready var input: LineEdit = %Input
+@onready var hint: Label = %Hint
 
 
 func _ready() -> void:
@@ -24,14 +30,24 @@ func _ready() -> void:
 
 
 func open() -> void:
+	puzzle = JSON.parse_string(FileAccess.get_file_as_string(PUZZLES_PATH))[puzzle_id]
 	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	output.clear()
-	stage = Stage.START
-	attempts_left = 3
-	print_line("KESTREL//TERM v0.3 - garage.kettle.local")
-	print_line("")
-	show_help()
+	# Progress is kept between visits.
+	step_index = 0
+	while Game.has_flag("%s_step_%d" % [puzzle_id, step_index]):
+		step_index += 1
+	misses = 0
+	asks = 0
+	offered_help = false
+	print_line(puzzle.title)
+	for line: String in puzzle.intro:
+		print_line(line)
+	if step_index > 0 and not is_finished():
+		print_lines(["KESTREL: We were at step %d. Type ASK if you want a reminder." % (step_index + 1)])
+	print_line("Type HELP for commands.")
+	update_hint()
 	input.clear()
 	input.grab_focus()
 
@@ -49,6 +65,14 @@ func _input(event: InputEvent) -> void:
 		close()
 
 
+func is_finished() -> bool:
+	return step_index >= puzzle.steps.size()
+
+
+func current_step() -> Dictionary:
+	return puzzle.steps[step_index]
+
+
 func print_line(text: String, color := "") -> void:
 	if color == "":
 		output.append_text(text + "\n")
@@ -56,106 +80,114 @@ func print_line(text: String, color := "") -> void:
 		output.append_text("[color=%s]%s[/color]\n" % [color, text])
 
 
-func kestrel(text: String) -> void:
-	print_line("KESTREL: " + text, KESTREL_COLOR)
+## Prints lines from the puzzle data, in Kestrel's or Overclock's colour when they speak.
+func print_lines(lines: Array) -> void:
+	for line: String in lines:
+		if line.begins_with("KESTREL:"):
+			print_line(line, KESTREL_COLOR)
+		elif line.begins_with("OVERCLOCK:"):
+			print_line(line, OVERCLOCK_COLOR)
+		else:
+			print_line(line)
 
 
-func overclock(text: String) -> void:
-	print_line("OVERCLOCK: " + text, OVERCLOCK_COLOR)
-
-
-func show_help() -> void:
-	print_line("HELP          list commands")
-	print_line("SCAN          list nearby nodes")
-	print_line("TRACE <node>  follow a connection one hop")
-	print_line("DECRYPT <key> unlock a locked node")
-	print_line("WALL          plant a firewall on the current node")
-	print_line("EXIT          close the terminal")
+func update_hint() -> void:
+	hint.text = "" if is_finished() else "Try: %s        (stuck? type ASK)" % current_step().try
 
 
 func _on_text_submitted(text: String) -> void:
 	input.clear()
-	var words := text.strip_edges().split(" ", false)
-	if words.is_empty():
+	var typed := " ".join(text.strip_edges().split(" ", false)).to_upper()
+	if typed == "":
 		return
 	print_line("> " + text.strip_edges(), "#9aa4b0")
-	var command := words[0].to_upper()
-	var argument := words[1] if words.size() > 1 else ""
-	match command:
+	run_command(typed)
+
+
+func run_command(typed: String) -> void:
+	match typed:
 		"HELP":
-			show_help()
-		"SCAN":
-			print_line("NODES: " + " / ".join(NODES))
-			kestrel("cam-kettle-03 is the one that turned to look at us.")
-		"TRACE":
-			trace(argument)
-		"DECRYPT":
-			decrypt(argument.to_upper())
-		"WALL":
-			plant_wall()
+			print_lines(puzzle.help)
+			return
+		"ASK":
+			ask_kestrel()
+			return
 		"EXIT":
 			print_line("Session closed.")
-			kestrel("We can come back. It is not going anywhere. That is the problem.")
+			print_lines(["KESTREL: We can come back. It is not going anywhere. That is the problem."])
 			await get_tree().create_timer(1.2).timeout
 			close()
-		"HELLO":
-			kestrel("Hello, Jax. You are right there. You could just talk.")
-		"ROOK":
-			print_line("rook.pitchief: last seen 20:02, garage bay 1. Status: hungry.")
-		"OVERCLOCK":
-			if stage == Stage.INSIDE:
-				overclock("I am listening.")
-			else:
-				print_line("Unknown command. Type HELP.")
-		_:
-			print_line("Unknown command. Type HELP.")
+			return
+		"YES":
+			if offered_help:
+				print_lines(["KESTREL: Done. You'd have got it. Probably."])
+				print_line("> " + current_step().accept[0], "#9aa4b0")
+				complete_step()
+				return
+
+	if not is_finished() and current_step().accept.has(typed):
+		complete_step()
+		return
+	reply_to(typed)
 
 
-func trace(node_name: String) -> void:
-	if node_name == "":
-		print_line("TRACE needs a node name. Try SCAN first.")
-	elif node_name.to_lower() == "cam-kettle-03":
-		print_line("cam-kettle-03 -> relay-overpass-9 -> grid.helix.traffic [LOCKED]")
-		kestrel("It is locked. The key will be something Helix would never think was important.")
-		if stage == Stage.START:
-			stage = Stage.TRACED
+func reply_to(typed: String) -> void:
+	var first_word := typed.get_slice(" ", 0)
+	var replies: Dictionary = puzzle.replies
+	var step: Dictionary = {} if is_finished() else current_step()
+	if step.has("wrong_starts_with") and typed.begins_with(step.wrong_starts_with):
+		count_miss()
+		print_lines(step.third_wrong if misses >= MISSES_BEFORE_OFFER and step.has("third_wrong") else step.wrong)
+	elif replies.has(typed):
+		print_lines(replies[typed])
+		count_miss()
+	elif typed != first_word and replies.has(first_word + " *"):
+		print_lines(replies[first_word + " *"])
+		count_miss()
+	elif replies.has(first_word):
+		print_lines(replies[first_word])
+		count_miss()
 	else:
-		print_line("No route from here.")
-		kestrel("That one is just a camera. A very boring camera.")
+		print_line("Unknown command. Type HELP.")
+		count_miss()
 
 
-func decrypt(key: String) -> void:
-	if stage == Stage.START:
-		print_line("Nothing here is locked. TRACE first.")
+func count_miss() -> void:
+	if is_finished():
 		return
-	if stage != Stage.TRACED:
-		print_line("Already open.")
+	misses += 1
+	if misses >= MISSES_BEFORE_OFFER and not offered_help:
+		offered_help = true
+		print_lines(["KESTREL: Want me to take this one? Type YES, or keep trying."])
+
+
+## Each ASK on the same step gives a more direct hint. After the last one, Kestrel types it.
+func ask_kestrel() -> void:
+	if is_finished():
+		print_lines(["KESTREL: We're done here. Type EXIT."])
 		return
-	if KEYS.has(key):
-		print_line("KEY ACCEPTED. grid.helix.traffic OPEN.")
-		overclock("Hello again, Jax. You are in my house now.")
-		stage = Stage.INSIDE
-		return
-	attempts_left -= 1
-	if attempts_left > 0:
-		print_line("ACCESS DENIED. %d attempts remain." % attempts_left)
-		kestrel("Think like the Guild. Helix threw their sigils away.")
+	var hints: Array = current_step().ask
+	if asks < hints.size():
+		print_lines(["KESTREL: " + hints[asks]])
+		asks += 1
 	else:
-		print_line("LOCKOUT. Connection dropped.")
-		overclock("Try again when you've learned to knock.")
-		stage = Stage.START
-		attempts_left = 3
+		print_lines(["KESTREL: I'll type it."])
+		print_line("> " + current_step().accept[0], "#9aa4b0")
+		complete_step()
 
 
-func plant_wall() -> void:
-	if stage != Stage.INSIDE:
-		print_line("You need to be inside the grid to plant a wall.")
-		return
-	stage = Stage.DONE
-	print_line("FIREWALL PLANTED ON relay-overpass-9. Kettle Street traffic cameras: blind.")
-	overclock("Clever. Temporary, but clever.")
-	kestrel("I made a firewall part from the trace. It is in the garage.")
-	print_line("")
-	print_line("TRACE COMPLETE. Reward: VOLT FIREWALL added to parts.", KESTREL_COLOR)
-	Game.give_part("volt_firewall")
-	Game.set_flag("terminal_hacked")
+func complete_step() -> void:
+	print_lines(current_step().done)
+	Game.set_flag("%s_step_%d" % [puzzle_id, step_index])
+	step_index += 1
+	misses = 0
+	asks = 0
+	offered_help = false
+	update_hint()
+	if is_finished():
+		print_line("")
+		for line: String in puzzle.finish:
+			print_line(line, KESTREL_COLOR)
+		if puzzle.has("reward_part"):
+			Game.give_part(puzzle.reward_part)
+		Game.set_flag(puzzle.flag)

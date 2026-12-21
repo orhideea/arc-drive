@@ -27,6 +27,10 @@ var race_time := 0.0
 var racers: Array[Racer] = []
 var player_racer: Racer
 var track_length := 0.0
+## How long the player's car has been flipped, stopped or off the track.
+var stuck_time := 0.0
+## Beyond this distance from the track's centre line, the car counts as off the track.
+const OFF_TRACK_DISTANCE := 14.0
 
 
 func _ready() -> void:
@@ -55,6 +59,7 @@ func _ready() -> void:
 			car.engine_power *= rival_skill
 
 	hud.continue_pressed.connect(_on_continue_pressed)
+	hud.retry_pressed.connect(get_tree().reload_current_scene)
 	hud.get_node("TrackMap").setup.call_deferred(self)
 	ControlsCard.show_once(self, "controls_driving", "DRIVING", ["driving", "general"])
 
@@ -71,6 +76,8 @@ func _physics_process(delta: float) -> void:
 		return
 
 	race_time += delta
+	if state == State.RACING:
+		update_stuck(delta)
 	for racer in racers:
 		update_racer(racer)
 		racer.car.in_slipstream = is_in_slipstream(racer.car)
@@ -108,6 +115,38 @@ func update_racer(racer: Racer) -> void:
 		racer.finish_time = race_time
 		if racer == player_racer:
 			finish_race()
+
+
+## Offers a reset when the player's car is upside down, stopped against something
+## or off the track for 3 seconds, and does it for them after 20.
+func update_stuck(delta: float) -> void:
+	var car := player_racer.car
+	var upside_down := car.global_basis.y.y < 0.3
+	var stopped := car.get_speed() < 2.0 and absf(car.throttle) > 0.1
+	var point := race_line.curve.get_closest_point(race_line.to_local(car.global_position))
+	var off_track := race_line.to_global(point).distance_to(car.global_position) > OFF_TRACK_DISTANCE
+	if upside_down or stopped or off_track:
+		stuck_time += delta
+	else:
+		stuck_time = 0.0
+	hud.show_stuck(stuck_time > 3.0)
+	if stuck_time > 3.0 and not Game.has_flag("tip_race_stuck"):
+		Game.set_flag("tip_race_stuck")
+		Messages.say("KESTREL: Press R and I'll put you back on the road. You lose a few seconds, not the race.")
+	if Input.is_action_just_pressed("reset_car"):
+		stuck_time = 0.0
+		said_reset_line()
+	elif stuck_time > 20.0:
+		stuck_time = 0.0
+		Messages.say("KESTREL: Okay, I'm doing it. Hold on.")
+		car.reset()
+		said_reset_line()
+
+
+func said_reset_line() -> void:
+	if not Game.has_flag("tip_race_reset"):
+		Game.set_flag("tip_race_reset")
+		Messages.say("ROOK: That's fine! That's fine. Nobody saw that. Twelve million people saw that.")
 
 
 ## True when the car is tucked in close behind another car, out of the wind.
@@ -210,6 +249,17 @@ func finish_race() -> void:
 		lines.append("%d.  %-10s %s" % [i + 1, racer.car.name, time])
 	var prize: int = Game.race_finished(place)
 	hud.show_results("\n".join(lines), "+%d credits" % prize)
+	say_result(place)
+
+
+## What the crew says about the result. Every place leads on in the story.
+func say_result(place: int) -> void:
+	match [Game.current_step().get("id", ""), place <= 3]:
+		["qualifier", true]:
+			Messages.say("ROOK: We're in. We are IN. Pip is going to scream.")
+		["qualifier", false]:
+			Messages.say("MARSHAL: Varela. Fourth. One of the top three just failed scrutineering. Illegal Helix cell, would you believe it. You're in.")
+			Messages.say("KESTREL: That was convenient. I don't like convenient.")
 
 
 func _on_continue_pressed() -> void:

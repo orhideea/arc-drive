@@ -57,7 +57,9 @@ static var losses := 0
 @onready var hud: CanvasLayer = $FightHud
 
 
-func _ready() -> void:
+## Loads Kettle Street and the garage as a fighting stage, and puts Jax in the
+## Mark One suit with its combat moves. Shared by the ambush and the suit test.
+static func set_up_suit_fight(scene: Node3D, start: Vector3, facing: float) -> Player:
 	var street: Node3D = STREET.instantiate()
 	street.set_script(null)
 	for path in NOT_IN_FIGHT:
@@ -65,24 +67,30 @@ func _ready() -> void:
 			street.get_node(path).free()
 
 	# Swap Jax's street clothes for the suit and give them the suit's combat moves.
-	player = street.get_node("Player")
-	player.get_node("Model").free()
+	var suit_player: Player = street.get_node("Player")
+	suit_player.get_node("Model").free()
 	var suit: Node3D = SUIT.instantiate()
 	suit.name = "Model"
-	player.add_child(suit)
-	fighter = FIGHTER.new()
-	fighter.name = "Fighter"
-	player.add_child(fighter)
-	player.position = Vector3(0, 0.4, -9)
-	# Facing out through the shutter, towards where Retrieval comes from.
-	player.rotation = Vector3(0, PI, 0)
-	add_child(street)
+	suit_player.add_child(suit)
+	var suit_fighter: Node = FIGHTER.new()
+	suit_fighter.name = "Fighter"
+	suit_player.add_child(suit_fighter)
+	suit_player.position = start
+	suit_player.rotation = Vector3(0, facing, 0)
+	scene.add_child(street)
 	# Nothing in the garage can be used mid-fight.
-	player.get_node("Reach").collision_mask = 0
-	player.space_dodges = true
+	suit_player.get_node("Reach").collision_mask = 0
+	suit_player.space_dodges = true
 	var camera := street.get_node("ChaseCamera")
 	camera.follow_facing_always = true
 	camera.recenter_delay = 0.6
+	return suit_player
+
+
+func _ready() -> void:
+	# Facing out through the shutter, towards where Retrieval comes from.
+	player = set_up_suit_fight(self, Vector3(0, 0.4, -9), PI)
+	fighter = player.get_node("Fighter")
 
 	fighter.health_changed.connect(hud.show_health)
 	fighter.heat_changed.connect(hud.show_heat)

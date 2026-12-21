@@ -5023,19 +5023,19 @@ hair_color = Color(0.15, 0.15, 0.2, 1)
 [node name="ParkedCars" type="Node3D" parent="."]
 
 [node name="Parked1" parent="ParkedCars" instance=ExtResource("5_r")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -36, 0.6, 13.6)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -36, -0.04, 13.6)
 freeze = true
 player_controlled = false
 neon_color = Color(1, 0.6, 0.1, 1)
 
 [node name="Parked2" parent="ParkedCars" instance=ExtResource("5_r")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 0.6, 13.6)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, -0.04, 13.6)
 freeze = true
 player_controlled = false
 neon_color = Color(0.4, 1, 0.4, 1)
 
 [node name="Parked3" parent="ParkedCars" instance=ExtResource("5_r")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 34, 0.6, 13.6)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 34, -0.04, 13.6)
 freeze = true
 player_controlled = false
 neon_color = Color(1, 0.2, 0.7, 1)

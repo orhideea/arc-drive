@@ -62,6 +62,8 @@ var current_design := {}
 var armour := 0.0
 ## Set by the race when the car is tucked in behind another one.
 var in_slipstream := false
+## Added to the player's steering while Overclock has hold of the car, from -1 to 1.
+var hack_pull := 0.0
 ## The engine's hum, started by the race. Its pitch rises with speed.
 var engine_sound: AudioStreamPlayer3D
 
@@ -161,7 +163,7 @@ func start_engine_sound() -> void:
 
 func read_player_input() -> void:
 	throttle = Input.get_axis("brake", "accelerate")
-	steer_input = Input.get_axis("steer_right", "steer_left")
+	steer_input = clampf(Input.get_axis("steer_right", "steer_left") + hack_pull, -1.0, 1.0)
 	handbrake = Input.is_action_pressed("handbrake")
 	wants_boost = Input.is_action_pressed("boost")
 
@@ -172,7 +174,8 @@ func get_speed() -> float:
 
 
 ## Puts the car back on its wheels. On a race track it goes back to
-## the nearest point of the track, facing the way the race goes.
+## the nearest point of the track, facing the way the race goes, rolling slowly,
+## and other cars pass through it for two seconds so it isn't hit while recovering.
 func reset() -> void:
 	var spot := global_position
 	var forward := global_basis.z
@@ -185,8 +188,13 @@ func reset() -> void:
 	if forward.is_zero_approx():
 		forward = Vector3.FORWARD
 	global_transform = Transform3D(Basis.looking_at(-forward), spot + Vector3.UP * 1.0)
-	linear_velocity = Vector3.ZERO
+	linear_velocity = forward.normalized() * 6.0 if race_line else Vector3.ZERO
 	angular_velocity = Vector3.ZERO
+	collision_layer = 0
+	collision_mask = 1
+	await get_tree().create_timer(2.0).timeout
+	collision_layer = 2
+	collision_mask = 3
 
 
 ## Fires the held pickup.

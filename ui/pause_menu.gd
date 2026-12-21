@@ -14,6 +14,7 @@ func _ready() -> void:
 	%Resume.pressed.connect(resume)
 	%Restart.pressed.connect(ask.bind("Restart this event?", "RESTART", restart_event))
 	%Settings.pressed.connect(open_settings)
+	%SkipTraining.pressed.connect(skip_training)
 	%QuitToGarage.pressed.connect(ask.bind("Leave this event and go back to the garage?", "LEAVE", go_to.bind(Game.HUB)))
 	%QuitToMenu.pressed.connect(ask.bind("Quit to the main menu? Progress is saved after every event.", "QUIT", go_to.bind(Game.MAIN_MENU)))
 	%Confirm.pressed.connect(func() -> void: confirm_action.call())
@@ -46,7 +47,7 @@ func _process(_delta: float) -> void:
 
 func can_pause() -> bool:
 	var scene := get_tree().current_scene
-	return scene != null and scene.scene_file_path in [Game.HUB, Game.RACE, Game.FIGHT]
+	return scene != null and scene.scene_file_path in [Game.HUB, Game.RACE, Game.FIGHT, Game.SUIT_TEST]
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -67,6 +68,7 @@ func pause() -> void:
 	var in_event := get_tree().current_scene.scene_file_path != Game.HUB
 	%Restart.visible = in_event
 	%QuitToGarage.visible = in_event
+	%SkipTraining.visible = get_tree().current_scene.scene_file_path == Game.SUIT_TEST
 	mouse_mode_before_pause = Input.mouse_mode
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = true
@@ -99,6 +101,11 @@ func ask(question: String, confirm_text: String, action: Callable) -> void:
 func open_settings() -> void:
 	%Buttons.hide()
 	$SettingsScreen.open()
+
+
+func skip_training() -> void:
+	resume()
+	Game.complete_step()
 
 
 func restart_event() -> void:
