@@ -1,0 +1,191 @@
+extends Node3D
+## Mission 3, "Ambush at the Garage": Jax in the Mark One suit holds the garage
+## against three waves of Helix Retrieval, then Corso Vey.
+## The fight takes place on the Kettle Street set, loaded without its street-life scripts.
+
+const STREET := preload("res://hub/hub.tscn")
+const SUIT := preload("res://characters/jax_suit.tscn")
+const FIGHTER := preload("res://player/suit_fighter.gd")
+## Parts of the street that don't belong in the fight.
+const NOT_IN_FIGHT := ["HubHud", "ObjectiveMarker", "Pedestrians", "Garage/Rook"]
+## Only this many enemies may be mid-attack at once, so the player can read each one.
+const ATTACK_TOKENS := 2
+
+const WAVES := [
+	{
+		"enemies": ["trooper", "trooper", "trooper", "trooper", "trooper"],
+		"objective": "Fight off the Retrieval squad (wave 1 of 3)",
+		"lines": ["VEY: Core. Then whatever's in the way.",
+				"KESTREL: Five of them. Your left knee joint is held on with tape. Please remember that."],
+	},
+	{
+		"enemies": ["trooper", "trooper", "trooper", "trooper"],
+		"objective": "More troopers through the shutter (wave 2 of 3)",
+		"lines": ["VEY: It's one kid in a scrap suit. Why are you on the floor?",
+				"ROOK: Knees, Spark! Go for the knees!"],
+	},
+	{
+		"enemies": ["shock", "shock", "shock", "trooper", "trooper"],
+		"objective": "Shock troopers inbound (wave 3 of 3)",
+		"lines": ["VEY: Rifles. Keep your distance. Cook it out of that suit.",
+				"KESTREL: Charged shots. When they glow, move."],
+	},
+	{
+		"enemies": ["vey"],
+		"objective": "Defeat Corso Vey",
+		"lines": ["VEY: Fine. I'll do it. I get paid either way."],
+	},
+]
+const VEY_TAUNTS := [
+	"VEY: Hold still. This arm's rated for engine blocks.",
+	"VEY: Nothing personal. You're a line item.",
+	"VEY: You build nice things. Shame.",
+]
+
+var wave := -1
+var enemies_left := 0
+var free_tokens := ATTACK_TOKENS
+var vey: Enemy
+var taunt_index := 0
+var fight_over := false
+var player: Player
+var fighter: Node
+
+@onready var hud: CanvasLayer = $FightHud
+
+
+func _ready() -> void:
+	var street: Node3D = STREET.instantiate()
+	street.set_script(null)
+	for path in NOT_IN_FIGHT:
+		if street.has_node(path):
+			street.get_node(path).free()
+
+	# Swap Jax's street clothes for the suit and give them the suit's combat moves.
+	player = street.get_node("Player")
+	player.get_node("Model").free()
+	var suit: Node3D = SUIT.instantiate()
+	suit.name = "Model"
+	player.add_child(suit)
+	fighter = FIGHTER.new()
+	fighter.name = "Fighter"
+	player.add_child(fighter)
+	player.position = Vector3(0, 0.4, -9)
+	# Facing out through the shutter, towards where Retrieval comes from.
+	player.rotation = Vector3(0, PI, 0)
+	add_child(street)
+	# Nothing in the garage can be used mid-fight.
+	player.get_node("Reach").collision_mask = 0
+
+	fighter.health_changed.connect(hud.show_health)
+	fighter.heat_changed.connect(hud.show_heat)
+	fighter.defeated.connect(lose)
+	fighter.finisher_done.connect(_on_finisher_done, CONNECT_ONE_SHOT)
+	hud.retry_pressed.connect(get_tree().reload_current_scene)
+	hud.continue_pressed.connect(Game.complete_step)
+
+	hud.show_message("AMBUSH AT THE GARAGE\nHold the garage. Protect the core.", 3.0)
+	Messages.show_tip("fight_move", "[W] [A] [S] [D] to move. [Left mouse] or [J] for a light attack.")
+	await get_tree().create_timer(2.5).timeout
+	next_wave()
+
+
+func next_wave() -> void:
+	wave += 1
+	if wave >= WAVES.size():
+		return
+	var info: Dictionary = WAVES[wave]
+	if wave > 0:
+		fighter.heal(35.0)
+	hud.show_objective(info.objective)
+	for line: String in info.lines:
+		Messages.say(line)
+	var kinds: Array = info.enemies
+	enemies_left = kinds.size()
+	for i in kinds.size():
+		var enemy := spawn(kinds[i], i, kinds.size())
+		if enemy.kind == "vey":
+			vey = enemy
+			hud.show_boss("CORSO VEY", 1.0)
+			Messages.show_tip("fight_vey", "Parry his clamp swing with [Q]. It locks for a moment. Punish it.")
+	if wave == 0:
+		Messages.show_tip("fight_dodge", "Press [Shift] to dodge. You cannot be hit mid-dodge.")
+	elif wave == 1:
+		Messages.show_tip("fight_parry", "Press [Q] just before a hit lands to parry.")
+
+
+## Enemies come in from the street, spread across the open shutter.
+func spawn(kind: String, index: int, count: int) -> Enemy:
+	var enemy := Enemy.create(kind)
+	enemy.arena = self
+	enemy.player = player
+	enemy.died.connect(_on_enemy_died)
+	add_child(enemy)
+	var spread := (index - (count - 1) / 2.0) * 1.6
+	enemy.global_position = Vector3(spread, 0.3, 3.0 + (index % 2) * 1.5)
+	return enemy
+
+
+func _process(_delta: float) -> void:
+	if vey and vey.state != "dead":
+		hud.show_boss("CORSO VEY", vey.health / vey.max_health)
+		# Vey taunts every third swing.
+		if vey.attacks_made >= (taunt_index + 1) * 3 and taunt_index < VEY_TAUNTS.size():
+			Messages.say(VEY_TAUNTS[taunt_index])
+			taunt_index += 1
+
+
+func take_attack_token() -> bool:
+	if free_tokens <= 0:
+		return false
+	free_tokens -= 1
+	return true
+
+
+func return_attack_token() -> void:
+	free_tokens = mini(free_tokens + 1, ATTACK_TOKENS)
+
+
+func vey_enraged() -> void:
+	Messages.say("VEY: Give me everything.")
+	Messages.say("OVERCLOCK: Authorised.")
+	Messages.say("KESTREL: His arm's running hot. Parry it and it'll lock.")
+
+
+func _on_finisher_done() -> void:
+	Messages.say("ROOK: Oh, that's... I have to clean that.")
+
+
+func _on_enemy_died(enemy: Enemy) -> void:
+	enemies_left -= 1
+	if enemy == vey:
+		win()
+	elif enemies_left <= 0:
+		await get_tree().create_timer(2.0).timeout
+		next_wave()
+
+
+func win() -> void:
+	if fight_over:
+		return
+	fight_over = true
+	hud.hide_boss()
+	player.can_move = false
+	Engine.time_scale = 0.3
+	await get_tree().create_timer(1.5, true, false, true).timeout
+	Engine.time_scale = 1.0
+	var prize: int = Game.fight_won()
+	hud.show_results("GARAGE HELD", "Corso Vey is down. Helix will be back.", "+%d credits" % prize, true)
+
+
+func lose() -> void:
+	if fight_over:
+		return
+	fight_over = true
+	Messages.say("VEY: Told you. Overtime.")
+	await get_tree().create_timer(2.5).timeout
+	hud.show_results("SUIT DOWN", "KESTREL: I've patched what I can. Again?", "", false)
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0

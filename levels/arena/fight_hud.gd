@@ -1,0 +1,62 @@
+extends CanvasLayer
+## The suit fight's HUD: Jax's health and heat, the objective, Vey's health and the end screen.
+
+signal retry_pressed
+signal continue_pressed
+
+var message_time_left := 0.0
+
+
+func _ready() -> void:
+	%Boss.hide()
+	%Results.hide()
+	%Message.text = ""
+	%Retry.pressed.connect(func() -> void: retry_pressed.emit())
+	%Continue.pressed.connect(func() -> void: continue_pressed.emit())
+
+
+func _process(delta: float) -> void:
+	if message_time_left > 0.0:
+		message_time_left -= delta
+		if message_time_left <= 0.0:
+			%Message.text = ""
+
+
+func show_health(health: float, max_health: float) -> void:
+	%Health.value = health / max_health * 100.0
+
+
+func show_heat(heat: float, overheated: bool) -> void:
+	%Heat.value = heat
+	%HeatLabel.text = "OVERHEATED" if overheated else "HEAT"
+	%HeatLabel.modulate = Color(1, 0.3, 0.3) if overheated or heat > 75.0 else Color.WHITE
+
+
+func show_objective(text: String) -> void:
+	%Objective.text = text
+
+
+func show_message(text: String, duration: float) -> void:
+	%Message.text = text
+	message_time_left = duration
+
+
+func show_boss(boss_name: String, fraction: float) -> void:
+	%Boss.show()
+	%BossName.text = boss_name
+	%BossHealth.value = fraction * 100.0
+
+
+func hide_boss() -> void:
+	%Boss.hide()
+
+
+func show_results(title: String, text: String, reward: String, won: bool) -> void:
+	%Title.text = title
+	%Text.text = text
+	%Reward.text = reward
+	%Continue.visible = won
+	%Retry.visible = not won
+	%Results.show()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	(%Continue if won else %Retry).grab_focus()

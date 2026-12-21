@@ -56,6 +56,7 @@ func _process(delta: float) -> void:
 			subtitle_panel.hide()
 	if subtitle_time_left <= 0.0 and not subtitle_queue.is_empty():
 		var line: String = subtitle_queue.pop_front()
+		continue_label.hide()
 		show_line(line)
 		subtitle_time_left = 1.5 + line.length() * SECONDS_PER_CHARACTER
 

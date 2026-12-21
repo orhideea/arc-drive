@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/arena/fight_hud.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_health"]
+bg_color = Color(0.2, 0.9, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_heat"]
+bg_color = Color(1, 0.55, 0.15, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_boss"]
+bg_color = Color(1, 0.1, 0.55, 1)
+
+[node name="FightHud" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="Suit" type="VBoxContainer" parent="."]
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 352.0
+offset_bottom = 160.0
+theme = ExtResource("2_theme")
+
+[node name="Objective" type="Label" parent="Suit"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(1, 0.75, 0.2, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="HealthLabel" type="Label" parent="Suit"]
+theme_override_font_sizes/font_size = 14
+text = "MARK ONE"
+
+[node name="Health" type="ProgressBar" parent="Suit"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+theme_override_styles/fill = SubResource("StyleBox_health")
+value = 100.0
+show_percentage = false
+
+[node name="HeatLabel" type="Label" parent="Suit"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+text = "HEAT"
+
+[node name="Heat" type="ProgressBar" parent="Suit"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+theme_override_styles/fill = SubResource("StyleBox_heat")
+show_percentage = false
+
+[node name="Boss" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -150.0
+offset_right = 320.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_theme")
+
+[node name="BossName" type="Label" parent="Boss"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(1, 0.3, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="BossHealth" type="ProgressBar" parent="Boss"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+theme_override_styles/fill = SubResource("StyleBox_boss")
+value = 100.0
+show_percentage = false
+
+[node name="Message" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -200.0
+offset_right = 500.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Results" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -150.0
+offset_right = 260.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Rows" type="VBoxContainer" parent="Results"]
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Results/Rows"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Results/Rows"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Reward" type="Label" parent="Results/Rows"]
+unique_name_in_owner = true
+modulate = Color(1, 0.75, 0.2, 1)
+horizontal_alignment = 1
+
+[node name="Retry" type="Button" parent="Results/Rows"]
+unique_name_in_owner = true
+text = "Try again"
+
+[node name="Continue" type="Button" parent="Results/Rows"]
+unique_name_in_owner = true
+text = "Continue"
