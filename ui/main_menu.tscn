@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://vehicles/car/car.tscn" id="4_car"]
 [ext_resource type="PackedScene" path="res://props/neon_pillar.tscn" id="5_pillar"]
 [ext_resource type="Environment" path="res://levels/night_environment.tres" id="6_environment"]
+[ext_resource type="Script" path="res://ui/title_logo.gd" id="7_logo"]
 
 [sub_resource type="StandardMaterial3D" id="Material_floor"]
 albedo_color = Color(0.03, 0.035, 0.05, 1)
@@ -84,33 +85,19 @@ theme = ExtResource("2_theme")
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_right = 560.0
+offset_right = 840.0
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.01, 0.015, 0.035, 0.75)
 
-[node name="Title" type="Label" parent="Menu/Root"]
+[node name="Title" type="Control" parent="Menu/Root"]
 layout_mode = 0
-offset_left = 72.0
-offset_top = 96.0
-offset_right = 560.0
-offset_bottom = 186.0
-theme_override_colors/font_color = Color(0, 0.9, 1, 1)
-theme_override_colors/font_shadow_color = Color(1, 0.1, 0.8, 0.8)
-theme_override_constants/shadow_offset_x = 4
-theme_override_constants/shadow_offset_y = 0
-theme_override_font_sizes/font_size = 72
-text = "ARC//DRIVE"
-
-[node name="Tagline" type="Label" parent="Menu/Root"]
-layout_mode = 0
-offset_left = 76.0
-offset_top = 188.0
-offset_right = 560.0
-offset_bottom = 220.0
-theme_override_colors/font_color = Color(0.8, 0.84, 0.9, 1)
-theme_override_font_sizes/font_size = 20
-text = "Build it. Drive it. Beat the machine."
+offset_left = 56.0
+offset_top = 56.0
+offset_right = 816.0
+offset_bottom = 246.0
+mouse_filter = 2
+script = ExtResource("7_logo")
 
 [node name="Buttons" type="VBoxContainer" parent="Menu/Root"]
 unique_name_in_owner = true

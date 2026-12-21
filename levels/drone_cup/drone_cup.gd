@@ -1,8 +1,8 @@
 extends Node3D
 ## Act 3, "Wings": Kestrel's first body, a small combat drone, in Moxie's Underground Drone
 ## Cup in the Pit. The player flies Kestrel: [W A S D] to fly, [Space] up, [Ctrl] down,
-## [Shift] to dash, the mouse to aim and the left mouse button to fire. Three rounds, each
-## with one more of the league's drones, which circle the ring and fire slow red bolts.
+## [Shift] to dash, dragging with the right mouse button to aim and the left mouse button to fire.
+## Three rounds, each with one more of the league's drones, which circle the ring and fire slow red bolts.
 ## If Kestrel is knocked out twice, Kestrel asks for more armour and gets it.
 
 const PROPS := preload("res://cutscene/cutscene_props.gd")
@@ -50,7 +50,7 @@ func _ready() -> void:
 	camera.fov = 70.0
 	add_child(camera)
 	camera.current = true
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	hud.retry_pressed.connect(get_tree().reload_current_scene)
 	hud.continue_pressed.connect(Game.complete_step)
 	if knockouts >= 2:
@@ -61,7 +61,7 @@ func _ready() -> void:
 	hud.show_heat(0.0, false)
 
 	hud.show_message("UNDERGROUND DRONE CUP\nThree rounds. Kestrel flies.", 4.0)
-	Messages.show_tip("combat_drone", "[W] [A] [S] [D] to fly, [Space] up, [Ctrl] down, mouse to aim, [Left mouse] to fire, [Shift] to dash.")
+	Messages.show_tip("combat_drone", "[W] [A] [S] [D] to fly, [Space] up, [Ctrl] down, hold the right mouse button and drag to aim, [Left mouse] to fire, [Shift] to dash.")
 	Messages.say("KESTREL: Oh. Oh, Jax. Up is so much bigger than I thought.")
 	Messages.say("KESTREL: Up. Down. Up. I could do this all day.")
 	Messages.say("MOXIE: First AI in the league! Somebody check the rulebook. No, don't. I don't care.")
@@ -101,10 +101,7 @@ func start_round() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		get_viewport().set_input_as_handled()
-	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
 		var sensitivity: float = Game.settings.mouse_sensitivity * 0.001
 		var invert := -1.0 if Game.settings.invert_mouse_y else 1.0
 		aim_yaw -= event.relative.x * sensitivity
@@ -118,7 +115,7 @@ func _physics_process(delta: float) -> void:
 	if not playing:
 		return
 	fire_cooldown -= delta
-	if Input.is_action_pressed("attack_light") and fire_cooldown <= 0.0 and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if Input.is_action_pressed("attack_light") and fire_cooldown <= 0.0:
 		fire_cooldown = FIRE_COOLDOWN
 		fire(drone.global_position, -aim_basis().z, true)
 	move_enemies(delta)

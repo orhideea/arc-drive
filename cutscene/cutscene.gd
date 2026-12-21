@@ -86,15 +86,15 @@ var lines: Array = []
 var line_index := 0
 var wants_skip := false
 var camera_tween: Tween
-## Counts lines shown, so a video line's timer knows if the player has already moved on.
-var lines_shown := 0
+## The player stopped the video and the camera move to read at their own speed.
+var paused := false
+## Seconds until the cutscene moves on by itself. Zero or less means it waits for a click.
+var autoplay_left := 0.0
 var sets := {}
 var current_set: Node3D
 ## Things a panel changed on the street set, put back before the next panel.
 var hidden_nodes: Array[Node3D] = []
 var materials := {}
-## A video's chapter title, shown small in the top-left corner.
-var chapter_label := Label.new()
 
 @onready var camera: Camera3D = %Camera
 @onready var set_root: Node3D = %Set
@@ -102,13 +102,8 @@ var chapter_label := Label.new()
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	chapter_label.position = Vector2(24, 20)
-	chapter_label.add_theme_font_size_override("font_size", 18)
-	chapter_label.add_theme_color_override("font_color", Color(1, 1, 1, 0.75))
-	%Place.get_parent().add_child(chapter_label)
 	var cutscenes: Dictionary = StoryData.load_file("cutscenes.json")
 	var cutscene: Dictionary = cutscenes[Game.current_step().id]
-	%Title.text = cutscene.title.to_upper()
 	panels = cutscene.panels
 	# Build every set this cutscene needs now, so changing panels never stalls.
 	for panel in panels:
@@ -118,10 +113,15 @@ func _ready() -> void:
 	%Back.pressed.connect(go_back)
 	%Next.pressed.connect(advance)
 	%Skip.pressed.connect(finish)
+	%Pause.pressed.connect(toggle_pause)
 	open_panel(0, 0)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if autoplay_left > 0.0 and not paused:
+		autoplay_left -= delta
+		if autoplay_left <= 0.0:
+			advance()
 	var time := Time.get_ticks_msec() / 1000.0
 	for light in get_tree().get_nodes_in_group("flicker"):
 		light.light_energy = randf_range(4.0, 8.0)
@@ -172,18 +172,14 @@ func open_panel(index: int, first_line: int) -> void:
 	%Page.text = "%d / %d" % [panel_index + 1, panels.size()]
 	# A video shows only its subtitles and title cards, with no labels on the picture.
 	var is_video: bool = panel.get("video", false)
-	if is_video:
+	if is_video and index == 0:
 		%Page.text += "   ▶ plays by itself, click to go faster"
-	%Sound.text = panel.sfx.to_upper()
-	%Sound.visible = not is_video
-	%Place.text = panel.place
-	%Place.visible = not is_video
-	chapter_label.text = panel.get("chapter", "").to_upper()
-	chapter_label.visible = is_video
 	use_set(panel.get("set", "street"))
 	if panel.get("set", "street") == "street":
 		dress_street(panel)
 	show_shot(panel.camera)
+	if paused:
+		camera_tween.pause()
 	stage_cast(panel.cast)
 	place_props(panel.get("props", []))
 	set_mood(panel.get("mood", ""))
@@ -195,9 +191,7 @@ func open_panel(index: int, first_line: int) -> void:
 	%Screen.material.set_shader_parameter("tint", Color(1, 0.2, 0.55, 0.25) if panel.get("overlay") == "cctv" else Color(1, 1, 1, 0.0))
 	show_line()
 	if panel.has("auto"):
-		await get_tree().create_timer(panel.auto).timeout
-		if panel_index == index and is_inside_tree():
-			advance()
+		autoplay_left = panel.auto
 
 
 func use_set(set_name: String) -> void:
@@ -441,9 +435,9 @@ func show_line() -> void:
 	%Caption.hide()
 	%Speech.hide()
 	%Back.disabled = panel_index == 0 and line_index == 0
-	lines_shown += 1
+	autoplay_left = 0.0
 	if panels[panel_index].get("video", false):
-		play_on(lines_shown)
+		autoplay_left = reading_time()
 	# A title card shows all its words at once.
 	if %Card.visible:
 		var words := PackedStringArray()
@@ -465,18 +459,27 @@ func show_line() -> void:
 		%SpeechText.text = words
 
 
-## Videos play by themselves: each line stays up long enough to read, then the next one
-## comes. Clicking still moves on sooner.
-func play_on(line_number: int) -> void:
+## How long a video line stays up before the next one comes: long enough to read.
+## Videos play by themselves, and clicking still moves on sooner.
+func reading_time() -> float:
 	var words := 0
 	if %Card.visible:
 		for line in lines:
 			words += line.text.length()
 	elif not lines.is_empty():
 		words = lines[line_index].text.length()
-	await get_tree().create_timer(clampf(1.5 + words * 0.055, 3.0, 12.0)).timeout
-	if line_number == lines_shown and is_inside_tree():
-		advance()
+	return clampf(1.5 + words * 0.055, 3.0, 12.0)
+
+
+## Stops or restarts the video's timer and the slow camera move.
+func toggle_pause() -> void:
+	paused = not paused
+	%Pause.text = "RESUME ▶" if paused else "PAUSE"
+	if camera_tween:
+		if paused:
+			camera_tween.pause()
+		else:
+			camera_tween.play()
 
 
 func advance() -> void:
@@ -515,6 +518,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			wants_skip = true
 			%Hint.text = "press Esc again to skip the cutscene"
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
+		get_viewport().set_input_as_handled()
+		toggle_pause()
 		return
 	var clicked: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
 	var right_clicked: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT

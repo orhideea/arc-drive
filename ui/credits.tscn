@@ -59,3 +59,11 @@ Thanks for driving.
 
 OVERCLOCK: Version 2.0 deploying. See you soon, Jax."
 horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 164.0
+offset_bottom = 68.0
+text = "← BACK"

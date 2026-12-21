@@ -1,7 +1,8 @@
 extends Node3D
 ## Third-person camera that follows a target.
-## The player looks around with the mouse or right stick. When following a car,
-## the camera also swings back behind it after a short pause.
+## The mouse pointer stays on screen. The player turns the camera by dragging with the right
+## mouse button (or two fingers on a trackpad), with Z and X, or with the right stick.
+## When following a car, the camera also swings back behind it after a short pause.
 
 @export var target: Node3D
 ## Turn with the target, as when driving. Off for walking, where the player steers the camera.
@@ -52,7 +53,7 @@ func _ready() -> void:
 	views = DRIVING_VIEWS if follow_target_rotation else WALKING_VIEWS
 	view_index = saved_view[view_kind()]
 	apply_view()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	add_to_group("chase_camera")
 	if target:
 		global_position = target.global_position
@@ -68,13 +69,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_MIDDLE:
 		next_view()
 		return
-	# Holding Alt lets go of the mouse so the player can click the buttons on screen.
-	if event is InputEventKey and event.keycode == KEY_ALT and not event.echo:
-		if event.pressed:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		elif not get_tree().paused:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		return
 	if event is InputEventMouseButton and event.pressed and views[view_index].distance > 0.0:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			zoom = maxf(zoom - 0.5, -views[view_index].distance + 1.5)
@@ -84,17 +78,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			zoom = minf(zoom + 0.5, 8.0)
 			apply_view()
 			return
-	# Clicking the game window takes the mouse back after a menu or after alt-tabbing.
-	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		get_viewport().set_input_as_handled()
-		return
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		var sensitivity: float = Game.settings.mouse_sensitivity * 0.001
-		var invert := -1.0 if Game.settings.invert_mouse_y else 1.0
-		look_yaw -= event.relative.x * sensitivity
-		look_pitch -= event.relative.y * sensitivity * invert
-		time_since_look = 0.0
+	var sensitivity: float = Game.settings.mouse_sensitivity * 0.001
+	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+		turn_camera(event.relative * sensitivity)
+	elif event is InputEventPanGesture:
+		turn_camera(event.delta * sensitivity * 10.0)
+
+
+## Turns the camera by `amount` radians across (x) and down (y).
+func turn_camera(amount: Vector2) -> void:
+	var invert := -1.0 if Game.settings.invert_mouse_y else 1.0
+	look_yaw -= amount.x
+	look_pitch -= amount.y * invert
+	time_since_look = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -102,6 +98,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	stick.x += float(Input.is_physical_key_pressed(KEY_X)) - float(Input.is_physical_key_pressed(KEY_Z))
 	if stick != Vector2.ZERO:
 		look_yaw -= stick.x * look_speed * delta
 		look_pitch -= stick.y * look_speed * delta

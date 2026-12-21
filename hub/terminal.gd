@@ -24,7 +24,9 @@ var offered_help := false
 
 
 func _ready() -> void:
+	add_to_group("menu_screens")
 	input.text_submitted.connect(_on_text_submitted)
+	%Back.pressed.connect(close)
 	hide()
 
 
@@ -53,7 +55,6 @@ func open() -> void:
 
 func close() -> void:
 	hide()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	closed.emit()
 
 

@@ -21,7 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.01, 0.02, 0.05, 0.85)
+color = Color(0.01, 0.02, 0.05, 0.92)
 
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -94,4 +94,4 @@ autowrap_mode = 3
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
-text = "BACK"
+text = "← BACK"

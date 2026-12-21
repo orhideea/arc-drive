@@ -12,7 +12,7 @@ func _process(_delta: float) -> void:
 	var window := get_viewport().get_visible_rect().size
 	var content := Vector2.ZERO
 	for child in get_children():
-		if child is Control:
+		if child is Control and child.visible:
 			content = content.max(child.get_combined_minimum_size())
 	var frame := Vector2.ZERO
 	if get_parent() is PanelContainer:

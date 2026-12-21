@@ -59,6 +59,7 @@ var design_panel := preload("res://garage/design_panel.gd").new()
 
 
 func _ready() -> void:
+	add_to_group("menu_screens")
 	%Back.pressed.connect(close)
 	next_event_button.pressed.connect(_on_next_event_pressed)
 	action_button.pressed.connect(_on_action_pressed)
@@ -97,7 +98,6 @@ func open() -> void:
 func close() -> void:
 	Game.save_game()
 	hide()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	closed.emit()
 
 
@@ -241,5 +241,4 @@ func _on_action_pressed() -> void:
 
 
 func _on_next_event_pressed() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Game.start_event()
