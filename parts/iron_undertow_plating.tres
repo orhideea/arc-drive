@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "iron_undertow_plating"
+display_name = "Iron Undertow Plating"
+slot = "armor"
+description = "Undertow ram plates infused with Iron. Very heavy and very hard to push around, or to hack."
+flavour = "Marr calls Iron the dangerous one. It doesn't look dangerous. It looks like a wall."
+price = 1400
+mass = 220.0
+shielding = 0.35
+grip = 0.4
+engine_power = -150.0

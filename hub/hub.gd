@@ -35,7 +35,10 @@ const ROOK_LATER_LINES := {
 const STEP_GREETINGS := {
 	"lantern_market": ["KESTREL: Kade's market is under the old pumping station. Mag-rail, Lantern Market stop."],
 	"marr_lockup": ["KESTREL: Marr wants us at her lock-up. Green door, two down from the garage."],
-	"undertow": ["KESTREL: Undertow Run starts at midnight. Back to the Lantern Market."],
+	"undertow": [
+		"KESTREL: Marr's Crucible is by the lift. Try it on the Frost frame before the race.",
+		"KESTREL: Undertow Run starts at midnight. Back to the Lantern Market.",
+	],
 	"sky_lanes": ["KESTREL: Sky Lanes Classic. Mag-rail, Sky Lanes stop. Three hundred metres up. I'm only mentioning it."],
 	"garage_logs": [
 		"KESTREL: Someone is feeding our car's data to Helix. We need proof of who, not a guess.",
@@ -76,6 +79,9 @@ const FIRST_VISIT_LINES := [
 
 ## Where Jax appears when coming back from another place.
 const ARRIVAL_SPOTS := {"station": Vector3(53, 0.4, -1.2), "rook_door": Vector3(-27, 0.4, -2.6)}
+## On the garage floor, between the lift and the workbench.
+const CRUCIBLE_SPOT := Vector3(4.2, 0.3, -7.0)
+const CutsceneProps := preload("res://cutscene/cutscene_props.gd")
 
 var rook_talks := 0
 var goal_target: Node3D
@@ -102,6 +108,8 @@ func _ready() -> void:
 	$MagRailStation/Gate.interacted.connect(open_station)
 	$RookDoor/Entrance.interacted.connect(go_to_place.bind("rook_flat"))
 	add_doors()
+	if Game.has_flag("has_crucible"):
+		add_crucible()
 
 	var step: Dictionary = Game.current_step()
 	if step.get("id") == "grand_prix" and not Game.has_flag("terminal_hacked"):
@@ -211,6 +219,35 @@ func add_doors() -> void:
 		entrance.interacted.connect(go_to_place.bind(id))
 		door.add_child(entrance)
 		doors[id] = door
+
+
+## Marr's Crucible, by the workbench once Jax brings it home in Act 2.
+func add_crucible() -> void:
+	var crucible := CutsceneProps.crucible(Color(1, 0.75, 0.3))
+	crucible.name = "Crucible"
+	crucible.position = CRUCIBLE_SPOT
+	$Garage.add_child(crucible)
+	var spot := Interactable.new()
+	spot.prompt = "Use the Crucible"
+	spot.collision_layer = 8
+	spot.collision_mask = 0
+	spot.monitoring = false
+	var shape := CollisionShape3D.new()
+	shape.shape = SphereShape3D.new()
+	shape.shape.radius = 1.3
+	spot.add_child(shape)
+	spot.position = Vector3(0, 1, 0)
+	spot.interacted.connect(open_crucible)
+	crucible.add_child(spot)
+
+
+func open_crucible() -> void:
+	player.can_move = false
+	$HubHud/Info.hide()
+	Messages.show_prompt("")
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var card := CrucibleCard.open_over(self)
+	card.closed.connect(_on_screen_closed)
 
 
 ## Where to stand Jax when they come back from a place: a named spot, or in front of a door.

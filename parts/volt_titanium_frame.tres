@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "volt_titanium_frame"
+display_name = "Volt Titanium Frame"
+slot = "frame"
+description = "Titanium infused with Volt at Marr's Crucible. Shrugs off some of Overclock's hacks and refills boost quickly, but grips less."
+flavour = "Your hair stands up when you sit in it."
+price = 2600
+boost_refill = 0.04
+shielding = 0.25
+mass = -80.0
+grip = -0.2

@@ -18,7 +18,7 @@ const CREDITS := "res://ui/credits.tscn"
 ## "explore" steps happen on Kettle Street and in places: the "goals" list what to do next
 ## (flag, where the marker points, what the HUD says), and the step ends once "done_flag" is set.
 ## A step with "only_if" is skipped unless that flag is set.
-## "gives" and "takes" hand over or take away a part when the step is done.
+## "gives" and "takes" hand over or take away a part when the step is done, and "sets" sets a flag.
 const STORY := [
 	{"kind": "cutscene", "id": "intro"},
 	{
@@ -58,16 +58,19 @@ const STORY := [
 		"kind": "explore", "id": "marr_lockup", "title": "MARR'S LOCK-UP", "done_flag": "at_marr_lockup",
 		"goals": [["at_marr_lockup", "door:marr_lockup", "Marr wants you at her lock-up. Green door, two down"]],
 	},
-	{"kind": "cutscene", "id": "crucible", "gives": "ember_titanium_frame"},
+	{"kind": "cutscene", "id": "crucible", "sets": "has_crucible"},
 	{
 		"kind": "race", "id": "undertow", "laps": 2, "rival_skill": 1.0, "rigged": false, "ramming": true,
-		"venue": "lantern_market", "prize_part": "undertow_plating",
+		"venue": "lantern_market", "prize_part": "undertow_plating", "look": "tunnels",
 		"title": "UNDERTOW RUN",
 		"subtitle": "Kade's underground race  ·  2 laps  ·  No rules",
 		"body": "Kade's race. No rules, no refunds. Rivals are allowed to ram you, and you're allowed to ram back. Win and Kade names whoever is buying your designs.",
 		"tip": "Ram from the side, not the back. A red flash behind you means someone's about to hit you.",
 		"objective": "Finish first. Ramming is allowed.",
-		"goals": [["", "MagRailStation", "Undertow Run starts at midnight. Back to the Lantern Market"]],
+		"goals": [
+			["crucible_tutorial", "Garage/Crucible", "Try Marr's Crucible on the Frost frame"],
+			["", "MagRailStation", "Undertow Run starts at midnight. Back to the Lantern Market"],
+		],
 		"talk": {
 			"start": ["KADE: No rules, no refunds, no crying. Go when the lights go.", "ROOK: I hate this. I want it on record. I hate this.",
 					"KESTREL: Jax. Car one. That's Nova's chassis number.", "JAX: Nova doesn't race underground.", "KESTREL: Nova does tonight."],
@@ -80,7 +83,7 @@ const STORY := [
 	},
 	{
 		"kind": "race", "id": "sky_lanes", "laps": 2, "rival_skill": 1.0, "rigged": false,
-		"venue": "sky_lanes", "win_place": 3, "crash": {"car": "Dex", "lap": 2, "flag": "helped_dex"},
+		"venue": "sky_lanes", "win_place": 3, "look": "sky", "crash": {"car": "Dex", "lap": 2, "flag": "helped_dex"},
 		"title": "SKY LANES CLASSIC",
 		"subtitle": "Mag-rails between the towers  ·  2 laps",
 		"body": "The first sanctioned race of the season, 300 metres up between the towers. Dex Varga is back and bet you a dinner he beats you.",
@@ -309,6 +312,8 @@ func complete_step() -> void:
 		give_part(step.gives)
 	if step.has("takes"):
 		take_part(step.takes)
+	if step.has("sets"):
+		set_flag(step.sets)
 	story_step += 1
 	# Skip steps that only happen after a choice the player didn't make.
 	while story_step < STORY.size() - 1 and current_step().has("only_if") and not has_flag(current_step().only_if):

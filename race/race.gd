@@ -3,7 +3,7 @@ extends Node
 ## Every car under `cars` takes part. The player's car is the one with player_controlled on.
 ## The story step can change the race: which rivals take part ("rivals"), whether they ram
 ## ("ramming"), a scripted crash the player can stop for ("crash"), and what the crew
-## says at the start, on each lap and at the end ("talk").
+## says at the start, on each lap and at the end ("talk"). "look" re-dresses the track (see TrackLook).
 
 signal started
 
@@ -47,6 +47,7 @@ var crash_time_left := 0.0
 func _ready() -> void:
 	step = Game.current_step()
 	if step.kind == "race":
+		TrackLook.apply(get_parent(), step.get("look", ""))
 		laps = step.laps
 		rival_skill = step.rival_skill
 		talk = step.get("talk", {})
