@@ -18,6 +18,11 @@ const GRAB_DAMAGE := 60.0
 ## How long after pressing parry a hit counts as parried.
 const PARRY_WINDOW := 0.3
 const OVERHEAT_STALL := 2.5
+## The suit patches itself once Jax hasn't been hit for a few seconds.
+const REGEN_DELAY := 3.0
+const REGEN_PER_SECOND := 4.0
+## How far away the suit looks for an enemy to turn towards.
+const LOCK_ON_RANGE := 9.0
 
 var health := MAX_HEALTH
 var heat := 0.0
@@ -28,14 +33,38 @@ var time_since_attack := 0.0
 var light_hits := 0
 var light_combo := 0
 var alive := true
+var time_since_hit := 0.0
+## Damage taken is multiplied by this. Lowered if the player keeps losing.
+var damage_taken_scale := 1.0
+var lock_on_marker: MeshInstance3D
 
 @onready var player: Player = get_parent()
+
+
+func _ready() -> void:
+	# A small cyan ring under the enemy the suit is facing.
+	lock_on_marker = MeshInstance3D.new()
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.55
+	ring.outer_radius = 0.65
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.albedo_color = Color(0, 0.9, 1)
+	ring.material = glow
+	lock_on_marker.mesh = ring
+	lock_on_marker.top_level = true
+	lock_on_marker.hide()
+	add_child(lock_on_marker)
 
 
 func _physics_process(delta: float) -> void:
 	attack_cooldown -= delta
 	parry_time -= delta
 	time_since_attack += delta
+	time_since_hit += delta
+	if alive and time_since_hit > REGEN_DELAY and health < MAX_HEALTH:
+		heal(REGEN_PER_SECOND * delta)
+	update_lock_on(delta)
 	if overheated_time > 0.0:
 		overheated_time -= delta
 		player.can_move = overheated_time <= 0.0
@@ -55,6 +84,19 @@ func _physics_process(delta: float) -> void:
 		player.model.play_action("Sword_Block", 0.05, 1.6)
 	elif Input.is_action_just_pressed("grab"):
 		grab()
+
+
+## Turns the suit towards the nearest enemy while Jax isn't walking somewhere,
+## so the player never has to aim.
+func update_lock_on(delta: float) -> void:
+	var target := nearest_enemy(LOCK_ON_RANGE)
+	lock_on_marker.visible = target != null and alive
+	if not target:
+		return
+	lock_on_marker.global_position = target.global_position + Vector3(0, 0.05, 0)
+	var walking := Input.get_vector("move_left", "move_right", "move_forward", "move_back") != Vector2.ZERO
+	if alive and not walking and not player.is_dodging():
+		player.face_towards(target.global_position - player.global_position, delta)
 
 
 func attack(heavy: bool) -> void:
@@ -81,7 +123,7 @@ func attack(heavy: bool) -> void:
 			Sound.play_at("punch", player.global_position, -2.0, randf_range(0.9, 1.2))
 			light_hits += 1
 			if light_hits == 3:
-				Messages.show_tip("fight_heavy", "[Right mouse] or [K] for a heavy attack. Heavies stagger troopers.")
+				Messages.show_tip("fight_heavy", "[Right mouse] or [K] for a heavy attack. Heavies stagger Wardens.")
 
 
 ## Damages every enemy in front of Jax within reach. Returns true if anything was hit.
@@ -95,7 +137,7 @@ func hit_in_front(amount: float, heavy: bool, reach: float) -> bool:
 			enemy.take_hit(amount, heavy)
 			hit_any = true
 			if enemy.is_staggered() and enemy.kind != "vey":
-				Messages.show_tip("fight_grab", "Press [F] to grab a staggered enemy.")
+				Messages.show_tip("fight_grab", "Press [E] to grab a staggered enemy.")
 	return hit_any
 
 
@@ -152,9 +194,10 @@ func take_hit(amount: float, attacker: Node3D) -> void:
 		attacker.parried()
 		Sound.play_at("parry", player.global_position, 0.0)
 		player.model.play_action("Sword_Block", 0.02, 2.0)
-		Messages.show_tip("fight_parried", "Parried! A parried enemy is open. Hit it, or [F] to grab a trooper.")
+		Messages.show_tip("fight_parried", "Parried! A parried enemy is open. Hit it, or [E] to grab a Warden.")
 		return
-	health = maxf(0.0, health - amount)
+	time_since_hit = 0.0
+	health = maxf(0.0, health - amount * damage_taken_scale)
 	Sound.play_at("punch", player.global_position, 0.0, 0.7)
 	player.model.play_action("Hit_Chest", 0.05, 1.4)
 	health_changed.emit(health, MAX_HEALTH)

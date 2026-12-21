@@ -10,6 +10,9 @@ extends Node3D
 @export var turn_speed := 3.0
 @export var look_speed := 2.5
 @export var recenter_delay := 1.5
+## When walking, swing round behind the way the target faces once the player stops using the mouse.
+## Fights use this all the time, not only while moving.
+@export var follow_facing_always := false
 @export var min_pitch := -1.0
 @export var max_pitch := 0.2
 ## The views the player can switch between with V. Each has a camera distance,
@@ -105,6 +108,10 @@ func _physics_process(delta: float) -> void:
 		follow_yaw = lerp_angle(follow_yaw, yaw_behind(target), turn_speed * delta)
 		rotation.y = follow_yaw + look_yaw
 	else:
+		if time_since_look > recenter_delay and target.has_method("get_facing"):
+			var moving: bool = Vector2(target.velocity.x, target.velocity.z).length() > 0.5
+			if moving or follow_facing_always:
+				look_yaw = lerp_angle(look_yaw, yaw_along(target.get_facing()), turn_speed * 0.6 * delta)
 		rotation.y = look_yaw
 
 
@@ -136,5 +143,9 @@ func get_target_forward() -> Vector3:
 
 
 func yaw_behind(node: Node3D) -> float:
-	var forward := node.global_basis.z
+	return yaw_along(node.global_basis.z)
+
+
+## The rig yaw that puts the camera behind something looking along `forward`.
+func yaw_along(forward: Vector3) -> float:
 	return atan2(-forward.x, -forward.z)

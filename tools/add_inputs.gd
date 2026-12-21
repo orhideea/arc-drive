@@ -51,8 +51,8 @@ func _init():
 	# Combat
 	add("attack_light", [mouse(MOUSE_BUTTON_LEFT), key(KEY_J), pad(JOY_BUTTON_X)])
 	add("attack_heavy", [mouse(MOUSE_BUTTON_RIGHT), key(KEY_K), pad(JOY_BUTTON_Y)])
-	add("parry", [key(KEY_Q), pad(JOY_BUTTON_LEFT_SHOULDER)])
-	add("grab", [key(KEY_F), pad(JOY_BUTTON_RIGHT_SHOULDER)])
+	add("parry", [key(KEY_F), key(KEY_L), mouse(MOUSE_BUTTON_MIDDLE), key(KEY_Q), pad(JOY_BUTTON_LEFT_SHOULDER)])
+	add("grab", [key(KEY_E), pad(JOY_BUTTON_RIGHT_SHOULDER)])
 	# Camera
 	add("look_left", [axis(JOY_AXIS_RIGHT_X, -1.0)])
 	add("look_right", [axis(JOY_AXIS_RIGHT_X, 1.0)])

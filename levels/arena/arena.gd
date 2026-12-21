@@ -51,6 +51,8 @@ var taunt_index := 0
 var fight_over := false
 var player: Player
 var fighter: Node
+## Losses this session, so a player who keeps losing gets more help.
+static var losses := 0
 
 @onready var hud: CanvasLayer = $FightHud
 
@@ -77,6 +79,10 @@ func _ready() -> void:
 	add_child(street)
 	# Nothing in the garage can be used mid-fight.
 	player.get_node("Reach").collision_mask = 0
+	player.space_dodges = true
+	var camera := street.get_node("ChaseCamera")
+	camera.follow_facing_always = true
+	camera.recenter_delay = 0.6
 
 	fighter.health_changed.connect(hud.show_health)
 	fighter.heat_changed.connect(hud.show_heat)
@@ -86,8 +92,16 @@ func _ready() -> void:
 	hud.continue_pressed.connect(Game.complete_step)
 
 	hud.show_message("AMBUSH AT THE GARAGE\nHelix sent Corso Vey and his Warden robots for the core.\nHold the garage.", 4.0)
-	Messages.show_tip("fight_move", "[W] [A] [S] [D] to move. [Left mouse] or [J] for a light attack.")
-	await get_tree().create_timer(2.5).timeout
+	await get_tree().create_timer(4.0).timeout
+	var card := ControlsCard.show_once(self, "controls_fight", "SUIT FIGHT", ["fight"])
+	if card:
+		await card.closed
+	if losses == 1:
+		Messages.say("KESTREL: They're hitting you from behind. Keep your back to a wall and let them come to you. Dodge when they glow.")
+	elif losses >= 2:
+		fighter.damage_taken_scale = 0.5
+		Messages.say("KESTREL: I've given the suit more armour. You'll take half the damage this time.")
+	await get_tree().create_timer(4.0).timeout
 	next_wave()
 
 
@@ -97,7 +111,9 @@ func next_wave() -> void:
 		return
 	var info: Dictionary = WAVES[wave]
 	if wave > 0:
-		fighter.heal(35.0)
+		fighter.heal(fighter.MAX_HEALTH / 3.0)
+	if wave == 1:
+		Messages.say("KESTREL: Wave's down. Suit's patching. Breathe.")
 	hud.show_objective(info.objective)
 	for line: String in info.lines:
 		Messages.say(line)
@@ -108,11 +124,12 @@ func next_wave() -> void:
 		if enemy.kind == "vey":
 			vey = enemy
 			hud.show_boss("CORSO VEY", 1.0)
-			Messages.show_tip("fight_vey", "Parry his clamp swing with [Q]. It locks for a moment. Punish it.")
+			Messages.show_tip("fight_vey", "PARRY THE CLAMP [F] or [L]. It locks for a moment. Punish it.")
+			Messages.say("KESTREL: That arm hits like a truck. Parry it, then hit him while it's stuck.")
 	if wave == 0:
-		Messages.show_tip("fight_dodge", "Press [Shift] to dodge. You cannot be hit mid-dodge.")
+		Messages.show_tip("fight_dodge", "When an enemy glows, press [Space] to dodge. You can't be hit mid-dodge.")
 	elif wave == 1:
-		Messages.show_tip("fight_parry", "Press [Q] just before a hit lands to parry.")
+		Messages.show_tip("fight_parry", "Tap [F] or [L] just before a hit lands to parry.")
 
 
 ## Enemies come in from the street, spread across the open shutter.
@@ -183,6 +200,7 @@ func lose() -> void:
 	if fight_over:
 		return
 	fight_over = true
+	losses += 1
 	Messages.say("VEY: Told you. Overtime.")
 	await get_tree().create_timer(2.5).timeout
 	hud.show_results("SUIT DOWN", "KESTREL: I've patched what I can. Again?", "", false)

@@ -56,6 +56,7 @@ func _ready() -> void:
 
 	hud.continue_pressed.connect(_on_continue_pressed)
 	hud.get_node("TrackMap").setup.call_deferred(self)
+	ControlsCard.show_once(self, "controls_driving", "DRIVING", ["driving", "general"])
 
 
 func _physics_process(delta: float) -> void:

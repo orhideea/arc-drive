@@ -15,25 +15,6 @@ const CHECKBOXES := [
 	["fullscreen", "FULLSCREEN"],
 	["subtitles", "SUBTITLES"],
 ]
-const CONTROLS_TEXT := """DRIVING
-W / S or Up / Down  accelerate, brake      A / D or Left / Right  steer
-Space  handbrake (drift)      Shift  boost      F  use pickup
-R  back on the track      V  change camera view
-Drive through ? boxes for pickups: NITRO, SHIELD, EMP
-Blue arrows on the road give a burst of speed. Tuck in behind a car to slipstream.
-Mouse wheel  zoom the camera
-
-ON FOOT
-W A S D or arrows  move      Mouse  look      Space  jump
-Shift  dodge       E  use           Tab  codex
-V  change view (third person, shoulder, first person)
-
-SUIT COMBAT
-Left click  light attack      Right click  heavy attack
-Q  parry      F  grab or finisher
-
-Esc  pause"""
-
 @onready var rows: GridContainer = %Rows
 
 
@@ -53,7 +34,6 @@ func _ready() -> void:
 		checkbox.button_pressed = Game.settings[checkbox_info[0]]
 		checkbox.toggled.connect(change_setting.bind(checkbox_info[0]))
 		add_row(checkbox_info[1], checkbox)
-	%Controls.text = CONTROLS_TEXT
 	%Back.pressed.connect(close)
 	hide()
 

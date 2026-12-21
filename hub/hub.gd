@@ -98,6 +98,9 @@ func update_goal() -> void:
 
 
 func greet(step: Dictionary) -> void:
+	var card := ControlsCard.show_once(self, "controls_on_foot", "ON FOOT", ["on_foot", "general"])
+	if card:
+		await card.closed
 	Messages.show_tip("hub_move", "[W] [A] [S] [D] or arrow keys to walk, mouse to look. [E] to use things. [V] changes the camera. [Tab] opens the codex.")
 	match step.get("id"):
 		"qualifier":

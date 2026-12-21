@@ -16,6 +16,8 @@ var can_move := true
 var dodge_time_left := 0.0
 var dodge_cooldown_left := 0.0
 var dodge_direction := Vector3.ZERO
+## In the suit fight, Space dodges instead of jumping, so every move is under the left hand.
+var space_dodges := false
 var nearest_interactable: Interactable
 var start_position := Vector3.ZERO
 
@@ -43,13 +45,14 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, target_velocity.z, acceleration * run_speed * delta)
 
 	if is_on_floor():
-		if not busy and Input.is_action_just_pressed("jump"):
+		if not busy and not space_dodges and Input.is_action_just_pressed("jump"):
 			velocity.y = jump_velocity
 			model.play_action("Jump_Start", 0.05, 1.5)
 	else:
 		velocity.y -= gravity * delta
 
-	if not busy and Input.is_action_just_pressed("dodge") and dodge_cooldown_left <= 0.0:
+	var dodge_pressed := Input.is_action_just_pressed("dodge") or (space_dodges and Input.is_action_just_pressed("jump"))
+	if not busy and dodge_pressed and dodge_cooldown_left <= 0.0:
 		start_dodge(direction)
 
 	move_and_slide()

@@ -1,0 +1,74 @@
+class_name ControlsTable
+extends GridContainer
+## A readable table of keys and what they do, one titled block per section.
+## Used by the settings screen and by the controls cards shown before each new kind of play.
+
+const SECTIONS := {
+	"driving": ["DRIVING", [
+		["W  or  Up", "Accelerate"],
+		["S  or  Down", "Brake, then reverse"],
+		["A D  or  Left Right", "Steer"],
+		["Space", "Handbrake, to drift"],
+		["Shift", "Boost"],
+		["F", "Use a pickup"],
+		["R", "Back on the track if stuck"],
+		["V", "Change the camera"],
+	]],
+	"on_foot": ["ON FOOT", [
+		["W A S D  or  arrows", "Walk"],
+		["Mouse", "Look around"],
+		["E", "Use, talk, open"],
+		["Space", "Jump"],
+		["Shift", "Dodge"],
+		["Tab", "Codex (who's who, lore)"],
+		["V", "Change the camera"],
+	]],
+	"fight": ["SUIT FIGHT", [
+		["W A S D", "Move. The suit faces the nearest enemy"],
+		["Left mouse  or  J", "Light attack"],
+		["Right mouse  or  K", "Heavy attack, staggers"],
+		["F  or  L", "Parry: tap just before a hit"],
+		["Space", "Dodge when an enemy glows"],
+		["E", "Grab a staggered enemy"],
+	]],
+	"general": ["ANY TIME", [
+		["Esc  or  II button", "Pause"],
+		["Mouse wheel", "Zoom the camera"],
+	]],
+}
+const KEY_COLOR := Color(0, 0.9, 1)
+
+@export var sections: PackedStringArray = ["driving", "on_foot", "fight", "general"]
+@export var font_size := 20
+
+
+func _ready() -> void:
+	add_theme_constant_override("h_separation", 48)
+	add_theme_constant_override("v_separation", 24)
+	for section in sections:
+		add_child(make_block(SECTIONS[section][0], SECTIONS[section][1]))
+
+
+func make_block(title: String, rows: Array) -> Control:
+	var block := VBoxContainer.new()
+	var heading := Label.new()
+	heading.text = title
+	heading.add_theme_font_size_override("font_size", font_size + 2)
+	heading.add_theme_color_override("font_color", Color(1, 0.75, 0.3))
+	block.add_child(heading)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 20)
+	grid.add_theme_constant_override("v_separation", 6)
+	for row: Array in rows:
+		var key := Label.new()
+		key.text = row[0]
+		key.add_theme_color_override("font_color", KEY_COLOR)
+		key.add_theme_font_size_override("font_size", font_size)
+		var action := Label.new()
+		action.text = row[1]
+		action.add_theme_font_size_override("font_size", font_size)
+		grid.add_child(key)
+		grid.add_child(action)
+	block.add_child(grid)
+	return block
