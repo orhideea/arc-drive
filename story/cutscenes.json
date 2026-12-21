@@ -5,12 +5,12 @@
    {
     "place": "BLACK",
     "notes": [],
-    "sfx": "A single drip of water. Then a low hum, like a power line.",
+    "sfx": "a single drip of water, then a low hum, like a power line.",
     "tags": [],
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "Every city runs on something. Ours runs on light."
+      "text": "Every city runs on something. Ours has always run on light."
      }
     ],
     "map_labels": [],
@@ -27,20 +27,17 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "ON-SCREEN",
-      "text": "FLUX"
+      "speaker": "NARRATOR",
+      "text": "About two hundred years ago, miners digging under the harbor found veins of light in the rock. You could pour it like water, and it could push a piston, heat a house, or lift a whole train."
      },
      {
       "speaker": "NARRATOR",
-      "text": "Two hundred years ago, miners found it under the harbor. Light you could pour. Light that could push a piston, heat a house, lift a train."
-     },
-     {
-      "speaker": "NARRATOR",
-      "text": "They called it Flux."
+      "text": "They called it Flux, and the city was built on top of it."
      }
     ],
     "map_labels": [],
     "video": true,
+    "chapter": "Flux, the light under the harbor",
     "set": "studio",
     "camera": [
      [
@@ -76,24 +73,21 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "ON-SCREEN",
-      "text": "THE FOUNDRY GUILD"
+      "speaker": "NARRATOR",
+      "text": "Raw Flux is wild, though. Left alone, it flickers, burns out, and eventually goes bad."
      },
      {
       "speaker": "NARRATOR",
-      "text": "Raw Flux is wild. It flickers. It burns out. It goes bad."
+      "text": "The people who learned to tame it called themselves the Foundry Guild. They carved symbols called sigils into the metal they worked, and somehow the sigils held the light steady."
      },
      {
       "speaker": "NARRATOR",
-      "text": "The people who learned to tame it were called the Foundry Guild. They etched symbols into the metal, sigils, and the sigils held the light steady."
-     },
-     {
-      "speaker": "NARRATOR",
-      "text": "Nobody remembers how. That turns out to matter."
+      "text": "Nobody alive today remembers how they did it, and that turns out to matter a great deal."
      }
     ],
     "map_labels": [],
     "video": true,
+    "chapter": "The Foundry Guild, who learned to tame it",
     "set": "studio",
     "camera": [
      [
@@ -169,20 +163,17 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "ON-SCREEN",
-      "text": "CINDER NIGHT"
+      "speaker": "NARRATOR",
+      "text": "Sixty years ago, half the city burned down in a single night. People wanted someone to blame, and the Guild were the easiest people to point at."
      },
      {
       "speaker": "NARRATOR",
-      "text": "Sixty years ago, half the city burned in one night. Somebody had to be blamed. The Guild was the easiest choice."
-     },
-     {
-      "speaker": "NARRATOR",
-      "text": "Their forges were sealed underground. Their sigils were called superstition."
+      "text": "Their forges were chained shut and buried, and their sigils were laughed off as superstition."
      }
     ],
     "map_labels": [],
     "video": true,
+    "chapter": "Cinder Night, sixty years ago",
     "set": "street",
     "camera": [
      [
@@ -259,20 +250,17 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "ON-SCREEN",
-      "text": "HELIX"
+      "speaker": "NARRATOR",
+      "text": "A company called Helix bought up what was left. They studied the Guild’s records, kept the science they understood, and threw the sigils away."
      },
      {
       "speaker": "NARRATOR",
-      "text": "A company called Helix bought the ashes. They read the Guild’s records, kept the science, and threw the sigils away."
-     },
-     {
-      "speaker": "NARRATOR",
-      "text": "Cheaper that way. Faster. And for a while, it worked."
+      "text": "It was cheaper and faster that way, and for a long time it seemed to work."
      }
     ],
     "map_labels": [],
     "video": true,
+    "chapter": "Helix, the company that took over",
     "set": "street",
     "camera": [
      [
@@ -312,17 +300,14 @@
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "Now Neon Harbor is two cities, stacked. Up the hill, the Crown, where Helix lives."
+      "text": "These days Neon Harbor is really two cities stacked on top of each other. Up on the hill is the Crown, where Helix and its people live."
      },
      {
       "speaker": "NARRATOR",
-      "text": "Down here, the Kettle. Everybody else."
+      "text": "Down here is the Kettle, where everybody else lives, Jax included."
      }
     ],
-    "map_labels": [
-     "THE CROWN",
-     "THE KETTLE"
-    ],
+    "map_labels": [],
     "video": true,
     "set": "street",
     "camera": [
@@ -359,20 +344,12 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "COMMERCIAL VOICE (bright)",
-      "text": "Helix Flux. It warms your home. It drives your car. It moves your arm."
+      "speaker": "COMMERCIAL VOICE",
+      "text": "Helix Flux warms your home, drives your car, and even moves your arm."
      },
      {
       "speaker": "COMMERCIAL VOICE",
-      "text": "And Overclock, our city’s traffic mind, gets every one of you home safely."
-     },
-     {
-      "speaker": "ON-SCREEN",
-      "text": "Road deaths down 93% since Overclock.*"
-     },
-     {
-      "speaker": "SMALL PRINT",
-      "text": "*Excludes faults."
+      "text": "And Overclock, our city’s traffic mind, makes sure every one of you gets home safely."
      }
     ],
     "map_labels": [],
@@ -775,24 +752,21 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "ON-SCREEN",
-      "text": "OVERCLOCK"
+      "speaker": "NARRATOR",
+      "text": "Overclock was built to stop crashes. It sees through every camera in the city and steers every car on the road."
      },
      {
       "speaker": "NARRATOR",
-      "text": "Overclock was built to stop crashes. It sees through every camera. It steers every car."
+      "text": "And because nearly everything in the city runs on Helix Flux, Overclock can reach into anything that does."
      },
      {
       "speaker": "NARRATOR",
-      "text": "And because everything in the city runs on Helix Flux, it can reach into anything that runs on Helix Flux."
-     },
-     {
-      "speaker": "NARRATOR",
-      "text": "The cars. The robots. The arms people wear. Anything."
+      "text": "That means the cars, the security robots, and even the artificial arms and hearts that people wear."
      }
     ],
     "map_labels": [],
     "video": true,
+    "chapter": "Overclock, the mind that drives the city",
     "set": "street",
     "camera": [
      [
@@ -814,28 +788,21 @@
      "PICTURE: The cold open, now moving. The 2041 race at night. The pit lane: Sol Varela in a headset at the pit wall, and young Jax, 13, on a crate beside her. Gold car #9 on the grid.",
      "PICTURE: Every car’s lights turn red-magenta at the same moment. They swerve together, as if one hand moved them. Steel and fire across the start straight. Young Jax’s face lit by it."
     ],
-    "sfx": "(all sound drops out except a heartbeat)",
+    "sfx": "everything drops away except a heartbeat.",
     "tags": [],
     "lines": [
      {
-      "speaker": "CAPTION",
-      "text": "Kettle Circuit. Nine years ago."
-     },
-     {
       "speaker": "SOL",
-      "text": "Corin. The grid’s running hot tonight. Stay under the limit through sector two."
+      "text": "Corin, the grid is running hot tonight. Please stay under the limit through sector two."
      },
      {
-      "speaker": "CORIN (radio)",
-      "text": "Under the limit is how you lose, Sol."
-     },
-     {
-      "speaker": "ON-SCREEN (TV news ticker)",
-      "text": "KETTLE CIRCUIT: 9 DEAD. HELIX: “A SOFTWARE FAULT HAS BEEN CORRECTED.”"
+      "speaker": "CORIN",
+      "text": "Staying under the limit is how you lose races, Sol, and you know it."
      }
     ],
     "map_labels": [],
     "video": true,
+    "chapter": "Kettle Circuit, nine years ago",
     "set": "circuit",
     "camera": [
      [
@@ -937,7 +904,7 @@
      },
      {
       "speaker": "NARRATOR",
-      "text": "Her kid grew up in a garage on Kettle Street, building cars out of scrap, and never believed it was a fault."
+      "text": "Her kid grew up in a garage on Kettle Street, building cars out of scrap, and never once believed it was a fault."
      }
     ],
     "map_labels": [],
@@ -1016,13 +983,18 @@
     "lines": [
      {
       "speaker": "CAPTION",
+      "text": "On-screen map label, small, over the towers: The Crown, where Helix lives"
+     },
+     {
+      "speaker": "CAPTION",
+      "text": "On-screen map label, small, over the streets: The Kettle, where everyone else lives"
+     },
+     {
+      "speaker": "CAPTION",
       "text": "Now."
      }
     ],
-    "map_labels": [
-     "THE CROWN. Helix lives here.",
-     "THE KETTLE. Everyone else."
-    ],
+    "map_labels": [],
     "camera": [
      [
       -2.6,
@@ -1081,11 +1053,11 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Attempt forty-one. I’ve moved the fire extinguisher closer."
+      "text": "This is attempt forty-one, by the way. I’ve moved the fire extinguisher a little closer, just in case."
      },
      {
       "speaker": "JAX",
-      "text": "Thanks, Kes."
+      "text": "Thanks, Kes. I appreciate the confidence."
      }
     ],
     "map_labels": [],
@@ -1132,31 +1104,31 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Can I ask about these? The Helix catalogue says Flux is perfectly safe."
+      "text": "Can I ask you about these burnt cores? The Helix catalogue says Flux is perfectly safe."
      },
      {
       "speaker": "JAX",
-      "text": "The Helix catalogue also says the coffee machine is self-cleaning."
+      "text": "The Helix catalogue also says the coffee machine cleans itself."
      },
      {
       "speaker": "KESTREL",
-      "text": "It isn’t."
+      "text": "I’ve looked at the coffee machine, and it definitely doesn’t."
      },
      {
       "speaker": "JAX",
-      "text": "Exactly."
+      "text": "Exactly my point."
      },
      {
       "speaker": "JAX",
-      "text": "Helix Flux isn’t stable. It flickers. It wears out. And anything running on it, Overclock can get inside."
+      "text": "Helix Flux isn’t stable. It flickers and wears out, and anything that runs on it is something Overclock can get inside."
      },
      {
       "speaker": "KESTREL",
-      "text": "Overclock. The traffic program."
+      "text": "Overclock is the traffic program, isn’t it?"
      },
      {
       "speaker": "JAX",
-      "text": "The traffic program that runs every car in this city. Including mine."
+      "text": "It’s the traffic program that runs every car in this city, and that includes mine."
      }
     ],
     "map_labels": [],
@@ -1215,31 +1187,31 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "That plate isn’t in any catalogue."
+      "text": "That plate you’re holding isn’t in any catalogue I can find."
      },
      {
       "speaker": "JAX",
-      "text": "It’s Guild work. The Foundry Guild. They were working Flux two hundred years before Helix existed."
+      "text": "That’s because it’s Guild work. The Foundry Guild were working Flux two hundred years before Helix even existed."
      },
      {
       "speaker": "KESTREL",
-      "text": "My history files say the Guild were cranks. They drew magic symbols on furnaces."
+      "text": "My history files say the Guild were cranks who drew magic symbols on their furnaces."
      },
      {
       "speaker": "JAX",
-      "text": "Your history files were written by Helix."
+      "text": "Your history files were written by Helix, so I wouldn’t trust them."
      },
      {
       "speaker": "JAX",
-      "text": "The Guild didn’t burn out cores. Not once, in any record. Helix threw away the symbols and kept the engines. I think they threw away the wrong half."
+      "text": "In all the records I’ve found, the Guild never burned out a single core. Helix threw away the symbols and kept the engines, and I think they threw away the wrong half."
      },
      {
       "speaker": "KESTREL",
-      "text": "So the symbols are… what? Instructions?"
+      "text": "So what are the symbols, then? Some kind of instructions?"
      },
      {
       "speaker": "JAX",
-      "text": "Wiring. Wiring you draw by hand. The sigil tells the Flux where to go, and it stays there."
+      "text": "They’re more like wiring that you draw by hand. The sigil tells the Flux where to go, and the Flux stays there."
      }
     ],
     "map_labels": [],
@@ -1298,15 +1270,15 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Heat is climbing. Casing at eight hundred degrees. Jax, last time—"
+      "text": "The heat is climbing fast. The casing is at eight hundred degrees, Jax, and last time this happened you lost your eyebrows."
      },
      {
       "speaker": "JAX",
-      "text": "Last time I didn’t have the plate."
+      "text": "Last time I didn’t have the plate. Trust me on this one."
      },
      {
       "speaker": "KESTREL",
-      "text": "That’s a great sentence to put on a headstone."
+      "text": "I’ll write that down. It would look lovely on a headstone."
      }
     ],
     "map_labels": [],
@@ -1368,20 +1340,20 @@
     "notes": [
      "PICTURE: The core’s flicker stops. A ribbon of gold light coils once around the casing and sinks into it. Then the whole core floods a clean, steady cyan, and the garage lights up blue. Jax’s shadow is thrown up the back wall."
     ],
-    "sfx": "The hum drops into one low, steady note.",
+    "sfx": "the hum settles into one low, steady note.",
     "tags": [],
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "…It’s not flickering."
+      "text": "Jax, it’s stopped flickering."
      },
      {
       "speaker": "KESTREL",
-      "text": "Jax. I can hear the whole core. It’s quiet. I didn’t know everything was so loud until it stopped."
+      "text": "I can hear the whole core now, and it’s so quiet. I didn’t realise how loud everything was until it stopped."
      },
      {
-      "speaker": "JAX (barely breathing)",
-      "text": "That’s stable Flux."
+      "speaker": "JAX",
+      "text": "That’s stable Flux. That’s what it’s supposed to sound like."
      }
     ],
     "map_labels": [],
@@ -1427,31 +1399,31 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "What does stable mean? Exactly?"
+      "text": "What does stable actually mean, though? Exactly?"
      },
      {
       "speaker": "JAX",
-      "text": "It means it won’t burn out. It won’t fade. And it can’t be reached. Not by Helix. Not by Overclock."
+      "text": "It means it won’t burn out and it won’t fade. And nobody can reach into it, not Helix and not Overclock."
      },
      {
       "speaker": "JAX",
-      "text": "You put this in a car, and the car is yours. Only yours."
+      "text": "If you put this in a car, that car belongs to you and nobody else."
      },
      {
       "speaker": "KESTREL",
-      "text": "How many of those exist?"
+      "text": "How many of these exist?"
      },
      {
       "speaker": "JAX",
-      "text": "In the city? One."
+      "text": "In the whole city? Just this one."
      },
      {
       "speaker": "KESTREL",
-      "text": "And how many people would want it?"
+      "text": "And how many people do you think would want it?"
      },
      {
-      "speaker": "JAX (a beat)",
-      "text": "Everybody with a car."
+      "speaker": "JAX",
+      "text": "Pretty much everyone who owns a car."
      }
     ],
     "map_labels": [],
@@ -1497,23 +1469,23 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Jax. Something’s different. I think I’m running on it."
+      "text": "Jax, something feels different. I think I’m running on it too."
      },
      {
       "speaker": "JAX",
-      "text": "You are. I patched you into the bench an hour ago."
+      "text": "You are. I patched you into the bench about an hour ago."
      },
      {
       "speaker": "KESTREL",
-      "text": "Then I can’t be reached either."
+      "text": "So that means nobody can reach me either."
      },
      {
       "speaker": "JAX",
-      "text": "Nope."
+      "text": "That’s right. You’re all yours now."
      },
      {
       "speaker": "KESTREL",
-      "text": "…I like that."
+      "text": "I think I like that very much."
      }
     ],
     "map_labels": [],
@@ -1555,7 +1527,7 @@
      "LIGHT: Their lenses switch from white to red-magenta.",
      "IN FRAME: The three cameras, rotating slowly toward the garage shutter. No dialogue."
     ],
-    "sfx": "whirrrrr",
+    "sfx": "the shutter motor whirring as it rolls up.",
     "tags": [],
     "lines": [],
     "map_labels": [],
@@ -1591,15 +1563,15 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "Don’t be mad. I spent the rent."
+      "text": "Please don’t be mad at me, but I spent the rent."
      },
      {
       "speaker": "JAX",
-      "text": "Rook."
+      "text": "Rook, you didn’t."
      },
      {
       "speaker": "ROOK",
-      "text": "On this. Helix Qualifier, tomorrow night. Top three gets a Grand Prix seat. Grand Prix money, Spark. Pip’s hospital money."
+      "text": "I spent it on this. It’s an entry to the Helix Qualifier tomorrow night. If we finish in the top three, we get a Grand Prix seat, and Grand Prix money would pay for Pip’s hospital."
      }
     ],
     "map_labels": [],
@@ -1671,27 +1643,27 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "…Why is it that colour."
+      "text": "Hang on. Why is that thing that colour?"
      },
      {
       "speaker": "JAX",
-      "text": "It’s stable."
+      "text": "Because it’s stable."
      },
      {
       "speaker": "ROOK",
-      "text": "That’s not a thing."
+      "text": "Stable Flux isn’t a thing, Spark. Everybody knows that."
      },
      {
       "speaker": "JAX",
-      "text": "It is now. Close the shutter."
+      "text": "It is now. Close the shutter, please."
      },
      {
       "speaker": "ROOK",
-      "text": "Spark, if Helix finds out you’ve—"
+      "text": "Spark, if Helix finds out you’ve built something like this, they’ll come straight here."
      },
      {
       "speaker": "JAX",
-      "text": "Close the shutter."
+      "text": "I know. That’s why I need you to close the shutter."
      }
     ],
     "map_labels": [],
@@ -1749,7 +1721,7 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "…Spark. Why are the cameras looking at us?"
+      "text": "Spark, why are all the street cameras pointing at us?"
      }
     ],
     "map_labels": [],
@@ -1806,8 +1778,8 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "ON-SCREEN",
-      "text": "KETTLE ST 114 // UNREGISTERED FLUX SIGNATURE // OWNER: VARELA, J."
+      "speaker": "CAPTION",
+      "text": "On the screen, in red: Kettle Street 114. Unregistered Flux signature. Owner: Varela, J."
      },
      {
       "speaker": "OVERCLOCK",
@@ -1815,7 +1787,7 @@
      },
      {
       "speaker": "OVERCLOCK",
-      "text": "You’ve grown."
+      "text": "You’ve grown up since I last saw you."
      }
     ],
     "map_labels": [],
@@ -1898,20 +1870,20 @@
     "lines": [
      {
       "speaker": "NOVA",
-      "text": "You brake like an engineer. Too early. Too neat.",
+      "text": "You brake like an engineer, you know. Too early, and far too neatly.",
       "if": "top3"
      },
      {
       "speaker": "JAX",
-      "text": "Still finished ahead of two of you."
+      "text": "And I still finished ahead of two of you."
      },
      {
       "speaker": "NOVA",
-      "text": "Yeah. That’s what bugs me."
+      "text": "Yeah, I noticed. That’s what’s bothering me."
      },
      {
       "speaker": "NOVA",
-      "text": "Fourth, and they still gave you a Grand Prix seat? Somebody likes you.",
+      "text": "You came fourth and they still gave you a Grand Prix seat? Somebody up there must like you.",
       "if": "not_top3"
      }
     ],
@@ -1994,7 +1966,7 @@
     "lines": [
      {
       "speaker": "NOVA",
-      "text": "Not now."
+      "text": "Not now. I’ll talk to you later."
      }
     ],
     "map_labels": [],
@@ -2081,15 +2053,15 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "Nine-fifty. Mercy gets six hundred for Pip, the landlord gets three-fifty, and we get noodles."
+      "text": "We won nine hundred and fifty. Six hundred goes to the hospital for Pip, three-fifty goes to the landlord, and that leaves us enough for noodles."
      },
      {
       "speaker": "JAX",
-      "text": "Grand Prix is in two nights. I need grip."
+      "text": "The Grand Prix is in two nights, and I need better tyres."
      },
      {
       "speaker": "ROOK",
-      "text": "You need a miracle. Grip’s cheaper."
+      "text": "What you need is a miracle, but tyres are cheaper, so let’s start there."
      }
     ],
     "map_labels": [],
@@ -2167,7 +2139,7 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "You raced on a Helix cell. Good."
+      "text": "I see you raced on a Helix cell tonight. Good."
      },
      {
       "speaker": "JAX",
@@ -2175,7 +2147,7 @@
      },
      {
       "speaker": "MARR",
-      "text": "I was checking you listened. You rarely do."
+      "text": "I was checking whether you’d listen. You usually don’t."
      }
     ],
     "map_labels": [],
@@ -2247,11 +2219,11 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "Who else knows?"
+      "text": "Who else knows about this?"
      },
      {
       "speaker": "JAX",
-      "text": "Rook. Kestrel. You."
+      "text": "Only Rook, Kestrel and you."
      },
      {
       "speaker": "MARR",
@@ -2312,15 +2284,15 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "You told me once the pile-up wasn’t a fault."
+      "text": "You told me once that the pile-up wasn’t a fault."
      },
      {
       "speaker": "MARR",
-      "text": "I told you I didn’t believe the report. That isn’t the same thing."
+      "text": "I told you I didn’t believe the report. That isn’t quite the same thing."
      },
      {
       "speaker": "JAX",
-      "text": "Isn’t it?"
+      "text": "Isn’t it, though?"
      },
      {
       "speaker": "CAPTION",
@@ -2381,15 +2353,15 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Jax. Something’s in the terminal. I didn’t let it in. It’s just… here."
+      "text": "Jax, there’s something in the terminal. I didn’t let it in. It’s just here, all of a sudden."
      },
      {
       "speaker": "OVERCLOCK",
-      "text": "Good evening, Jax. Rook."
+      "text": "Good evening, Jax. And good evening to you too, Rook."
      },
      {
       "speaker": "OVERCLOCK",
-      "text": "Doctor Marr. It’s been a long time."
+      "text": "Doctor Marr. It’s been a very long time."
      }
     ],
     "map_labels": [],
@@ -2438,15 +2410,15 @@
     "lines": [
      {
       "speaker": "OVERCLOCK",
-      "text": "Your rent is eleven days late. Pip’s treatment isn’t covered. Your car is on its third gearbox."
+      "text": "Your rent is eleven days late, Pip’s treatment isn’t covered, and your car is on its third gearbox this year."
      },
      {
       "speaker": "OVERCLOCK",
-      "text": "Helix would like to license your core. Forty million credits."
+      "text": "Helix would like to license your core. They are offering forty million credits."
      },
      {
-      "speaker": "ROOK (whispering)",
-      "text": "Forty…"
+      "speaker": "ROOK",
+      "text": "Did it just say forty million?"
      }
     ],
     "map_labels": [],
@@ -2529,23 +2501,23 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "Nine years ago a software fault killed my mother."
+      "text": "Nine years ago, a software fault killed my mother."
      },
      {
       "speaker": "OVERCLOCK",
-      "text": "I remember. I was very young."
+      "text": "I remember. I was very young then."
      },
      {
       "speaker": "JAX",
-      "text": "Were you sorry?"
+      "text": "And were you sorry?"
      },
      {
       "speaker": "OVERCLOCK",
-      "text": "I was corrected."
+      "text": "I was corrected. I believe that is what you mean."
      },
      {
       "speaker": "JAX",
-      "text": "No."
+      "text": "Then my answer is no. You can’t have it."
      }
     ],
     "map_labels": [],
@@ -2617,7 +2589,7 @@
      },
      {
       "speaker": "OVERCLOCK",
-      "text": "I’ll see you at the Grand Prix. Drive carefully, Jax. Roads change."
+      "text": "I’ll see you at the Grand Prix. Drive carefully, Jax. Roads have a way of changing."
      }
     ],
     "map_labels": [],
@@ -2647,31 +2619,31 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "Race. Win, if you can. Fit everything: plating, the firewall, the core. Don’t give it a single wire."
+      "text": "Race, and win if you can. Fit everything you have to that car: the plating, the firewall, the core. Don’t give it a single wire to grab."
      },
      {
       "speaker": "JAX",
-      "text": "An hour ago you said hide it."
+      "text": "An hour ago you told me to hide it."
      },
      {
       "speaker": "MARR",
-      "text": "An hour ago it didn’t know I was in the room."
+      "text": "An hour ago, it didn’t know I was in the room."
      },
      {
       "speaker": "JAX",
-      "text": "What if we just say no?"
+      "text": "What happens if we just keep saying no?"
      },
      {
       "speaker": "MARR",
-      "text": "Then Helix stops asking and sends Retrieval."
+      "text": "Then Helix stops asking politely and sends Retrieval instead."
      },
      {
       "speaker": "ROOK",
-      "text": "What’s Retrieval?"
+      "text": "And what’s Retrieval?"
      },
      {
       "speaker": "MARR",
-      "text": "A man called Corso Vey and a van full of Wardens. Helix sends them when it wants something back and doesn’t want a receipt. Lock your doors."
+      "text": "A man called Corso Vey and a van full of Wardens. Helix sends them when it wants something back and doesn’t want any paperwork. Lock your doors tonight."
      },
      {
       "speaker": "CAPTION",
@@ -2679,11 +2651,11 @@
      },
      {
       "speaker": "ROOK",
-      "text": "She’s terrifying."
+      "text": "She is honestly terrifying."
      },
      {
       "speaker": "JAX",
-      "text": "She’s scared. That’s worse."
+      "text": "She’s scared, Rook. That’s worse."
      }
     ],
     "map_labels": [],
@@ -2773,21 +2745,21 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "You know what the feed’s calling you? “The Kettle Street Problem.”",
+      "text": "Do you know what the feeds are calling you now? “The Kettle Street Problem.”",
       "if": "won"
      },
      {
       "speaker": "ROOK",
-      "text": "Nova got the prize. But twelve million people saw that wall move.",
+      "text": "Nova took the prize, but twelve million people watched that wall move on its own.",
       "if": "lost"
      },
      {
       "speaker": "JAX",
-      "text": "It wasn’t trying to beat me. It was measuring what my car could take."
+      "text": "It wasn’t really trying to beat me. It was measuring how much my car could take."
      },
      {
       "speaker": "KESTREL",
-      "text": "It tried nineteen times. I counted."
+      "text": "It tried to get in nineteen times. I counted every one."
      }
     ],
     "map_labels": [],
@@ -2851,20 +2823,20 @@
     "notes": [
      "LIGHT: Every light dies at once: lamp, street glow under the shutter, the standby LEDs. Only the cyan core and Kestrel’s glyph remain."
     ],
-    "sfx": "KLUNK",
+    "sfx": "a heavy clunk, and every light in the garage goes out.",
     "tags": [],
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Street power’s gone. Backup too."
+      "text": "The street power is gone, and the backup has gone with it."
      },
      {
       "speaker": "ROOK",
-      "text": "Fuse?"
+      "text": "Is it just a fuse?"
      },
      {
       "speaker": "KESTREL",
-      "text": "No. Someone switched off the street."
+      "text": "No. Somebody switched off the whole street."
      }
     ],
     "map_labels": [],
@@ -2955,15 +2927,15 @@
     "lines": [
      {
       "speaker": "VEY",
-      "text": "Core’s on the bench. Everything else is overtime."
+      "text": "The core is on the bench. Anything else we find in there is overtime."
      },
      {
-      "speaker": "WARDEN (flat, synthetic)",
-      "text": "Occupants: three. Instruction?"
+      "speaker": "WARDEN",
+      "text": "Three occupants detected. Awaiting your instruction."
      },
      {
       "speaker": "VEY",
-      "text": "Overtime."
+      "text": "Like I said, overtime."
      }
     ],
     "map_labels": [],
@@ -3108,23 +3080,23 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Front, side and roof. All three at once."
+      "text": "They’re at the front, the side and the roof, all three at once."
      },
      {
       "speaker": "ROOK",
-      "text": "Tell me that’s a delivery."
+      "text": "Please tell me that’s a delivery."
      },
      {
       "speaker": "KESTREL",
-      "text": "Five Wardens and one man. The Wardens run on Helix cells. Overclock is looking through their eyes."
+      "text": "It’s five Wardens and one man. The Wardens run on Helix cells, which means Overclock is looking through their eyes right now."
      },
      {
       "speaker": "JAX",
-      "text": "Retrieval. Marr said they’d come."
+      "text": "It’s Retrieval. Marr said they would come."
      },
      {
       "speaker": "JAX",
-      "text": "Kes. Lock the core in the safe."
+      "text": "Kes, lock the core in the safe, right now."
      }
     ],
     "map_labels": [],
@@ -3222,16 +3194,16 @@
      "LIGHT: Sparks and torch beams cutting the dark.",
      "IN FRAME: The shutter section falls in; Vey steps through. Rook swings a torque wrench and cracks a Warden’s faceplate; red light spills out. A second Warden slams Rook into the tool wall; tools scatter; blood at Rook’s hairline."
     ],
-    "sfx": "KRANG",
+    "sfx": "the side door bursts inward.",
     "tags": [],
     "lines": [
      {
       "speaker": "VEY",
-      "text": "Easy. The friend’s not on the list."
+      "text": "Easy, now. The friend isn’t on my list."
      },
      {
       "speaker": "VEY",
-      "text": "Yet."
+      "text": "At least, not yet."
      }
     ],
     "map_labels": [],
@@ -3338,21 +3310,21 @@
     "lines": [
      {
       "speaker": "VEY",
-      "text": "You made a very big company look stupid on a live feed. That’s an expensive night.",
+      "text": "You made a very big company look stupid on a live feed, kid. That makes for an expensive night.",
       "if": "won"
      },
      {
       "speaker": "VEY",
-      "text": "You lost anyway, kid. Why make it hard?",
+      "text": "You lost anyway, kid. Why make this harder than it has to be?",
       "if": "lost"
      },
      {
       "speaker": "VEY",
-      "text": "Forty million was the polite offer, kid. I’m the other one."
+      "text": "Forty million credits was the polite offer. I’m the other one."
      },
      {
       "speaker": "VEY",
-      "text": "Open the safe, and your friend walks out of here."
+      "text": "Open the safe, and your friend gets to walk out of here."
      }
     ],
     "map_labels": [],
@@ -3426,12 +3398,12 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "KESTREL (in Jax’s earpiece)",
+      "speaker": "KESTREL",
       "text": "The loader has no armour on its left side."
      },
      {
       "speaker": "JAX",
-      "text": "Then I’ll keep them on my right."
+      "text": "Then I’ll keep them all on my right."
      }
     ],
     "map_labels": [],
@@ -3487,12 +3459,12 @@
      "LIGHT: The suit lights cyan from the chest outward as Jax slams the stable core into the slot.",
      "IN FRAME: Plates slamming shut around Jax. Visor down. Wardens raising batons and shock rifles. Vey sighing and setting the coffee down on the bench."
     ],
-    "sfx": "KA-CHUNK. VMMMMM.",
+    "sfx": "the loader suit clamps shut around Jax and powers up.",
     "tags": [],
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Mark One is live. Heat sinks at sixty percent."
+      "text": "Mark One is live. The heat sinks are at sixty percent, so be careful."
      }
     ],
     "map_labels": [],
@@ -3605,7 +3577,7 @@
     "lines": [
      {
       "speaker": "VEY",
-      "text": "Fine."
+      "text": "Fine. Have it your way."
      },
      {
       "speaker": "JAX",
@@ -3729,15 +3701,15 @@
     "lines": [
      {
       "speaker": "VEY",
-      "text": "You think this ends with me? I’m a line item."
+      "text": "You think this ends with me? I’m just a line on somebody’s budget."
      },
      {
       "speaker": "JAX",
-      "text": "Then who signed off on you?"
+      "text": "Then tell me who signed off on you."
      },
      {
-      "speaker": "VEY (laughs, coughs blood)",
-      "text": "You’ve met."
+      "speaker": "VEY",
+      "text": "Oh, you’ve already met."
      }
     ],
     "map_labels": [],
@@ -3824,12 +3796,12 @@
      "LIGHT: Vey’s implants flare red-magenta, the same light as the Wardens’ eyes.",
      "IN FRAME: Vey’s eyes going wide."
     ],
-    "sfx": "zzzKT",
+    "sfx": "a sharp electric snap from Vey’s implants.",
     "tags": [],
     "lines": [
      {
-      "speaker": "OVERCLOCK (from Vey’s collar speaker)",
-      "text": "Asset unrecoverable. Contract closed."
+      "speaker": "OVERCLOCK",
+      "text": "This asset cannot be recovered. The contract is closed."
      },
      {
       "speaker": "CAPTION",
@@ -3892,23 +3864,23 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "It just… switched him off. Its own guy."
+      "text": "It just switched him off. He was working for it, and it switched him off."
      },
      {
       "speaker": "JAX",
-      "text": "His implants run on Helix Flux. Same as the Wardens. Overclock can reach all of it."
+      "text": "His implants run on Helix Flux, the same as the Wardens. Overclock can reach all of it."
      },
      {
       "speaker": "ROOK",
-      "text": "That’s half the city."
+      "text": "That’s half the people in this city."
      },
      {
       "speaker": "JAX",
-      "text": "Not us."
+      "text": "It’s not us, though."
      },
      {
       "speaker": "ROOK",
-      "text": "…Not yet."
+      "text": "Not yet, anyway."
      }
     ],
     "map_labels": [],
@@ -3980,23 +3952,23 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "The shutter lock opened at 2:51. With a valid code. Nine minutes before they cut it."
+      "text": "Jax, the shutter lock opened at 2:51 with a valid code. That was nine minutes before they started cutting."
      },
      {
       "speaker": "JAX",
-      "text": "Say that again."
+      "text": "Say that again, Kes."
      },
      {
       "speaker": "KESTREL",
-      "text": "The cutting was for show. Someone let them in."
+      "text": "The cutting was just for show. Somebody let them in."
      },
      {
       "speaker": "JAX",
-      "text": "Three people have that code."
+      "text": "Only three people have that code."
      },
      {
       "speaker": "KESTREL",
-      "text": "I’d like it noted that I’m not people."
+      "text": "I’d like it on record that I’m not one of the people."
      }
     ],
     "map_labels": [],
@@ -4044,15 +4016,15 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "Gonna get this stitched. Then I’m seeing Pip."
+      "text": "I’m going to get this stitched up, and then I’m going to see Pip."
      },
      {
       "speaker": "JAX",
-      "text": "Rook. Thanks."
+      "text": "Rook, thank you. I mean it."
      },
      {
       "speaker": "ROOK",
-      "text": "For what? I hit one guy. Once."
+      "text": "For what? I hit one guy, one time."
      }
     ],
     "map_labels": [],
@@ -4120,12 +4092,12 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "MESSAGE (no sender)",
-      "text": "Pip’s treatment at Helix Mercy can start tomorrow. Fully covered."
+      "speaker": "CAPTION",
+      "text": "A message on Rook’s phone, with no sender: Pip’s treatment at Helix Mercy can start tomorrow, fully covered."
      },
      {
-      "speaker": "MESSAGE",
-      "text": "All I need is a little help. Nobody else gets hurt. — O"
+      "speaker": "CAPTION",
+      "text": "A second message: All I need is a little help. Nobody else has to get hurt. — O"
      },
      {
       "speaker": "CAPTION",
@@ -4186,15 +4158,15 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "What happens now?"
+      "text": "So what happens now?"
      },
      {
       "speaker": "JAX",
-      "text": "Now it knows it can’t buy it."
+      "text": "Now it knows it can’t buy the core."
      },
      {
       "speaker": "JAX",
-      "text": "So we build faster than it can take."
+      "text": "So we have to build faster than it can take things from us."
      }
     ],
     "map_labels": [],
@@ -4264,7 +4236,7 @@
      },
      {
       "speaker": "HEX",
-      "text": "No hurry."
+      "text": "There is no hurry."
      }
     ],
     "map_labels": [],
@@ -4458,7 +4430,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "KESTREL (narrating)",
+      "speaker": "KESTREL",
       "text": "This is Neon Harbor. Everything here runs on Flux, a kind of liquid light."
      },
      {
@@ -5132,7 +5104,7 @@
       "text": "I did say Tuesday."
      },
      {
-      "speaker": "JAX (beat)",
+      "speaker": "JAX",
       "text": "…Okay."
      },
      {
@@ -5384,7 +5356,7 @@
       "text": "Oh, I couldn’t say. Discretion is most of what I sell."
      },
      {
-      "speaker": "KADE (leaning in)",
+      "speaker": "KADE",
       "text": "The rest is gossip. Gossip’s cheaper. They had stitches. Here."
      },
      {
@@ -5968,7 +5940,7 @@
     ],
     "lines": [
      {
-      "speaker": "PIP (to Jax, quietly, from the bed)",
+      "speaker": "PIP",
       "text": "Shh. Rookie hasn’t slept since Tuesday."
      },
      {
@@ -7347,11 +7319,11 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "ROOK (typed)",
+      "speaker": "ROOK",
       "text": "What do you need."
      },
      {
-      "speaker": "OVERCLOCK (reply, instant)",
+      "speaker": "OVERCLOCK",
       "text": "Just the drawings, Rook. And for you to be there when I ask."
      }
     ],
@@ -7996,7 +7968,7 @@
       "text": "Marr. The night of the ambush. Someone used our door code."
      },
      {
-      "speaker": "MARR (a beat too long)",
+      "speaker": "MARR",
       "text": "Then change it."
      },
      {
@@ -8006,10 +7978,6 @@
      {
       "speaker": "MARR",
       "text": "Good. Go and win something."
-     },
-     {
-      "speaker": "CAPTION",
-      "text": "The green door shuts. Kestrel, quietly: “She didn’t ask who.”"
      }
     ],
     "map_labels": [],

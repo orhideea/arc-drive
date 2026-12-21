@@ -93,6 +93,8 @@ var current_set: Node3D
 ## Things a panel changed on the street set, put back before the next panel.
 var hidden_nodes: Array[Node3D] = []
 var materials := {}
+## A video's chapter title, shown small in the top-left corner.
+var chapter_label := Label.new()
 
 @onready var camera: Camera3D = %Camera
 @onready var set_root: Node3D = %Set
@@ -100,6 +102,10 @@ var materials := {}
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	chapter_label.position = Vector2(24, 20)
+	chapter_label.add_theme_font_size_override("font_size", 18)
+	chapter_label.add_theme_color_override("font_color", Color(1, 1, 1, 0.75))
+	%Place.get_parent().add_child(chapter_label)
 	var cutscenes: Dictionary = StoryData.load_file("cutscenes.json")
 	var cutscene: Dictionary = cutscenes[Game.current_step().id]
 	%Title.text = cutscene.title.to_upper()
@@ -172,6 +178,8 @@ func open_panel(index: int, first_line: int) -> void:
 	%Sound.visible = not is_video
 	%Place.text = panel.place
 	%Place.visible = not is_video
+	chapter_label.text = panel.get("chapter", "").to_upper()
+	chapter_label.visible = is_video
 	use_set(panel.get("set", "street"))
 	if panel.get("set", "street") == "street":
 		dress_street(panel)

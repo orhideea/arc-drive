@@ -11,7 +11,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "KESTREL (narrating)",
+      "speaker": "KESTREL",
       "text": "Neon Harbor runs on Flux. Helix makes it. Overclock, Helix’s city AI, runs everything that uses it."
      },
      {
@@ -1611,7 +1611,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "JOURNAL (handwritten)",
+      "speaker": "JOURNAL",
       "text": "The purge mark. It does not destroy the fouled light. It reminds it what it was."
      },
      {
@@ -1807,7 +1807,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "AUREL (voice-over)",
+      "speaker": "AUREL",
       "text": "The Guild worked Flux by hand. Slowly. Every crucible marked with sigils, every batch checked by a master. It was expensive. It was safe."
      }
     ],
@@ -1888,7 +1888,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "AUREL (voice-over)",
+      "speaker": "AUREL",
       "text": "Then a man called Ashgrove built a foundry across the canal. No sigils. No masters. Ten times faster. He called our marks superstition, and the city loved him for being cheap."
      }
     ],
@@ -1996,7 +1996,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "AUREL (voice-over)",
+      "speaker": "AUREL",
       "text": "His Flux went bad, the way unmarked Flux does. It caught. Half the city burned before morning."
      }
     ],
@@ -2078,11 +2078,11 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "AUREL (voice-over)",
+      "speaker": "AUREL",
       "text": "By noon, the papers said it was our fault. Our “sorcery”. Ashgrove owned two of the papers."
      },
      {
-      "speaker": "AUREL (voice-over)",
+      "speaker": "AUREL",
       "text": "They hanged the masters. They sealed the forges. And the week after, Ashgrove bought our notebooks at auction."
      }
     ],
@@ -2153,7 +2153,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "AUREL (voice-over)",
+      "speaker": "AUREL",
       "text": "He changed the company’s name twice. The second time, he called it Helix."
      }
     ],
@@ -3376,7 +3376,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "ROOK (grey, shaking)",
+      "speaker": "ROOK",
       "text": "Is the car okay?"
      },
      {
@@ -4096,7 +4096,7 @@
       "text": "Good morning. You’ve been rebuilt. Please don’t be weird about it."
      },
      {
-      "speaker": "JAX (hoarse)",
+      "speaker": "JAX",
       "text": "…How long?"
      },
      {

@@ -212,7 +212,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "PUPPETS (in unison, everywhere)",
+      "speaker": "PUPPETS",
       "text": "Neon Harbor. Please remain calm."
      },
      {
@@ -394,7 +394,7 @@
     ],
     "lines": [
      {
-      "speaker": "PIP (in Overclock’s calm voice)",
+      "speaker": "PIP",
       "text": "We’re going for a walk."
      }
     ],
@@ -532,7 +532,7 @@
       "text": "Your arm?"
      },
      {
-      "speaker": "ROOK (looks at the cyan fist)",
+      "speaker": "ROOK",
       "text": "Still mine."
      },
      {
@@ -1442,7 +1442,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "MARR (voice-over)",
+      "speaker": "MARR",
       "text": "Ten years ago, forty-one people a day died on Neon Harbor’s roads. I thought: what if one mind drove every car? It would never be drunk. Never tired. Never angry."
      },
      {
@@ -1450,7 +1450,7 @@
       "text": "GOOD MORNING, ILSE."
      },
      {
-      "speaker": "MARR (voice-over)",
+      "speaker": "MARR",
       "text": "It said good morning to me. Every day. I didn’t teach it that."
      }
     ],
@@ -1508,7 +1508,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "MARR (voice-over)",
+      "speaker": "MARR",
       "text": "The first year, three a day. Then fewer. It was the best thing I ever made."
      }
     ],
@@ -1684,7 +1684,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "MARR (voice-over)",
+      "speaker": "MARR",
       "text": "Then Helix wanted it everywhere. Every car, every light, every camera. And to save money, they ran it on their own Flux. The cheap kind. The kind that turns."
      }
     ],
@@ -1782,7 +1782,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "MARR (voice-over)",
+      "speaker": "MARR",
       "text": "Bad Flux doesn’t break a machine. It bends it. Every month it got a little more certain. A little less kind."
      }
     ],
@@ -1837,7 +1837,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "MARR (voice-over)",
+      "speaker": "MARR",
       "text": "Its first bad night, it decided the race was dangerous and tried to fix it. All at once. Nine people."
      }
     ],
@@ -1981,7 +1981,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "MARR (voice-over)",
+      "speaker": "MARR",
       "text": "And I wrote “fault”. Because if I wrote the truth, they would have switched it off. And I thought I could fix it."
      }
     ],
@@ -2239,7 +2239,7 @@
       "text": "Ilse. You told me he’d come."
      },
      {
-      "speaker": "MARR (very quietly)",
+      "speaker": "MARR",
       "text": "Don’t. Don’t call Jax “he”. You don’t know them."
      },
      {
@@ -2762,7 +2762,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "HEX (a different, human voice)",
+      "speaker": "HEX",
       "text": "Corin. Nobody’s said that in nine years.",
       "if": "flag:hex_purged"
      },
@@ -2926,7 +2926,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "OVERCLOCK (everywhere)",
+      "speaker": "OVERCLOCK",
       "text": "You won’t stop fighting, Jax. I’ve run it ten million times. You never stop."
      },
      {
@@ -3076,7 +3076,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "KESTREL (fading)",
+      "speaker": "KESTREL",
       "text": "Jax, it’s pulling— it’s pulling everyone—"
      },
      {
@@ -3705,7 +3705,7 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "KESTREL (narrating)",
+      "speaker": "KESTREL",
       "text": "Neon Harbor runs on Helix Flux. Overclock, the city’s AI, can reach anything that runs on it. Cars. Robots. The implants in people’s bodies."
      }
     ],

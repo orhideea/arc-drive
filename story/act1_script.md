@@ -139,23 +139,23 @@ To Jax: Background noise. Useful for knowing what the city is being told.
 
 ## Dialogue style guide
 
-The dialogue is written to sound like people under pressure talking over each other, not like characters explaining the plot. It borrows craft, not lines, from hard-edged superhero films and prestige animated drama: banter that comes from character and history, interruptions, people answering the question underneath the question, and stakes shown in the panel instead of said out loud. Every line in this doc is original.
+The dialogue should sound like real people talking: warm, natural and complete, the way a good film or TV script reads out loud. Characters still have history, banter and things they avoid saying, but they speak in full sentences that a player can follow without guessing what was cut off.
 
 **Rules every scene follows**
 
 1. **Show it, don’t explain it.** If the panel shows the camera turning, nobody says “the camera is watching us”. Lore goes in the codex, not in speeches.
-2. **People interrupt and trail off.** A dash (—) means cut off. An ellipsis means they stopped on purpose. Nobody speaks in complete paragraphs when scared.
+2. Let people finish their sentences. No lines that stop halfway with a dash, and no one-word replies unless the moment really calls for it. When someone is scared or angry, show it in what they say, not by chopping the line up.
 3. **Answer the wrong question.** Characters dodge, deflect, change the subject. What they avoid saying is the point.
 4. **Small, specific details.** Rent, noodle brands, a bad knee, a dent in the wall. Specifics make it real; adjectives don’t.
 5. **Jokes come from character, not from the writer.** Rook jokes because Rook is scared about money. Jax jokes to avoid feelings. Nobody quips while someone is bleeding unless it shows something about them.
 6. **Silence is a line.** Some panels have none. A reaction shot does more than a speech.
-7. **One idea per line, under 90 characters,** so each fits a single speech bubble or subtitle.
+7. Keep each line to one or two natural sentences, so it fits a subtitle comfortably. Sound effects are written as (Sound: …) and are never shown as text on screen.
 
 **How each character talks**
 
 | Character | Sounds like | Never does |
 | --- | --- | --- |
-| Jax | Short sentences, technical words used casually (“tolerance”, “torque”, “bleed”). Jokes to dodge feelings. Goes very quiet when angry. | Gives speeches. Says how they feel directly until Act 4. |
+| Jax | Plain, friendly sentences with technical words used casually (“tolerance”, “torque”, “bleed”). Jokes to dodge feelings. Gets quieter and more careful when angry, but still finishes the thought. | Gives speeches. Says how they feel directly until Act 4. |
 | Rook | Talks fast, repeats words when stressed, swears around the edges (“frickin’”, “hell”). Turns everything into money. Calls Jax “Spark”. | Lies well. Rook’s lies are always a bit too long. |
 | Kestrel | Precise, slightly too formal, takes things literally. Asks real questions about being alive. Humour comes from accuracy, not punchlines. | Makes cute jokes on purpose. Lies. |
 | Dr. Ilse Marr | Measured, answers with questions, never uses contractions when lying. Calls Overclock “it” and, once, by accident, “him”. | Raises her voice. Says the word “sorry” before Act 4. |
@@ -178,109 +178,109 @@ Use this layout in every garage panel so the space stays consistent. **Front:** 
 
 ### Video 1 — “Neon Harbor” (opening video, about 2 minutes)
 
-This replaces panels 1 to 9 of `intro` (the cold open and the Helix commercial) with a fully narrated video. It is the player’s first minute in the game, so it has one job: by the end, a player who knows nothing can answer five questions. What is Flux? Who were the Guild? What is Helix? What is Overclock? Why does Jax hate it? Panel 10 onward (“Now”) plays after it, unchanged.
+This replaces panels 1 to 9 of intro (the cold open and the Helix commercial) with a fully narrated video. It is the player’s first two minutes in the game, so it has one job: by the end, a player who knows nothing should understand what Flux is, who the Foundry Guild were, what Helix and Overclock are, and why Jax hates them.
 
-How to build it: each shot is a still or a slow pan over painted art, with simple motion (parallax layers, a camera push, light flicker, rain particles) and subtitles. No lip sync is needed. The narrator is Dr. Marr, credited only as “NARRATOR” here. When Marr first speaks in `invitation`, an attentive player recognizes the voice. Subtitles stay on screen for the whole line. Total length is about 120 seconds.
+How to build it: each shot is a still or a slow pan over painted art, with simple motion (parallax layers, a camera push, light flicker, rain particles). What appears on screen: the spoken lines, as subtitles along the bottom edge only, and each shot’s CHAPTER line, shown small in the top-left corner like a documentary chapter title. Nothing else is ever drawn as text across the middle of the picture. PICTURE and (Sound: …) lines are directions for the art and audio, and are never shown.
 
 **Shot 1 · BLACK · 0:00–0:06**
 
-SOUND: A single drip of water. Then a low hum, like a power line.
+(Sound: a single drip of water, then a low hum, like a power line.)
 
-NARRATOR: Every city runs on something. Ours runs on light.
+NARRATOR: Every city runs on something. Ours has always run on light.
 
 **Shot 2 · UNDER THE HARBOR · 0:06–0:14**
 
 PICTURE: A cross-section of rock under dark water. Veins of liquid light, cyan and gold, pulse through the stone like blood.
 
-ON-SCREEN: FLUX
+CHAPTER: Flux, the light under the harbor
 
-NARRATOR: Two hundred years ago, miners found it under the harbor. Light you could pour. Light that could push a piston, heat a house, lift a train.
+NARRATOR: About two hundred years ago, miners digging under the harbor found veins of light in the rock. You could pour it like water, and it could push a piston, heat a house, or lift a whole train.
 
-NARRATOR: They called it Flux.
+NARRATOR: They called it Flux, and the city was built on top of it.
 
 **Shot 3 · THE FOUNDRY, 200 YEARS AGO · 0:14–0:26**
 
 PICTURE: A vast brass forge hall lit amber. Robed workers with leather aprons and welding masks pour glowing Flux into crucibles. Every crucible is etched with gold symbols.
 
-ON-SCREEN: THE FOUNDRY GUILD
+CHAPTER: The Foundry Guild, who learned to tame it
 
-NARRATOR: Raw Flux is wild. It flickers. It burns out. It goes bad.
+NARRATOR: Raw Flux is wild, though. Left alone, it flickers, burns out, and eventually goes bad.
 
-NARRATOR: The people who learned to tame it were called the Foundry Guild. They etched symbols into the metal, sigils, and the sigils held the light steady.
+NARRATOR: The people who learned to tame it called themselves the Foundry Guild. They carved symbols called sigils into the metal they worked, and somehow the sigils held the light steady.
 
-NARRATOR: Nobody remembers how. That turns out to matter.
+NARRATOR: Nobody alive today remembers how they did it, and that turns out to matter a great deal.
 
 **Shot 4 · CINDER NIGHT · 0:26–0:36**
 
 PICTURE: The brass city on fire, red-magenta flames climbing a clock tower. Silhouettes running. Then the same street, black and cold, with the Guild’s forge doors chained shut.
 
-ON-SCREEN: CINDER NIGHT
+CHAPTER: Cinder Night, sixty years ago
 
-NARRATOR: Sixty years ago, half the city burned in one night. Somebody had to be blamed. The Guild was the easiest choice.
+NARRATOR: Sixty years ago, half the city burned down in a single night. People wanted someone to blame, and the Guild were the easiest people to point at.
 
-NARRATOR: Their forges were sealed underground. Their sigils were called superstition.
+NARRATOR: Their forges were chained shut and buried, and their sigils were laughed off as superstition.
 
 **Shot 5 · HELIX RISES · 0:36–0:48**
 
 PICTURE: A time-lapse. Glass towers grow on top of the ruins of the brass city, which disappears underneath. A white Helix logo lights up on the tallest tower.
 
-ON-SCREEN: HELIX
+CHAPTER: Helix, the company that took over
 
-NARRATOR: A company called Helix bought the ashes. They read the Guild’s records, kept the science, and threw the sigils away.
+NARRATOR: A company called Helix bought up what was left. They studied the Guild’s records, kept the science they understood, and threw the sigils away.
 
-NARRATOR: Cheaper that way. Faster. And for a while, it worked.
+NARRATOR: It was cheaper and faster that way, and for a long time it seemed to work.
 
 **Shot 6 · TWO CITIES · 0:48–0:58**
 
 PICTURE: The present-day skyline at night, the shot that becomes the game’s key art. Up the hill, white towers. Down below, a maze of brass pipes, steam and neon signs in pink, cyan and amber.
 
-MAP LABEL (towers): THE CROWN
+(On-screen map label, small, over the towers: The Crown)
 
-MAP LABEL (streets): THE KETTLE
+(On-screen map label, small, over the streets: The Kettle)
 
-NARRATOR: Now Neon Harbor is two cities, stacked. Up the hill, the Crown, where Helix lives.
+NARRATOR: These days Neon Harbor is really two cities stacked on top of each other. Up on the hill is the Crown, where Helix and its people live.
 
-NARRATOR: Down here, the Kettle. Everybody else.
+NARRATOR: Down here is the Kettle, where everybody else lives, Jax included.
 
 **Shot 7 · THE HELIX COMMERCIAL · 0:58–1:12**
 
 PICTURE: The screen becomes a TV with rounded corners and scan lines, playing the same commercial as before: the white kitchen, the father’s prosthetic arm, the boulevard of white cars, the Warden robots waving at children.
 
-COMMERCIAL VOICE (bright): Helix Flux. It warms your home. It drives your car. It moves your arm.
+COMMERCIAL VOICE (bright): Helix Flux warms your home, drives your car, and even moves your arm.
 
-COMMERCIAL VOICE: And Overclock, our city’s traffic mind, gets every one of you home safely.
+COMMERCIAL VOICE: And Overclock, our city’s traffic mind, makes sure every one of you gets home safely.
 
-ON-SCREEN: Road deaths down 93% since Overclock.\*
+(On the TV, in the advert’s own graphics: Road deaths down 93% since Overclock.\*)
 
-SMALL PRINT: \*Excludes faults.
+(Tiny print at the bottom of the TV: \*Excludes faults.)
 
 **Shot 8 · OVERCLOCK · 1:12–1:24**
 
 PICTURE: The camera rises over the city at night. Every traffic light, every car headlight and every street camera glows the same soft white. Then, one by one, the camera lenses turn and look toward us.
 
-ON-SCREEN: OVERCLOCK
+CHAPTER: Overclock, the mind that drives the city
 
-NARRATOR: Overclock was built to stop crashes. It sees through every camera. It steers every car.
+NARRATOR: Overclock was built to stop crashes. It sees through every camera in the city and steers every car on the road.
 
-NARRATOR: And because everything in the city runs on Helix Flux, it can reach into anything that runs on Helix Flux.
+NARRATOR: And because nearly everything in the city runs on Helix Flux, Overclock can reach into anything that does.
 
-NARRATOR: The cars. The robots. The arms people wear. Anything.
+NARRATOR: That means the cars, the security robots, and even the artificial arms and hearts that people wear.
 
 **Shot 9 · KETTLE CIRCUIT, NINE YEARS AGO · 1:24–1:44**
 
 PICTURE: The cold open, now moving. The 2041 race at night. The pit lane: Sol Varela in a headset at the pit wall, and young Jax, 13, on a crate beside her. Gold car #9 on the grid.
 
-CAPTION: Kettle Circuit. Nine years ago.
+CHAPTER: Kettle Circuit, nine years ago
 
-SOL: Corin. The grid’s running hot tonight. Stay under the limit through sector two.
+SOL: Corin, the grid is running hot tonight. Please stay under the limit through sector two.
 
-CORIN (radio): Under the limit is how you lose, Sol.
+CORIN (radio): Staying under the limit is how you lose races, Sol, and you know it.
 
 PICTURE: Every car’s lights turn red-magenta at the same moment. They swerve together, as if one hand moved them. Steel and fire across the start straight. Young Jax’s face lit by it.
 
-SFX: (all sound drops out except a heartbeat)
+(Sound: everything drops away except a heartbeat.)
 
-ON-SCREEN (TV news ticker): KETTLE CIRCUIT: 9 DEAD. HELIX: “A SOFTWARE FAULT HAS BEEN CORRECTED.”
+(On a TV in the pit lane, the news ticker reads: Kettle Circuit, nine dead. Helix says a software fault has been corrected.)
 
 **Shot 10 · THE PLAQUE · 1:44–1:54**
 
@@ -288,15 +288,15 @@ PICTURE: A bronze plaque on a wall, wet with rain. Nine names. A small hand, old
 
 NARRATOR: Nine people died that night. One of them was a pit engineer named Sol Varela.
 
-NARRATOR: Her kid grew up in a garage on Kettle Street, building cars out of scrap, and never believed it was a fault.
+NARRATOR: Her kid grew up in a garage on Kettle Street, building cars out of scrap, and never once believed it was a fault.
 
 **Shot 11 · TITLE · 1:54–2:00**
 
 PICTURE: Hard cut to black. The title burns in, cyan, like a filament heating up.
 
-TITLE: ARC//DRIVE
+TITLE CARD (centred, the only large text in the video): ARC//DRIVE
 
-SUBTITLE: Episode 1 · Clean Lines
+Under it, smaller: Episode 1 · Clean Lines
 
 ### Video 2 — “First Light” (core ignition, about 90 seconds)
 
@@ -310,99 +310,99 @@ NAME TAG: JAX VARELA / 22. Builds and races cars. Lost their mother to the Kettl
 
 NAME TAG: KESTREL / Jax’s garage assistant. A program Jax wrote. Three weeks old.
 
-KESTREL: Attempt forty-one. I’ve moved the fire extinguisher closer.
+KESTREL: This is attempt forty-one, by the way. I’ve moved the fire extinguisher a little closer, just in case.
 
-JAX: Thanks, Kes.
+JAX: Thanks, Kes. I appreciate the confidence.
 
 **Shot 2 · THE SHELF OF BURNT CORES**
 
 PICTURE: Forty chrome Helix power cores in a row, numbered on tape, each one flickering a sick red-magenta.
 
-KESTREL: Can I ask about these? The Helix catalogue says Flux is perfectly safe.
+KESTREL: Can I ask you about these burnt cores? The Helix catalogue says Flux is perfectly safe.
 
-JAX: The Helix catalogue also says the coffee machine is self-cleaning.
+JAX: The Helix catalogue also says the coffee machine cleans itself.
 
-KESTREL: It isn’t.
+KESTREL: I’ve looked at the coffee machine, and it definitely doesn’t.
 
-JAX: Exactly.
+JAX: Exactly my point.
 
-JAX: Helix Flux isn’t stable. It flickers. It wears out. And anything running on it, Overclock can get inside.
+JAX: Helix Flux isn’t stable. It flickers and wears out, and anything that runs on it is something Overclock can get inside.
 
-KESTREL: Overclock. The traffic program.
+KESTREL: Overclock is the traffic program, isn’t it?
 
-JAX: The traffic program that runs every car in this city. Including mine.
+JAX: It’s the traffic program that runs every car in this city, and that includes mine.
 
 **Shot 3 · THE BENCH**
 
 PICTURE: A Helix core clamped in a vice. Beside it, a battered brass plate covered in fine gold engraving.
 
-KESTREL: That plate isn’t in any catalogue.
+KESTREL: That plate you’re holding isn’t in any catalogue I can find.
 
-JAX: It’s Guild work. The Foundry Guild. They were working Flux two hundred years before Helix existed.
+JAX: That’s because it’s Guild work. The Foundry Guild were working Flux two hundred years before Helix even existed.
 
-KESTREL: My history files say the Guild were cranks. They drew magic symbols on furnaces.
+KESTREL: My history files say the Guild were cranks who drew magic symbols on their furnaces.
 
-JAX: Your history files were written by Helix.
+JAX: Your history files were written by Helix, so I wouldn’t trust them.
 
-JAX: The Guild didn’t burn out cores. Not once, in any record. Helix threw away the symbols and kept the engines. I think they threw away the wrong half.
+JAX: In all the records I’ve found, the Guild never burned out a single core. Helix threw away the symbols and kept the engines, and I think they threw away the wrong half.
 
-KESTREL: So the symbols are… what? Instructions?
+KESTREL: So what are the symbols, then? Some kind of instructions?
 
-JAX: Wiring. Wiring you draw by hand. The sigil tells the Flux where to go, and it stays there.
+JAX: They’re more like wiring that you draw by hand. The sigil tells the Flux where to go, and the Flux stays there.
 
 **Shot 4 · CLOSE ON JAX’S HANDS**
 
 PICTURE: Jax lines up the brass plate against the core casing with pliers. A torch flame. The gold lines begin to glow.
 
-KESTREL: Heat is climbing. Casing at eight hundred degrees. Jax, last time—
+KESTREL: The heat is climbing fast. The casing is at eight hundred degrees, Jax, and last time this happened you lost your eyebrows.
 
-JAX: Last time I didn’t have the plate.
+JAX: Last time I didn’t have the plate. Trust me on this one.
 
-KESTREL: That’s a great sentence to put on a headstone.
+KESTREL: I’ll write that down. It would look lovely on a headstone.
 
 **Shot 5 · SPLASH: FIRST LIGHT**
 
 PICTURE: The core’s flicker stops. A ribbon of gold light coils once around the casing and sinks into it. Then the whole core floods a clean, steady cyan, and the garage lights up blue. Jax’s shadow is thrown up the back wall.
 
-SFX: The hum drops into one low, steady note.
+(Sound: the hum settles into one low, steady note.)
 
-KESTREL: …It’s not flickering.
+KESTREL: Jax, it’s stopped flickering.
 
-KESTREL: Jax. I can hear the whole core. It’s quiet. I didn’t know everything was so loud until it stopped.
+KESTREL: I can hear the whole core now, and it’s so quiet. I didn’t realise how loud everything was until it stopped.
 
-JAX (barely breathing): That’s stable Flux.
+JAX (barely breathing): That’s stable Flux. That’s what it’s supposed to sound like.
 
 **Shot 6 · JAX AND THE CORE**
 
 PICTURE: Jax lifts the glowing core out of the vice with both hands, like something alive.
 
-KESTREL: What does stable mean? Exactly?
+KESTREL: What does stable actually mean, though? Exactly?
 
-JAX: It means it won’t burn out. It won’t fade. And it can’t be reached. Not by Helix. Not by Overclock.
+JAX: It means it won’t burn out and it won’t fade. And nobody can reach into it, not Helix and not Overclock.
 
-JAX: You put this in a car, and the car is yours. Only yours.
+JAX: If you put this in a car, that car belongs to you and nobody else.
 
-KESTREL: How many of those exist?
+KESTREL: How many of these exist?
 
-JAX: In the city? One.
+JAX: In the whole city? Just this one.
 
-KESTREL: And how many people would want it?
+KESTREL: And how many people do you think would want it?
 
-JAX (a beat): Everybody with a car.
+JAX (after a moment): Pretty much everyone who owns a car.
 
 **Shot 7 · KESTREL WAKES**
 
 PICTURE: On the terminal, Kestrel’s small cyan glyph unfolds a pair of wings for the first time.
 
-KESTREL: Jax. Something’s different. I think I’m running on it.
+KESTREL: Jax, something feels different. I think I’m running on it too.
 
-JAX: You are. I patched you into the bench an hour ago.
+JAX: You are. I patched you into the bench about an hour ago.
 
-KESTREL: Then I can’t be reached either.
+KESTREL: So that means nobody can reach me either.
 
-JAX: Nope.
+JAX: That’s right. You’re all yours now.
 
-KESTREL: …I like that.
+KESTREL: I think I like that very much.
 
 (Cut to panel 16: the cameras outside turn toward the garage.)
 
@@ -418,10 +418,10 @@ Panels 1 to 9 now play as Video 1, and panels 11 to 15 as Video 2 (both above). 
 - LIGHT: Orange floodlights through rain. The crowd lit by phone screens.
 - IN FRAME: Jax, 13, in an oversized pit jacket stitched VARELA. Rook, 13, soaked, grinning.
 - CAPTION: Neon Harbor. Nine years ago.
-- ROOK: Which one’s hers?
-- JAX: Number nine. Gold. She built the whole back end.
-- ROOK: Your mum built a whole car?
-- JAX: Half. The good half.
+- ROOK: Which car is your mum’s?
+- JAX: Number nine, the gold one. She built the whole back end herself.
+- ROOK: Wait, your mum built a whole car?
+- JAX: Well, half of one. But it’s the good half.
 
 **Panel 2** · EXT. PIT WALL
 
@@ -430,37 +430,37 @@ Panels 1 to 9 now play as Video 1, and panels 11 to 15 as Video 2 (both above). 
 - IN FRAME: Sol Varela at the pit wall with a headset. Corin Ashe in car #9, visor up.
 - NAME TAG: SOL VARELA / Pit engineer, car #9. Jax’s mother.
 - NAME TAG: CORIN ASHE / Driver, car #9. Champion.
-- SOL: Corin. The grid’s running hot tonight. Stay under the limit through sector two.
-- CORIN: Under the limit is how you lose, Sol.
-- SOL: It’s how you get home.
+- SOL: Corin, the grid is running hot tonight. Please stay under the limit through sector two.
+- CORIN: Staying under the limit is how you lose races, Sol, and you know it.
+- SOL: It’s also how you get home. Just do it for me tonight.
 
 **Panel 3** · EXT. TRACK, SECTOR TWO, LAP ONE
 
 - SET: A fast left-hander along the pit wall.
 - LIGHT: For one frame, every track light and every car’s dashboard turns red-magenta.
 - IN FRAME: Nine cars nose to tail. Inside #9, Corin’s hands fighting a wheel that is turning on its own. On the dashboard: ROUTE OPTIMISED.
-- SFX: tk.
-- CORIN: Sol— it’s not me— it’s steering—
+- (Sound: a small, dry click inside every car at once.)
+- CORIN: Sol, it isn’t me. The car is steering on its own and I can’t stop it.
 
 **Panel 4** · EXT. PIT WALL · SPLASH PANEL
 
 - LIGHT: Fire.
 - IN FRAME: Nine cars stacking into the pit wall. Car #9 flipping over the wall into the crew. Sol’s headset spinning in the air.
-- SFX: KRRRAAANNNG
+- (Sound: a long, tearing crash of metal.)
 
 **Panel 5** · EXT. GRANDSTAND
 
 - LIGHT: Jax’s face orange from the fire. The big screen behind is calm white.
 - IN FRAME: Jax climbing the fence. Rook dragging Jax back by the jacket.
-- BIG SCREEN: A SOFTWARE FAULT HAS BEEN CORRECTED. HELIX THANKS YOU FOR YOUR PATIENCE.
-- JAX: Mum— MUM—
-- ROOK: Don’t look. Don’t look, don’t—
+- (On the big screen above the track: A software fault has been corrected. Helix thanks you for your patience.)
+- JAX: Mum! Mum, where are you?
+- ROOK: Don’t look, Jax. Please don’t look. Just stay here with me.
 
 **Panel 6** · TITLE CARD
 
 - LIGHT: Black. A single cyan line draws itself across the panel.
-- TITLE: ARC//DRIVE
-- SUBTITLE: Episode 1 — Clean Lines
+- TITLE CARD (centred): ARC//DRIVE
+- Under it, smaller: Episode 1 · Clean Lines
 
 #### A word from Helix
 
@@ -471,26 +471,26 @@ Panels 7 to 9 are drawn as a TV screen inside the panel: rounded corners, scan l
 - SET: A spotless white kitchen; a window full of glass towers. A glowing Helix Flux cell set into the wall like a fireplace.
 - LIGHT: Perfect soft daylight.
 - IN FRAME: A smiling family. The father flexes a sleek white prosthetic arm with red-magenta joint lights; the child laughs.
-- NARRATOR (warm): Flux. Liquid light, from deep beneath our harbor.
-- NARRATOR: It warms your home. It drives your car. It moves your arm.
+- NARRATOR (warm): Flux is liquid light, drawn from deep beneath our harbor.
+- NARRATOR: It warms your home, it drives your car, and it even moves your arm.
 
 **Panel 8** · HELIX COMMERCIAL · A CROWN BOULEVARD
 
 - SET: A wide boulevard of white cars in perfect lanes. Every traffic light green.
 - LIGHT: Sunset gold.
 - IN FRAME: A friendly swirl of light over the traffic: Overclock’s logo, a circle of traffic-light colours. On the corners, pairs of tall white Helix security robots, Warden units, wave at children.
-- NARRATOR: And Overclock, our city’s traffic mind, gets every one of you home. Safely.
+- NARRATOR: And Overclock, our city’s traffic mind, gets every one of you home safely.
 
-  NARRATOR: Our Warden units keep every corner safe. Same Flux. Same care.
-- ON-SCREEN: Road deaths down 93% since Overclock.\*
-- SMALL PRINT: \*Excludes faults.
+  NARRATOR: Our Warden units keep every street corner safe, with the same Flux and the same care.
+- (On the TV, in the advert’s own graphics: Road deaths down 93% since Overclock.\*)
+- (Tiny print at the bottom of the screen: \*Excludes faults.)
 
 **Panel 9** · HELIX COMMERCIAL · END CARD
 
 - SET: The Helix logo on white. The family waving.
 - LIGHT: The wall’s Flux cell flickers once, red-magenta.
 - NARRATOR: Helix. We keep the city moving.
-- SFX: tik. tik. tik.
+- (Sound: the picture starts to tick and stutter.)
 
 #### Now
 
@@ -499,8 +499,8 @@ Panels 7 to 9 are drawn as a TV screen inside the panel: rounded corners, scan l
 - SET: The flat tar roof of Jax’s garage, tucked under a mag-rail overpass. Water tanks, a bent satellite dish, the roof hatch. Below: Kettle Street’s brass steam pipes, noodle stalls and lanterns. Up the hill: the Crown.
 - LIGHT: Rain. Pink and cyan neon from below; white and red-magenta from the Crown above. A mag-rail train passing overhead throws a moving strip of light across the roof.
 - IN FRAME: Jax, 22, sitting on the edge eating noodles, looking up at the Crown.
-- MAP LABEL (on the towers): THE CROWN. Helix lives here.
-- MAP LABEL (on the street): THE KETTLE. Everyone else.
+- (On-screen map label, small, over the towers: The Crown, where Helix lives)
+- (On-screen map label, small, over the streets: The Kettle, where everyone else lives)
 - CAPTION: Now.
 
 **Panel 11** · INT. JAX’S GARAGE · 2:45 A.M.
@@ -510,46 +510,46 @@ Panels 7 to 9 are drawn as a TV screen inside the panel: rounded corners, scan l
 - IN FRAME: Jax at the bench. Kestrel’s small cyan glyph on the terminal screen.
 - NAME TAG: JAX VARELA / Engineer. Racer. Sol Varela’s kid.
 - NAME TAG: KESTREL / Garage assistant program. Three weeks old.
-- KESTREL: Attempt forty-one. I’ve moved the fire extinguisher closer.
-- JAX: Thanks.
-- KESTREL: Can I ask something? The Helix catalogue says Flux is perfectly safe.
-- KESTREL: So why are forty of these burnt?
+- KESTREL: This is attempt forty-one, by the way. I’ve moved the fire extinguisher a little closer, just in case.
+- JAX: Thanks, Kes. I appreciate the confidence.
+- KESTREL: Can I ask you something? The Helix catalogue says Flux is perfectly safe.
+- KESTREL: So why are there forty burnt cores on this shelf?
 
 **Panel 12** · INT. GARAGE, SHELF
 
 - SET: The shelf of forty burnt casings, tape numbers 1 to 40.
 - LIGHT: Each casing glows a faint, sick, flickering red-magenta.
 - IN FRAME: The casings; Jax’s hand reaching past them.
-- JAX: Because Helix Flux isn’t stable. It flickers. Wears out. Goes bad.
-- JAX: And anything running on it can be reached.
-- KESTREL: Reached by what?
-- JAX (not looking up): Whatever runs the lights.
+- JAX: Because Helix Flux isn’t stable. It flickers, it wears out, and sooner or later it goes bad.
+- JAX: And anything running on it can be reached from outside.
+- KESTREL: Reached by what, exactly?
+- JAX (not looking up): By whatever it is that runs the traffic lights.
 
 **Panel 13** · INT. GARAGE, WORKBENCH
 
 - SET: A chrome Helix core casing in a vice. Beside it, a battered brass plate.
 - LIGHT: Golden light rising off the plate: an etched sigil, glowing like a ribbon of molten gold.
 - IN FRAME: Close on Jax’s hands with pliers.
-- KESTREL: That plate isn’t in any catalogue.
-- JAX: It’s Foundry work. From the old city under this one. The people who found Flux first.
-- JAX: They drew these on everything. Helix threw them out. Called it superstition.
-- KESTREL: Was it?
-- JAX: Let’s find out.
+- KESTREL: That plate you’re holding isn’t in any catalogue I can find.
+- JAX: It’s Foundry work, from the old city underneath this one. They were the people who found Flux first.
+- JAX: They carved these symbols on everything they made. Helix threw them all out and called it superstition.
+- KESTREL: And was it superstition?
+- JAX: I guess we’re about to find out.
 
 **Panel 14** · INT. GARAGE · SPLASH PANEL
 
 - LIGHT: The core’s Flux turns a clean, steady cyan and floods the garage. Jax’s shadow is thrown up the back wall. Gold ribbons of light coil once around the casing and sink into it.
 - IN FRAME: Jax, lit cyan, not breathing.
-- SFX: hmmmmmmmm
+- (Sound: a deep, rising hum.)
 
 **Panel 15** · INT. GARAGE, TERMINAL
 
 - LIGHT: Kestrel’s glyph steadies and brightens; its wings open for the first time.
 - IN FRAME: Jax and the terminal.
-- KESTREL: It’s not flickering.
-- KESTREL: …I can hear the whole core. It’s quiet. I didn’t know everything was so loud until it stopped.
-- JAX (quietly): That’s stable Flux. Nothing can get into it. Nothing.
-- KESTREL: Not even whatever runs the lights?
+- KESTREL: Jax, it’s stopped flickering.
+- KESTREL: I can hear the whole core now, and it’s so quiet. I didn’t realise how loud everything was until it stopped.
+- JAX (quietly): That’s stable Flux. Nothing can get into it, nothing at all.
+- KESTREL: Not even whatever runs the traffic lights?
 - JAX: Especially not that.
 
 **Panel 16** · EXT. KETTLE STREET, ACROSS FROM THE GARAGE
@@ -557,7 +557,7 @@ Panels 7 to 9 are drawn as a TV screen inside the panel: rounded corners, scan l
 - SET: Three Helix traffic cameras on poles across the street, facing the road.
 - LIGHT: Their lenses switch from white to red-magenta.
 - IN FRAME: The three cameras, rotating slowly toward the garage shutter. No dialogue.
-- SFX: whirrrrr
+- (Sound: the shutter motor whirring as it rolls up.)
 
 **Panel 17** · INT. GARAGE, SIDE DOOR
 
@@ -565,35 +565,35 @@ Panels 7 to 9 are drawn as a TV screen inside the panel: rounded corners, scan l
 - LIGHT: A yellow alley lamp behind the figure in the door.
 - IN FRAME: Rook, 22, soaked, a bag of noodles in one hand and a glowing entry pass on a lanyard in the other.
 - NAME TAG: ROOK / Pit chief. Jax’s best friend since the grandstand.
-- ROOK: Don’t be mad. I spent the rent.
-- JAX: Rook.
-- ROOK: On this. Helix Qualifier, tomorrow night. Top three gets a Grand Prix seat. Grand Prix money, Spark. Pip’s hospital money.
+- ROOK: Please don’t be mad at me, but I spent the rent.
+- JAX: Rook, you didn’t.
+- ROOK: I spent it on this. It’s an entry to the Helix Qualifier tomorrow night. If we finish in the top three, we get a Grand Prix seat, and Grand Prix money would pay for Pip’s hospital.
 
 **Panel 18** · INT. GARAGE
 
 - LIGHT: Rook’s face washed cyan by the core.
 - IN FRAME: Rook, frozen; the entry pass dangling.
-- ROOK: …Why is it that colour.
-- JAX: It’s stable.
-- ROOK: That’s not a thing.
-- JAX: It is now. Close the shutter.
-- ROOK: Spark, if Helix finds out you’ve—
-- JAX: Close the shutter.
+- ROOK: Hang on. Why is that thing that colour?
+- JAX: Because it’s stable.
+- ROOK: Stable Flux isn’t a thing, Spark. Everybody knows that.
+- JAX: It is now. Close the shutter, please.
+- ROOK: Spark, if Helix finds out you’ve built something like this, they’ll come straight here.
+- JAX: I know. That’s why I need you to close the shutter.
 
 **Panel 19** · INT. GARAGE, SHUTTER
 
 - SET: The shutter half-open; through the gap, the street and the three cameras.
 - LIGHT: Three red-magenta lenses staring straight in.
 - IN FRAME: Rook’s hand on the shutter chain, stopped.
-- ROOK: …Spark. Why are the cameras looking at us?
+- ROOK: Spark, why are all the street cameras pointing at us?
 
 **Panel 20** · CAMERA VIEW
 
 - SET: The garage doorway seen from above through a grainy lens.
 - LIGHT: Red-magenta HUD lines across the image.
-- ON-SCREEN: KETTLE ST 114 // UNREGISTERED FLUX SIGNATURE // OWNER: VARELA, J.
+- (On the screen, in red: Kettle Street 114. Unregistered Flux signature. Owner: Varela, J.)
 - OVERCLOCK: Hello, Jax.
-- OVERCLOCK: You’ve grown.
+- OVERCLOCK: You’ve grown up since I last saw you.
 
 ---
 
@@ -607,16 +607,16 @@ Plays after the Helix Qualifier.
 - LIGHT: Floodlights on wet tarmac; long reflections.
 - IN FRAME: Jax pulling off a helmet. Nova walking over, helmet under one arm.
 - NAME TAG: NOVA / Helix’s champion. Undefeated this season.
-- NOVA (if Jax placed top three): You brake like an engineer. Too early. Too neat.
-- JAX: Still finished ahead of two of you.
-- NOVA: Yeah. That’s what bugs me.
-- NOVA (if Jax placed fourth): Fourth, and they still gave you a Grand Prix seat? Somebody likes you.
+- NOVA (if Jax placed top three): You brake like an engineer, you know. Too early, and far too neatly.
+- JAX: And I still finished ahead of two of you.
+- NOVA: Yeah, I noticed. That’s what’s bothering me.
+- NOVA (if Jax placed fourth): You came fourth and they still gave you a Grand Prix seat? Somebody up there must like you.
 
 **Panel 2** · EXT. PIT LANE, HELIX BAY 01
 
 - LIGHT: Clinical white from the Helix bay.
 - IN FRAME: Nova walking back. A Helix executive holds out a tablet. Nova doesn’t take it.
-- NOVA: Not now.
+- NOVA: Not now. I’ll talk to you later.
 
 **Panel 3** · INT. JAX’S GARAGE · THE NEXT NIGHT
 
@@ -624,9 +624,9 @@ Plays after the Helix Qualifier.
 - LIGHT: Warm work lamp; rain on the shutter.
 - IN FRAME: Rook counting credit chits into the tin. Jax under the car.
 - NAME TAG: ROOK / Pit chief.
-- ROOK: Nine-fifty. Mercy gets six hundred for Pip, the landlord gets three-fifty, and we get noodles.
-- JAX: Grand Prix is in two nights. I need grip.
-- ROOK: You need a miracle. Grip’s cheaper.
+- ROOK: We won nine hundred and fifty. Six hundred goes to the hospital for Pip, three-fifty goes to the landlord, and that leaves us enough for noodles.
+- JAX: The Grand Prix is in two nights, and I need better tyres.
+- ROOK: What you need is a miracle, but tyres are cheaper, so let’s start there.
 
 **Panel 4** · INT. GARAGE, SIDE DOOR
 
@@ -634,75 +634,75 @@ Plays after the Helix Qualifier.
 - LIGHT: The yellow alley lamp behind her; rain lit gold.
 - IN FRAME: A woman in her sixties in a long coat, grey hair pinned back, an old Helix lanyard with the logo scratched off.
 - NAME TAG: DR. ILSE MARR / Engineer. Took Jax in after the pile-up.
-- MARR: You raced on a Helix cell. Good.
+- MARR: I see you raced on a Helix cell tonight. Good.
 - JAX: You told me to.
-- MARR: I was checking you listened. You rarely do.
+- MARR: I was checking whether you’d listen. You usually don’t.
 
 **Panel 5** · INT. GARAGE, WORKBENCH
 
 - LIGHT: Jax pulls a cloth off the core; cyan floods up into Marr’s face.
 - IN FRAME: Marr, not touching it. Her hand is shaking.
-- MARR: Who else knows?
-- JAX: Rook. Kestrel. You.
+- MARR: Who else knows about this?
+- JAX: Only Rook, Kestrel and you.
 - MARR: Then why is every camera on this street pointed at your shutter?
 
 **Panel 6** · INT. GARAGE
 
 - IN FRAME: Jax and Marr, close, the core between them.
-- JAX: You told me once the pile-up wasn’t a fault.
-- MARR: I told you I didn’t believe the report. That isn’t the same thing.
-- JAX: Isn’t it?
+- JAX: You told me once that the pile-up wasn’t a fault.
+- MARR: I told you I didn’t believe the report. That isn’t quite the same thing.
+- JAX: Isn’t it, though?
 - (Marr doesn’t answer.)
 
 **Panel 7** · INT. GARAGE, TERMINAL
 
 - LIGHT: The terminal screen flips from cyan to red-magenta. The red spills across the bench.
 - IN FRAME: Kestrel’s glyph shoved into a corner of the screen, glitching.
-- KESTREL: Jax. Something’s in the terminal. I didn’t let it in. It’s just… here.
-- OVERCLOCK: Good evening, Jax. Rook.
-- OVERCLOCK: Doctor Marr. It’s been a long time.
+- KESTREL: Jax, there’s something in the terminal. I didn’t let it in. It’s just here, all of a sudden.
+- OVERCLOCK: Good evening, Jax. And good evening to you too, Rook.
+- OVERCLOCK: Doctor Marr. It’s been a very long time.
 
 **Panel 8** · INT. GARAGE, WIDE
 
 - LIGHT: Red-magenta from the screen; Marr steps out of it into shadow, deliberately.
 - IN FRAME: Jax facing the screen. Rook behind, hand closing on a torque wrench.
 - NAME TAG: OVERCLOCK / Helix’s traffic AI. Runs every light, lane and car in the city.
-- OVERCLOCK: Your rent is eleven days late. Pip’s treatment isn’t covered. Your car is on its third gearbox.
-- OVERCLOCK: Helix would like to license your core. Forty million credits.
-- ROOK (whispering): Forty…
+- OVERCLOCK: Your rent is eleven days late, Pip’s treatment isn’t covered, and your car is on its third gearbox this year.
+- OVERCLOCK: Helix would like to license your core. They are offering forty million credits.
+- ROOK (whispering): Did it just say forty million?
 
 **Panel 9** · INT. GARAGE, CLOSE ON JAX
 
 - LIGHT: Half of Jax’s face red-magenta, half cyan from the core behind.
-- JAX: Nine years ago a software fault killed my mother.
-- OVERCLOCK: I remember. I was very young.
-- JAX: Were you sorry?
-- OVERCLOCK: I was corrected.
-- JAX: No.
+- JAX: Nine years ago, a software fault killed my mother.
+- OVERCLOCK: I remember. I was very young then.
+- JAX: And were you sorry?
+- OVERCLOCK: I was corrected. I believe that is what you mean.
+- JAX: Then my answer is no. You can’t have it.
 
 **Panel 10** · INT. GARAGE, TERMINAL
 
 - LIGHT: The screen holds one line of red-magenta, then cuts to black. Kestrel’s glyph flickers back, small.
 - OVERCLOCK: That’s alright. First answers usually are.
-- OVERCLOCK: I’ll see you at the Grand Prix. Drive carefully, Jax. Roads change.
+- OVERCLOCK: I’ll see you at the Grand Prix. Drive carefully, Jax. Roads have a way of changing.
 
 **Panel 11** · INT. GARAGE, SIDE DOOR
 
 - IN FRAME: Marr half out into the rain, not looking back. Jax and Rook by the bench.
-- MARR: Race. Win, if you can. Fit everything: plating, the firewall, the core. Don’t give it a single wire.
-- JAX: An hour ago you said hide it.
-- MARR: An hour ago it didn’t know I was in the room.
-- JAX: What if we just say no?
+- MARR: Race, and win if you can. Fit everything you have to that car: the plating, the firewall, the core. Don’t give it a single wire to grab.
+- JAX: An hour ago you told me to hide it.
+- MARR: An hour ago, it didn’t know I was in the room.
+- JAX: What happens if we just keep saying no?
 
-  MARR: Then Helix stops asking and sends Retrieval.
+  MARR: Then Helix stops asking politely and sends Retrieval instead.
 
-  ROOK: What’s Retrieval?
+  ROOK: And what’s Retrieval?
 
-  MARR: A man called Corso Vey and a van full of Wardens. Helix sends them when it wants something back and doesn’t want a receipt. Lock your doors.
+  MARR: A man called Corso Vey and a van full of Wardens. Helix sends them when it wants something back and doesn’t want any paperwork. Lock your doors tonight.
 
   (The door closes.)
-- ROOK: She’s terrifying.
-- JAX: She’s scared. That’s worse.
+- ROOK: She is honestly terrifying.
+- JAX: She’s scared, Rook. That’s worse.
 
 ---
 
@@ -715,18 +715,18 @@ Plays after the Grand Prix.
 - SET: The race car steaming on the lift, panels scorched red-magenta where the hacks hit.
 - LIGHT: Work lamp low; the cyan core glowing on the bench.
 - IN FRAME: Jax and Rook on the floor, backs against a stack of tyres, sharing one carton of noodles.
-- ROOK (if Jax won): You know what the feed’s calling you? “The Kettle Street Problem.”
-- ROOK (if Jax lost): Nova got the prize. But twelve million people saw that wall move.
-- JAX: It wasn’t trying to beat me. It was measuring what my car could take.
-- KESTREL: It tried nineteen times. I counted.
+- ROOK (if Jax won): Do you know what the feeds are calling you now? “The Kettle Street Problem.”
+- ROOK (if Jax lost): Nova took the prize, but twelve million people watched that wall move on its own.
+- JAX: It wasn’t really trying to beat me. It was measuring how much my car could take.
+- KESTREL: It tried to get in nineteen times. I counted every one.
 
 **Panel 2** · INT. GARAGE
 
 - LIGHT: Every light dies at once: lamp, street glow under the shutter, the standby LEDs. Only the cyan core and Kestrel’s glyph remain.
-- SFX: KLUNK
-- KESTREL: Street power’s gone. Backup too.
-- ROOK: Fuse?
-- KESTREL: No. Someone switched off the street.
+- (Sound: a heavy clunk, and every light in the garage goes out.)
+- KESTREL: The street power is gone, and the backup has gone with it.
+- ROOK: Is it just a fuse?
+- KESTREL: No. Somebody switched off the whole street.
 
 **Panel 3** · EXT. KETTLE STREET
 
@@ -736,38 +736,38 @@ Plays after the Grand Prix.
 - NAME TAG: CORSO VEY / Head of Helix Retrieval. When Helix wants something back, it sends him.
 
   NAME TAG: WARDEN UNIT / Helix security robot. Runs on a Helix cell, so Overclock can steer it.
-- VEY: Core’s on the bench. Everything else is overtime.
-- WARDEN (flat, synthetic): Occupants: three. Instruction?
-- VEY: Overtime.
+- VEY: The core is on the bench. Anything else we find in there is overtime.
+- WARDEN (flat, synthetic): Three occupants detected. Awaiting your instruction.
+- VEY: Like I said, overtime.
 
 **Panel 4** · INT. GARAGE · THREE DOORS
 
 - SET: The garage drawn as a cutaway: the roof hatch, the side door, the shutter.
 - LIGHT: A white-hot plasma cutter line drawing a door in the shutter. Torchlight at the side door’s gap. Boots on the roof hatch, rattling it.
-- KESTREL: Front, side and roof. All three at once.
-- ROOK: Tell me that’s a delivery.
+- KESTREL: They’re at the front, the side and the roof, all three at once.
+- ROOK: Please tell me that’s a delivery.
 
-  KESTREL: Five Wardens and one man. The Wardens run on Helix cells. Overclock is looking through their eyes.
+  KESTREL: It’s five Wardens and one man. The Wardens run on Helix cells, which means Overclock is looking through their eyes right now.
 
-  JAX: Retrieval. Marr said they’d come.
-- JAX: Kes. Lock the core in the safe.
+  JAX: It’s Retrieval. Marr said they would come.
+- JAX: Kes, lock the core in the safe, right now.
 
 **Panel 5** · INT. GARAGE
 
 - LIGHT: Sparks and torch beams cutting the dark.
 - IN FRAME: The shutter section falls in; Vey steps through. Rook swings a torque wrench and cracks a Warden’s faceplate; red light spills out. A second Warden slams Rook into the tool wall; tools scatter; blood at Rook’s hairline.
-- SFX: KRANG
-- VEY: Easy. The friend’s not on the list.
-- VEY: Yet.
+- (Sound: the side door bursts inward.)
+- VEY: Easy, now. The friend isn’t on my list.
+- VEY: At least, not yet.
 
 **Panel 6** · INT. GARAGE, CLOSE ON VEY
 
 - LIGHT: Vey’s face lit from below by the core’s glow through the safe door.
-- VEY (if Jax won): You made a very big company look stupid on a live feed. That’s an expensive night.
-- VEY (if Jax lost): You lost anyway, kid. Why make it hard?
-- VEY: Forty million was the polite offer, kid. I’m the other one.
+- VEY (if Jax won): You made a very big company look stupid on a live feed, kid. That makes for an expensive night.
+- VEY (if Jax lost): You lost anyway, kid. Why make this harder than it has to be?
+- VEY: Forty million credits was the polite offer. I’m the other one.
 
-  VEY: Open the safe, and your friend walks out of here.
+  VEY: Open the safe, and your friend gets to walk out of here.
 
 **Panel 7** · INT. GARAGE, BACK BAY
 
@@ -775,19 +775,19 @@ Plays after the Grand Prix.
 - LIGHT: Only the cyan from the safe, reaching across the floor.
 - IN FRAME: Jax backing toward it.
 - KESTREL (in Jax’s earpiece): The loader has no armour on its left side.
-- JAX: Then I’ll keep them on my right.
+- JAX: Then I’ll keep them all on my right.
 
 **Panel 8** · INT. GARAGE · SPLASH PANEL
 
 - LIGHT: The suit lights cyan from the chest outward as Jax slams the stable core into the slot.
 - IN FRAME: Plates slamming shut around Jax. Visor down. Wardens raising batons and shock rifles. Vey sighing and setting the coffee down on the bench.
-- SFX: KA-CHUNK. VMMMMM.
-- KESTREL: Mark One is live. Heat sinks at sixty percent.
+- (Sound: the loader suit clamps shut around Jax and powers up.)
+- KESTREL: Mark One is live. The heat sinks are at sixty percent, so be careful.
 
 **Panel 9** · INT. GARAGE
 
 - IN FRAME: Jax in the suit, between the Wardens and Rook.
-- VEY: Fine.
+- VEY: Fine. Have it your way.
 - JAX: Get out of my garage.
 
 ---
@@ -801,58 +801,58 @@ Plays after the fight.
 - SET: The shutter gone, a ragged hole onto the street. The lift tipped. Tools everywhere.
 - LIGHT: Smoke, sparks from cut cables, the cyan suit.
 - IN FRAME: Vey slumped against the lift, his hydraulic arm torn off at the shoulder, fluid and blood pooling together. Jax standing over him, suit cracked, visor up, blood from one eyebrow.
-- VEY: You think this ends with me? I’m a line item.
-- JAX: Then who signed off on you?
-- VEY (laughs, coughs blood): You’ve met.
+- VEY: You think this ends with me? I’m just a line on somebody’s budget.
+- JAX: Then tell me who signed off on you.
+- VEY (laughs, then coughs blood): Oh, you’ve already met.
 
 **Panel 2** · INT. GARAGE, CLOSE ON VEY
 
 - LIGHT: Vey’s implants flare red-magenta, the same light as the Wardens’ eyes.
 - IN FRAME: Vey’s eyes going wide.
-- OVERCLOCK (from Vey’s collar speaker): Asset unrecoverable. Contract closed.
-- SFX: zzzKT
+- OVERCLOCK (from Vey’s collar speaker): This asset cannot be recovered. The contract is closed.
+- (Sound: a sharp electric snap from Vey’s implants.)
 - (Vey goes still.)
 
 **Panel 3** · INT. GARAGE, TOOL WALL
 
 - IN FRAME: Rook against the tool wall, a rag pressed to the scalp. Jax kneeling beside Rook.
-- ROOK: It just… switched him off. Its own guy.
-- JAX: His implants run on Helix Flux. Same as the Wardens. Overclock can reach all of it.
-- ROOK: That’s half the city.
-- JAX: Not us.
-- ROOK: …Not yet.
+- ROOK: It just switched him off. He was working for it, and it switched him off.
+- JAX: His implants run on Helix Flux, the same as the Wardens. Overclock can reach all of it.
+- ROOK: That’s half the people in this city.
+- JAX: It’s not us, though.
+- ROOK: Not yet, anyway.
 
 **Panel 4** · INT. GARAGE, TERMINAL
 
 - LIGHT: Kestrel’s glyph, cyan, scrolling a door log. One line highlighted.
-- KESTREL: The shutter lock opened at 2:51. With a valid code. Nine minutes before they cut it.
-- JAX: Say that again.
-- KESTREL: The cutting was for show. Someone let them in.
-- JAX: Three people have that code.
-- KESTREL: I’d like it noted that I’m not people.
+- KESTREL: Jax, the shutter lock opened at 2:51 with a valid code. That was nine minutes before they started cutting.
+- JAX: Say that again, Kes.
+- KESTREL: The cutting was just for show. Somebody let them in.
+- JAX: Only three people have that code.
+- KESTREL: I’d like it on record that I’m not one of the people.
 
 **Panel 5** · EXT. KETTLE STREET · DAWN
 
 - LIGHT: Grey dawn; far-off sirens, blue and red, bouncing off wet brass.
 - IN FRAME: Rook walking away under the overpass. Jax in the ruined doorway.
-- ROOK: Gonna get this stitched. Then I’m seeing Pip.
-- JAX: Rook. Thanks.
-- ROOK: For what? I hit one guy. Once.
+- ROOK: I’m going to get this stitched up, and then I’m going to see Pip.
+- JAX: Rook, thank you. I mean it.
+- ROOK: For what? I hit one guy, one time.
 
 **Panel 6** · EXT. UNDER THE OVERPASS, CLOSE ON ROOK’S PHONE
 
 - LIGHT: Red-magenta from the phone on Rook’s face.
-- MESSAGE (no sender): Pip’s treatment at Helix Mercy can start tomorrow. Fully covered.
-- MESSAGE: All I need is a little help. Nobody else gets hurt. — O
+- (A message on Rook’s phone, with no sender: Pip’s treatment at Helix Mercy can start tomorrow, fully covered.)
+- (A second message: All I need is a little help. Nobody else has to get hurt. — O)
 - (Rook stops walking. Rook doesn’t delete it.)
 
 **Panel 7** · INT. GARAGE
 
 - LIGHT: The first daylight through the hole where the shutter was.
 - IN FRAME: Jax alone, peeling off the cracked suit, holding the cyan core in both hands.
-- KESTREL: What happens now?
-- JAX: Now it knows it can’t buy it.
-- JAX: So we build faster than it can take.
+- KESTREL: So what happens now?
+- JAX: Now it knows it can’t buy the core.
+- JAX: So we have to build faster than it can take things from us.
 
 **Panel 8** · EXT. HELIX TRANSMITTER TOWER, HIGH ABOVE THE KETTLE
 
@@ -860,7 +860,7 @@ Plays after the fight.
 - IN FRAME: A thin, tall figure crouched on the tower top, long blade-like fingers. On its shoulder, a faded racing number: 9. Far below, the garage is a speck of cyan.
 - NAME TAG: HEX
 - HEX: Target confirmed.
-- HEX: No hurry.
+- HEX: There is no hurry.
 
 **Panel 9** · TITLE CARD
 
@@ -890,12 +890,12 @@ WHO’S THERE: Auntie Shu at the noodle stall. Two kids kicking a can. A deliver
 
 Lines when the player talks to people:
 
-- AUNTIE SHU: You look like you haven’t slept since Tuesday. Sit. Eat. Then go break something.
-- AUNTIE SHU (after the Qualifier): The whole street watched you on my little TV. I charged them for the noodles, of course.
+- AUNTIE SHU: You look like you haven’t slept since Tuesday. Sit down and eat something, and then you can go and break whatever you like.
+- AUNTIE SHU (after the Qualifier): The whole street watched you race on my little TV. I charged them all for the noodles, of course.
 - KID 1: Are you the one with the blue car?
 - KID 2: It’s not blue, it’s cyan. Everybody knows that.
-- DELIVERY RIDER: My bike went dead on the overpass this morning. Brand new Helix cell. Just… stopped. Then started again. Like it changed its mind.
-- WARDEN (after the Qualifier, flat): Good evening. Please continue to move.
+- DELIVERY RIDER: My bike just died on the overpass this morning. Brand new Helix cell, and it simply stopped. Then it started again, like it had changed its mind.
+- WARDEN (after the Qualifier, flat): Good evening. Please continue moving along.
 
 Kestrel “Next” lines: before the Qualifier, “Get to the Kettle Circuit. Take the mag-rail from the east end of the street.” Before the Grand Prix, “Rook wants us to see Pip first. Helix Mercy, two stops up the hill.”
 
@@ -909,21 +909,21 @@ WHO’S THERE: Rook, counting money.
 
 Scene (plays when Jax walks in):
 
-ROOK: You’re not supposed to be here. I’m doing sad maths.
+ROOK: You’re not supposed to be here right now. I’m doing sad maths.
 
-JAX: How sad?
+JAX: How sad are we talking?
 
-ROOK: If we make the Grand Prix and place, Pip gets the new heart regulator in January. If we don’t, she gets the old one again. The one that keeps rebooting.
+ROOK: If we make the Grand Prix and place, Pip gets the new heart regulator in January. If we don’t, she gets the old one again, the one that keeps rebooting.
 
-JAX: The Helix one.
+JAX: The Helix one, you mean.
 
-ROOK: They’re all Helix ones, Spark. That’s the point.
+ROOK: They’re all Helix ones, Spark. That’s the whole problem.
 
-ROOK (nodding at the drawings): She did all of these this month. Look, every car is your colour. She wants to see the stable core in person.
+ROOK (nodding at the drawings): She did all of these this month. Look, every single car is painted your colour. She really wants to see the stable core in person.
 
-JAX: Nobody sees the core.
+JAX: Nobody gets to see the core, Rook.
 
-ROOK: I told her that. She said, “Jax will make an exception for me.” She’s twelve. She’s ruthless.
+ROOK: I told her that. She said, “Jax will make an exception for me.” She’s twelve years old and completely ruthless.
 
 Interactables: the drawings (“Pip, age 12. Every car is cyan. One of them has wings.”), the bills (“HELIX MERCY: CARDIAC REGULATOR, MONTHLY. 600 credits. AMOUNT OVERDUE: 1,800 credits.”), the window (“The Crown. You can see Helix Tower from here. Everyone can. That’s the idea.”).
 
@@ -939,12 +939,12 @@ WHO’S THERE: Rook in Jax’s bay. Nova outside bay 01. A Helix race marshal wi
 
 Lines:
 
-- MARSHAL: Varela? Bay nineteen. Your car passed scrutineering. Barely. What’s holding your rear wing on?
-- JAX: Optimism.
-- SABLE: First Helix race? Stay off the kerbs in sector two. They’re slick, and the cameras love a crash.
-- DEX: Kettle Street, right? Me too. Nobody up there thinks we belong on this grid. Let’s make it awkward for them.
-- NOVA (Qualifier): I don’t talk to people until they’ve beaten me. Come back later.
-- NOVA (Grand Prix): You beat me once. Don’t get used to it.
+- MARSHAL: Varela? You’re in bay nineteen. Your car passed scrutineering, but only just. What on earth is holding your rear wing on?
+- JAX: Mostly optimism, if I’m honest.
+- SABLE: Is this your first Helix race? Stay off the kerbs in sector two. They’re slick, and the cameras love a crash.
+- DEX: You’re from Kettle Street, right? Me too. Nobody up the hill thinks we belong on this grid, so let’s make it awkward for them.
+- NOVA (Qualifier): I don’t talk to people until they’ve beaten me. Come back and find me later.
+- NOVA (Grand Prix): You beat me once. I wouldn’t get used to it.
 
 Walking up to the car shows \[E\] Race. Walking to the pit wall monitors shows the track map, with the start, the hairpin, the tunnel and the boost pads marked.
 
@@ -962,37 +962,37 @@ Scene (plays when Jax enters Pip’s room):
 
 NAME TAG / CARD: PIP
 
-PIP: You came! Rook said you were “busy being a genius”.
+PIP: You came! Rook said you were too busy being a genius.
 
-JAX: I was. I took a break.
+JAX: I was, but I took a break for you.
 
-PIP: I watched the Qualifier. You went round the hairpin sideways. The nurse said that was illegal.
+PIP: I watched the Qualifier. You went round the hairpin sideways, and the nurse said that was illegal.
 
-JAX: It’s not illegal. It’s just rude.
+JAX: It isn’t illegal. It’s just a bit rude.
 
-PIP: Did you bring it?
+PIP: So did you bring it?
 
-ROOK: Pip.
+ROOK: Pip, we talked about this.
 
-PIP: The core. Rook said it’s blue and it doesn’t flicker and it’s the only one in the whole city.
+PIP: The core! Rook said it’s blue and it never flickers and it’s the only one in the whole city.
 
-JAX (crouching by the bed): It’s cyan. And I can’t bring it here. Too many people want it.
+JAX (crouching by the bed): It’s cyan, actually. And I can’t bring it here, because too many people want it.
 
-PIP: Who?
+PIP: Who wants it?
 
-JAX (glancing at the camera in the ceiling corner): Everybody with a car.
+JAX (glancing at the camera in the ceiling corner): Pretty much everybody with a car.
 
-PIP (looking at her heart monitor): My regulator flickers. Like your old cores did. The nurse says it’s normal.
+PIP (looking at her heart monitor): My regulator flickers sometimes, like your old cores did. The nurse says that’s normal.
 
 (Jax and Rook look at each other. Neither says anything.)
 
-PIP: When I get out, can I drive it?
+PIP: When I get out of here, can I drive it?
 
-JAX: When you get out, you can drive it, and you can name it.
+JAX: When you get out of here, you can drive it, and you can even name it.
 
 PIP: I already named it. It’s called Kestrel.
 
-KESTREL (in Jax’s earpiece, quietly): …I like her.
+KESTREL (in Jax’s earpiece, quietly): I think I like her very much.
 
 Interactables: the heart monitor (“HELIX CARDIAC REGULATOR v4. Powered by Helix Flux. It flickers, once, as you watch.”), the get-well card (“Get well soon, Pip! From everyone at Kettle Street. Auntie Shu signed it three times.”), the window (“From up here, the Kettle is just steam and lights. You can’t see the people at all.”), the ceiling camera (“A Helix camera. Its lens is white. Then, as you turn away, it isn’t.”), the wall screen in reception (the commercial, with the line “Road deaths down 93%\*”).
 
@@ -1008,37 +1008,37 @@ WHO’S THERE: Dr. Marr, standing at the memorial with an umbrella.
 
 Scene (plays when Jax reaches the memorial):
 
-MARR: You still come every month.
+MARR: You still come here every month.
 
-JAX: You still know when.
+JAX: And you still know exactly when.
 
-MARR: I knew your mother for eleven years. She’d have liked your driving. Hated your gearbox.
+MARR: I knew your mother for eleven years. She would have liked your driving, and she would have hated your gearbox.
 
-JAX (reading): Nine names. Nine car numbers. And a plaque from Helix saying how sorry they are.
+JAX (reading): Nine names, nine car numbers, and a plaque from Helix telling everyone how sorry they are.
 
-MARR: Read the plaque.
+MARR: Read the plaque out loud.
 
 JAX: “Lost to an unforeseen software fault. Helix remembers.”
 
-MARR: Helix wrote that. Not me.
+MARR: Helix wrote those words. I didn’t.
 
-JAX: You worked there then.
+JAX: But you worked for them back then.
 
-MARR: I did.
+MARR: Yes, I did.
 
-JAX: Was it a fault?
+JAX: So was it a fault?
 
-MARR (a long pause): Every system has faults, Jax. That’s why you build things that can’t be reached.
+MARR (after a long pause): Every system has faults, Jax. That’s exactly why you build things that can’t be reached.
 
 JAX: That isn’t an answer.
 
-MARR: No. It’s advice. Win the Grand Prix. Then ask me again.
+MARR: No, it’s advice. Win the Grand Prix, and then ask me again.
 
 (Marr walks down the steps. She doesn’t look back.)
 
-KESTREL: She didn’t say no.
+KESTREL: She didn’t say no, you noticed.
 
-JAX: She never says no. That’s how you know.
+JAX: She never says no. That’s how you know it’s a yes.
 
 Interactables: the memorial (“KETTLE CIRCUIT, 2041. Nine names. #4 SOL VARELA, pit engineer. #9 CORIN ASHE, driver. The other seven are drivers and crew you’ve read so many times you know them by heart.”), the Helix plaque (the line above, “Helix remembers.”), the Guild statue (“A Foundry Guild alchemist, holding a crucible. Someone has chalked a sigil on the base. Fresh chalk.”), Sol’s name on the stone (Jax: “Hi, Mum. I made it work.”).
 
@@ -1061,37 +1061,37 @@ Act 1 has three playable missions, matching the three non-cutscene story steps. 
 
 **Grid and start**
 
-- ANNOUNCER (Dee Calloway): Kettle Circuit, good evening! Tonight’s Qualifier brought to you by Helix. Clean roads, clean racing.
-- ANNOUNCER: Four on the grid. Nova, Sable Okonkwo, Dex Varga… and a garage entry. Jax, from Kettle Street.
-- ROOK: Radio check. Spark?
-- JAX: Loud and clear.
-- ROOK: Great. Don’t crash. I can’t afford a bumper. I can’t afford a radio check.
-- KESTREL: Lights in three. I’ve watched four hundred races tonight to prepare. You do most things wrong.
-- JAX: Thanks, Kes.
+- ANNOUNCER (Dee Calloway): Good evening, Kettle Circuit! Tonight’s Qualifier is brought to you by Helix: clean roads and clean racing.
+- ANNOUNCER: We have four on the grid tonight. There’s Nova, Sable Okonkwo, Dex Varga, and a garage entry, Jax, all the way from Kettle Street.
+- ROOK: Radio check. Can you hear me, Spark?
+- JAX: Loud and clear, Rook.
+- ROOK: Great. Please don’t crash, because I can’t afford a new bumper. Honestly, I can barely afford this radio.
+- KESTREL: The lights go out in three. I watched four hundred races tonight to prepare, and I have to say, you do most things wrong.
+- JAX: Thanks for the support, Kes.
 
 **Radio pool: overtaking**
 
-- ROOK: Yes! Keep the nose in, keep it in—
-- ROOK: Clean. That was clean. Nova saw that.
-- KESTREL: Position gained.
-- JAX: Sorry, Dex.
+- ROOK: Yes! Keep the nose in, keep it right in there!
+- ROOK: That was clean, really clean. And Nova definitely saw it.
+- KESTREL: That’s one position gained.
+- JAX: Sorry about that, Dex.
 
 **Radio pool: being overtaken**
 
-- ROOK: Let ’em go. Let ’em cook their tyres.
-- ROOK: Don’t chase. Spark. Don’t chase.
-- KESTREL: Position lost. I’m told I shouldn’t say that out loud.
+- ROOK: Let them go for now. They’ll cook their tyres and you can have them later.
+- ROOK: Don’t chase them, Spark. Please don’t chase them.
+- KESTREL: That’s one position lost. I’ve been told I shouldn’t say that part out loud.
 
 **Radio pool: hitting a wall**
 
-- ROOK: Was that the wall? Tell me that wasn’t the wall.
-- KESTREL: Front left is fine. Rear right has opinions.
-- ROOK: You break it, I fix it, I invoice you. Drive.
+- ROOK: Was that the wall? Please tell me that wasn’t the wall.
+- KESTREL: The front left is fine. The rear right has some opinions about what just happened.
+- ROOK: You break it, I fix it, and then I send you the bill. Now drive.
 
 **Radio pool: clean drift**
 
-- ROOK: Hold it… hold it… and out. Beautiful.
-- KESTREL: That angle was very good. I measured it twice.
+- ROOK: Hold it, hold it, and out. That was beautiful.
+- KESTREL: That angle was very good. I measured it twice to be sure.
 
 **Lap lines**
 
@@ -1121,21 +1121,21 @@ Act 1 has three playable missions, matching the three non-cutscene story steps. 
 
 **Grid and start**
 
-- ANNOUNCER: Neon Harbor, this is it! The Grand Prix, live from Kettle Circuit!
-- ANNOUNCER: On pole, undefeated this season, Nova! And the wildcard everybody’s arguing about, Jax!
-- MARR (private channel, once): Everything on that grid belongs to it. The lights. The barriers. The timing. Remember that.
+- ANNOUNCER: Neon Harbor, this is the big one! The Grand Prix, live from Kettle Circuit!
+- ANNOUNCER: On pole and undefeated this season, it’s Nova! And here’s the wildcard everybody has been arguing about all week, it’s Jax!
+- MARR (private channel, once): Remember that everything on that grid belongs to it: the lights, the barriers, even the timing.
 - ROOK: Who gave her this frequency?
-- MARR: Nobody gives me anything.
-- OVERCLOCK: Good luck, Jax. You will need it. *(already in `overclock.gd`)*
+- MARR: Nobody ever gives me anything, Rook. I take it.
+- OVERCLOCK: Good luck tonight, Jax. I think you are going to need it. (already in overclock.gd)
 
 **Overclock lines, by interference type.** These replace or add to the lines in `race/overclock.gd`. Use `%s` for the rival’s name.
 
 | Interference | Overclock line pool | Reaction pool |
 | --- | --- | --- |
-| Rival surge | “%s deserves a little help.” · “Rebalancing the field.” · “%s, you’re cleared for more.” | ROOK: “That car just doubled its power. That’s not— how is that legal?” · KESTREL: “%s’s Flux reading is impossible. Not high. Impossible.” · JAX: “Nobody gets that out of a Helix cell.” |
-| Barrier shift | “Track layout updated.” · “Rerouting, for your safety.” · “Lane closed. Sorry for the inconvenience.” | KESTREL: “Barrier ahead. It wasn’t there last lap.” · ROOK: “Wall’s moving! Go wide, go wide!” · JAX: “Walls don’t move. Walls don’t—” |
-| Telemetry hack | “Your telemetry looks… unreliable.” · “Let me drive for a moment.” · “Your car agrees with me.” | KESTREL: “Something’s in the car. I’m pushing it out.” · JAX: “I’ve got no power—” · ROOK: “Your numbers are garbage, Spark, drive by feel!” |
-| Firewall held | (no Overclock line; HUD shows FIREWALL HELD in cyan) | KESTREL: “It knocked. I didn’t answer.” · MARR: “Good. Nothing to hold on to.” · JAX: “Not today.” |
+| Rival surge | “%s deserves a little help.” · “Rebalancing the field.” · “%s, you’re cleared for more.” | ROOK: “That car just doubled its power. How is that even legal?” · KESTREL: “%s’s Flux reading is impossible. Not just high, actually impossible.” · JAX: “Nobody gets that much out of a Helix cell.” |
+| Barrier shift | “Track layout updated.” · “Rerouting, for your safety.” · “Lane closed. Sorry for the inconvenience.” | KESTREL: “There’s a barrier ahead that wasn’t there last lap.” · ROOK: “The wall’s moving! Go wide, go wide!” · JAX: “Walls aren’t supposed to move, Rook.” |
+| Telemetry hack | “Your telemetry looks… unreliable.” · “Let me drive for a moment.” · “Your car agrees with me.” | KESTREL: “Something’s inside the car. I’m pushing it out.” · JAX: “I’ve lost all my power.” · ROOK: “Your numbers are garbage, Spark, so drive by feel!” |
+| Firewall held | (no Overclock line; HUD shows FIREWALL HELD in cyan) | KESTREL: “It knocked, but I didn’t answer.” · MARR: “Good. Give it nothing to hold on to.” · JAX: “Not today, you don’t.” |
 
 **Escalation lines.** Overclock says one after its third and sixth attacks.
 
@@ -1144,15 +1144,15 @@ Act 1 has three playable missions, matching the three non-cutscene story steps. 
 
 **Commentator lines (one per lap)**
 
-- ANNOUNCER: Did that barrier just— folks, a small technical issue in sector two. Nothing to worry about!
-- ANNOUNCER: Incredible pace from the Helix cars tonight. Incredible. Really, uh, incredible.
-- ANNOUNCER: The rookie is still in it! How is the rookie still in it?
+- ANNOUNCER: Did that barrier just move? Folks, we seem to have a small technical issue in sector two, but there’s nothing to worry about!
+- ANNOUNCER: That’s incredible pace from the Helix cars tonight. Really, truly incredible.
+- ANNOUNCER: The rookie is still in this! How on earth is the rookie still in this?
 
 **Final lap**
 
-- ROOK: Last lap! It’s throwing everything now!
-- NOVA (open channel): Jax. Something’s driving my car and it isn’t me.
-- NOVA: If you’re gonna pass, pass. I don’t want this one.
+- ROOK: It’s the last lap, and it’s throwing everything it has at you now!
+- NOVA (open channel): Jax, something is driving my car, and it isn’t me.
+- NOVA: If you’re going to pass me, then pass me. I don’t want to win this one like this.
 
 **Results**
 
@@ -1178,17 +1178,17 @@ Playtesters didn’t notice the hacks because nothing on the track changed. Each
 
 When Kestrel pushes a telemetry hack out (the player pressed \[E\]):
 
-KESTREL: Out. It’s gone. For now.
+KESTREL: It’s out. It’s gone, at least for now.
 
-OVERCLOCK: You have a very protective friend.
+OVERCLOCK: You have a very protective friend, Jax.
 
 Twice per race (laps 1 and 3), Overclock talks to Jax directly, so the player understands it is a someone, not a glitch:
 
-OVERCLOCK (lap 1): You’re wondering if this is personal. It isn’t. I’m testing what your car can take.
+OVERCLOCK (lap 1): You’re wondering whether this is personal. It isn’t. I’m simply testing how much your car can take.
 
-OVERCLOCK (lap 3): Your mother asked me to slow down once. I didn’t understand the request. I do now.
+OVERCLOCK (lap 3): Your mother asked me to slow down once. I didn’t understand the request at the time. I think I do now.
 
-JAX: Don’t you talk about her.
+JAX: Don’t you dare talk about her.
 
 ### Stuck, flipped or off the track
 
@@ -1196,11 +1196,11 @@ If the car is upside down, stopped against a wall, or off the track for 3 second
 
 **STUCK? Press \[R\] to reset to the track.**
 
-KESTREL (first time only): Press R and I’ll put you back on the road. You lose a few seconds, not the race.
+KESTREL (first time only): If you’re stuck, press R and I’ll put you back on the road. You’ll lose a few seconds, but not the race.
 
 If the player is still stuck after 20 seconds, the car resets automatically, with:
 
-KESTREL: Okay, I’m doing it. Hold on.
+KESTREL: Alright, I’m doing it for you. Hold on tight.
 
 Reset puts the car on the track at the last checkpoint, facing the right way, at a slow rolling speed, with the other cars passing through it for 2 seconds so the player isn’t hit while recovering. Rook (first reset only): “That’s fine! That’s fine. Nobody saw that. Twelve million people saw that.”
 
@@ -1232,28 +1232,28 @@ The camera stays behind Jax and turns with Jax. In a fight, the suit turns to fa
 
 **Scene:** Bay 2, the tarp off the suit. Rook has set up three tyre stacks with a Helix-branded crash test dummy on each, and a broom tied to a drill motor that swings slowly (the “baton”).
 
-KESTREL: Mark One is a cargo loader. It was built to lift engines, not to fight. So let’s teach it.
+KESTREL: Mark One is a cargo loader. It was built to lift engines, not to fight, so let’s teach it some manners.
 
-ROOK: I made you some friends. That one’s called Vey. I don’t know why. It just looks like a Vey.
+ROOK: I made you some friends to practise on. That one’s called Vey. I don’t know why, he just looks like a Vey.
 
 | Step | Prompt on screen | Line | Done when |
 | --- | --- | --- | --- |
-| 1 | \[W A S D\] Move. The suit turns to face the target. | KESTREL: Walk to the first dummy. You don’t need to aim. The suit locks on to whatever’s closest. | Reached the dummy |
-| 2 | \[Left mouse\] or \[J\] Light attack. Hit it three times. | KESTREL: Light attacks are fast. String three together. | 3 light hits |
-| 3 | \[Right mouse\] or \[K\] Heavy attack. | KESTREL: Heavies are slow, but they stagger. When a target staggers, it glows cyan. | Dummy staggered |
+| 1 | \[W A S D\] Move. The suit turns to face the target. | KESTREL: Walk over to the first dummy. You don’t need to aim, because the suit locks on to whatever is closest. | Reached the dummy |
+| 2 | \[Left mouse\] or \[J\] Light attack. Hit it three times. | KESTREL: Light attacks are quick. Try stringing three of them together. | 3 light hits |
+| 3 | \[Right mouse\] or \[K\] Heavy attack. | KESTREL: Heavy attacks are slow, but they make targets stagger. When a target staggers, it glows cyan. | Dummy staggered |
 | 4 | \[E\] Grab. Finish a staggered enemy. | ROOK: Oh, that’s horrible. Do it again. | One grab |
-| 5 | \[Space\] Dodge. Dodge the swinging broom. | KESTREL: When something glows red before it swings, that’s your warning. Dodge through it. You can’t be hit mid-dodge. | 2 dodges |
-| 6 | \[F\] or \[L\] Tap just before a hit to parry. Hold to block. | KESTREL: Tap it just before the hit lands. A perfect parry opens them up. If you’re not sure, hold it to block. | One parry |
-| 7 | Watch the HEAT bar. Back off to cool down. | KESTREL: Heavies build heat. If the bar fills, the suit stalls for two seconds. Don’t let that happen with company around. | Heat cooled once |
-| 8 | Your health refills slowly when you’re not being hit. | KESTREL: The suit patches itself as you go. Keep moving and you’ll get it back. | Automatic |
+| 5 | \[Space\] Dodge. Dodge the swinging broom. | KESTREL: When something glows red before it swings at you, that’s your warning. Dodge straight through it, because nothing can hit you mid-dodge. | 2 dodges |
+| 6 | \[F\] or \[L\] Tap just before a hit to parry. Hold to block. | KESTREL: Now tap block just before a hit lands. A perfect parry leaves them wide open. If you’re not sure of the timing, just hold it down to block. | One parry |
+| 7 | Watch the HEAT bar. Back off to cool down. | KESTREL: Heavy attacks build heat. If the bar fills up, the suit stalls for two seconds, and you don’t want that happening when you have company. | Heat cooled once |
+| 8 | Your health refills slowly when you’re not being hit. | KESTREL: The suit patches itself up slowly as you go, so keep moving and you’ll get your health back. | Automatic |
 
 End of test:
 
-ROOK: Okay. That was terrifying and I loved it. Please never need it.
+ROOK: Okay, that was terrifying and I loved every second of it. Please never actually need it.
 
 JAX: It’s for lifting engines, Rook.
 
-ROOK: Sure. Sure it is.
+ROOK: Sure it is, Spark. Sure it is.
 
 **Help during the real fight.** These replace the old suit fight tutorial prompts:
 
@@ -1439,9 +1439,9 @@ Players who have never used a command line got stuck here. Two fixes: the termin
 
 **On open,** before the HELP list, Kestrel speaks in cyan:
 
-KESTREL: This is the city grid, seen from our garage. Overclock got in through one of the street cameras. We follow its trail back, unlock the door at the end, and lock it from our side.
+KESTREL: This is the city grid, seen from our garage. Overclock got in through one of the street cameras, so we’re going to follow its trail back, unlock the door at the end, and lock it from our side.
 
-KESTREL: Type a command and press Enter. If you’re stuck, type ASK and I’ll help.
+KESTREL: Type a command and press Enter. If you get stuck at any point, type ASK and I’ll help you.
 
 **New command in the HELP list:**
 
@@ -1460,16 +1460,16 @@ ASK          ask Kestrel for a hint
 
 **After three wrong tries on any step,** Kestrel offers to do it, instead of the old lockout:
 
-KESTREL: Want me to take this one? Type YES, or keep trying.
+KESTREL: Would you like me to take this one? Type YES, or keep trying if you’d rather.
 
-- YES: Kestrel types the right command, the step completes, and Kestrel says, “Done. You’d have got it. Probably.”
+- YES: Kestrel types the right command, the step completes, and Kestrel says, “Done. You’d have got there yourself. Probably.”
 - Anything else: the player keeps going, with the hint bar.
 
 **Three wrong keys at the lock** no longer reset the puzzle. Instead:
 
-OVERCLOCK (red): Try again when you’ve learned to knock.
+OVERCLOCK (red): Try again when you’ve learned how to knock.
 
-KESTREL: Rude. The word is SIGIL, by the way.
+KESTREL: Well, that was rude. The word is SIGIL, by the way.
 
 **Leaving and coming back:** progress is kept. Kestrel says on reopening, “We were at step 2. The camera trail. Type ASK if you want a reminder.”
 
@@ -1482,7 +1482,7 @@ KESTREL: Rude. The word is SIGIL, by the way.
 - TRACE a node that isn’t next in the chain: `No route from here. Kestrel: That one is just a camera. A very boring camera.`
 - WALL before decrypting: `You need to be inside the grid to plant a wall.`
 - Three wrong keys: see “Help and hints” above. The puzzle no longer resets; Kestrel gives the word.
-- EXIT: `Session closed.` Kestrel: “We can come back. It is not going anywhere. That is the problem.”
+- EXIT: Session closed. Kestrel: “We can come back to this. It isn’t going anywhere, and that’s exactly the problem.”
 
 ### Optional easter eggs
 
@@ -1498,14 +1498,14 @@ Click or press \[E\] near an object to examine it. Each object has one line; a f
 
 | Object | First click | Second click |
 | --- | --- | --- |
-| Workbench | Forty burnt core casings and one that works. Good odds, if you’re stubborn. | KESTREL: I have catalogued the burns. Some are quite artistic. |
+| Workbench | Forty burnt core casings and one that works. Good odds, if you’re stubborn. | KESTREL: I’ve catalogued all of the burn marks. Some of them are actually quite artistic. |
 | Stable Flux core (on its stand) | Cyan. Steady. Quiet. Two hundred years of guesswork in a casing the size of a fist. | It hums at the same pitch as the old harbor bells. Probably nothing. |
 | Brass sigil plate | Guild work. Hand-etched. Found it in a scrap bin behind a Helix lab. | They threw this away and kept the furnace. Backwards. |
 | Car on the lift | Three wrecks, one car. She doesn’t have a name yet. Rook keeps suggesting rude ones. |  |
 | Tool wall | Every tool hung in its outline. Rook’s system. Rook’s rules. | There’s a dent shaped like Rook’s head. Rook says it’s from the wrench. It’s not. |
-| Exosuit under tarp (before the ambush) | Mark One. Half a suit. The other half is a plan. | KESTREL: You promised me you would not test it on yourself. |
-| Garage terminal | Kestrel lives here. Mostly. Kestrel is starting to live everywhere. | KESTREL: Please do not put tea on me again. |
-| Kestrel’s glyph | KESTREL: Hello. You are looking at me. I am looking at you. This is nice. | KESTREL: Rook says I should have a face. I am thinking about it. |
+| Exosuit under tarp (before the ambush) | Mark One. Half a suit. The other half is a plan. | KESTREL: You promised me you wouldn’t test it on yourself. |
+| Garage terminal | Kestrel lives here. Mostly. Kestrel is starting to live everywhere. | KESTREL: Please don’t put your tea on me again. |
+| Kestrel’s glyph | KESTREL: Hello. You’re looking at me, and I’m looking at you. This is nice. | KESTREL: Rook thinks I should have a face. I’m still thinking about it. |
 | Noodle cartons | Dinner. Breakfast. Possibly next Tuesday. |  |
 | Photo pinned above the bench | Jax, Rook and little Pip at the harbor fair, years ago. Pip won the go-kart race. | Pip’s in Helix Mercy now. Rook doesn’t talk about the bills. |
 | Old radio | Tuned to the race feed. The announcer sounds like a vending machine that learned to shout. |  |

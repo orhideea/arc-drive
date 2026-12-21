@@ -404,12 +404,18 @@ def parse_rows(panel, rows):
         if row.startswith("*") and row.endswith("*"):
             panel["notes"].append(row.strip("*"))
             continue
+        if row.startswith("(Sound: ") and row.endswith(")"):
+            panel["sfx"] = (panel["sfx"] + " " + row[len("(Sound: "):-1]).strip()
+            continue
         if row.startswith("(") and row.endswith(")"):
             panel["lines"].append({"speaker": "CAPTION", "text": row.strip("()")})
             continue
         speaker, _, words = row.partition(": ")
         if speaker in ("SET", "LIGHT", "IN FRAME", "PICTURE"):
             panel["notes"].append(row)
+        elif speaker == "CHAPTER":
+            # Shown small in the corner of a video, like a documentary's chapter title.
+            panel["chapter"] = words
         elif speaker in ("SFX", "SOUND"):
             panel["sfx"] = (panel["sfx"] + " " + words).strip()
         elif speaker in ("NAME TAG", "NAME TAG / CARD"):
@@ -419,10 +425,12 @@ def parse_rows(panel, rows):
             panel["map_labels"].append(words)
         else:
             line = {"speaker": speaker, "text": words}
+            # Acting notes such as "(quietly)" are for the voice, not the screen.
             note = re.search(r"\((.+?)\)", speaker)
-            if note and condition(note.group(1)):
-                line["if"] = condition(note.group(1))
+            if note:
                 line["speaker"] = speaker[:note.start()].strip()
+                if condition(note.group(1)):
+                    line["if"] = condition(note.group(1))
             if choice:
                 line["if"] = choice
             panel["lines"].append(line)
@@ -436,6 +444,13 @@ def parse_video(body, staging):
         rows = [r.strip() for r in chunk.strip().split("\n") if r.strip()]
         panel = {"place": place_name(rows[0]), "notes": [], "sfx": "", "tags": [], "lines": [], "map_labels": [], "video": True}
         parse_rows(panel, rows[1:])
+        # A video shows only spoken lines and its title card. Bracketed directions stay off screen.
+        panel["lines"] = [line for line in panel["lines"] if line["speaker"] != "CAPTION"]
+        for line in panel["lines"]:
+            if line["speaker"] == "TITLE CARD":
+                line["speaker"] = "TITLE"
+            elif line["speaker"] == "Under it, smaller":
+                line["speaker"] = "SUBTITLE"
         panel.update(stage)
         label_actors(panel)
         panels.append(panel)
