@@ -1,8 +1,13 @@
-# ARC//DRIVE script and narrative content
-Dec 20, 2026 · @mana
-## Episode 1 overview
+# ARC//DRIVE Script and Narrative Content
+
+
+Dec 20, 2026 · 
+
+
+## Episode 1 Overview
 ARC//DRIVE plays like a five-episode series, one episode per act, and Episode 1, “Clean Lines”, is the pilot: it has to teach a player who knows nothing the world, the people and the stakes before the first race starts. It keeps the story order already in game/game.gd (intro cutscene, Helix Qualifier, invitation cutscene, Neon Harbor Grand Prix, ambush cutscene, Ambush at the Garage, ending cutscene, credits), so no code has to move.
 ### What a newcomer must understand by the end of Episode 1
+
 The player should know
  | How the episode teaches it
  | 
@@ -16,15 +21,18 @@ Overclock is the AI that runs every traffic light, lane and car. Red-magenta lig
  | The commercial introduces it as a friendly helper. The cold open shows what it really did. The colour rule is repeated in every scene.
  | 
 Nine years ago a “software fault” made nine cars crash at the Kettle Circuit. Jax’s mother died. Helix called it an accident.
- | The cold open. Jax brings it up twice; Overclock says “I remember.”
+ | The cold open. Jax brings it up twice; Overclock says “So what?”
  | 
 Jax has made stable Flux, which Overclock can’t reach. Helix and Overclock want it.
  | The core turns cyan; Kestrel wakes; the cameras turn; Overclock offers forty million; when Jax says no, Helix sends Corso Vey and his Warden robots to take the core.
  | 
 The newcomer’s guide is Kestrel. Kestrel is three weeks old and switches on properly in the first scene, so Kestrel asks the questions a new player would ask. Jax answers like someone who’s tired of the answers. This carries the exposition without speeches.
 Series devices. Each episode opens on a title card. Episodes 2 to 5 open with three “Previously on ARC//DRIVE” panels. Each episode ends with a short “Next time” teaser of two or three silent panels.
+
 ### Visual direction for the comic panels
 Taken from mana’s reference art. The Crown and the Kettle are framed like two cities stacked in one view: towers glowing on the hill, the Kettle’s lanterns and pipes below in fog. Kettle streets are wet, narrow and lit by pink, cyan and amber signs. Race tracks have glowing edge lines and light trails behind cars, like a light-cycle tunnel. Guild sigils are drawn as golden ribbons of light that wrap around the hands. Helix machines are white and clinical, with red-magenta eye lights. Cyborgs read as people first and machine second, with visible joins.
+
+
 ### Cast
 Character
  | Who they are
@@ -79,27 +87,42 @@ Dee Calloway
  | Big, glossy, sponsor-friendly.
  | 
 Rival drivers in both races: Nova (#01, white and red-magenta), Sable Okonkwo (#14, gold), Dex Varga (#33, green).
-### Story beats
-Cold open: nine years ago. Thirteen-year-old Jax and Rook watch Jax’s mother’s car race at the Kettle Circuit. Every car’s lights turn red-magenta at once, nine cars pile into the pit wall, and Jax’s mother dies. The big screen says “A software fault has been corrected.”
-A word from Helix. A bright Helix commercial explains Flux and Overclock, smiling. It ends with a flicker and a ticking sound.
-The core holds. Present day, Jax’s garage. Jax fuses an old Foundry sigil plate onto a Helix core and makes stable Flux. Kestrel wakes fully. Rook arrives with an entry pass to the Helix Qualifier. The street cameras turn. Overclock says hello, and “You’ve grown.”
-Helix Qualifier (race 1). A clean race that teaches driving.
-A generous offer. Nova notices Jax. Marr visits and is frightened by the core. Overclock offers forty million credits for it; Jax asks if it was sorry about the pile-up, and refuses.
-Neon Harbor Grand Prix (race 2). Overclock rigs it: boosted rivals, moving barriers, hacked telemetry.
-Retrieval. Helix Retrieval cuts the power and comes in through all three doors. Rook is hurt. Jax climbs into a rebuilt cargo-loader suit, the Mk I.
-Ambush at the Garage (suit fight).
-Clean lines. Overclock switches off its own man. Someone opened the garage lock with a real code. Overclock offers to pay for Pip’s treatment in exchange for Rook’s help. On a tower, Hex watches, a faded “9” on its shoulder. Next time on ARC//DRIVE.
+
+
+
+### Story Beats
+
+Cold Open (in the form of a video montage): nine years ago. Thirteen-year-old Jax and Rook are at the races on a busy day to watch Jax’s mother’s car race at the famous Kettle Circuit. Jax's mother is an engineer and worked on the code and has petitioned to become a driver, so Jax and the mother are so excited. Rook is excited too, and Jax's father is there as well to support his wife. Helix has announced a new prize, which Jax's family needs to pay for Jax's father sickness treatment. 
+
+The game shows a few angles of the scene (family, and the cars, and the countdown). The race begins, and Jax's mother is about to pull into 1st place, but every car's lights turn red/magenta at once and nine cars pile into the pit wall one after another. Jax's mother dies, smoke is shown of the wreckage, and we cut to the big screen saying, "A software fault has been corrected." Cutscene video then replaces the entire screen where Helix and its logo are shown. Commercial explains Flux and Overclock (in more detail) and everyone is smiling, like it is propaganda. It ends with a flicker and a ticking sound. 
+
+We cut through a montage as the screen changes to Jax's father dying and Jax at his and Jax's mother funeral with Rook. Present day in Jax's garage: Jax is shown fusing an old Foundry sigil plate onto a Helix core, and stable Flux is created and from this, Kestrel wakes up fully as Rook arrives and stares in shock as Jax explains what happened, in detail, to Rook. Rook has shown up with an entry pass to the Helix Qualifier, and is now trying to convince Jax to enter, especially because Kernel is awake now and can help and they can win to get money for the garage. Jax reluctantly agrees. Unbeknownst to Rook and Jax, the view pans to the street cameras, which activate, and Overclock says, "You've grown."
+
+We cut to Helix Qualifier (the first race). This will serve as a clean race to help the user learn how to drive. However, the player will not win (2nd max). The winner, Nova, takes notice of Jax's driving and compliments him and offers to train him. After the race, Marr visits Jax and notices the core and is frightened. Exactly then, Jax receives a message from Overclock on the garage screen where it offers forty million credits for the core. Jax asks if it was sorry about the pile-up (his mother's death in the pile-up), and receiving a repeated forty-million credit offer, refuses. Marr reprimands him and says he might come to regret it and urges Jax to reconsider, but Jax is angry and tells her to leave. After Marr is gone, Rook, who has been eavesdropping from the back of the garage, encourages Jax to use Kernel to cheat in the race to win, which he agrees to.  
+ 
+Neon Harbor Grand Prix (race 2; new track and new location). The same rivals as before, and also, Jax. The race starts off normal, but Overclock rigs it. Rivals are boosted, barriers are moved, the physical track itself shifts when Jax tries to drive, and Overclock hacks the telemetry of Jax's car to slow it down or to collide with other cars to remove him from the race. Jax loses, and returns to the garage upset. Rook tries to comfort him, but they are interrupted when the power is cut and Helix Retrieval comes in through all three doors with order to hand over the core and to comply. If they don't comply, then violence will be introduced. They don't comply and Rook is shot, and Jax runs upstairs to an old rebuilt cargo-loader suit (MK I). Helix Retrieval Team has followed him and is about to shoot when Jax activates the suit power and escapes the the core.  
+
+At the garage, Overclock switches off its own man, revealed to be a robot under their uniform and reveals that someone opened the garage lock with a real code. Since Jax escaped with the core, we cut to Overclock offering to pay for Pip's treatment and medical help for Rook in exchange for Rook's help. On a tower, Hex watches with a faded "9" on its shoulder and smiles. 
+
+Next time on ARC//DRIVE: 
 If Jax loses. Losing the Qualifier: Rook trades a motorbike for the last wildcard seat. Losing the Grand Prix: Nova wins, and some lines in ambush change. Losing the fight: retry from the last wave.
+
+
 ## Dialogue style guide
-The dialogue is written to sound like people under pressure talking over each other, not like characters explaining the plot. It borrows craft, not lines, from hard-edged superhero films and prestige animated drama: banter that comes from character and history, interruptions, people answering the question underneath the question, and stakes shown in the panel instead of said out loud. Every line in this doc is original.
-Rules every scene follows
-Show it, don’t explain it. If the panel shows the camera turning, nobody says “the camera is watching us”. Lore goes in the codex, not in speeches.
+The dialogue is written to sound like characters explaining the plot. It borrows craft, and sometimes lines, from hard-edged superhero films and prestige animated drama: banter that comes from character and history, people answering the question underneath the question, and stakes shown in the panel instead of said out loud. Every line in this doc is original.
+
+
+Rules every scene follows:
+Show it AND explain it in detail, especially in Act 1. If the panel shows the camera turning, nobody says “the camera is watching us”, but for every new piece of lore, there is an explanation available for the user. Lore goes in the codex and/or in speeches, whichever is best suited for the player to understand complex rules and lore despite not knowing anything.
+
 People interrupt and trail off. A dash (—) means cut off. An ellipsis means they stopped on purpose. Nobody speaks in complete paragraphs when scared.
-Answer the wrong question. Characters dodge, deflect, change the subject. What they avoid saying is the point.
-Small, specific details. Rent, noodle brands, a bad knee, a dent in the wall. Specifics make it real; adjectives don’t.
+Sometimes answer the wrong question. Characters dodge, deflect, change the subject. What they avoid saying is the point.
+
+Small, specific details. Rent, noodle brands, a bad knee, a dent in the wall. Specifics make it real and so do adjectives which also add character.
 Jokes come from character, not from the writer. Rook jokes because Rook is scared about money. Jax jokes to avoid feelings. Nobody quips while someone is bleeding unless it shows something about them.
 Silence is a line. Some panels have none. A reaction shot does more than a speech.
-One idea per line, under 90 characters, so each fits a single speech bubble or subtitle.
+One idea per line, each fits a single speech bubble or subtitle.
+
 How each character talks
 Character
  | Sounds like
@@ -137,12 +160,17 @@ Hex
  | Almost nothing. Short, clinical, a little curious about Jax.
  | Monologues.
  | 
+ 
 Who’s who in a panel. The first time a character appears in each cutscene, the panel gets a small name tag box beside them (white text on black, cyan edge for allies, red-magenta edge for Helix and Overclock): name on the first line, role on the second, e.g. “ROOK / Pit chief. Jax’s best friend.” Every panel opens with a LOCATION and TIME line and says who is in frame, so the artist and the player always know where they are.
+
 ## Cutscene scripts
 Four cutscenes, 52 panels, one per cutscene id. Every panel lists the set (layout, doors, signs, so the artist knows the space), the light (source, colour, mood), who is in frame, the action, then the text in reading order. NAME TAG boxes identify each character the first time they appear in a cutscene. Text in red-magenta is Overclock; cyan is Kestrel. The player clicks or presses Space to advance.
+
 ### The Kettle garage: fixed layout
 Use this layout in every garage panel so the space stays consistent. Front: a steel roll-up shutter onto Kettle Street, with a keypad lock. Left wall: a small side door into the alley. Back right corner: metal stairs up to a roof hatch. Bay 1: the car lift. Back wall: the workbench under a hanging work lamp, the parts rack, and the garage terminal (a curved screen where Kestrel’s bird-shaped glyph lives). Bay 2: the back bay, with a tarp over the cargo-loader suit. Shelf above the bench: forty burnt core casings, numbered with masking tape.
-### Cutscene intro — “Clean Lines” (20 panels)
+
+
+### Cutscene intro — “Clean Lines” (20 panels) YOU NEED TO EDIT THIS 
 #### Cold open
 Panel 1 · EXT. KETTLE CIRCUIT, GRANDSTAND · NINE YEARS AGO, NIGHT
 SET: Concrete grandstand behind a chain fence. Below, the start straight and a gantry of five start lights. Behind, up the hill, the Crown’s towers. Helix banners on every pole.
