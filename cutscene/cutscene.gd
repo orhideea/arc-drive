@@ -82,7 +82,7 @@ const SET_EXPOSURE := {
 	"place:tower_office": 0.7,
 	"place:tower_roof": 0.75,
 	"place:mercy_infected": 0.75,
-	"place:noodle_stall": 0.65,
+	"place:noodle_stall": 0.85,
 	"place:pit_garage": 0.6,
 	"place:sealed_forge": 1.1,
 	"place:foundry_ruins": 1.7,

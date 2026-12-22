@@ -46,10 +46,10 @@ SNOW = [{"kind": "box", "at": [x * 1.7 - 10, 1 + (x * 7 % 9) * 0.6, 4 + (x * 5 %
 STAGING.update({
  "a4_contagion": [
   # Five on stools, one with a Helix hand and one with a Helix eye, and others waiting.
-  dict(set="place:noodle_stall", camera=[[3.3, 2.3, 1.7], [-0.4, 1.3, -1.7]],
+  dict(set="place:noodle_stall", camera=[[2.7, 2.15, 0.9], [-0.5, 1.3, -1.7]],
        cast=[on_place("auntie_shu", 0.4, -2.9, (1, 0), "Idle_Talking"), diner("diner_old", -2, 0.9, -1.8), diner("diner_docker", -1, -0.9, -1.8, "hand"),
              diner("diner_student", 0, 0.2), diner("diner_eye", 1, 0.9, -1.8, "eye"), diner("diner_courier", 2, -0.9, -1.8),
-             on_place("neighbor_man", 3.5, -0.3, (2, -1.5), "Idle_Talking"), on_place("neighbor_woman", -3.6, -0.6, (-2, -1.2), "Idle_FoldArms")]),
+             on_place("neighbor_man", 3.3, -1.3, (2, -1.3), "Idle_Talking"), on_place("neighbor_woman", -3.6, -0.6, (-2, -1.2), "Idle_FoldArms")]),
   # The two implants switch on, and their owners swing round on their stools.
   dict(set="place:noodle_stall", camera=[[0.1, 1.95, 1.25], [0, 1.4, -1.3]], mood="red",
        cast=[diner("diner_docker", -1, 0.4, 1.5, "hand", MAGENTA), diner("diner_eye", 1, -0.4, 1.5, "eye", MAGENTA), diner("diner_student", 0),
