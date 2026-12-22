@@ -218,6 +218,7 @@ const DEFAULT_SETTINGS := {
 	"subtitles": true,
 	"muted": false,
 	"high_detail": true,
+	"guide_trail": true,
 }
 
 var credits := STARTING_CREDITS

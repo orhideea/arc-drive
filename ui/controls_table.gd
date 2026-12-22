@@ -25,6 +25,7 @@ const SECTIONS := {
 		["W A S D  or  arrows", "Walk"],
 		["Drag with either mouse button  or  Z X", "Look around (trackpad: two-finger drag)"],
 		["E", "Use, talk, open"],
+		["G", "Show the trail to the goal again"],
 		["Space", "Jump"],
 		["Shift", "Dodge"],
 		["Tab", "Codex (who's who, lore)"],

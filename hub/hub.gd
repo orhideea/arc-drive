@@ -67,6 +67,12 @@ const FALL_LIMIT := -0.5
 const CutsceneProps := preload("res://cutscene/cutscene_props.gd")
 const CutsceneScript := preload("res://cutscene/cutscene.gd")
 const StoryDataScript := preload("res://story/story_data.gd")
+const NoodleCounter := preload("res://props/noodle_counter.gd")
+## The front of Auntie Shu's counter, the stools along it and who is eating there.
+## Jax's stool is the middle one.
+const NOODLE_COUNTER := Vector3(-16, 0.15, 16.9)
+const NOODLE_STOOLS := [-1.6, -0.8, 0.0, 0.8, 1.6]
+const NOODLE_DINERS := {"guild_worker": -1.6, "miner": 0.8, "ad_mother": 1.6}
 ## In front of the vice, on the corner of the workbench.
 const VICE_SPOT := Vector3(6.4, 1.0, -12.5)
 
@@ -98,6 +104,7 @@ func _ready() -> void:
 	$RookDoor/Entrance.interacted.connect(enter.bind("rook_flat", rook_door))
 	$Garage/SideDoorLook.interacted.connect(toggle_side_door)
 	add_doors()
+	add_noodle_counter()
 	if Game.has_flag("has_crucible"):
 		add_crucible()
 
@@ -267,7 +274,7 @@ func do_job(step: Dictionary) -> void:
 
 
 ## A door on the street for each place that has one in places.json, such as Marr's lock-up.
-## Auntie Shu's has a stool at the counter instead.
+## Auntie Shu's has a stool at the counter instead, the one with the marker over it.
 func add_doors() -> void:
 	var places := Place.load_places()
 	for id: String in places:
@@ -281,9 +288,7 @@ func add_doors() -> void:
 		if info.get("ladder", false):
 			# Nothing to build: the street already has its sealed ladders.
 			pass
-		elif info.get("seat", false):
-			door.add_child(Furniture.make("stoolBar", 0.75, Color(0.6, 0.45, 0.35)))
-		else:
+		elif not info.get("seat", false):
 			swinging = add_door(door, Color.html(info.color))
 		var sign_label := Label3D.new()
 		sign_label.add_to_group("framed")
@@ -301,12 +306,25 @@ func add_doors() -> void:
 		entrance.monitoring = false
 		var shape := CollisionShape3D.new()
 		shape.shape = SphereShape3D.new()
-		shape.shape.radius = 1.4
+		shape.shape.radius = 0.8 if info.get("seat", false) else 1.4
 		entrance.add_child(shape)
-		entrance.position = Vector3(0, 1, 0.8)
+		# In front of a door, or on the street side of a stool.
+		entrance.position = Vector3(0, 1, -0.5 if info.get("seat", false) else 0.8)
 		entrance.interacted.connect(enter.bind(id, swinging))
 		door.add_child(entrance)
 		doors[id] = door
+
+
+## Stools along Auntie Shu's counter, with people eating on some of them.
+func add_noodle_counter() -> void:
+	var counter := NoodleCounter.new()
+	counter.position = NOODLE_COUNTER
+	# The customers stand on the street side.
+	counter.rotation.y = PI
+	add_child(counter)
+	counter.add_stools(NOODLE_STOOLS)
+	for scene: String in NOODLE_DINERS:
+		counter.add_diner(scene, NOODLE_DINERS[scene], {"solid": true})
 
 
 ## A door in a frame, opening out onto the street.
@@ -368,6 +386,8 @@ func open_crucible() -> void:
 
 ## Where to stand Jax when they come back from a place: a named spot, or in front of a door.
 func arrival_spot(spot: String) -> Vector3:
+	if spot == "door:noodle_stall":
+		return doors.noodle_stall.position + Vector3(0, 0.25, -1.2)
 	if spot.begins_with("door:"):
 		return doors[spot.trim_prefix("door:")].position + Vector3(0, 0.25, 1.6)
 	if spot == "manhole":

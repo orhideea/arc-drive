@@ -18,6 +18,7 @@ const CHECKBOXES := [
 	["invert_mouse_y", "INVERT LOOK UP/DOWN"],
 	["subtitles", "SUBTITLES"],
 	["high_detail", "HIGH DETAIL GRAPHICS"],
+	["guide_trail", "GUIDE TRAIL  (G shows it again)"],
 ]
 const PAGE_NAMES := ["OPTIONS", "CONTROLS"]
 const LABEL_SIZE := 20

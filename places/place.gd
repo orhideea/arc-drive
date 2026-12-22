@@ -11,6 +11,7 @@ const Waypoint := preload("res://ui/waypoint.gd")
 const CHARACTER_FOLDER := "res://characters/%s.tscn"
 const PROPS := preload("res://cutscene/cutscene_props.gd")
 const DRESSING := preload("res://places/place_dressing.gd")
+const NoodleCounter := preload("res://props/noodle_counter.gd")
 const NIGHT := preload("res://levels/night_environment.tres")
 ## The Crown is always seen in clear, bright daylight.
 const CROWN_DAY := preload("res://levels/crown_day_environment.tres")
@@ -77,6 +78,8 @@ func _ready() -> void:
 	for person: Dictionary in data.get("people", []):
 		if is_for_now(person):
 			add_person(person)
+	if data.has("counter") and is_for_now(data.counter):
+		add_counter(data.counter)
 	for look: Dictionary in data.get("looks", []):
 		if not is_for_now(look, false):
 			continue
@@ -177,8 +180,12 @@ func is_for_now(thing: Dictionary, check_flag := true) -> bool:
 ## A look that is also a clue: it sets a flag the first time, which may end the step.
 func _on_clue_look(look: Dictionary) -> void:
 	player.can_move = false
+	if look.has("sit"):
+		player.sit_down(to_vector(look.sit))
 	Messages.play_conversation(look.lines)
 	await Messages.conversation_finished
+	if look.has("sit"):
+		player.stand_up()
 	Game.set_flag(look.flag)
 	if Game.check_step_done():
 		return
@@ -487,6 +494,23 @@ func add_person(info: Dictionary) -> void:
 	spot.position.y = 1.0
 	spot.first_look = PackedStringArray(lines)
 	spot.later_look = PackedStringArray(info.get("talk_again", []))
+
+
+## A counter's stools, with bowls on it and people eating. People listed with "eats"
+## are already sitting there and only need their chopsticks.
+func add_counter(info: Dictionary) -> void:
+	var counter := NoodleCounter.new()
+	counter.position = to_vector(info.at)
+	counter.counter_height = info.height
+	add_child(counter)
+	counter.add_stools(info.stools)
+	for scene: String in info.diners:
+		counter.add_diner(scene, info.diners[scene], {"solid": true})
+	for x: float in info.bowls:
+		counter.add_bowl(x)
+	for person: Dictionary in data.people:
+		if person.get("eats", false) and is_for_now(person):
+			counter.add_chopsticks(people[person.id])
 
 
 ## Something to use with [E].

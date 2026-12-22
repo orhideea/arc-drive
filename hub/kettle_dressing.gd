@@ -75,7 +75,7 @@ const TAGS := [
 	[Vector3(61.45, 2.0, 8), -90, "THE CROWN\nIS A LIE", Color(1, 0.2, 0.7), 0.01],
 	[Vector3(-40, 2.5, 14.68), 180, "ARC", Color(0.2, 0.9, 1), 0.012],
 	[Vector3(22, 2.2, 14.68), 180, "777", Color(1, 0.55, 0.15), 0.012],
-	[Vector3(-12, 2.0, 14.68), 180, "NO GODS\nNO HELIX", Color(1, 1, 1), 0.006],
+	[Vector3(-61.45, 2.0, 2.5), 90, "NO GODS\nNO HELIX", Color(1, 1, 1), 0.009],
 	[Vector3(-30, 2.0, 19.73), 180, "SPARK", Color(1, 0.2, 0.7), 0.01],
 	[Vector3(-95.9, 22, 8), 90, "THE KETTLE\nREMEMBERS", Color(0.2, 0.9, 1), 0.05],
 	[Vector3(95.9, 22, 8), -90, "HELIX OUT", Color(1, 0.2, 0.7), 0.06],

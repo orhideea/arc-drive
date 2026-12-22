@@ -6,14 +6,22 @@
   "reach": "door",
   "door": {
    "at": [
-    -17.2,
+    -16,
     0.15,
-    16.2
+    16.3
    ],
    "color": "#5a3318",
    "sign": "",
    "prompt": "Sit down at Auntie Shu's",
    "seat": true
+  },
+  "counter": {
+   "at": [0, 0, -1.5],
+   "height": 1.16,
+   "stools": [-2, -1, 0, 1, 2],
+   "steps": ["noodle_stall"],
+   "diners": {"guild_worker": 2, "miner": -1},
+   "bowls": [-2, 0, 1]
   },
   "open": {
    "steps": [
@@ -159,28 +167,6 @@
     "solid": false
    },
    {
-    "grid": [
-     0.4,
-     0.6,
-     0.4
-    ],
-    "from": [
-     -2,
-     0.3,
-     -0.9
-    ],
-    "step": [
-     1,
-     0,
-     0
-    ],
-    "count": [
-     5,
-     1
-    ],
-    "color": "#8a5a30"
-   },
-   {
     "box": [
      1.2,
      6,
@@ -293,12 +279,16 @@
     "id": "rook",
     "scene": "rook",
     "at": [
-     2.9,
-     0,
-     -0.2
+     1,
+     0.2,
+     -1.23
     ],
-    "yaw": 200,
-    "pose": "Idle_Talking",
+    "yaw": 0,
+    "pose": "Sitting_Talking",
+    "eats": true,
+    "set": {
+     "bring_chair": false
+    },
     "steps": [
      "noodle_stall"
     ],
@@ -311,12 +301,13 @@
     "id": "customer",
     "scene": "puppet",
     "at": [
-     -1.0,
-     0.14,
-     -1.2
+     -2,
+     0.2,
+     -1.23
     ],
     "yaw": 0,
     "pose": "Sitting_Idle",
+    "eats": true,
     "steps": [
      "noodle_stall"
     ],
@@ -351,7 +342,7 @@
    },
    {
     "at": [
-     -1.0,
+     -2,
      1.2,
      -0.6
     ],
@@ -377,9 +368,14 @@
    },
    {
     "at": [
-     0.6,
+     0,
      1.1,
-     -1.4
+     -0.8
+    ],
+    "sit": [
+     0,
+     0.2,
+     -1.23
     ],
     "prompt": "Finish your noodles",
     "lines": [
