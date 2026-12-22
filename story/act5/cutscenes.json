@@ -2465,7 +2465,8 @@
    {
     "place": "THE GARAGE, STRIPPED BARE",
     "notes": [
-     "The figure turns fully red-magenta. The snowglobe on the bench starts to crack."
+     "The figure turns fully red-magenta. The snowglobe on the bench starts to crack.",
+     "Boss fight begins."
     ],
     "sfx": "",
     "tags": [],
@@ -2477,10 +2478,6 @@
      {
       "speaker": "JAX",
       "text": "Then you can’t win. Getting hurt is part of being alive."
-     },
-     {
-      "speaker": "CAPTION",
-      "text": "Boss fight begins."
      }
     ],
     "map_labels": [],
@@ -5563,7 +5560,7 @@
     "lines": [
      {
       "speaker": "CAPTION",
-      "text": "On the terminal screen, in small red-magenta letters: Hello again."
+      "text": "Hello again."
      },
      {
       "speaker": "CAPTION",

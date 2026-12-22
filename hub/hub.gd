@@ -1,4 +1,5 @@
 extends Node3D
+const Waypoint := preload("res://ui/waypoint.gd")
 ## Kettle Street and Jax's garage: where the player goes between events.
 ## Connects the garage's interactive objects to the screens they open, and the
 ## mag-rail station and Rook's door to the other places in story/places.json.

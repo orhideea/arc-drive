@@ -4177,7 +4177,7 @@
     "lines": [
      {
       "speaker": "CAPTION",
-      "text": "On the screen, in red: Kettle Street 114. Unregistered Flux signature. Owner: Varela, J."
+      "text": "Kettle Street 114. Unregistered Flux signature. Owner: Varela, J."
      },
      {
       "speaker": "OVERCLOCK",
@@ -10850,16 +10850,12 @@
    {
     "place": "NEON HARBOR, MORNING",
     "notes": [
-     "Wide. A whole district’s traffic lights go red at once. Hundreds of cars stopped. In the middle, one car’s lights turn red-magenta, and it starts moving on its own."
+     "Wide. A whole district’s traffic lights go red at once. Hundreds of cars stopped. In the middle, one car’s lights turn red-magenta, and it starts moving on its own.",
+     "Story note for the build, never shown on screen: this begins Overclock’s second wave."
     ],
     "sfx": "",
     "tags": [],
-    "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "Story note for the build, never shown on screen: this begins Overclock’s second wave."
-     }
-    ],
+    "lines": [],
     "map_labels": [],
     "camera": [
      [

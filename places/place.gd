@@ -1,5 +1,7 @@
 class_name Place
 extends Node3D
+const Surfaces := preload("res://materials/surfaces.gd")
+const Waypoint := preload("res://ui/waypoint.gd")
 ## A place the player can walk around, built from its entry in story/places.json:
 ## a room or an open yard with solid floor and walls, props, signs, lights, people to
 ## talk to, things to examine, scenes that play when the player walks somewhere, and a
@@ -308,6 +310,10 @@ func build_room() -> void:
 			environment.environment.background_mode = Environment.BG_COLOR
 			environment.environment.background_color = Color.BLACK
 			environment.environment.glow_enabled = true
+			# Filmic tone mapping keeps bright white rooms from washing out to a blank screen.
+			environment.environment.tonemap_mode = Environment.TONE_MAPPER_ACES
+			environment.environment.tonemap_white = 6.0
+			environment.environment.glow_hdr_threshold = 1.5
 		environment.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 		environment.environment.ambient_light_color = Color.html(data.ambient[0])
 		environment.environment.ambient_light_energy = data.ambient[1]

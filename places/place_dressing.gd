@@ -1,4 +1,5 @@
 extends RefCounted
+const Surfaces := preload("res://materials/surfaces.gd")
 ## Set dressing for a place, so its rooms and yards are more than bare boxes.
 ##
 ## Every room gets skirting, a cornice, a vent and a cable conduit. On top of that, the

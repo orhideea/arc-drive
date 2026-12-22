@@ -1,4 +1,3 @@
-class_name KettleMap
 extends PauseCard
 ## A map of Kettle Street, seen from above: the garage, the doors, the mag-rail station and
 ## the sealed ladders, with where Jax is and where to go next. Opened with [N] or MAP.
@@ -32,8 +31,8 @@ const GOAL := Color(1, 0.8, 0.2)
 var font := THEME.default_font
 
 
-static func open_over(parent: Node) -> KettleMap:
-	var map := KettleMap.new()
+static func open_over(parent: Node) -> Node:
+	var map: Node = load("res://ui/kettle_map.gd").new()
 	parent.add_child(map)
 	return map
 

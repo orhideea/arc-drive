@@ -1,4 +1,3 @@
-class_name Surfaces
 ## The game's shared surfaces, made from photographed textures in assets/textures/:
 ## asphalt, concrete, brick, plaster, metal, tiles and wood. The sets are built from plain
 ## boxes with no UVs of their own, so every material maps its texture onto the sides of

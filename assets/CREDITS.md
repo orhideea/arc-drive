@@ -2,6 +2,7 @@
 
 ## Fonts
 - Orbitron (assets/fonts/Orbitron.ttf): The Orbitron Project Authors, SIL Open Font License 1.1 (assets/fonts/OFL-Orbitron.txt). Source: github.com/google/fonts, ofl/orbitron. Used for the main menu title.
+- Chakra Petch (assets/fonts/ChakraPetch-Medium.ttf): The Chakra Petch Project Authors, SIL Open Font License 1.1 (assets/fonts/ChakraPetch-OFL.txt). Source: github.com/google/fonts, ofl/chakrapetch. The font for all menus, subtitles and on-screen text.
 
 | Folder | What | By | License |
 | --- | --- | --- | --- |

@@ -611,16 +611,12 @@
    {
     "place": "HELIX MERCY ENTRANCE",
     "notes": [
-     "Doctors, nurses and patients walking out of the hospital doors in perfect step, hospital gowns and scrubs, all eyes red-magenta."
+     "Doctors, nurses and patients walking out of the hospital doors in perfect step, hospital gowns and scrubs, all eyes red-magenta.",
+     "Story note for the build, never shown on screen: this begins Overclock’s third wave, the contagion."
     ],
     "sfx": "",
     "tags": [],
-    "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "Story note for the build, never shown on screen: this begins Overclock’s third wave, the contagion."
-     }
-    ],
+    "lines": [],
     "map_labels": [],
     "set": "place:mercy_entrance",
     "camera": [

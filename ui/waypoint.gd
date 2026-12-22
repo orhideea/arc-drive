@@ -1,4 +1,3 @@
-class_name Waypoint
 extends Node3D
 ## Shows the way to the next goal: a beam of light and a marker over it, a short dotted
 ## trail from the player, and an arrow at the edge of the screen when it's out of view.
@@ -20,8 +19,8 @@ var arrow := Polygon2D.new()
 var arrow_distance := Label.new()
 
 
-static func add_to(scene: Node, follow: Node3D) -> Waypoint:
-	var waypoint := Waypoint.new()
+static func add_to(scene: Node, follow: Node3D) -> Node3D:
+	var waypoint: Node3D = load("res://ui/waypoint.gd").new()
 	waypoint.player = follow
 	scene.add_child(waypoint)
 	return waypoint

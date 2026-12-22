@@ -1,4 +1,5 @@
 extends Node3D
+const Surfaces := preload("res://materials/surfaces.gd")
 ## Dresses Kettle Street and Jax's garage on top of hub.tscn.
 ##
 ## The Kettle is a whole city underground, built in one giant tunnel: its roof is the

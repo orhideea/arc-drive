@@ -1,4 +1,5 @@
 class_name TrackLook
+const Surfaces := preload("res://materials/surfaces.gd")
 ## Re-dresses the Kettle Circuit for races held somewhere else, chosen by the story step's
 ## "look": "sky" lifts the track 300 metres up between towers, "tunnels" puts it underground.
 

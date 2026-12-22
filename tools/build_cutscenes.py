@@ -549,7 +549,13 @@ def parse_rows(panel, rows):
             panel["notes"].append(row.strip("()"))
             continue
         if row.startswith("(") and row.endswith(")"):
-            panel["lines"].append({"speaker": "CAPTION", "text": row.strip("()")})
+            caption = row.strip("()")
+            # Notes for whoever builds the scene are not shown, and words on a screen are shown on their own.
+            if caption.startswith("Story note") or caption == "Boss fight begins.":
+                panel["notes"].append(caption)
+                continue
+            on_screen = re.match(r"On the [\w ]*screen[^:]*: (.+)$", caption)
+            panel["lines"].append({"speaker": "CAPTION", "text": on_screen.group(1) if on_screen else caption})
             continue
         speaker, _, words = row.partition(": ")
         # Speakers are written in capitals, so any other line is a note on the picture.

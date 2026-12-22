@@ -1,4 +1,5 @@
 extends CanvasLayer
+const KettleMap := preload("res://ui/kettle_map.gd")
 ## Esc pauses the game on Kettle Street, in places, in races and in fights.
 ## Added to the project as the "PauseMenu" autoload.
 

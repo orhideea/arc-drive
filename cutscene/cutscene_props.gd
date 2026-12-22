@@ -1,4 +1,5 @@
 extends RefCounted
+const Surfaces := preload("res://materials/surfaces.gd")
 ## Small sets and props that only appear in cutscenes: cars on a grid, a pit desk,
 ## fire, the Retrieval van, the Helix ad kitchen and so on.
 ## Each one is built from simple shapes. See `make` for the list.
