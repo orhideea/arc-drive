@@ -76,7 +76,6 @@ const NOODLE_DINERS := {"guild_worker": -1.6, "miner": 0.8, "ad_mother": 1.6}
 ## In front of the vice, on the corner of the workbench.
 const VICE_SPOT := Vector3(6.4, 1.0, -12.5)
 
-var rook_talks := 0
 var goal_target: Node3D
 var waypoint: Waypoint
 ## The doors built from places.json, by place id.
@@ -91,6 +90,9 @@ var doors := {}
 
 func _ready() -> void:
 	Messages.clear()
+	if Game.resume_place != "":
+		Game.resume_place = ""
+		Game.save_game()
 	$Garage/ProjectCar.apply_design(Game.car_design)
 	for screen in [garage_screen, briefing, terminal, codex_screen]:
 		screen.closed.connect(_on_screen_closed)
@@ -181,6 +183,11 @@ func greet(step: Dictionary) -> void:
 		await card.closed
 	Messages.show_tip("hub_move", "[W] [A] [S] [D] or arrow keys to walk, hold the right mouse button and drag (or Z and X) to look. [E] to use things. [V] changes the camera. [Tab] opens the codex.")
 	await play_carry_on(step)
+	# Coming back to a task already started doesn't begin its briefing again.
+	var greeted := "greeted_" + str(step.get("id", ""))
+	if Game.has_flag(greeted):
+		return
+	Game.set_flag(greeted)
 	match step.get("id"):
 		"qualifier":
 			if not Game.has_flag("first_visit"):
@@ -492,11 +499,11 @@ func _on_credit_chip() -> void:
 
 func _on_rook_talk() -> void:
 	var step_id: String = Game.current_step().get("id", "")
-	rook_talks += 1
+	var talked_before := Game.has_flag("talked_rook_" + step_id)
 	Game.set_flag("talked_rook_" + step_id)
 	update_goal()
 	var lines: Array = ROOK_LINES.get(step_id, Game.current_step().get("rook", ["ROOK: Spark."]))
-	if rook_talks > 1:
+	if talked_before:
 		lines = ROOK_LATER_LINES.get(step_id, lines)
 	Messages.play_conversation(lines)
 

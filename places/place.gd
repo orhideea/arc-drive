@@ -152,7 +152,6 @@ func next_step() -> Array:
 
 ## Shows anyone new on a character card, then plays the scene's lines.
 func play_scene(scene: Dictionary) -> void:
-	Game.set_flag(scene.flag)
 	player.can_move = false
 	for card_name: String in scene.get("cards", []):
 		var card := CharacterCard.show_once(self, card_name)
@@ -160,6 +159,8 @@ func play_scene(scene: Dictionary) -> void:
 			await card.closed
 	Messages.play_conversation(scene.lines)
 	await Messages.conversation_finished
+	# Only now is it done, so quitting halfway through plays it again.
+	Game.set_flag(scene.flag)
 	for id: String in scene.get("hide_after", []):
 		people[id].hide()
 		people[id].process_mode = Node.PROCESS_MODE_DISABLED
@@ -266,9 +267,9 @@ func _on_sigil(pad: Dictionary) -> void:
 	var card: Node = SIGIL_CARD.open_over(self, pad.shape, "AUREL")
 	var traced: bool = await card.finished
 	if traced:
-		Game.set_flag(pad.flag)
 		Messages.play_conversation(pad.lines)
 		await Messages.conversation_finished
+		Game.set_flag(pad.flag)
 		if Game.check_step_done():
 			return
 	player.can_move = true
