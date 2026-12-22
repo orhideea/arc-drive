@@ -80,7 +80,7 @@ STAGING.update({
        props=CASE_BOARD + [{"kind": "sign", "at": [-7.85, 1.4, -13.15], "yaw": 90, "text": "MARR", "color": "#c8b8ff", "size": 0.004}]),
  ],
  "a4_marr": [
-  dict(set="place:old_lab", camera=[[3.4, 1.6, -2.4], [0, 1.0, -4.2]],
+  dict(set="place:old_lab", camera=[[1.6, 1.6, -3.2], [-0.2, 1.1, -4.4]],
        cast=[at("marr", 0, -4.2, (0, 6), "GroundSit_Idle", 0.5)], fill=1.0),
   dict(set="place:old_lab", camera=[[4.5, 2.0, 1.5], [0, 1.2, 0]],
        cast=[at("marr", 0, -4.2, (0, 5), "GroundSit_Idle", 0.5), on_place("jax", 0, 5, (0, -4), "Idle_Talking")]),
@@ -203,7 +203,8 @@ STAGING.update({
  "a4_lead_siege": [
   dict(set="place:helix_tower", camera=[[1.6, 2.0, 3.6], [-0.4, 1.4, -8]], mood="",
        cast=[at("jax_suit", 0, 1, (0, -10), "Idle", 0)],
-       props=[{"kind": "drone", "at": [x, 2.5 + x % 2, -9], "color": "#ff1020", "move": [0, 0, 0.6]} for x in (-4, -2, 0, 2, 4)]),
+       props=[{"kind": "drone", "at": [x, y, z], "color": "#ff1020", "body": "#1c1e24", "scale": 1.5, "move": [0, 0, 0.6]}
+              for x, y, z in ((-4.5, 3.2, -8), (-2.2, 2.3, -6), (-0.8, 3.8, -10), (1.2, 2.7, -5), (2.8, 4.0, -8), (4.2, 2.2, -7), (5.8, 3.3, -11), (-6.0, 2.0, -12))]),
  ],
 })
 

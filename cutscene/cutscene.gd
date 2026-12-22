@@ -66,13 +66,28 @@ const SET_EXPOSURE := {
 	"place:tower_roof": 0.75,
 	"place:mercy_infected": 0.75,
 	"place:pit_garage": 0.6,
-	"place:sealed_forge": 1.5,
-	"place:foundry_ruins": 1.5,
+	"place:sealed_forge": 1.1,
+	"place:foundry_ruins": 1.7,
 	"place:the_pit": 1.7,
-	"place:old_lab": 1.5,
+	"place:old_lab": 1.1,
 	"place:marr_lockup": 1.15,
 }
 const MOOD_EXPOSURE := {"crown": 0.75, "day": 0.75, "lab": 0.75}
+## Dark places get extra lamps and details when they are used as a set.
+const SET_FITTINGS := {
+	"place:sealed_forge": "forge_fittings",
+	"place:foundry_ruins": "ruin_fittings",
+	"place:old_lab": "lab_fittings",
+	"place:globe_heart": "globe_fittings",
+}
+## On dark sets a light behind each person picks out their outline.
+const RIM_COLORS := {
+	"studio": Color(0.6, 0.75, 1),
+	"place:sealed_forge": Color(1, 0.65, 0.3),
+	"place:foundry_ruins": Color(1, 0.65, 0.3),
+	"place:old_lab": Color(0.5, 0.75, 1),
+	"place:globe_heart": Color(0.2, 0.9, 1),
+}
 const OVERCLOCK_COLOR := Color(1, 0.1, 0.5)
 const KESTREL_COLOR := Color(0, 0.9, 1)
 const SPEAKER_COLORS := {
@@ -187,7 +202,11 @@ func build_set(set_name: String) -> Node3D:
 		return Node3D.new()
 	# "place:lantern_market" uses a place from story/places.json as the set.
 	if set_name.begins_with("place:"):
-		return PlaceScript.make_set(set_name.trim_prefix("place:"))
+		var place: Node3D = PlaceScript.make_set(set_name.trim_prefix("place:"))
+		if SET_FITTINGS.has(set_name):
+			place.add_child(Props.make({"kind": SET_FITTINGS[set_name], "at": [0, 0, 0]}))
+		fit_to_film(set_name, place)
+		return place
 	if not SETS.has(set_name):
 		push_warning("Unknown cutscene set: " + set_name)
 		return Node3D.new()
@@ -202,6 +221,21 @@ func build_set(set_name: String) -> Node3D:
 		for i in 3:
 			materials["lens%d" % i] = override_material(level.get_node_or_null("CameraLens%d" % (i + 1)))
 	return level
+
+
+## Changes to things a place already has, which would fill or burn out a close shot.
+func fit_to_film(set_name: String, place: Node3D) -> void:
+	if set_name == "place:old_lab":
+		# The sign on the rack is shrunk to the width of the rack.
+		for sign_label: Label3D in place.find_children("*", "Label3D", false, false):
+			if sign_label.text.begins_with("TRAFFIC"):
+				sign_label.pixel_size *= 0.42
+	# Big glowing blocks, the forge's altar top and the Globe's cube, would show as blank shapes.
+	for mesh: MeshInstance3D in place.find_children("Mesh", "MeshInstance3D", true, false):
+		var box := mesh.mesh as BoxMesh
+		var look: Material = mesh.mesh.material
+		if look is StandardMaterial3D and look.emission_enabled and box.size.x > 0.65 and box.size.z > 0.65:
+			look.emission_energy_multiplier = 0.7
 
 
 ## Gives a mesh its own glowing material, so changing it doesn't change the level for gameplay.
@@ -246,6 +280,8 @@ func open_panel(index: int, first_line: int) -> void:
 	if paused and camera_tween:
 		camera_tween.pause()
 	stage_cast(panel.cast)
+	if RIM_COLORS.has(panel.set):
+		add_rim_lights(RIM_COLORS[panel.set])
 	place_props(panel.props)
 	set_mood(panel.get("mood", ""))
 	# A panel can be brightened or dimmed as a whole, and have its faces lit.
@@ -420,6 +456,20 @@ func stage_cast(cast: Array) -> void:
 			label.modulate = SPEAKER_COLORS.get(info.label.get_slice(" ", 0), Color.WHITE)
 			label.position = Vector3(0, 2.15, 0)
 			person.add_child(label)
+
+
+## A light just behind each person, as seen from the camera.
+func add_rim_lights(color: Color) -> void:
+	for person: Node3D in %Actors.get_children():
+		var away := person.position - camera.position
+		away.y = 0.0
+		away = away.normalized()
+		var light := OmniLight3D.new()
+		light.light_color = color
+		light.light_energy = 3.0
+		light.omni_range = 2.2
+		light.position = person.position + away * 0.5 + away.cross(Vector3.UP) * 0.35 + Vector3(0, 1.7, 0)
+		%Actors.add_child(light)
 
 
 func place_props(props: Array) -> void:

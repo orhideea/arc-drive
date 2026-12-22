@@ -86,8 +86,9 @@ CIRCUIT_NIGHT = [{"kind": "floodlight", "at": [46, 0, -18]}, {"kind": "floodligh
 NEON_HARBOR = [
   dict(camera=None, cast=[]),
   # Flux under the harbour.
-  dict(set="studio", camera=[[0, 2.8, 9], [0, 2.6, -2]], mood="flux", cast=[], props=[{"kind": "flux_veins", "at": [0, 0, 0]}, light(-5, 2, 1.5, "#3868b0", 2.5, 9), light(5, 4, 1.5, "#a06028", 2.5, 9),
-                                   light(0, 0, 1.5, "#305878", 2.0, 8)]),
+  dict(set="studio", camera=[[0, 1.2, 6.2], [0, 0.9, -2]], mood="flux", props=[{"kind": "flux_veins", "at": [0, 0, 0]}],
+       cast=[at("miner", -2.6, -0.9, (-1, -3), "Idle_Lantern", -1.5), at("miner", 2.4, -1.2, (1.4, -3), "Mining", -1.5),
+             at("miner", 0.6, 0.2, (0, -3), "Idle", -1.5)]),
   dict(set="studio", camera=[[1.4, 1.6, 2.4], [-0.4, 1.0, -5]], mood="mine", props=[{"kind": "mine", "at": [0, 0, 0]}],
        cast=[at("miner", 0.9, -2.6, (0.3, -2.6), "Interact", 0), at("miner", -1.6, -4.6, (-2.6, -4.6), "Mining", 0),
              at("miner", 1.2, -6.2, (0, -4), "Idle_Lantern", 0), at("miner", -0.6, -2.0, (0.3, -2.6), "Fixing_Kneeling", 0)]),

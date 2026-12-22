@@ -940,6 +940,28 @@
       "color": "#00e5ff",
       "energy": 1.5,
       "range": 3
+     },
+     {
+      "kind": "light",
+      "at": [
+       1.5,
+       3.5,
+       21
+      ],
+      "color": "#ffb040",
+      "energy": 3,
+      "range": 10
+     },
+     {
+      "kind": "light",
+      "at": [
+       -3,
+       3,
+       14
+      ],
+      "color": "#ffc070",
+      "energy": 3,
+      "range": 10
      }
     ]
    },
@@ -1020,12 +1042,12 @@
     "set": "place:sealed_forge",
     "camera": [
      [
-      2.2,
-      1.6,
-      -0.6
+      3.4,
+      2.0,
+      0.6
      ],
      [
-      3.2,
+      2.8,
       0.9,
       -1.8
      ]

@@ -45,10 +45,11 @@ STAGING.update({
  "a3_forge": [
   dict(set="place:foundry_ruins", camera=[[1.6, 1.7, 22.5], [-0.2, 1.4, 17]],
        cast=[at("aurel", -0.6, 17.2, (1, 20), "Idle_Lantern", 0), at("jax_suit", 1.0, 19.8, (-0.6, 17.2), "Idle", 0)],
-       props=[light(-0.4, 1.4, 17.6, "#ffc070", 2.5, 5), light(1.0, 1.2, 19.6, CYAN, 1.5, 3)]),
+       props=[light(-0.4, 1.4, 17.6, "#ffc070", 2.5, 5), light(1.0, 1.2, 19.6, CYAN, 1.5, 3),
+              light(1.5, 3.5, 21, AMBER, 3, 10), light(-3, 3, 14, "#ffc070", 3, 10)]),
   dict(set="place:sealed_forge", camera=[[0, 1.7, 8.0], [0, 1.2, 0]], cast=[at("jax_suit", 0.4, 5.2, (0, 0), "Idle", 0)],
        props=[light(0.4, 1.4, 4.6, CYAN, 2.5, 5)]),
-  dict(set="place:sealed_forge", camera=[[2.2, 1.6, -0.6], [3.2, 0.9, -1.8]],
+  dict(set="place:sealed_forge", camera=[[3.4, 2.0, 0.6], [2.8, 0.9, -1.8]],
        cast=[at("jax_suit", 2.3, -0.9, (3.2, -1.8), "Interact", 0)], props=[light(3.0, 1.3, -1.4, AMBER, 2, 2)]),
   dict(set="place:sealed_forge", camera=[[-2.6, 1.6, 4.0], [0, 1.2, 1.6]],
        cast=[at("aurel", -1.6, 1.8, (1.6, 2.2), "Idle_Talking", 0), at("jax_suit", 1.6, 2.2, (-1.6, 1.8), "Idle", 0)]),
