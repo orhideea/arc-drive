@@ -9,10 +9,6 @@
 [ext_resource type="PackedScene" path="res://characters/rook.tscn" id="7_r"]
 [ext_resource type="PackedScene" path="res://characters/auntie_shu.tscn" id="8_r"]
 [ext_resource type="Script" path="res://props/walker.gd" id="9_r"]
-[ext_resource type="Texture2D" path="res://assets/city/T_RedBrick_BaseColor.png" id="10_r"]
-[ext_resource type="Texture2D" path="res://assets/city/T_RedBrick_Normal.png" id="11_r"]
-[ext_resource type="Texture2D" path="res://assets/city/T_Concrete_BaseColor.png" id="12_r"]
-[ext_resource type="Texture2D" path="res://assets/city/T_Concrete_Normal.png" id="13_r"]
 [ext_resource type="Shader" path="res://props/building.gdshader" id="14_r"]
 [ext_resource type="PackedScene" path="res://props/street_light.tscn" id="15_r"]
 [ext_resource type="Script" path="res://hub/hub.gd" id="16_r"]
@@ -30,58 +26,18 @@
 [ext_resource type="PackedScene" path="res://assets/city/Building_Small_1.gltf" id="28_r"]
 [ext_resource type="PackedScene" path="res://assets/city/Prop_ACUnit.gltf" id="29_r"]
 [ext_resource type="Script" path="res://hub/kettle_dressing.gd" id="30_r"]
-
-[sub_resource type="StandardMaterial3D" id="Concrete"]
-albedo_color = Color(0.55, 0.55, 0.58, 1)
-albedo_texture = ExtResource("12_r")
-normal_enabled = true
-normal_texture = ExtResource("13_r")
-roughness = 0.85
-uv1_triplanar = true
-uv1_scale = Vector3(0.3, 0.3, 0.3)
-
-[sub_resource type="StandardMaterial3D" id="Brick"]
-albedo_texture = ExtResource("10_r")
-normal_enabled = true
-normal_texture = ExtResource("11_r")
-roughness = 0.85
-uv1_triplanar = true
-uv1_scale = Vector3(0.35, 0.35, 0.35)
-
-[sub_resource type="StandardMaterial3D" id="Floor"]
-albedo_color = Color(0.32, 0.3, 0.28, 1)
-albedo_texture = ExtResource("12_r")
-normal_enabled = true
-normal_texture = ExtResource("13_r")
-metallic = 0.0
-roughness = 0.75
-uv1_triplanar = true
-uv1_scale = Vector3(0.5, 0.5, 0.5)
-
-[sub_resource type="StandardMaterial3D" id="Asphalt"]
-albedo_color = Color(0.06, 0.06, 0.08, 1)
-metallic = 0.3
-roughness = 0.08
-
-[sub_resource type="StandardMaterial3D" id="Metal"]
-albedo_color = Color(0.2, 0.2, 0.23, 1)
-metallic = 0.8
-roughness = 0.3
-
-[sub_resource type="StandardMaterial3D" id="DarkMetal"]
-albedo_color = Color(0.08, 0.08, 0.1, 1)
-metallic = 0.7
-roughness = 0.4
+[ext_resource type="Material" path="res://materials/concrete.tres" id="mat_concrete"]
+[ext_resource type="Material" path="res://materials/brick.tres" id="mat_brick"]
+[ext_resource type="Material" path="res://materials/garage_floor.tres" id="mat_garage_floor"]
+[ext_resource type="Material" path="res://materials/wet_asphalt.tres" id="mat_wet_asphalt"]
+[ext_resource type="Material" path="res://materials/metal_plates.tres" id="mat_metal_plates"]
+[ext_resource type="Material" path="res://materials/dark_metal.tres" id="mat_dark_metal"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="mat_wood"]
 
 [sub_resource type="StandardMaterial3D" id="Brass"]
 albedo_color = Color(0.75, 0.55, 0.25, 1)
 metallic = 0.9
 roughness = 0.3
-
-[sub_resource type="StandardMaterial3D" id="Wood"]
-albedo_color = Color(0.3, 0.2, 0.12, 1)
-metallic = 0.0
-roughness = 0.8
 
 [sub_resource type="StandardMaterial3D" id="Tarp"]
 albedo_color = Color(0.12, 0.18, 0.14, 1)
@@ -151,7 +107,7 @@ render_priority = 0
 shader = ExtResource("14_r")
 
 [sub_resource type="BoxMesh" id="BoxMesh_1"]
-material = SubResource("Asphalt")
+material = ExtResource("mat_wet_asphalt")
 size = Vector3(140, 1, 18)
 
 [sub_resource type="BoxShape3D" id="BoxShape_1"]
@@ -197,7 +153,7 @@ size = Vector3(20.64, 28, 16.62)
 size = Vector3(12.46, 17, 12.53)
 
 [sub_resource type="BoxMesh" id="BoxMesh_15"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.5, 2.6, 0.08)
 
 [sub_resource type="BoxShape3D" id="BoxShape_15"]
@@ -214,7 +170,7 @@ size = Vector3(20.64, 28, 16.62)
 size = Vector3(15.06, 25, 12.79)
 
 [sub_resource type="BoxMesh" id="BoxMesh_19"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.5, 2.6, 0.08)
 
 [sub_resource type="BoxShape3D" id="BoxShape_19"]
@@ -228,7 +184,7 @@ size = Vector3(1.5, 0.06, 0.1)
 size = Vector3(12.46, 17, 12.53)
 
 [sub_resource type="BoxMesh" id="BoxMesh_22"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.5, 2.6, 0.08)
 
 [sub_resource type="BoxShape3D" id="BoxShape_22"]
@@ -242,7 +198,7 @@ size = Vector3(1.5, 0.06, 0.1)
 size = Vector3(15.06, 25, 12.79)
 
 [sub_resource type="BoxMesh" id="BoxMesh_25"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.5, 2.6, 0.08)
 
 [sub_resource type="BoxShape3D" id="BoxShape_25"]
@@ -256,35 +212,35 @@ size = Vector3(1.5, 0.06, 0.1)
 size = Vector3(20.64, 28, 16.62)
 
 [sub_resource type="BoxMesh" id="BoxMesh_28"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(140, 1.2, 12)
 
 [sub_resource type="BoxShape3D" id="BoxShape_28"]
 size = Vector3(140, 1.2, 12)
 
 [sub_resource type="BoxMesh" id="BoxMesh_29"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(1.6, 10.5, 1.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape_29"]
 size = Vector3(1.6, 10.5, 1.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_30"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(1.6, 10.5, 1.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape_30"]
 size = Vector3(1.6, 10.5, 1.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_31"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(1.6, 10.5, 1.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape_31"]
 size = Vector3(1.6, 10.5, 1.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_32"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(1.6, 10.5, 1.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape_32"]
@@ -403,21 +359,21 @@ material = SubResource("GlowMagenta")
 size = Vector3(4, 0.1, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_61"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(1, 6, 30)
 
 [sub_resource type="BoxShape3D" id="BoxShape_61"]
 size = Vector3(1, 6, 30)
 
 [sub_resource type="BoxMesh" id="BoxMesh_62"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(1, 6, 30)
 
 [sub_resource type="BoxShape3D" id="BoxShape_62"]
 size = Vector3(1, 6, 30)
 
 [sub_resource type="BoxMesh" id="BoxMesh_63"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.6, 1.2, 14)
 
 [sub_resource type="BoxShape3D" id="BoxShape_63"]
@@ -431,7 +387,7 @@ size = Vector3(0.62, 0.15, 14)
 radius = 3
 
 [sub_resource type="BoxMesh" id="BoxMesh_65"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.6, 1.2, 14)
 
 [sub_resource type="BoxShape3D" id="BoxShape_65"]
@@ -445,14 +401,14 @@ size = Vector3(0.62, 0.15, 14)
 radius = 3
 
 [sub_resource type="BoxMesh" id="BoxMesh_67"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(2.5, 24, 2.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape_67"]
 size = Vector3(2.5, 24, 2.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_68"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(140, 1, 2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_69"]
@@ -463,14 +419,14 @@ size = Vector3(140, 0.15, 0.3)
 radius = 1.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_70"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.25, 6, 0.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape_70"]
 size = Vector3(0.25, 6, 0.25)
 
 [sub_resource type="BoxMesh" id="BoxMesh_71"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.7, 0.5, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_72"]
@@ -478,14 +434,14 @@ material = SubResource("GlowMagenta")
 size = Vector3(0.35, 0.35, 0.05)
 
 [sub_resource type="BoxMesh" id="BoxMesh_73"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.25, 6, 0.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape_73"]
 size = Vector3(0.25, 6, 0.25)
 
 [sub_resource type="BoxMesh" id="BoxMesh_74"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.7, 0.5, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_75"]
@@ -493,14 +449,14 @@ material = SubResource("GlowMagenta")
 size = Vector3(0.35, 0.35, 0.05)
 
 [sub_resource type="BoxMesh" id="BoxMesh_76"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.25, 6, 0.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape_76"]
 size = Vector3(0.25, 6, 0.25)
 
 [sub_resource type="BoxMesh" id="BoxMesh_77"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.7, 0.5, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_78"]
@@ -511,7 +467,7 @@ size = Vector3(0.35, 0.35, 0.05)
 radius = 1.3
 
 [sub_resource type="BoxMesh" id="BoxMesh_79"]
-material = SubResource("Wood")
+material = ExtResource("mat_wood")
 size = Vector3(4, 1.1, 1.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape_79"]
@@ -522,11 +478,11 @@ material = SubResource("GlowAmber")
 size = Vector3(5, 0.15, 2.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_81"]
-material = SubResource("Wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.12, 2.6, 0.12)
 
 [sub_resource type="BoxMesh" id="BoxMesh_82"]
-material = SubResource("Wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.12, 2.6, 0.12)
 
 [sub_resource type="SphereShape3D" id="Sphere_Noodles"]
@@ -553,7 +509,7 @@ radius = 1.2
 radius = 1.6
 
 [sub_resource type="BoxMesh" id="BoxMesh_85"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.9, 0.3, 0.9)
 
 [sub_resource type="BoxMesh" id="BoxMesh_86"]
@@ -572,7 +528,7 @@ emission = Color(0, 0.9, 1, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_87"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 3.12, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_88"]
@@ -588,7 +544,7 @@ emission = Color(1, 0.15, 0.5, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_89"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 3.12, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_90"]
@@ -604,7 +560,7 @@ emission = Color(1, 0.65, 0.15, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_91"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 3.54, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_92"]
@@ -620,7 +576,7 @@ emission = Color(0.5, 1, 0.4, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_93"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 2.7, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_94"]
@@ -636,7 +592,7 @@ emission = Color(0.7, 0.4, 1, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_95"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 2.28, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_96"]
@@ -652,7 +608,7 @@ emission = Color(0, 0.9, 1, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_97"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 3.54, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_98"]
@@ -668,7 +624,7 @@ emission = Color(1, 0.15, 0.5, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_99"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 2.7, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_100"]
@@ -684,7 +640,7 @@ emission = Color(1, 0.65, 0.15, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_101"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 1.86, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_102"]
@@ -700,7 +656,7 @@ emission = Color(0.5, 1, 0.4, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_103"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 3.12, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_104"]
@@ -716,7 +672,7 @@ emission = Color(0.7, 0.4, 1, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_105"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 3.96, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_106"]
@@ -732,7 +688,7 @@ emission = Color(0, 0.9, 1, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_107"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 3.54, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_108"]
@@ -748,7 +704,7 @@ emission = Color(1, 0.15, 0.5, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_109"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 3.54, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_110"]
@@ -764,7 +720,7 @@ emission = Color(1, 0.65, 0.15, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_111"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 3.12, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_112"]
@@ -780,7 +736,7 @@ emission = Color(0.5, 1, 0.4, 1)
 emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_113"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.18, 3.12, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_114"]
@@ -870,46 +826,46 @@ material = SubResource("Puddle")
 size = Vector3(2.4645, 0.01, 1.6024)
 
 [sub_resource type="BoxMesh" id="BoxMesh_131"]
-material = SubResource("Floor")
+material = ExtResource("mat_garage_floor")
 size = Vector3(16, 0.3, 14)
 
 [sub_resource type="BoxShape3D" id="BoxShape_131"]
 size = Vector3(16, 0.3, 14)
 
 [sub_resource type="BoxMesh" id="BoxMesh_132"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(16, 0.3, 14)
 
 [sub_resource type="BoxMesh" id="BoxMesh_133"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(16, 5.5, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape_133"]
 size = Vector3(16, 5.5, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_134"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(0.4, 5.5, 2.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape_134"]
 size = Vector3(0.4, 5.5, 2.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_135"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(0.4, 5.5, 10.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape_135"]
 size = Vector3(0.4, 5.5, 10.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_136"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(0.4, 3.2, 1.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape_136"]
 size = Vector3(0.4, 3.2, 1.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_137"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.08, 2.3, 1.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape_137"]
@@ -919,14 +875,14 @@ size = Vector3(0.08, 2.3, 1.2)
 radius = 0.9
 
 [sub_resource type="BoxMesh" id="BoxMesh_138"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(3, 0.3, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape_138"]
 size = Vector3(3, 0.3, 5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_139"]
-material = SubResource("Brick")
+material = ExtResource("mat_brick")
 size = Vector3(0.4, 5.5, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape_139"]
@@ -937,39 +893,39 @@ material = SubResource("GlowAmber")
 size = Vector3(0.25, 0.3, 0.25)
 
 [sub_resource type="BoxMesh" id="BoxMesh_141"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(0.4, 5.5, 14)
 
 [sub_resource type="BoxShape3D" id="BoxShape_141"]
 size = Vector3(0.4, 5.5, 14)
 
 [sub_resource type="BoxMesh" id="BoxMesh_142"]
-material = SubResource("Brick")
+material = ExtResource("mat_brick")
 size = Vector3(5, 5.5, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape_142"]
 size = Vector3(5, 5.5, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_143"]
-material = SubResource("Brick")
+material = ExtResource("mat_brick")
 size = Vector3(5, 5.5, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape_143"]
 size = Vector3(5, 5.5, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_144"]
-material = SubResource("Brick")
+material = ExtResource("mat_brick")
 size = Vector3(6, 1.3, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape_144"]
 size = Vector3(6, 1.3, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_145"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(6.2, 0.6, 0.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_146"]
-material = SubResource("Brick")
+material = ExtResource("mat_brick")
 size = Vector3(17, 5, 14.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape_146"]
@@ -987,11 +943,11 @@ material = SubResource("GlowWhite")
 size = Vector3(3, 0.08, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_149"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.02, 2, 0.02)
 
 [sub_resource type="BoxMesh" id="BoxMesh_150"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.5, 0.2, 0.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_151"]
@@ -999,106 +955,106 @@ material = SubResource("GlowWhite")
 size = Vector3(0.2, 0.06, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_152"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxShape3D" id="BoxShape_152"]
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxMesh" id="BoxMesh_153"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxShape3D" id="BoxShape_153"]
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxMesh" id="BoxMesh_154"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxShape3D" id="BoxShape_154"]
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxMesh" id="BoxMesh_155"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxShape3D" id="BoxShape_155"]
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxMesh" id="BoxMesh_156"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxShape3D" id="BoxShape_156"]
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxMesh" id="BoxMesh_157"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxShape3D" id="BoxShape_157"]
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxMesh" id="BoxMesh_158"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxShape3D" id="BoxShape_158"]
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxMesh" id="BoxMesh_159"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxShape3D" id="BoxShape_159"]
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxMesh" id="BoxMesh_160"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxShape3D" id="BoxShape_160"]
 size = Vector3(1.4, 0.15, 0.45)
 
 [sub_resource type="BoxMesh" id="BoxMesh_161"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.05, 0.05, 4.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_162"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(1.3, 0.1, 1.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_163"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(2.4, 0.15, 4.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape_163"]
 size = Vector3(2.4, 0.15, 4.8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_164"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.2, 1.8, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape_164"]
 size = Vector3(0.2, 1.8, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_165"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.2, 1.8, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape_165"]
 size = Vector3(0.2, 1.8, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_166"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.2, 1.8, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape_166"]
 size = Vector3(0.2, 1.8, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_167"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.2, 1.8, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape_167"]
@@ -1108,18 +1064,18 @@ size = Vector3(0.2, 1.8, 0.2)
 radius = 1.6
 
 [sub_resource type="BoxMesh" id="BoxMesh_168"]
-material = SubResource("Wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.9, 1, 4)
 
 [sub_resource type="BoxShape3D" id="BoxShape_168"]
 size = Vector3(0.9, 1, 4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_169"]
-material = SubResource("Wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.4, 0.05, 4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_170"]
-material = SubResource("Wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.4, 0.05, 4)
 
 [sub_resource type="StandardMaterial3D" id="BurntFlux"]
@@ -1167,54 +1123,54 @@ size = Vector3(0.3, 0.035, 0.03)
 radius = 0.8
 
 [sub_resource type="BoxMesh" id="BoxMesh_175"]
-material = SubResource("Wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.1, 2, 4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_176"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.08, 0.6055, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_177"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.08, 0.4091, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_178"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.08, 0.6692, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_179"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.08, 0.7584, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_180"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.08, 0.3832, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_181"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.08, 0.4389, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_182"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.08, 0.5153, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_183"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.08, 0.6532, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_184"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.08, 0.6414, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_185"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.08, 0.4154, 0.08)
 
 [sub_resource type="SphereShape3D" id="Sphere_ToolWall"]
 radius = 1.2
 
 [sub_resource type="BoxMesh" id="BoxMesh_186"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.6, 0.9, 0.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape_186"]
@@ -1238,7 +1194,7 @@ rings = 3
 radius = 0.8
 
 [sub_resource type="BoxMesh" id="BoxMesh_188"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.9, 1.9, 0.7)
 
 [sub_resource type="BoxShape3D" id="BoxShape_188"]
@@ -1249,7 +1205,7 @@ material = SubResource("Tarp")
 size = Vector3(1.1, 1.6, 0.85)
 
 [sub_resource type="BoxMesh" id="BoxMesh_190"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.8, 1, 0.7)
 
 [sub_resource type="BoxShape3D" id="BoxShape_190"]
@@ -1263,7 +1219,7 @@ size = Vector3(0.15, 0.15, 0.03)
 radius = 0.8
 
 [sub_resource type="TorusMesh" id="TyreMesh"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 inner_radius = 0.2
 outer_radius = 0.38
 
@@ -1285,7 +1241,7 @@ size = Vector3(0.02, 0.25, 0.35)
 radius = 0.6
 
 [sub_resource type="BoxMesh" id="BoxMesh_194"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.4, 0.25, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_195"]
@@ -1319,7 +1275,7 @@ size = Vector3(0.05, 1, 1.6)
 radius = 0.8
 
 [sub_resource type="BoxMesh" id="BoxMesh_198"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(0.05, 1.2, 1.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_199"]
@@ -1352,45 +1308,45 @@ radius = 0.12
 height = 0.24
 
 [sub_resource type="CylinderMesh" id="TankMesh"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 top_radius = 0.8
 bottom_radius = 0.8
 height = 2
 
 [sub_resource type="BoxMesh" id="BoxMesh_200"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.1, 1.2, 0.1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_201"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(1.2, 1.2, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_202"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.3, 0.3, 1.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_203"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(17, 0.3, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_204"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.2, 44, 1.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_205"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(3.2, 0.3, 3.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_206"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(2.6, 0.3, 2.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_207"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(2, 0.3, 2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_208"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(3.5, 0.3, 3.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_209"]
@@ -1398,35 +1354,35 @@ material = SubResource("GlowMagenta")
 size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_210"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(6, 0.15, 18)
 
 [sub_resource type="BoxShape3D" id="BoxShape_210"]
 size = Vector3(6, 0.15, 18)
 
 [sub_resource type="BoxMesh" id="BoxMesh_211"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(22, 0.15, 13)
 
 [sub_resource type="BoxShape3D" id="BoxShape_211"]
 size = Vector3(22, 0.15, 13)
 
 [sub_resource type="BoxMesh" id="BoxMesh_212"]
-material = SubResource("Brick")
+material = ExtResource("mat_brick")
 size = Vector3(22, 6, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape_212"]
 size = Vector3(22, 6, 0.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_213"]
-material = SubResource("Brick")
+material = ExtResource("mat_brick")
 size = Vector3(0.5, 6, 10)
 
 [sub_resource type="BoxShape3D" id="BoxShape_213"]
 size = Vector3(0.5, 6, 10)
 
 [sub_resource type="BoxMesh" id="BoxMesh_214"]
-material = SubResource("Brick")
+material = ExtResource("mat_brick")
 size = Vector3(0.5, 6, 14)
 
 [sub_resource type="BoxShape3D" id="BoxShape_214"]
@@ -1445,7 +1401,7 @@ material = SubResource("GlowAmber")
 size = Vector3(0.2, 0.3, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_218"]
-material = SubResource("Metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(0.15, 0.15, 18)
 
 [sub_resource type="BoxMesh" id="BoxMesh_219"]
@@ -1460,28 +1416,28 @@ size = Vector3(1.8, 1.3, 1.1)
 size = Vector3(1.8, 1.3, 1.1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_221"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.85, 0.08, 1.15)
 
 [sub_resource type="SphereShape3D" id="Sphere_DumpsterLook"]
 radius = 1.2
 
 [sub_resource type="BoxMesh" id="BoxMesh_222"]
-material = SubResource("Wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.9, 0.9, 0.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape_222"]
 size = Vector3(0.9, 0.9, 0.9)
 
 [sub_resource type="BoxMesh" id="BoxMesh_223"]
-material = SubResource("Wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.9, 0.9, 0.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape_223"]
 size = Vector3(0.9, 0.9, 0.9)
 
 [sub_resource type="BoxMesh" id="BoxMesh_224"]
-material = SubResource("Wood")
+material = ExtResource("mat_wood")
 size = Vector3(0.9, 0.9, 0.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape_224"]
@@ -1500,7 +1456,7 @@ size = Vector3(2.0, 0.08, 0.02)
 radius = 1.8
 
 [sub_resource type="BoxMesh" id="BoxMesh_225"]
-material = SubResource("DarkMetal")
+material = ExtResource("mat_dark_metal")
 size = Vector3(1.4, 2.4, 0.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape_225"]

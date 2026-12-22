@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" path="res://assets/city/Building_Small_1.gltf" id="11_small"]
 [ext_resource type="PackedScene" path="res://assets/city/Building_Medium_2_001.gltf" id="12_medium"]
 [ext_resource type="PackedScene" path="res://assets/city/Building_Large_2.gltf" id="13_large"]
+[ext_resource type="Material" path="res://materials/wet_asphalt.tres" id="mat_wet_asphalt"]
+[ext_resource type="Material" path="res://materials/metal_plates.tres" id="mat_metal_plates"]
 
 [sub_resource type="Curve3D" id="Curve3D_track"]
 closed = true
@@ -24,14 +26,6 @@ _data = {
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 12
-
-[sub_resource type="StandardMaterial3D" id="Material_asphalt"]
-albedo_color = Color(0.1, 0.1, 0.12, 1)
-roughness = 0.25
-
-[sub_resource type="StandardMaterial3D" id="Material_ground"]
-albedo_color = Color(0.05, 0.05, 0.06, 1)
-roughness = 0.6
 
 [sub_resource type="StandardMaterial3D" id="Material_magenta"]
 albedo_color = Color(1, 0.1, 0.55, 1)
@@ -51,13 +45,8 @@ emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 1.5
 
-[sub_resource type="StandardMaterial3D" id="Material_metal"]
-albedo_color = Color(0.15, 0.15, 0.18, 1)
-metallic = 0.8
-roughness = 0.3
-
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
-material = SubResource("Material_ground")
+material = ExtResource("mat_wet_asphalt")
 size = Vector2(900, 900)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
@@ -68,11 +57,11 @@ material = SubResource("Material_white_line")
 size = Vector3(1.2, 0.02, 18)
 
 [sub_resource type="BoxMesh" id="BoxMesh_gantry_post"]
-material = SubResource("Material_metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(1, 9, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_gantry_beam"]
-material = SubResource("Material_metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(1.5, 1.6, 22)
 
 [sub_resource type="BoxMesh" id="BoxMesh_gantry_strip"]
@@ -99,7 +88,7 @@ size = Vector3(1, 1, 1)
 size = Vector3(1, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_stand"]
-material = SubResource("Material_metal")
+material = ExtResource("mat_metal_plates")
 size = Vector3(60, 1, 4)
 
 [node name="Circuit" type="Node3D"]
@@ -136,7 +125,7 @@ path_interval_type = 0
 path_interval = 2.0
 path_rotation = 1
 path_joined = true
-material = SubResource("Material_asphalt")
+material = ExtResource("mat_wet_asphalt")
 
 [node name="LeftWallNeon" type="CSGPolygon3D" parent="."]
 polygon = PackedVector2Array(-10.5, 1, -10.1, 1, -10.1, 1.12, -10.5, 1.12)

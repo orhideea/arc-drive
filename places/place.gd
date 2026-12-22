@@ -275,19 +275,41 @@ func build_room() -> void:
 	environment.environment.ambient_light_energy = data.ambient[1]
 	add_child(environment)
 
-	add_box(Vector3(size.x, 0.2, size.z), Vector3(0, -0.1, 0), Color.html(data.floor))
+	var floor_color := Color.html(data.floor)
+	var ground := add_box(Vector3(size.x, 0.2, size.z), Vector3(0, -0.1, 0), floor_color)
+	ground.get_node("Mesh").mesh.material = Surfaces.tinted(floor_surface(floor_color, outdoor), floor_color)
 	var height := WALL_HEIGHT if outdoor else size.y
 	var wall_color := Color.html(data.get("walls", "#000000"))
+	var wall_look := wall_surface(wall_color)
 	var half := size / 2.0
 	for side: float in [-1.0, 1.0]:
 		var long_wall := add_box(Vector3(size.x, height, 0.2), Vector3(0, height / 2.0, side * (half.z + 0.1)), wall_color)
 		var short_wall := add_box(Vector3(0.2, height, size.z), Vector3(side * (half.x + 0.1), height / 2.0, 0), wall_color)
 		long_wall.get_node("Mesh").visible = not outdoor
 		short_wall.get_node("Mesh").visible = not outdoor
+		long_wall.get_node("Mesh").mesh.material = Surfaces.tinted(wall_look, wall_color)
+		short_wall.get_node("Mesh").mesh.material = Surfaces.tinted(wall_look, wall_color)
 	if not outdoor:
 		add_box(Vector3(size.x, 0.2, size.z), Vector3(0, size.y + 0.1, 0), wall_color.darkened(0.3))
 		if not data.get("exit", {}).get("spot", "station") in ["station", "manhole"]:
 			add_exit_door(half.z)
+
+
+## Wet concrete outside, tiles on a pale floor such as the hospital's, boards on a warm
+## brown one and concrete everywhere else.
+static func floor_surface(color: Color, outdoor: bool) -> StandardMaterial3D:
+	if outdoor:
+		return Surfaces.WET_CONCRETE
+	if color.get_luminance() > 0.5:
+		return Surfaces.TILES
+	return Surfaces.WOOD if color.r > color.b + 0.04 else Surfaces.CONCRETE
+
+
+## Plaster on pale walls, brick on warm ones and concrete on the rest.
+static func wall_surface(color: Color) -> StandardMaterial3D:
+	if color.get_luminance() > 0.5:
+		return Surfaces.PLASTER
+	return Surfaces.BRICK if color.r > color.b + 0.1 else Surfaces.CONCRETE
 
 
 ## A door in the far wall behind the exit, facing into the room. It swings open as Jax leaves.
@@ -324,14 +346,15 @@ func add_box(size: Vector3, at: Vector3, color: Color, glow := false, solid := t
 	mesh.name = "Mesh"
 	var box := BoxMesh.new()
 	box.size = size
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.roughness = 0.7
 	if glow:
+		var material := StandardMaterial3D.new()
+		material.albedo_color = color
 		material.emission_enabled = true
 		material.emission = color
 		material.emission_energy_multiplier = 2.0
-	box.material = material
+		box.material = material
+	else:
+		box.material = Surfaces.worn(color, size)
 	mesh.mesh = box
 	holder.add_child(mesh)
 	if solid:

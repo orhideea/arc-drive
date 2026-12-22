@@ -12,8 +12,6 @@ extends Node3D
 ## This runs in the game and in cutscenes that use the street as their set.
 
 const GRAFFITI_FONT := preload("res://assets/fonts/SedgwickAveDisplay-Regular.ttf")
-const CONCRETE := preload("res://assets/city/T_Concrete_BaseColor.png")
-const CONCRETE_NORMAL := preload("res://assets/city/T_Concrete_Normal.png")
 const STREET_LIGHT := preload("res://props/street_light.tscn")
 
 const MAGENTA := Color(1, 0.1, 0.55)
@@ -85,7 +83,10 @@ var time := 0.0
 
 func _ready() -> void:
 	blinkers = paint(Color(1, 0.1, 0.1), 4.0)
+	Surfaces.wet_streets(hub.get_node("Street"))
+	add_puddles()
 	build_tunnel()
+	add_wall_detail()
 	for ladder: Array in LADDERS:
 		add_ladder_and_pothole(ladder[0], ladder[1] == "north")
 	for path: Array in DRONE_PATHS:
@@ -116,14 +117,7 @@ func _process(delta: float) -> void:
 # ---------- The tunnel ----------
 
 func build_tunnel() -> void:
-	var rock := StandardMaterial3D.new()
-	rock.albedo_texture = CONCRETE
-	rock.albedo_color = Color(0.22, 0.22, 0.25)
-	rock.normal_enabled = true
-	rock.normal_texture = CONCRETE_NORMAL
-	rock.roughness = 0.7
-	rock.uv1_triplanar = true
-	rock.uv1_scale = Vector3.ONE * 0.08
+	var rock := Surfaces.TUNNEL_ROCK
 	var length := TUNNEL_END * 2.0
 	var width := TUNNEL_SOUTH - TUNNEL_NORTH
 	var middle_z := (TUNNEL_SOUTH + TUNNEL_NORTH) / 2.0
@@ -153,6 +147,78 @@ func build_tunnel() -> void:
 		var run := cylinder(self, 0.7, length, Vector3(0, TUNNEL_ROOF - 4.5, z), pipe)
 		run.rotation.z = PI / 2.0
 		shadowless(run)
+
+
+## The bottom of the tunnel walls: a wet concrete plinth, a ledge higher up, pipes along
+## and up the walls, and vents. The many pipes and vents are each drawn as one mesh.
+func add_wall_detail() -> void:
+	var length := TUNNEL_END * 2.0
+	var pipes: Array[Transform3D] = []
+	var vents: Array[Transform3D] = []
+	for north: bool in [true, false]:
+		var out := 1.0 if north else -1.0
+		var wall_z := TUNNEL_NORTH if north else TUNNEL_SOUTH
+		shadowless(box(self, Vector3(length, 1.5, 0.6), Vector3(0, 0.75, wall_z + out * 0.3), Surfaces.WET_CONCRETE))
+		shadowless(box(self, Vector3(length, 0.6, 0.9), Vector3(0, 18.0, wall_z + out * 0.45), Surfaces.TUNNEL_ROCK))
+		for height: float in [7.0, 7.8]:
+			var run := cylinder(self, 0.22, length, Vector3(0, height, wall_z + out * 0.5), Surfaces.RUSTY_METAL)
+			run.rotation.z = PI / 2.0
+			shadowless(run)
+		# Between the roof ribs, clear of the ladders.
+		var x := -TUNNEL_END + 17.0
+		while x < TUNNEL_END:
+			if not has_ladder_near(x, north):
+				pipes.append(Transform3D(Basis.IDENTITY, Vector3(x, TUNNEL_ROOF / 2.0, wall_z + out * 0.4)))
+			if not has_ladder_near(x + 6.0, north):
+				vents.append(Transform3D(Basis.IDENTITY, Vector3(x + 6.0, 4.0, wall_z + out * 0.15)))
+			x += 24.0
+	var pipe := CylinderMesh.new()
+	pipe.top_radius = 0.25
+	pipe.bottom_radius = 0.25
+	pipe.height = TUNNEL_ROOF
+	pipe.radial_segments = 12
+	add_repeats(pipe, Surfaces.RUSTY_METAL, pipes)
+	var vent := BoxMesh.new()
+	vent.size = Vector3(2.4, 1.4, 0.3)
+	add_repeats(vent, Surfaces.tinted(Surfaces.CORRUGATED_METAL, Color(0.3, 0.3, 0.32)), vents)
+
+
+func has_ladder_near(x: float, north: bool) -> bool:
+	for ladder: Array in LADDERS:
+		if (ladder[1] == "north") == north and absf(ladder[0] - x) < 2.5:
+			return true
+	return false
+
+
+## Water drips through the roof, so the street and pavements are covered in puddles:
+## dark, mirror-smooth patches that pick up the neon.
+func add_puddles() -> void:
+	var water := Color(0.01, 0.01, 0.015)
+	var shape := GradientTexture2D.new()
+	shape.fill = GradientTexture2D.FILL_RADIAL
+	shape.fill_from = Vector2(0.5, 0.5)
+	shape.fill_to = Vector2(1.0, 0.5)
+	shape.gradient = Gradient.new()
+	shape.gradient.set_color(0, water)
+	shape.gradient.set_color(1, Color(water, 0.0))
+	shape.gradient.add_point(0.7, Color(water, 0.9))
+	# Occlusion, roughness and metal: no roughness at all, so the water mirrors the lights.
+	var smooth := GradientTexture2D.new()
+	smooth.gradient = Gradient.new()
+	smooth.gradient.set_color(0, Color(1, 0, 0))
+	smooth.gradient.set_color(1, Color(1, 0, 0))
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 31
+	for i in 40:
+		var puddle := Decal.new()
+		puddle.texture_albedo = shape
+		puddle.texture_orm = smooth
+		puddle.albedo_mix = 0.6
+		var width := dice.randf_range(1.0, 4.0)
+		puddle.size = Vector3(width, 0.6, width * dice.randf_range(0.3, 0.8))
+		puddle.position = Vector3(dice.randf_range(-62, 62), 0.25, dice.randf_range(-3, 19))
+		puddle.rotation.y = dice.randf_range(0, PI)
+		add_child(puddle)
 
 
 ## A ladder up the tunnel wall into a pothole in the roof. Helix has fenced the pothole off.
@@ -786,7 +852,9 @@ func paint(color: Color, glow := 0.0, metallic := 0.0) -> StandardMaterial3D:
 	var key := "%s %s %s" % [color, glow, metallic]
 	if materials.has(key):
 		return materials[key]
-	var material := StandardMaterial3D.new()
+	# Solid paint gets scuffs and dents; glowing and see-through things stay smooth.
+	var is_solid := glow == 0.0 and color.a >= 1.0
+	var material: StandardMaterial3D = Surfaces.PAINT.duplicate() if is_solid else StandardMaterial3D.new()
 	material.albedo_color = color
 	material.metallic = metallic
 	material.roughness = 0.45 if metallic > 0.0 else 0.85
@@ -851,6 +919,21 @@ func add_solid(size: Vector3, at: Vector3) -> void:
 	shape.shape.size = size
 	solid.add_child(shape)
 	garage.add_child(solid)
+
+
+## Many copies of one mesh, drawn together.
+func add_repeats(mesh: PrimitiveMesh, material: Material, transforms: Array[Transform3D]) -> void:
+	mesh.material = material
+	var copies := MultiMesh.new()
+	copies.transform_format = MultiMesh.TRANSFORM_3D
+	copies.mesh = mesh
+	copies.instance_count = transforms.size()
+	for i in transforms.size():
+		copies.set_instance_transform(i, transforms[i])
+	var instance := MultiMeshInstance3D.new()
+	instance.multimesh = copies
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(instance)
 
 
 func shadowless(mesh: MeshInstance3D) -> void:
