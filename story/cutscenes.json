@@ -6999,7 +6999,7 @@
     ],
     "lights": "lamp",
     "screen": "overclock",
-    "screen_text": "FORTY MILLION CREDITS",
+    "screen_text": "FORTY MILLION\nCREDITS",
     "cast": []
    },
    {
@@ -7115,7 +7115,7 @@
      ]
     ],
     "lights": "lamp",
-    "screen_text": "02:51  SHUTTER  OPENED\nVALID CODE",
+    "screen_text": "02:51\nSHUTTER OPENED\nVALID CODE",
     "cast": []
    },
    {
@@ -7185,16 +7185,12 @@
    {
     "place": "KETTLE STREET, NIGHT, TWO WEEKS LATER",
     "notes": [
-     "The garage has a new brushed-steel shutter with a cyan keypad. The cut marks from the ambush are still visible in the concrete. Rain has stopped; the street is wet."
+     "The garage has a new brushed-steel shutter with a cyan keypad. The cut marks from the ambush are still visible in the concrete. Rain has stopped; the street is wet.",
+     "No caption. The time jump shows in the picture: Jax’s cuts have healed and the garage shutter has been patched."
     ],
     "sfx": "",
     "tags": [],
-    "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "No caption. The time jump shows in the picture: Jax’s cuts have healed and the garage shutter has been patched."
-     }
-    ],
+    "lines": [],
     "map_labels": [],
     "camera": [
      [
