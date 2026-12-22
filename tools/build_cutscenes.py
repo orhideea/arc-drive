@@ -235,7 +235,7 @@ FIRST_LIGHT = [
        props=[light(7.4, 2.5, -10.9, MAGENTA, 1.5, 2)]),
   dict(camera=[[5.0, 1.8, -8.6], [6.8, 1.1, -10.0]], lights="lamp", core="dark", cameras="white", exposure=0.8, cast=[sit("jax", 6.2, -10.3, (7.1, -9.6), seat=0.65, floor=F, pose="Sitting_Talking")],
        props=[stool(6.2, -10.3), light(7.2, 1.3, -9.3, AMBER, 1.0, 2.0)]),
-  dict(camera=[[5.6, 1.7, -8.6], [7.0, 1.1, -9.9]], lights="lamp", core="dark", cameras="white", exposure=0.6, cast=[sit("jax", 6.2, -10.3, (7.1, -9.6), seat=0.65, floor=F)],
+  dict(camera=[[5.6, 1.7, -8.6], [7.0, 1.1, -9.9]], lights="lamp", core="dark", cameras="white", exposure=0.4, cast=[sit("jax", 6.2, -10.3, (7.1, -9.6), seat=0.65, floor=F)],
        props=[stool(6.2, -10.3), light(7.2, 1.3, -9.3, AMBER, 2.0, 2.5), {"kind": "fire", "at": [7.1, 1.1, -9.6], "size": 0.2}]),
   dict(camera=[[2.4, 2.0, -7.2], [6.8, 1.6, -10.6]], lights="off", core="bright", cameras="white", cast=[at("jax", 6.3, -10.9, CORE, "Idle")]),
   dict(camera=[[5.0, 1.7, -9.2], [6.6, 1.4, -10.6]], lights="lamp", core="bright", cameras="white", cast=[at("jax", 6.3, -11.0, CORE, "Idle_Torch")]),

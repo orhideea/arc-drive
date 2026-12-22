@@ -11143,7 +11143,7 @@
     "lights": "lamp",
     "core": "dark",
     "cameras": "white",
-    "exposure": 0.6,
+    "exposure": 0.4,
     "cast": [
      {
       "who": "jax",
