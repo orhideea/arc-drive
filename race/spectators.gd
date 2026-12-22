@@ -1,18 +1,22 @@
 extends Node3D
 ## Crowds behind fences and in grandstands along the track, and tall light towers with
-## cameras that watch the race. The crowd is drawn with MultiMeshes, so it costs very little:
-## each person is a pair of legs, a top with arms, skin and hair, each in its own colour.
+## cameras that watch the race. The crowd is made of Persons like the cast, baked into still
+## meshes and drawn with MultiMeshes, so thousands of them cost little.
 
 @export var race_line: Path3D
 
-const SHIRT_COLORS := [Color(0.62, 0.14, 0.22), Color(0.1, 0.42, 0.62), Color(0.68, 0.46, 0.1), Color(0.34, 0.16, 0.5), Color(0.12, 0.45, 0.24), Color(0.55, 0.55, 0.6), Color(0.14, 0.14, 0.2)]
-const SKIN_COLORS := [Color(0.95, 0.76, 0.62), Color(0.85, 0.62, 0.45), Color(0.62, 0.42, 0.28), Color(0.4, 0.26, 0.18)]
-const TROUSER_COLORS := [Color(0.1, 0.12, 0.2), Color(0.16, 0.16, 0.18), Color(0.3, 0.24, 0.18), Color(0.12, 0.2, 0.3)]
-const HAIR_COLORS := [Color(0.07, 0.05, 0.04), Color(0.3, 0.17, 0.08), Color(0.7, 0.55, 0.3), Color(0.9, 0.15, 0.55), Color(0.1, 0.7, 0.9)]
+const Townsfolk := preload("res://characters/townsfolk.gd")
+const CrowdFigure := preload("res://race/crowd_figure.gd")
 const METAL := Color(0.2, 0.2, 0.24)
 ## How far from the centre line the fences stand. The road's rails are about 10 metres out.
 const FENCE_DISTANCE := 12.5
 const STAND_LENGTH := 24.0
+## How many different people the crowd is made of, standing and cheering.
+const STANDING_LOOKS := 12
+const CHEERING_LOOKS := 6
+## The crowd is drawn in squares of this size, in full detail when the camera is near one.
+const BLOCK := 40.0
+const NEAR := 65.0
 
 var random := RandomNumberGenerator.new()
 ## Where each person stands. Some cheer with their arms up, so there are two lists.
@@ -29,99 +33,58 @@ func _ready() -> void:
 	fill_built_stands()
 	add_towers()
 
-	add_people(standing, false)
-	add_people(cheering, true)
-	var colors: Array[Color] = []
-	colors.resize(metalwork.size())
-	colors.fill(METAL)
-	add_multimesh(BoxMesh.new(), metalwork, colors)
-
-
-## Draws one person at each spot, with random clothes, skin and hair. Returns the legs, tops,
-## skin and hair, in that order.
-func add_people(spots: Array[Transform3D], arms_up: bool, shirts := SHIRT_COLORS, coats := false) -> Array[MultiMeshInstance3D]:
-	var legs: Array[Array] = []
-	var top: Array[Array] = [[capsule(0.18, 0.66), Vector3(0, 1.14, 0), 0.0, 0.62]]
-	var skin: Array[Array] = [[ball(0.12), Vector3(0, 1.63, 0), 0.0, 1.0], [tube(0.045, 0.05, 0.1), Vector3(0, 1.48, 0), 0.0, 1.0]]
-	var hair: Array[Array] = [[ball(0.13), Vector3(0, 1.67, -0.035), 0.0, 1.0]]
-	for side: float in [-1.0, 1.0]:
-		legs.append([tube(0.085, 0.055, 0.86), Vector3(side * 0.09, 0.43, 0), 0.0, 1.0])
-		legs.append([tube(0.06, 0.07, 0.07), Vector3(side * 0.09, 0.04, 0.05), 0.0, 1.9])
-		var lean := side * (2.6 if arms_up else 0.14)
-		var shoulder := Vector3(side * 0.21, 1.38, 0)
-		var reach := Vector3(0, -0.56, 0).rotated(Vector3.BACK, lean)
-		top.append([tube(0.06, 0.038, 0.56), shoulder + reach / 2.0, lean, 1.0])
-		skin.append([ball(0.045), shoulder + reach * 1.06, 0.0, 1.0])
-	if coats:
-		top.append([tube(0.17, 0.27, 0.42), Vector3(0, 0.74, 0), 0.0, 0.75])
-	return [
-		add_multimesh(join(legs), spots, pick(TROUSER_COLORS, spots.size())),
-		add_multimesh(join(top), spots, pick(shirts, spots.size())),
-		add_multimesh(join(skin), spots, pick(SKIN_COLORS, spots.size())),
-		add_multimesh(join(hair), spots, pick(HAIR_COLORS, spots.size())),
-	]
-
-
-## A rounded body.
-func capsule(radius: float, height: float) -> CapsuleMesh:
-	var mesh := CapsuleMesh.new()
-	mesh.radius = radius
-	mesh.height = height
-	mesh.radial_segments = 10
-	mesh.rings = 3
-	return mesh
-
-
-## A tapered limb or body part.
-func tube(top_radius: float, bottom_radius: float, height: float) -> CylinderMesh:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = top_radius
-	mesh.bottom_radius = bottom_radius
-	mesh.height = height
-	mesh.radial_segments = 8
-	mesh.rings = 1
-	return mesh
-
-
-func ball(radius: float) -> SphereMesh:
-	var mesh := SphereMesh.new()
-	mesh.radius = radius
-	mesh.height = radius * 2.0
-	mesh.radial_segments = 10
-	mesh.rings = 6
-	return mesh
-
-
-## One mesh from several shapes, each listed as [shape, position, lean sideways, depth].
-func join(parts: Array[Array]) -> ArrayMesh:
-	var surface := SurfaceTool.new()
-	for part in parts:
-		var turned := Basis(Vector3.BACK, part[2]) * Basis.from_scale(Vector3(1, 1, part[3]))
-		surface.append_from(part[0], 0, Transform3D(turned, part[1]))
-	return surface.commit()
-
-
-func pick(colors: Array, count: int) -> Array[Color]:
-	var result: Array[Color] = []
-	for i in count:
-		result.append(colors[random.randi() % colors.size()])
-	return result
-
-
-func add_multimesh(mesh: Mesh, transforms: Array[Transform3D], colors: Array[Color]) -> MultiMeshInstance3D:
+	add_people(standing, STANDING_LOOKS, false)
+	add_people(cheering, CHEERING_LOOKS, true)
 	var material := StandardMaterial3D.new()
-	material.vertex_color_use_as_albedo = true
+	material.albedo_color = METAL
+	add_multimesh(BoxMesh.new(), metalwork, material)
+
+
+## Draws a person at each spot. A few townsfolk are dressed and posed, then copied.
+func add_people(spots: Array[Transform3D], looks: int, arms_up: bool) -> void:
+	var blocks := {}
+	for spot in spots:
+		# A Person faces -Z; the spots face +Z towards what they watch.
+		var key := [Vector2i(int(floor(spot.origin.x / BLOCK)), int(floor(spot.origin.z / BLOCK))), random.randi() % looks]
+		if not blocks.has(key):
+			blocks[key] = [] as Array[Transform3D]
+		blocks[key].append(spot * Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO))
+
+	var near: Array[ArrayMesh] = []
+	var far: Array[ArrayMesh] = []
+	for i in looks:
+		var person := Townsfolk.make(random)
+		add_child(person)
+		near.append(CrowdFigure.bake(person, arms_up, 0.12))
+		far.append(CrowdFigure.bake(person, arms_up, 0.03))
+		person.free()
+
+	var material := CrowdFigure.material(0.08 if arms_up else 0.0)
+	for key: Array in blocks:
+		var centre := Vector3((key[0].x + 0.5) * BLOCK, 0, (key[0].y + 0.5) * BLOCK)
+		# Visibility ranges are measured from the node, so each block sits at its own middle.
+		var local: Array[Transform3D] = []
+		for spot: Transform3D in blocks[key]:
+			local.append(spot.translated(-centre))
+		var close := add_multimesh(near[key[1]], local, material)
+		close.position = centre
+		close.visibility_range_end = NEAR
+		var distant := add_multimesh(far[key[1]], local, material)
+		distant.position = centre
+		distant.visibility_range_begin = NEAR
+
+
+func add_multimesh(mesh: Mesh, transforms: Array[Transform3D], material: Material) -> MultiMeshInstance3D:
 	var multimesh := MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	multimesh.use_colors = true
 	multimesh.mesh = mesh
 	multimesh.instance_count = transforms.size()
 	for i in transforms.size():
 		multimesh.set_instance_transform(i, transforms[i])
-		multimesh.set_instance_color(i, colors[i])
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = multimesh
 	instance.material_override = material
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(instance)
 	return instance
 
@@ -152,8 +115,8 @@ func is_clear(point: Vector3, clearance: float) -> bool:
 func add_person(at: Vector3, watching: Vector3) -> void:
 	var facing := Vector2(watching.x - at.x, watching.z - at.z)
 	var turn := atan2(facing.x, facing.y) + random.randf_range(-0.3, 0.3)
-	var height := random.randf_range(0.9, 1.1)
-	var spot := Transform3D(Basis(Vector3.UP, turn).scaled_local(Vector3(1, height, 1)), at)
+	var height := random.randf_range(0.93, 1.06)
+	var spot := Transform3D(Basis(Vector3.UP, turn).scaled_local(Vector3.ONE * height), at)
 	(cheering if random.randf() < 0.25 else standing).append(spot)
 
 
