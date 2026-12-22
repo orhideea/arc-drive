@@ -9,6 +9,7 @@ const CAMERA := preload("res://camera/chase_camera.tscn")
 const FIGHTER := preload("res://player/suit_fighter.gd")
 const ROBOT := preload("res://characters/trooper.tscn")
 const MOXIE := preload("res://characters/moxie.tscn")
+const PROPS := preload("res://cutscene/cutscene_props.gd")
 const AMBER := Color(1, 0.7, 0.25)
 const MAGENTA := Color(1, 0.1, 0.55)
 ## The middle of the sunken ring in the Pit.
@@ -77,6 +78,8 @@ func _ready() -> void:
 	robot.seam_color = Color(0, 0.9, 1)
 	robot.top_color = Color(0.45, 0.36, 0.22)
 	player = set_up_place_fight(self, "the_pit", RING + Vector3(0, 0.4, -4), PI, robot)
+	for x: float in [-6.0, 6.0]:
+		PROPS.add_light(self, RING + Vector3(x, 5.0, 0), Color(1, 0.9, 0.75), 4.5, 18.0)
 	# Heavier and slower than the suit.
 	player.run_speed = 5.0
 	fighter = player.get_node("Fighter")
@@ -86,6 +89,7 @@ func _ready() -> void:
 	fighter.defeated.connect(lose_bout)
 	hud.retry_pressed.connect(get_tree().reload_current_scene)
 	hud.continue_pressed.connect(Game.complete_step)
+	hud.show_fighter("YOUR ROBOT")
 	var moxie: Person = MOXIE.instantiate()
 	moxie.position = Vector3(0, 6.2, 13)
 	moxie.rotation.y = PI

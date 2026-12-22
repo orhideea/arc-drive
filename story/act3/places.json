@@ -1408,7 +1408,7 @@
   "walls": "#2a2016",
   "ambient": [
    "#ff9a40",
-   0.18
+   0.7
   ],
   "lights": [
    {
@@ -1770,7 +1770,7 @@
      27.8
     ],
     "color": "#2a2016",
-    "solid": false
+    "solid": true
    },
    {
     "grid": [

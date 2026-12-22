@@ -22,6 +22,13 @@ func _process(delta: float) -> void:
 			%Message.text = ""
 
 
+## For fights where it isn't the Mark One that's being hit, such as the drone cup.
+func show_fighter(fighter_name: String, controls := "") -> void:
+	%HealthLabel.text = fighter_name
+	if controls != "":
+		%Controls.text = controls
+
+
 func show_health(health: float, max_health: float) -> void:
 	%Health.value = health / max_health * 100.0
 

@@ -129,3 +129,8 @@ func update_interaction(busy: bool) -> void:
 			nearest_interactable.interact()
 	else:
 		Messages.show_prompt("")
+
+
+## A prompt left on screen mustn't follow Jax into the next scene.
+func _exit_tree() -> void:
+	Messages.show_prompt("")

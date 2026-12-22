@@ -102,7 +102,7 @@ const ACTS_1_AND_2 := [
 		"tip": "Ram from the side, not the back. A red flash behind you means someone's about to hit you.",
 		"objective": "Finish first. Ramming is allowed.",
 		"goals": [
-			["crucible_tutorial", "Garage/Crucible", "Try Marr's Crucible on the Frost frame.", "KESTREL: An infused frame takes a hit. Undertow racers hit."],
+			["crucible_tutorial", "Garage/Crucible", "Try Marr's Crucible on the Frost frame. It's through the STORE door at the back of the garage.", "KESTREL: An infused frame takes a hit. Undertow racers hit."],
 			["", "MagRailStation", "Win the Undertow Run. Back to the Lantern Market at midnight.", "KADE: Win, and I tell you who's buying your designs."],
 		],
 		"talk": {

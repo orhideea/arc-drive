@@ -23,6 +23,8 @@ var people := {}
 ## The door Jax leaves by, in rooms that are left through a door.
 var exit_door: Door
 var scenes_waiting: Array = []
+## Things to use that stay hidden until their "after_flag" is set, as [spot, entry] pairs.
+var spots_waiting: Array = []
 var waypoint: Waypoint
 
 @onready var player: Player = $Player
@@ -76,9 +78,9 @@ func _ready() -> void:
 		if is_for_now(person):
 			add_person(person)
 	for look: Dictionary in data.get("looks", []):
-		if not is_for_now(look):
+		if not is_for_now(look, false):
 			continue
-		var spot := add_spot(look.at, look.prompt)
+		var spot := add_waiting_spot(look)
 		spot.first_look = PackedStringArray(look.lines)
 		if look.has("flag"):
 			spot.interacted.connect(_on_clue_look.bind(look))
@@ -87,10 +89,10 @@ func _ready() -> void:
 		if not Game.has_flag(scene.flag) and is_for_now(scene, false):
 			scenes_waiting.append(scene)
 	for choice: Dictionary in data.get("choices", []):
-		if not Game.has_flag(choice.flag) and is_for_now(choice):
-			add_spot(choice.at, choice.prompt).interacted.connect(_on_choice.bind(choice))
-	if data.has("buy") and is_for_now(data.buy) and not Game.has_flag(data.buy.flag):
-		add_spot(data.buy.at, data.buy.prompt).interacted.connect(_on_buy)
+		if not Game.has_flag(choice.flag) and is_for_now(choice, false):
+			add_waiting_spot(choice).interacted.connect(_on_choice.bind(choice))
+	if data.has("buy") and is_for_now(data.buy, false) and not Game.has_flag(data.buy.flag):
+		add_waiting_spot(data.buy).interacted.connect(_on_buy)
 	if data.has("race_at"):
 		add_spot(data.race_at.at, data.race_at.prompt).interacted.connect(_on_race)
 	for pad: Dictionary in data.get("sigils", []):
@@ -107,6 +109,9 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	# An "after_flag" can be set mid-visit, such as meeting Kade before buying from them.
+	for waiting: Array in spots_waiting:
+		waiting[0].visible = is_for_now(waiting[1])
 	var next := next_step()
 	waypoint.target = next[0]
 	var goal := Game.current_goal()
@@ -497,6 +502,15 @@ func add_spot(at: Array, prompt: String) -> Interactable:
 	spot.add_child(shape)
 	spot.position = to_vector(at)
 	add_child(spot)
+	return spot
+
+
+## A spot for a look, choice or purchase, hidden until the flag it waits for is set.
+func add_waiting_spot(thing: Dictionary) -> Interactable:
+	var spot := add_spot(thing.at, thing.prompt)
+	if thing.has("after_flag"):
+		spot.visible = is_for_now(thing)
+		spots_waiting.append([spot, thing])
 	return spot
 
 

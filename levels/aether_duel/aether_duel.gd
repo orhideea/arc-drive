@@ -117,7 +117,7 @@ func add_lights() -> void:
 	add_child(overclock_glow)
 	var camera := Camera3D.new()
 	add_child(camera)
-	camera.look_at_from_position(Vector3(0, 2.2, 7.5), Vector3(0, 1.2, 0))
+	camera.look_at_from_position(Vector3(0, 2.2, 6.6), Vector3(0, 1.2, 0))
 
 
 func add_hud() -> void:
@@ -128,8 +128,8 @@ func add_hud() -> void:
 	bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	bar.offset_left = -320
 	bar.offset_right = 320
-	bar.offset_top = 40
-	bar.offset_bottom = 66
+	bar.offset_top = 130
+	bar.offset_bottom = 156
 	layer.add_child(bar)
 	status = Label.new()
 	status.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
