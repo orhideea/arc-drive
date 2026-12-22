@@ -645,7 +645,7 @@ func crate(at: Vector3) -> void:
 ## Posters of old races on the walls, faded and peeling.
 func add_posters() -> void:
 	var posters := [
-		[Vector3(3.0, 2.5, -17.78), 0.0, "KETTLE 500\n'09", Color(0.7, 0.2, 0.15)],
+		[Vector3(4.4, 2.5, -17.78), 0.0, "KETTLE 500\n'09", Color(0.7, 0.2, 0.15)],
 		[Vector3(-7.78, 3.35, -11.0), PI / 2.0, "HARBOR\nGRAND PRIX", Color(0.15, 0.3, 0.55)],
 		[Vector3(7.78, 2.4, -4.9), -PI / 2.0, "NIGHT\nCIRCUIT", Color(0.55, 0.15, 0.45)],
 		[Vector3(-1.6, 3.4, -17.78), 0.0, "DOCKS\nDASH '14", Color(0.6, 0.45, 0.1)],

@@ -191,7 +191,7 @@ mesh = SubResource("BoxMesh_gantry_beam")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 7.6, 0)
 mesh = SubResource("BoxMesh_gantry_strip")
 
-[node name="Sign" type="Label3D" parent="StartGantry"]
+[node name="Sign" type="Label3D" parent="StartGantry" groups=["framed"]]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 8.5, -0.8)
 pixel_size = 0.02
 modulate = Color(1.6, 0.3, 1, 1)
@@ -199,7 +199,7 @@ text = "KETTLE CIRCUIT"
 font_size = 64
 outline_size = 0
 
-[node name="SignBack" type="Label3D" parent="StartGantry"]
+[node name="SignBack" type="Label3D" parent="StartGantry" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 0.8)
 pixel_size = 0.02
 modulate = Color(1.6, 0.3, 1, 1)
@@ -231,7 +231,7 @@ mesh = SubResource("BoxMesh_stand")
 transform = Transform3D(1, 0, -0.0042, 0, 1, 0, 0.0042, 0, 1, 60.2421, 6.5, 33.256)
 mesh = SubResource("BoxMesh_stand")
 
-[node name="StandSign" type="Label3D" parent="."]
+[node name="StandSign" type="Label3D" parent="." groups=["framed"]]
 transform = Transform3D(-1, 0, 0.0042, 0, 1, 0, -0.0042, 0, -1, 60.2337, 10, 35.256)
 pixel_size = 0.03
 modulate = Color(0.3, 1.5, 1.8, 1)
@@ -458,7 +458,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block2" instance=ExtResource("11_small")]
 transform = Transform3D(2.1289, 0, 0, 0, 2.1289, 0, 0, 0, 2.1289, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block2"]
+[node name="Sign" type="Label3D" parent="City/Block2" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1289, 28.9533, 1.0387)
 pixel_size = 0.0426
 modulate = Color(1.6, 0.3, 1, 1)
@@ -507,7 +507,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block6" instance=ExtResource("11_small")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block6"]
+[node name="Sign" type="Label3D" parent="City/Block6" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 17.68, 0.79)
 pixel_size = 0.026
 modulate = Color(0.3, 1.5, 1.8, 1)
@@ -526,7 +526,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block7" instance=ExtResource("13_large")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block7"]
+[node name="Sign" type="Label3D" parent="City/Block7" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 22.4, 0.7)
 pixel_size = 0.02
 modulate = Color(1.6, 0.2, 0.4, 1)
@@ -565,7 +565,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block10" instance=ExtResource("12_medium")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block10"]
+[node name="Sign" type="Label3D" parent="City/Block10" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32, 0.88)
 pixel_size = 0.032
 modulate = Color(1.6, 0.2, 0.4, 1)
@@ -594,7 +594,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block12" instance=ExtResource("13_large")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block12"]
+[node name="Sign" type="Label3D" parent="City/Block12" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 35.84, 0.88)
 pixel_size = 0.032
 modulate = Color(1.6, 0.2, 0.4, 1)
@@ -653,7 +653,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block17" instance=ExtResource("12_medium")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block17"]
+[node name="Sign" type="Label3D" parent="City/Block17" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32, 0.88)
 pixel_size = 0.032
 modulate = Color(1.6, 0.3, 1, 1)
@@ -692,7 +692,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block20" instance=ExtResource("11_small")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block20"]
+[node name="Sign" type="Label3D" parent="City/Block20" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 17.68, 0.79)
 pixel_size = 0.026
 modulate = Color(1.6, 0.2, 0.4, 1)
@@ -711,7 +711,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block21" instance=ExtResource("13_large")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block21"]
+[node name="Sign" type="Label3D" parent="City/Block21" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 35.84, 0.88)
 pixel_size = 0.032
 modulate = Color(1.8, 1.1, 0.3, 1)
@@ -730,7 +730,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block22" instance=ExtResource("11_small")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block22"]
+[node name="Sign" type="Label3D" parent="City/Block22" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 17.68, 0.79)
 pixel_size = 0.026
 modulate = Color(1.8, 1.1, 0.3, 1)
@@ -819,7 +819,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block30" instance=ExtResource("13_large")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block30"]
+[node name="Sign" type="Label3D" parent="City/Block30" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 22.4, 0.7)
 pixel_size = 0.02
 modulate = Color(1.6, 0.3, 1, 1)
@@ -858,7 +858,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block33" instance=ExtResource("12_medium")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block33"]
+[node name="Sign" type="Label3D" parent="City/Block33" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26, 0.79)
 pixel_size = 0.026
 modulate = Color(1.6, 0.3, 1, 1)
@@ -917,7 +917,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block38" instance=ExtResource("12_medium")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block38"]
+[node name="Sign" type="Label3D" parent="City/Block38" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32, 0.88)
 pixel_size = 0.032
 modulate = Color(0.3, 1.5, 1.8, 1)
@@ -946,7 +946,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block40" instance=ExtResource("12_medium")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block40"]
+[node name="Sign" type="Label3D" parent="City/Block40" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26, 0.79)
 pixel_size = 0.026
 modulate = Color(1.6, 0.2, 0.4, 1)
@@ -975,7 +975,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block42" instance=ExtResource("13_large")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block42"]
+[node name="Sign" type="Label3D" parent="City/Block42" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 29.12, 0.79)
 pixel_size = 0.026
 modulate = Color(1.6, 0.3, 1, 1)
@@ -1024,7 +1024,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block46" instance=ExtResource("11_small")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block46"]
+[node name="Sign" type="Label3D" parent="City/Block46" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 13.6, 0.7)
 pixel_size = 0.02
 modulate = Color(0.3, 1.5, 1.8, 1)
@@ -1053,7 +1053,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block48" instance=ExtResource("12_medium")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block48"]
+[node name="Sign" type="Label3D" parent="City/Block48" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26, 0.79)
 pixel_size = 0.026
 modulate = Color(1.6, 0.2, 0.4, 1)
@@ -1082,7 +1082,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block50" instance=ExtResource("13_large")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block50"]
+[node name="Sign" type="Label3D" parent="City/Block50" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 35.84, 0.88)
 pixel_size = 0.032
 modulate = Color(1.6, 0.3, 1, 1)
@@ -1101,7 +1101,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block51" instance=ExtResource("12_medium")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block51"]
+[node name="Sign" type="Label3D" parent="City/Block51" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32, 0.88)
 pixel_size = 0.032
 modulate = Color(0.3, 1.5, 1.8, 1)
@@ -1120,7 +1120,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block52" instance=ExtResource("13_large")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block52"]
+[node name="Sign" type="Label3D" parent="City/Block52" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 22.4, 0.7)
 pixel_size = 0.02
 modulate = Color(1.6, 0.2, 0.4, 1)
@@ -1159,7 +1159,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block55" instance=ExtResource("12_medium")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block55"]
+[node name="Sign" type="Label3D" parent="City/Block55" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0.7)
 pixel_size = 0.02
 modulate = Color(1.6, 0.2, 0.4, 1)
@@ -1188,7 +1188,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block57" instance=ExtResource("13_large")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block57"]
+[node name="Sign" type="Label3D" parent="City/Block57" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 35.84, 0.88)
 pixel_size = 0.032
 modulate = Color(1.6, 0.3, 1, 1)
@@ -1207,7 +1207,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block58" instance=ExtResource("12_medium")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block58"]
+[node name="Sign" type="Label3D" parent="City/Block58" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26, 0.79)
 pixel_size = 0.026
 modulate = Color(1.6, 0.2, 0.4, 1)
@@ -1236,7 +1236,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block60" instance=ExtResource("11_small")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block60"]
+[node name="Sign" type="Label3D" parent="City/Block60" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 17.68, 0.79)
 pixel_size = 0.026
 modulate = Color(0.3, 1.5, 1.8, 1)
@@ -1275,7 +1275,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block63" instance=ExtResource("12_medium")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block63"]
+[node name="Sign" type="Label3D" parent="City/Block63" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0.7)
 pixel_size = 0.02
 modulate = Color(1.6, 0.3, 1, 1)
@@ -1304,7 +1304,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block65" instance=ExtResource("11_small")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block65"]
+[node name="Sign" type="Label3D" parent="City/Block65" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 13.6, 0.7)
 pixel_size = 0.02
 modulate = Color(1.6, 0.3, 1, 1)
@@ -1323,7 +1323,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block66" instance=ExtResource("12_medium")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block66"]
+[node name="Sign" type="Label3D" parent="City/Block66" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0.7)
 pixel_size = 0.02
 modulate = Color(0.3, 1.5, 1.8, 1)
@@ -1352,7 +1352,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block68" instance=ExtResource("12_medium")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block68"]
+[node name="Sign" type="Label3D" parent="City/Block68" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32, 0.88)
 pixel_size = 0.032
 modulate = Color(1.8, 1.1, 0.3, 1)
@@ -1371,7 +1371,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block69" instance=ExtResource("12_medium")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block69"]
+[node name="Sign" type="Label3D" parent="City/Block69" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26, 0.79)
 pixel_size = 0.026
 modulate = Color(1.6, 0.2, 0.4, 1)
@@ -1410,7 +1410,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block72" instance=ExtResource("12_medium")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block72"]
+[node name="Sign" type="Label3D" parent="City/Block72" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0.7)
 pixel_size = 0.02
 modulate = Color(1.8, 1.1, 0.3, 1)
@@ -1429,8 +1429,8 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block73" instance=ExtResource("11_small")]
 transform = Transform3D(3.4633, 0, 0, 0, 3.4633, 0, 0, 0, 3.4633, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block73"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4633, 47.1012, 1.439)
+[node name="Sign" type="Label3D" parent="City/Block73" groups=["framed"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4633, 47.1012, 1.8)
 pixel_size = 0.0693
 modulate = Color(1.6, 0.2, 0.4, 1)
 text = "OVERCLOCK TRAFFIC SYSTEMS"
@@ -1508,7 +1508,7 @@ shape = SubResource("BoxShape3D_tower")
 [node name="Building" parent="City/Block80" instance=ExtResource("13_large")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
 
-[node name="Sign" type="Label3D" parent="City/Block80"]
+[node name="Sign" type="Label3D" parent="City/Block80" groups=["framed"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 29.12, 0.79)
 pixel_size = 0.026
 modulate = Color(1.8, 1.1, 0.3, 1)

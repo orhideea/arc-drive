@@ -5,6 +5,7 @@ extends Node
 ## Sent when a keyboard shortcut changes a setting, so an open settings screen can update.
 signal settings_changed
 
+const SIGN_STYLE := preload("res://ui/sign_style.gd")
 const SAVE_PATH := "user://save.cfg"
 const SETTINGS_PATH := "user://settings.cfg"
 const MAIN_MENU := "res://ui/main_menu.tscn"
@@ -54,14 +55,14 @@ const ACTS_1_AND_2 := [
 	{
 		"kind": "explore", "id": "lantern_market", "title": "THE LANTERN MARKET", "done_flag": "bought_frame",
 		"goals": [
-			["seen_lantern_market", "MagRailStation", "Find the Lantern Market (mag-rail, Lantern Market stop)"],
+			["seen_lantern_market", "MagRailStation", "Take the mag-rail at the station to the Lantern Market"],
 			["bought_frame", "MagRailStation", "Buy the Frost frame back from Vesna Kade"],
 		],
 	},
 	{"kind": "cutscene", "id": "a2_market", "gives": "frost_titanium_frame"},
 	{
 		"kind": "explore", "id": "marr_lockup", "title": "MARR'S LOCK-UP", "done_flag": "at_marr_lockup",
-		"goals": [["at_marr_lockup", "door:marr_lockup", "Marr wants you at her lock-up. Green door, two down"]],
+		"goals": [["at_marr_lockup", "door:marr_lockup", "Go to Marr's lock-up: the green door, two down from the garage"]],
 	},
 	{"kind": "cutscene", "id": "crucible", "sets": "has_crucible"},
 	{
@@ -73,8 +74,8 @@ const ACTS_1_AND_2 := [
 		"tip": "Ram from the side, not the back. A red flash behind you means someone's about to hit you.",
 		"objective": "Finish first. Ramming is allowed.",
 		"goals": [
-			["crucible_tutorial", "Garage/Crucible", "Try Marr's Crucible on the Frost frame"],
-			["", "MagRailStation", "Undertow Run starts at midnight. Back to the Lantern Market"],
+			["crucible_tutorial", "Garage/Crucible", "Use Marr's Crucible, by the workbench, on the Frost frame"],
+			["", "MagRailStation", "Take the mag-rail to the Lantern Market for the Undertow Run"],
 		],
 		"talk": {
 			"start": ["KADE: No rules, no refunds, no crying. Go when the lights go.", "ROOK: I hate this. I want it on record. I hate this.",
@@ -94,7 +95,7 @@ const ACTS_1_AND_2 := [
 		"body": "The first sanctioned race of the season, 300 metres up between the towers. Dex Varga is back and bet you a dinner he beats you.",
 		"tip": "Lean into the corners. Boost on the straights.",
 		"objective": "Finish in the top 3.",
-		"goals": [["", "MagRailStation", "Sky Lanes Classic. Mag-rail, Sky Lanes stop"]],
+		"goals": [["", "MagRailStation", "Take the mag-rail at the station to the Sky Lanes"]],
 		"talk": {
 			"start": ["DEX: Jax! Brother! Bet you a dinner I beat you down the Spiral.", "JAX: You're on.", "DEX: Loser pays, winner picks. I pick expensive."],
 			"crash": ["OVERCLOCK: Lane adjustment.", "KESTREL: Dex is down. Dex is down, the car's on fire...",
@@ -110,7 +111,7 @@ const ACTS_1_AND_2 := [
 		"clues": ["clue_door_log", "clue_scanner", "clue_uplink"],
 		"goals": [
 			["clue_door_log", "Garage/Terminal", "Check the door log on the garage terminal"],
-			["clue_scanner", "MagRailStation", "Search your pit garage at Kettle Circuit (mag-rail)"],
+			["clue_scanner", "MagRailStation", "Take the mag-rail to Kettle Circuit and search your pit garage"],
 		],
 	},
 	{"kind": "cutscene", "id": "a2_hex"},
@@ -120,7 +121,7 @@ const ACTS_1_AND_2 := [
 		"clues": ["clue_door_log", "clue_scanner", "clue_uplink"],
 		"goals": [
 			["clue_uplink", "Garage/Terminal", "Trace the scanner's signal from the garage terminal"],
-			["confronted_nova", "MagRailStation", "Nova's bay. Kettle Circuit, 2 a.m. (mag-rail)"],
+			["confronted_nova", "MagRailStation", "Take the mag-rail to Kettle Circuit and find Nova's bay"],
 		],
 	},
 	{
@@ -131,7 +132,7 @@ const ACTS_1_AND_2 := [
 		"body": "Nova's running for the car. Catch Nova before the lap is out.",
 		"tip": "",
 		"objective": "Finish ahead of Nova.",
-		"goals": [["", "MagRailStation", "Nova's running. Get to the car (mag-rail, Kettle Circuit)"]],
+		"goals": [["", "MagRailStation", "Nova's running! Take the mag-rail to Kettle Circuit"]],
 		"talk": {
 			"start": ["NOVA: Sorry, Jax.", "KESTREL: One lap. Get in front and stay there."],
 			"won": ["KESTREL: Got you."],
@@ -337,6 +338,10 @@ func apply_environment_detail(world_environment: WorldEnvironment) -> void:
 func _on_node_added(node: Node) -> void:
 	if node is WorldEnvironment:
 		apply_environment_detail.call_deferred(node)
+	elif node is Label3D:
+		var style := SIGN_STYLE.apply.bind(node)
+		if not node.ready.is_connected(style):
+			node.ready.connect(style, CONNECT_ONE_SHOT)
 
 
 func set_bus_volume(bus_name: String, volume: float) -> void:
