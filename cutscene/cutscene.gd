@@ -6,6 +6,12 @@ extends Control
 ## left arrow goes back a line. Esc twice, or the SKIP button, skips the cutscene.
 
 const Props := preload("res://cutscene/cutscene_props.gd")
+# Scripts are preloaded by path rather than used by class name, so the cutscene still loads
+# when the editor's list of class names is out of date.
+const PersonScript := preload("res://characters/person.gd")
+const PlaceScript := preload("res://places/place.gd")
+const StoryDataScript := preload("res://story/story_data.gd")
+const CharacterCardScript := preload("res://ui/character_card.gd")
 const SETS := {
 	"street": "res://hub/hub.tscn",
 	"circuit": "res://levels/circuit/circuit.tscn",
@@ -107,20 +113,30 @@ var voice := AudioStreamPlayer.new()
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var cutscenes: Dictionary = StoryData.load_file("cutscenes.json")
-	var cutscene: Dictionary = cutscenes[Game.current_step().id]
-	panels = cutscene.panels
-	# Build every set this cutscene needs now, so changing panels never stalls.
-	for panel in panels:
-		var set_name: String = panel.get("set", "street")
-		if not sets.has(set_name):
-			sets[set_name] = build_set(set_name)
+	# The buttons work first, so even a cutscene with broken data can be skipped.
 	%Back.pressed.connect(go_back)
 	%Next.pressed.connect(advance)
 	%Skip.pressed.connect(finish)
 	%Pause.pressed.connect(toggle_pause)
 	add_child(voice)
+	panels = load_panels(Game.current_step().id)
+	# Build every set this cutscene needs now, so changing panels never stalls.
+	for panel: Dictionary in panels:
+		var set_name: String = panel.get("set", "street")
+		if not sets.has(set_name):
+			sets[set_name] = build_set(set_name)
 	open_panel(0, 0)
+
+
+## The cutscene's panels from story/cutscenes.json. If they are missing, one title card
+## stands in for them, so the player can still move on with the story.
+func load_panels(id: String) -> Array:
+	var cutscenes: Dictionary = StoryDataScript.load_file("cutscenes.json")
+	var cutscene: Dictionary = cutscenes.get(id, {})
+	if not cutscene.get("panels", []).is_empty():
+		return cutscene.panels
+	push_error("Cutscene \"%s\" has no panels." % id)
+	return [{"camera": null, "lines": [{"speaker": "TITLE", "text": cutscene.get("title", "ARC//DRIVE")}]}]
 
 
 func _process(delta: float) -> void:
@@ -143,37 +159,48 @@ func _process(delta: float) -> void:
 
 ## Loads a level to use as a film set, without its player, HUD or game scripts.
 ## "studio" is the empty white room used for the Helix ad.
+## Returns null if the set can't be built; its panels then show as title cards.
 func build_set(set_name: String) -> Node3D:
 	if set_name == "studio":
 		return Node3D.new()
 	# "place:lantern_market" uses a place from story/places.json as the set.
 	if set_name.begins_with("place:"):
-		return Place.make_set(set_name.trim_prefix("place:"))
+		if not PlaceScript.load_places().has(set_name.trim_prefix("place:")):
+			push_error("No place for the cutscene set \"%s\"." % set_name)
+			return null
+		return PlaceScript.make_set(set_name.trim_prefix("place:"))
+	if not SETS.has(set_name) or not ResourceLoader.exists(SETS[set_name]):
+		push_error("No cutscene set called \"%s\"." % set_name)
+		return null
 	var level: Node3D = load(SETS[set_name]).instantiate()
 	level.set_script(null)
 	for path in NOT_ON_SET:
 		if level.has_node(path):
 			level.get_node(path).free()
 	if set_name == "street":
-		materials.terminal = override_material(level.get_node("Garage/TerminalScreen"))
-		materials.core = override_material(level.get_node("Garage/StableCore"))
+		materials.terminal = override_material(level.get_node_or_null("Garage/TerminalScreen"))
+		materials.core = override_material(level.get_node_or_null("Garage/StableCore"))
 		for i in 3:
-			materials["lens%d" % i] = override_material(level.get_node("CameraLens%d" % (i + 1)))
+			materials["lens%d" % i] = override_material(level.get_node_or_null("CameraLens%d" % (i + 1)))
 	return level
 
 
 ## Gives a mesh its own glowing material, so changing it doesn't change the level for gameplay.
+## A mesh the level no longer has gets a material that is simply not shown.
 func override_material(mesh: MeshInstance3D) -> StandardMaterial3D:
 	var result := StandardMaterial3D.new()
 	result.emission_enabled = true
 	result.emission_energy_multiplier = 3.0
-	mesh.material_override = result
+	if mesh:
+		mesh.material_override = result
 	return result
 
 
 func open_panel(index: int, first_line: int) -> void:
 	panel_index = index
-	var panel: Dictionary = panels[panel_index].duplicate()
+	# Anything a panel leaves out gets a safe default, so a panel with missing data still shows its words.
+	var panel := {"lines": [], "cast": [], "props": [], "tags": [], "camera": null, "set": "street"}
+	panel.merge(panels[panel_index], true)
 	# Some panels are staged differently depending on a choice, such as how Nova was dealt with.
 	for variant: Dictionary in panel.get("variants", []):
 		if should_show_line(variant):
@@ -186,14 +213,21 @@ func open_panel(index: int, first_line: int) -> void:
 	var is_video: bool = panel.get("video", false)
 	if is_video and index == 0:
 		%Page.text += "   ▶ plays by itself, click to go faster"
-	use_set(panel.get("set", "street"))
-	if panel.get("set", "street") == "street":
+	# A set that couldn't be built shows the panel as a title card with its words on it.
+	var has_set: bool = sets.get(panel.set) != null
+	show_shot(panel.camera if has_set else null)
+	show_line()
+	if panel.has("auto"):
+		autoplay_left = panel.auto
+	if not has_set:
+		return
+	use_set(panel.set)
+	if panel.set == "street":
 		dress_street(panel)
-	show_shot(panel.camera)
-	if paused:
+	if paused and camera_tween:
 		camera_tween.pause()
 	stage_cast(panel.cast)
-	place_props(panel.get("props", []))
+	place_props(panel.props)
 	set_mood(panel.get("mood", ""))
 	show_tags(panel.tags, is_video)
 	show_map_labels(panel, is_video)
@@ -201,9 +235,6 @@ func open_panel(index: int, first_line: int) -> void:
 	%ScreenLabel.visible = not is_video
 	%ScreenLabel.text = {"tv": "HELIX  ●  NEON HARBOR 1", "cctv": "●  REC    KETTLE ST 114    02:47:13"}.get(panel.get("overlay", ""), "")
 	%Screen.material.set_shader_parameter("tint", Color(1, 0.2, 0.55, 0.25) if panel.get("overlay") == "cctv" else Color(1, 1, 1, 0.0))
-	show_line()
-	if panel.has("auto"):
-		autoplay_left = panel.auto
 
 
 func use_set(set_name: String) -> void:
@@ -224,19 +255,22 @@ func dress_street(panel: Dictionary) -> void:
 	hidden_nodes.clear()
 	var hide_paths: Array = panel.get("hide", []).duplicate()
 	# Panels that roll the shutter up also need the new garage door out of the way.
-	if hide_paths.has("Garage/ShutterRolled") and current_set.has_node("Garage/GarageDoor"):
+	if hide_paths.has("Garage/ShutterRolled"):
 		hide_paths.append("Garage/GarageDoor")
-	for path in hide_paths:
-		var node: Node3D = current_set.get_node(path)
-		node.hide()
-		hidden_nodes.append(node)
+	for path: String in hide_paths:
+		var node := current_set.get_node_or_null(path) as Node3D
+		if node:
+			node.hide()
+			hidden_nodes.append(node)
 
 	# "on": everything. "lamp": the work lamp only. "off": the garage is dark.
 	# "blackout": the whole street has lost power.
+	# The garage can be rebuilt for gameplay, so anything here may be missing and is skipped if so.
+	var garage := current_set.get_node_or_null("Garage")
 	var lights: String = panel.get("lights", "on")
 	for light in current_set.find_children("*", "Light3D"):
 		var keep := light.name in ["CoreLight", "GlyphLight", "BeaconGlow"] or light.name.begins_with("CameraGlow")
-		var in_garage := current_set.get_node("Garage").is_ancestor_of(light)
+		var in_garage := garage != null and garage.is_ancestor_of(light)
 		match lights:
 			"on":
 				light.visible = true
@@ -247,24 +281,31 @@ func dress_street(panel: Dictionary) -> void:
 			"blackout":
 				light.visible = keep
 
-	current_set.get_node("Garage/SideDoor").rotation_degrees.y = 100.0 if panel.get("door", "") == "open" else 0.0
+	var side_door := current_set.get_node_or_null("Garage/SideDoor") as Node3D
+	if side_door:
+		side_door.rotation_degrees.y = 100.0 if panel.get("door", "") == "open" else 0.0
 
 	var core: String = panel.get("core", "on")
-	var core_light: OmniLight3D = current_set.get_node("Garage/CoreLight")
-	core_light.visible = core != "dark"
-	core_light.light_energy = 8.0 if core == "bright" else 2.0
-	core_light.omni_range = 12.0 if core == "bright" else 5.0
+	var core_light := current_set.get_node_or_null("Garage/CoreLight") as OmniLight3D
+	if core_light:
+		core_light.visible = core != "dark"
+		core_light.light_energy = 8.0 if core == "bright" else 2.0
+		core_light.omni_range = 12.0 if core == "bright" else 5.0
 	set_glow(materials.core, Color(0.6, 0.62, 0.66) if core == "dark" else KESTREL_COLOR, 0.0 if core == "dark" else 4.0)
 
 	var screen: String = panel.get("screen", "")
 	var screen_color := OVERCLOCK_COLOR if screen == "overclock" else KESTREL_COLOR
 	set_glow(materials.terminal, Color.BLACK if screen == "off" else screen_color, 0.0 if screen == "off" else 1.5)
-	current_set.get_node("Garage/TerminalText").text = panel.get("screen_text", "KESTREL//TERM")
+	var terminal_text := current_set.get_node_or_null("Garage/TerminalText") as Label3D
+	if terminal_text:
+		terminal_text.text = panel.get("screen_text", "KESTREL//TERM")
 
 	var lens_color := Color.WHITE if panel.get("cameras", "") == "white" else OVERCLOCK_COLOR
 	for i in 3:
 		set_glow(materials["lens%d" % i], lens_color, 3.0)
-		current_set.get_node("CameraGlow%d" % (i + 1)).light_color = lens_color
+		var glow := current_set.get_node_or_null("CameraGlow%d" % (i + 1)) as Light3D
+		if glow:
+			glow.light_color = lens_color
 
 
 func set_glow(glow: StandardMaterial3D, color: Color, energy: float) -> void:
@@ -314,17 +355,30 @@ func show_shot(shot) -> void:
 
 ## Puts the panel's people on set, each in a pose, facing a point.
 ## Anyone introduced in this panel gets their name floating over their head.
+## People in a walking pose walk a few steps the way they face, then stop, so nobody
+## walks on the spot or seems to drift backwards as the camera moves in.
 func stage_cast(cast: Array) -> void:
 	for actor in %Actors.get_children():
 		actor.free()
-	for info in cast:
-		var person: Person = ACTORS[info.who].instantiate()
-		person.idle_animation = info.pose
+	for info: Dictionary in cast:
+		if not ACTORS.has(info.get("who", "")):
+			push_warning("Unknown cutscene actor: %s" % info.get("who", ""))
+			continue
+		var person: PersonScript = ACTORS[info.who].instantiate()
+		var pose: String = info.get("pose", "Idle")
+		person.idle_animation = pose
 		%Actors.add_child(person)
 		person.position = array_to_vector(info.at)
 		var look := Vector3(info.look[0], person.position.y, info.look[1])
+		var body_scale: float = info.get("scale", 1.0)
 		# People face -Z, so looking_at turns them towards the point.
-		person.basis = Basis.looking_at(look - person.position).scaled(Vector3.ONE * info.get("scale", 1.0))
+		person.basis = Basis.looking_at(look - person.position).scaled(Vector3.ONE * body_scale)
+		if pose.begins_with("Walk"):
+			var distance: float = info.get("walk", 2.0)
+			var ahead := -person.basis.z.normalized() * distance * body_scale
+			var steps := person.create_tween()
+			steps.tween_property(person, "position", person.position + ahead, distance / PersonScript.WALK_SPEED)
+			steps.tween_callback(person.play_loop.bind("Idle"))
 		if info.has("label"):
 			var label := Label3D.new()
 			label.text = info.label
@@ -340,8 +394,10 @@ func stage_cast(cast: Array) -> void:
 
 
 func place_props(props: Array) -> void:
-	for info in props:
-		%Actors.add_child(Props.make(info))
+	for info: Dictionary in props:
+		var prop := Props.make(info)
+		if prop:
+			%Actors.add_child(prop)
 
 
 ## Lighting for the panel's mood, over the set's own lighting.
@@ -461,8 +517,8 @@ func show_tags(tags: Array, is_video: bool) -> void:
 	for card in %Tags.get_children():
 		card.free()
 	for tag in tags:
-		if CharacterCard.has_card(tag.name):
-			var character_card := CharacterCard.show_once(self, tag.name)
+		if CharacterCardScript.has_card(tag.name):
+			var character_card := CharacterCardScript.show_once(self, tag.name)
 			if character_card:
 				await character_card.closed
 			continue
@@ -512,8 +568,10 @@ func show_line() -> void:
 	# A title card shows all its words at once.
 	if %Card.visible:
 		var words := PackedStringArray()
-		for line in lines:
-			words.append(line.text)
+		for line: Dictionary in lines:
+			var speaker: String = line.get("speaker", "")
+			var spoken := speaker not in CAPTION_SPEAKERS and speaker not in ["TITLE", "SUBTITLE", ""]
+			words.append("%s: %s" % [speaker, line.text] if spoken else line.text)
 		%CardText.text = "\n".join(words)
 		return
 	if lines.is_empty():

@@ -35,6 +35,7 @@ const ACTS_1_AND_2 := [
 		"objective": "Finish in the top 3.",
 	},
 	{"kind": "cutscene", "id": "invitation", "gives": "stable_core"},
+	{"kind": "cutscene", "id": "suit_intro"},
 	{"kind": "fight", "id": "suit_test", "scene": SUIT_TEST, "title": "SUIT TEST"},
 	{
 		"kind": "race", "id": "grand_prix", "laps": 3, "rival_skill": 1.05, "rigged": true,
@@ -233,6 +234,7 @@ func save_game() -> void:
 	var file := ConfigFile.new()
 	file.set_value("progress", "credits", credits)
 	file.set_value("progress", "story_step", story_step)
+	file.set_value("progress", "story_step_id", step_key(current_step()))
 	file.set_value("progress", "owned_parts", owned_parts)
 	file.set_value("progress", "equipped", equipped)
 	file.set_value("progress", "last_place", last_place)
@@ -248,6 +250,13 @@ func load_game() -> void:
 		return
 	credits = file.get_value("progress", "credits", credits)
 	story_step = file.get_value("progress", "story_step", story_step)
+	# If steps were added to the story since the save was made, find the saved step again.
+	var saved_key: String = file.get_value("progress", "story_step_id", "")
+	if saved_key != "" and saved_key != step_key(current_step()):
+		for i in STORY.size():
+			if step_key(STORY[i]) == saved_key:
+				story_step = i
+				break
 	owned_parts = file.get_value("progress", "owned_parts", owned_parts)
 	equipped = file.get_value("progress", "equipped", equipped)
 	last_place = file.get_value("progress", "last_place", last_place)
@@ -350,6 +359,11 @@ func new_game() -> void:
 	unlock_story_codex("Start")
 	save_game()
 	continue_story()
+
+
+## Names a story step by its kind and id, such as "fight:ambush", since some ids are used twice.
+func step_key(step: Dictionary) -> String:
+	return "%s:%s" % [step.kind, step.get("id", "")]
 
 
 func current_step() -> Dictionary:
