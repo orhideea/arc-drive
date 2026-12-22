@@ -412,8 +412,11 @@ func set_mood(mood: String) -> void:
 	var sky := ProceduralSkyMaterial.new()
 	environment.sky.sky_material = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	# ACES with a high white point keeps white daylight scenes from burning out to blank white.
+	environment.tonemap_mode = Environment.TONE_MAPPER_ACES
+	environment.tonemap_white = 6.0
 	environment.glow_enabled = true
+	environment.glow_hdr_threshold = 1.5
 	environment.fog_enabled = true
 	environment.fog_density = 0.004
 	match mood:
@@ -468,11 +471,11 @@ func set_mood(mood: String) -> void:
 		"crown":
 			# The Crown: endless clean daylight.
 			sky.sky_top_color = Color(0.3, 0.55, 0.95)
-			sky.sky_horizon_color = Color(0.88, 0.94, 1)
+			sky.sky_horizon_color = Color(0.62, 0.78, 0.95)
 			environment.ambient_light_color = Color(0.92, 0.95, 1)
-			environment.ambient_light_energy = 0.45
-			environment.fog_light_color = Color(0.88, 0.93, 1)
-			environment.fog_density = 0.0012
+			environment.ambient_light_energy = 0.3
+			environment.fog_light_color = Color(0.6, 0.75, 0.92)
+			environment.fog_density = 0.0004
 			%Actors.add_child(Props.make({"kind": "sun", "at": [0, 0, 0]}))
 		"forge":
 			environment.background_mode = Environment.BG_COLOR
