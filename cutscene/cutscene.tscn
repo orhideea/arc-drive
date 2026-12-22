@@ -233,6 +233,7 @@ theme_override_styles/panel = SubResource("StyleBox_speech")
 
 [node name="Rows" type="VBoxContainer" parent="Speech"]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Speaker" type="Label" parent="Speech/Rows"]
 unique_name_in_owner = true

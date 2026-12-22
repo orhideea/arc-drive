@@ -594,6 +594,8 @@ func go_back() -> void:
 
 func finish() -> void:
 	voice.stop()
+	# Stops autoplay from finishing a second time while the next scene loads.
+	set_process(false)
 	set_process_unhandled_input(false)
 	Game.complete_step()
 

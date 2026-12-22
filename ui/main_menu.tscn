@@ -120,6 +120,12 @@ layout_mode = 2
 text = "NEW GAME"
 alignment = 0
 
+[node name="ActSelect" type="Button" parent="Menu/Root/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ACT SELECT"
+alignment = 0
+
 [node name="Settings" type="Button" parent="Menu/Root/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -136,6 +142,22 @@ alignment = 0
 unique_name_in_owner = true
 layout_mode = 2
 text = "QUIT"
+alignment = 0
+
+[node name="Acts" type="VBoxContainer" parent="Menu/Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 72.0
+offset_top = 280.0
+offset_right = 392.0
+offset_bottom = 600.0
+theme_override_constants/separation = 12
+
+[node name="ActsBack" type="Button" parent="Menu/Root/Acts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "← BACK"
 alignment = 0
 
 [node name="Question" type="PanelContainer" parent="Menu/Root"]
@@ -183,6 +205,6 @@ offset_bottom = -32.0
 grow_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 0.4)
 theme_override_font_sizes/font_size = 14
-text = "Act 1: Clean Lines"
+text = "Acts 1 to 5"
 
 [node name="SettingsScreen" parent="Menu" instance=ExtResource("3_settings")]

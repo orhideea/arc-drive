@@ -148,6 +148,14 @@ const RACE_PRIZES := [1500, 900, 500, 200]
 const FIGHT_PRIZE := 1200
 const STARTING_CREDITS := 500
 const STARTING_PARTS := ["helix_cell", "steel_frame", "street_drive", "light_plating", "no_module"]
+## What the act select adds for each act it skips: the credits to have by then, parts the
+## story steps don't hand out, and the choices made (Jax always convinces).
+const SKIPPED_ACTS := [
+	{"credits": 3000, "parts": ["volt_firewall"], "flags": ["terminal_hacked"]},
+	{"credits": 5000, "parts": ["circuit_drive"], "flags": ["nova_convinced", "helped_dex"]},
+	{"credits": 7000, "parts": ["ember_drive"], "flags": ["rook_convinced"]},
+	{"credits": 9000, "parts": [], "flags": ["marr_convinced", "hex_purged"]},
+]
 
 ## The look and shape of Jax's car, set in the garage's DESIGN tab.
 ## Sliders go from 0 to 1. Material is "steel", "carbon" or "titanium".
@@ -352,6 +360,43 @@ func new_game() -> void:
 	continue_story()
 
 
+## Starts act 1 to 5 fresh, as if the acts before it had been played.
+func start_act(act: int) -> void:
+	reset_progress()
+	unlock_story_codex("Start")
+	for skipped: Dictionary in SKIPPED_ACTS.slice(0, act - 1):
+		while current_step().kind != "credits":
+			apply_skipped_step(current_step())
+			story_step += 1
+		story_step += 1
+		credits = skipped.credits
+		for flag: String in skipped.flags:
+			set_flag(flag)
+		for id: String in skipped.parts:
+			give_part(id)
+			equip_part(get_part(id))
+	save_game()
+	continue_story()
+
+
+## Gives what playing a step would have left behind, including the flags of its goals.
+func apply_skipped_step(step: Dictionary) -> void:
+	if step.has("only_if") and not has_flag(step.only_if):
+		return
+	apply_step_rewards(step)
+	if step.has("prize_part"):
+		give_part(step.prize_part)
+	# Parts the story hands over start fitted.
+	for key in ["gives", "prize_part"]:
+		if step.has(key):
+			equip_part(get_part(step[key]))
+	if step.has("done_flag"):
+		set_flag(step.done_flag)
+	for goal: Array in step.get("goals", []):
+		if goal[0] != "":
+			set_flag(goal[0])
+
+
 func current_step() -> Dictionary:
 	return STORY[mini(story_step, STORY.size() - 1)]
 
@@ -372,7 +417,17 @@ func continue_story() -> void:
 
 
 func complete_step() -> void:
-	var step := current_step()
+	apply_step_rewards(current_step())
+	story_step += 1
+	# Skip steps that only happen after a choice the player didn't make.
+	while story_step < STORY.size() - 1 and current_step().has("only_if") and not has_flag(current_step().only_if):
+		story_step += 1
+	objective = ""
+	save_game()
+	continue_story()
+
+
+func apply_step_rewards(step: Dictionary) -> void:
 	if step.kind == "cutscene":
 		unlock_story_codex(step.id)
 	if step.has("gives"):
@@ -381,13 +436,6 @@ func complete_step() -> void:
 		take_part(step.takes)
 	if step.has("sets"):
 		set_flag(step.sets)
-	story_step += 1
-	# Skip steps that only happen after a choice the player didn't make.
-	while story_step < STORY.size() - 1 and current_step().has("only_if") and not has_flag(current_step().only_if):
-		story_step += 1
-	objective = ""
-	save_game()
-	continue_story()
 
 
 ## Ends an "explore" step once its done flag is set. Places and the hub call this when a

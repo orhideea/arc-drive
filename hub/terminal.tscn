@@ -89,7 +89,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.2, 0.9, 1, 1)
 theme_override_fonts/font = SubResource("SystemFont_mono")
 theme_override_font_sizes/font_size = 18
-text = "Try: SCAN"
+text = "Stuck? Type ASK."
 
 [node name="Back" type="Button" parent="Screen/Rows"]
 unique_name_in_owner = true

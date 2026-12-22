@@ -1,6 +1,7 @@
 extends Control
 ## Scrolls the credits at the end of an act. Any key or click speeds it up.
-## After the last act it returns to the main menu; otherwise the next act begins.
+## At the end of an act the next one begins; after the last act, or when opened from the
+## main menu, it returns to the menu.
 
 const SCROLL_SPEED := 60.0
 const FAST_SCROLL_SPEED := 400.0
@@ -11,6 +12,8 @@ const FAST_SCROLL_SPEED := 400.0
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	text.position.y = size.y
+	if next_act_waiting():
+		$Back.text = "CONTINUE →"
 	$Back.pressed.connect(finish)
 
 
@@ -31,7 +34,11 @@ func _unhandled_input(event: InputEvent) -> void:
 func finish() -> void:
 	set_process(false)
 	set_process_unhandled_input(false)
-	if Game.story_step < Game.STORY.size() - 1:
+	if next_act_waiting():
 		Game.complete_step()
 	else:
 		Loading.go_to(Game.MAIN_MENU)
+
+
+func next_act_waiting() -> bool:
+	return Game.current_step().kind == "credits" and Game.story_step < Game.STORY.size() - 1

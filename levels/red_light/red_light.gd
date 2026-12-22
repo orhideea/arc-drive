@@ -37,7 +37,7 @@ func _ready() -> void:
 	hud.show_message("RED LIGHT\nStop the truck.", 4.0)
 	Messages.say("KESTREL: It's doing ninety through a school zone. Get alongside.")
 	Messages.say("KESTREL: The truck runs on a Helix cell. Volt scrambles Helix cells. Get alongside and press [V].")
-	Messages.show_tip("volt_suit", "[W A S D] Move  ·  [Space] Dash  ·  [V] Volt blast (get close). It stalls hijacked machines.")
+	Messages.show_tip("volt_suit", "[W A S D] Move  ·  [Shift] Dodge  ·  [Space] Jump  ·  [V] Volt blast (get close). It stalls hijacked machines.")
 	await get_tree().create_timer(2.0).timeout
 	speed = TRUCK_SPEED
 

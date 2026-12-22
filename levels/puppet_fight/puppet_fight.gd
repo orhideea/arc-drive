@@ -72,7 +72,6 @@ func set_up(stage: String, start: Vector3, facing: float) -> void:
 		player.add_child(suit_fighter)
 		player.position = start
 		player.rotation.y = facing
-		player.space_dodges = true
 		add_child(player)
 		player.get_node("Reach").collision_mask = 0
 		var camera: Node3D = CHASE_CAMERA.instantiate()
