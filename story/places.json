@@ -1,6 +1,7 @@
 {
  "rook_flat": {
   "name": "ROOK'S FLAT",
+  "dressing": ["home"],
   "subtitle": "Third floor, above Kettle Street",
   "reach": "door",
   "open": {
@@ -350,6 +351,7 @@
  },
  "pit_lane": {
   "name": "KETTLE CIRCUIT",
+  "dressing": ["street"],
   "subtitle": "Pit lane, behind the start straight",
   "reach": "train",
   "stop": "Kettle Circuit (pit lane)",
@@ -874,6 +876,7 @@
  },
  "hospital": {
   "name": "HELIX MERCY",
+  "dressing": ["clinical", "crown"],
   "subtitle": "Children's ward, up in the Crown",
   "reach": "train",
   "stop": "Helix Mercy hospital",
@@ -1373,6 +1376,7 @@
  },
  "cemetery": {
   "name": "KETTLE CEMETERY",
+  "dressing": ["cemetery"],
   "subtitle": "On the hill between the Crown and the Kettle",
   "reach": "train",
   "stop": "Kettle Cemetery",
@@ -1810,6 +1814,7 @@
  },
  "lantern_market": {
   "name": "THE LANTERN MARKET",
+  "dressing": ["market"],
   "subtitle": "Under the old pumping station, Kettle Street",
   "reach": "train",
   "stop": "Lantern Market",
@@ -2597,6 +2602,7 @@
  },
  "marr_lockup": {
   "name": "MARR'S LOCK-UP",
+  "dressing": ["industrial"],
   "subtitle": "Behind the green door, Kettle Street",
   "reach": "door",
   "door": {
@@ -2874,6 +2880,7 @@
  },
  "aegis_precinct": {
   "name": "AEGIS PRECINCT",
+  "dressing": ["office"],
   "subtitle": "Kettle district police",
   "reach": "door",
   "door": {
@@ -3171,6 +3178,7 @@
  },
  "sky_lanes": {
   "name": "SKY LANES",
+  "dressing": ["sky", "crown"],
   "subtitle": "Start platform, 300 metres up",
   "reach": "train",
   "stop": "Sky Lanes",
@@ -3662,6 +3670,7 @@
  },
  "hospital_act2": {
   "name": "HELIX MERCY",
+  "dressing": ["clinical", "crown"],
   "subtitle": "Floor 9, two weeks after the ambush",
   "reach": "train",
   "stop": "Helix Mercy hospital",
@@ -4139,6 +4148,7 @@
  },
  "pit_garage": {
   "name": "KETTLE CIRCUIT",
+  "dressing": ["street"],
   "subtitle": "Pit lane, after hours",
   "reach": "train",
   "stop": "Kettle Circuit (pit lane)",

@@ -8,7 +8,10 @@ extends Node3D
 
 const CHARACTER_FOLDER := "res://characters/%s.tscn"
 const PROPS := preload("res://cutscene/cutscene_props.gd")
+const DRESSING := preload("res://places/place_dressing.gd")
 const NIGHT := preload("res://levels/night_environment.tres")
+## The Crown is always seen in clear, bright daylight.
+const CROWN_DAY := preload("res://levels/crown_day_environment.tres")
 const SIGIL_CARD := preload("res://ui/sigil_card.gd")
 ## How tall the invisible walls around an open-air place are.
 const WALL_HEIGHT := 4.0
@@ -247,7 +250,7 @@ static func find_option(choice: Dictionary, id: String) -> Dictionary:
 	return {}
 
 
-## The room, its props, signs and lights.
+## The room, its props, signs and lights, and the set dressing that fits it.
 func build() -> void:
 	build_room()
 	for prop: Dictionary in data.get("props", []):
@@ -256,28 +259,39 @@ func build() -> void:
 		add_sign(sign_info)
 	for light: Dictionary in data.get("lights", []):
 		add_light(light)
+	DRESSING.new(self, data).dress()
 
 
 ## The floor, and walls with a ceiling indoors. Open-air places get invisible walls instead.
 func build_room() -> void:
 	var size := to_vector(data.size)
 	var outdoor: bool = data.get("outdoor", false)
+	var in_crown: bool = data.get("dressing", []).has("crown")
 	var environment := WorldEnvironment.new()
-	if outdoor:
-		environment.environment = NIGHT
+	if outdoor and in_crown:
+		# Lit by the sky itself, so the place's own ambient colour isn't used.
+		environment.environment = CROWN_DAY.duplicate()
 	else:
-		environment.environment = Environment.new()
-		environment.environment.background_mode = Environment.BG_COLOR
-		environment.environment.background_color = Color.BLACK
-		environment.environment.glow_enabled = true
-	environment.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.environment.ambient_light_color = Color.html(data.ambient[0])
-	environment.environment.ambient_light_energy = data.ambient[1]
+		if outdoor:
+			environment.environment = NIGHT.duplicate()
+		else:
+			environment.environment = Environment.new()
+			environment.environment.background_mode = Environment.BG_COLOR
+			environment.environment.background_color = Color.BLACK
+			environment.environment.glow_enabled = true
+		environment.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		environment.environment.ambient_light_color = Color.html(data.ambient[0])
+		environment.environment.ambient_light_energy = data.ambient[1]
 	add_child(environment)
+	if in_crown:
+		add_sun(outdoor)
 
 	var floor_color := Color.html(data.floor)
 	var ground := add_box(Vector3(size.x, 0.2, size.z), Vector3(0, -0.1, 0), floor_color)
-	ground.get_node("Mesh").mesh.material = Surfaces.tinted(floor_surface(floor_color, outdoor), floor_color)
+	var floor_look := Surfaces.tinted(floor_surface(floor_color, outdoor), floor_color)
+	if outdoor and in_crown:
+		floor_look = Surfaces.tinted(Surfaces.WHITE_PANEL, Color(0.86, 0.88, 0.9))
+	ground.get_node("Mesh").mesh.material = floor_look
 	var height := WALL_HEIGHT if outdoor else size.y
 	var wall_color := Color.html(data.get("walls", "#000000"))
 	var wall_look := wall_surface(wall_color)
@@ -293,6 +307,16 @@ func build_room() -> void:
 		add_box(Vector3(size.x, 0.2, size.z), Vector3(0, size.y + 0.1, 0), wall_color.darkened(0.3))
 		if not data.get("exit", {}).get("spot", "station") in ["station", "manhole"]:
 			add_exit_door(half.z)
+
+
+## The Crown's sun. Indoors it casts no shadows, so it reaches in as if through the windows.
+func add_sun(outdoor: bool) -> void:
+	var sun := DirectionalLight3D.new()
+	sun.light_color = Color(1, 0.96, 0.88)
+	sun.light_energy = 1.4 if outdoor else 0.5
+	sun.shadow_enabled = outdoor
+	sun.rotation_degrees = Vector3(-55, 35, 0)
+	add_child(sun)
 
 
 ## Wet concrete outside, tiles on a pale floor such as the hospital's, boards on a warm
@@ -366,15 +390,25 @@ func add_box(size: Vector3, at: Vector3, color: Color, glow := false, solid := t
 	return holder
 
 
+## A sign, drawn sharp with a dark outline. A sign near the edge always faces into the
+## place, so its words never read backwards, and it can't be seen from behind.
 func add_sign(info: Dictionary) -> void:
 	var label := Label3D.new()
 	label.text = info.text
 	label.position = to_vector(info.at)
 	label.rotation.y = deg_to_rad(info.get("yaw", 0.0))
-	label.pixel_size = info.get("size", 0.01)
-	label.font_size = 64
-	label.modulate = Color.html(info.get("color", "#ffffff"))
-	label.outline_size = 0
+	var to_middle := Vector3(-label.position.x, 0, -label.position.z)
+	var near_edge: bool = absf(label.position.x) > data.size[0] / 2.0 - 1.0 or absf(label.position.z) > data.size[2] / 2.0 - 1.0
+	if near_edge and label.basis.z.dot(to_middle) < 0.0:
+		label.rotation.y += PI
+	label.double_sided = false
+	# Drawn at a larger font size and scaled down, so the letters stay crisp up close.
+	label.font_size = 128
+	label.pixel_size = info.get("size", 0.01) * 0.5
+	var color := Color.html(info.get("color", "#ffffff"))
+	label.modulate = color
+	label.outline_size = 16
+	label.outline_modulate = color.darkened(0.85)
 	add_child(label)
 
 
