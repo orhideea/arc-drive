@@ -24,12 +24,14 @@ const ALL_PARTS := [
 	"no_module", "drift_stabilizer", "nitro_injector", "volt_firewall", "volt_jammer", "pit_scanner",
 	"pit_brawler_frame", "purge_sigil",
 	"mark3_shell", "mercy_pulse", "squad_uplink", "ghost_wing", "aether_shard",
+	"phantom_cell", "retrieval_drive",
 ]
-## Parts the shop never sells. They come from the story instead.
+## Parts the shop never sells. They come from the story or the black market instead.
 const STORY_PARTS := [
 	"stable_core", "ember_titanium_frame", "volt_titanium_frame", "undertow_plating", "iron_undertow_plating", "volt_jammer", "pit_scanner",
 	"pit_brawler_frame", "purge_sigil",
 	"mark3_shell", "mercy_pulse", "squad_uplink", "aether_shard",
+	"phantom_cell", "retrieval_drive",
 ]
 ## Small enough that all six and the footer fit the window without scrolling.
 const SLOT_BUTTON_SIZE := Vector2(300, 64)

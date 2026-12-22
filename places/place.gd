@@ -17,6 +17,7 @@ const NIGHT := preload("res://levels/night_environment.tres")
 const CROWN_DAY := preload("res://levels/crown_day_environment.tres")
 const SIGIL_CARD := preload("res://ui/sigil_card.gd")
 const FightBoard := preload("res://ui/fight_board.gd")
+const MarketCard := preload("res://ui/market_card.gd")
 ## How tall the invisible walls around an open-air place are.
 const WALL_HEIGHT := 4.0
 
@@ -102,6 +103,8 @@ func _ready() -> void:
 		add_waiting_spot(data.buy).interacted.connect(_on_buy)
 	if data.has("fight_board") and Game.side_fights_open():
 		add_spot(data.fight_board.at, data.fight_board.prompt).interacted.connect(_on_fight_board)
+	if data.has("black_market") and Game.side_fights_open():
+		add_spot(data.black_market.at, data.black_market.prompt).interacted.connect(_on_black_market)
 	if data.has("race_at"):
 		add_spot(data.race_at.at, data.race_at.prompt).interacted.connect(_on_race)
 	for pad: Dictionary in data.get("sigils", []):
@@ -550,6 +553,14 @@ func _on_fight_board() -> void:
 	player.can_move = false
 	Messages.show_prompt("")
 	await FightBoard.open_over(self, Game.place_id).closed
+	player.can_move = true
+
+
+## The stall that sells what no garage does.
+func _on_black_market() -> void:
+	player.can_move = false
+	Messages.show_prompt("")
+	await MarketCard.open_over(self).closed
 	player.can_move = true
 
 
