@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "retrieval_drive"
+display_name = "Retrieval Drive"
+slot = "drive"
+description = "The drive out of a Helix chase car. Fastest thing on the Kettle."
+flavour = "Filed serial numbers. Very badly filed."
+price = 3800
+engine_power = 1600.0
+boost_power = 600.0

@@ -132,9 +132,9 @@ func next_step() -> void:
 	if step.until == "dodged":
 		broom.process_mode = Node.PROCESS_MODE_INHERIT
 	# The suit may already be hot enough, or already cool, when its step starts.
-	if step.until == "heated" and fighter.heat >= HEATED:
+	if step.until == "heated" and fighter.heat_percent() >= HEATED:
 		count.call_deferred("heated")
-	if step.until == "cooled" and fighter.heat < COOLED:
+	if step.until == "cooled" and fighter.heat_percent() < COOLED:
 		count.call_deferred("cooled")
 
 

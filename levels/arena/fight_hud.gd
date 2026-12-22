@@ -58,12 +58,13 @@ func hide_boss() -> void:
 	%Boss.hide()
 
 
-func show_results(title: String, text: String, reward: String, won: bool) -> void:
+## "leave" shows Continue after a loss too, with no retry, such as after a paid bout.
+func show_results(title: String, text: String, reward: String, won: bool, leave := false) -> void:
 	%Title.text = title
 	%Text.text = text
 	%Reward.text = reward
-	%Continue.visible = won
-	%Retry.visible = not won
+	%Continue.visible = won or leave
+	%Retry.visible = not won and not leave
 	%Results.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	(%Continue if won else %Retry).grab_focus()
+	(%Continue if %Continue.visible else %Retry).grab_focus()

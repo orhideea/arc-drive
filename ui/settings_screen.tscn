@@ -103,5 +103,5 @@ layout_mode = 2
 size_flags_horizontal = 3
 columns = 1
 script = ExtResource("3_controls")
-sections = PackedStringArray("shortcuts", "driving", "on_foot", "fight", "drone", "general")
+sections = PackedStringArray("shortcuts", "driving", "on_foot", "fight", "drone", "suit_builder", "drone_builder", "general")
 font_size = 16

@@ -118,7 +118,7 @@ func next_wave() -> void:
 		return
 	var info: Dictionary = WAVES[wave]
 	if wave > 0:
-		fighter.heal(fighter.MAX_HEALTH / 3.0)
+		fighter.heal(fighter.max_health / 3.0)
 	if wave == 1:
 		Messages.say("KESTREL: Wave's down. Suit's patching. Breathe.")
 	hud.show_objective(info.objective)

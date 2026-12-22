@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "phantom_cell"
+display_name = "Phantom Cell"
+slot = "core"
+description = "A Helix race cell with the tracker cut out. Big power, well shielded."
+flavour = "Still has someone else's race number on it."
+price = 3200
+engine_power = 900.0
+shielding = 0.5
