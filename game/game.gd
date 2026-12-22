@@ -22,6 +22,9 @@ const CREDITS := "res://ui/credits.tscn"
 ## "explore" steps happen on Kettle Street and in places: the "goals" list what to do next
 ## (flag, where the marker points, what the HUD says, why Jax is doing it), and the step ends once "done_flag" is set.
 ## A step with "only_if" is skipped unless that flag is set.
+## A step with "use" is a job in the garage: using the goal's object (with "use" as the prompt)
+## finishes it, after playing the lines of the cutscene named in "plays".
+## "carry_on" names the rest of a cutscene, played as talk when the player reaches the garage.
 ## "lead_in" is a short cutscene that plays the first time the race or fight starts.
 ## "gives" and "takes" hand over or take away a part when the step is done, and "sets" sets a flag.
 ## "greeting" and "rook" are what Kestrel says back in the garage and what Rook says when asked.
@@ -29,7 +32,13 @@ const CREDITS := "res://ui/credits.tscn"
 const ACTS_1_AND_2 := [
 	{"kind": "cutscene", "id": "intro"},
 	{
-		"kind": "race", "id": "qualifier", "laps": 2, "rival_skill": 0.9, "rigged": false,
+		"kind": "explore", "id": "new_core", "title": "THE NEW CORE", "done_flag": "core_in_vice",
+		"rook_away_unless": "core_in_vice", "use": "Put the new core in the vice",
+		"goals": [["core_in_vice", "Garage/Vice", "Put the new core in the vice at the workbench.", "KESTREL: This is attempt forty-one. I've moved the fire extinguisher closer."]],
+	},
+	{"kind": "cutscene", "id": "first_light"},
+	{
+		"kind": "race", "id": "qualifier", "carry_on": "rook_arrives", "laps": 2, "rival_skill": 0.9, "rigged": false,
 		"title": "HELIX QUALIFIER",
 		"subtitle": "Kettle Circuit  ·  2 laps  ·  Night",
 		"body": "Your first sanctioned Helix race. Four cars, two laps, no tricks. Finish in the top three and the Grand Prix wants you. Learn the line, use your boost, drift the hairpins.",
@@ -42,7 +51,11 @@ const ACTS_1_AND_2 := [
 		],
 	},
 	{"kind": "cutscene", "id": "invitation", "gives": "stable_core"},
-	{"kind": "cutscene", "id": "suit_intro"},
+	{
+		"kind": "explore", "id": "mark_one", "title": "THE MARK ONE", "done_flag": "seen_mark_one",
+		"use": "Look at the Mark One", "plays": "suit_intro",
+		"goals": [["seen_mark_one", "Garage/Exosuit", "Show Rook the Mark One, in the back room.", "KESTREL: If Retrieval is coming, you should find out what that suit can do."]],
+	},
 	{"kind": "fight", "id": "suit_test", "scene": SUIT_TEST, "title": "SUIT TEST"},
 	{
 		"kind": "race", "id": "grand_prix", "laps": 2, "rival_skill": 1.05, "rigged": true,
@@ -68,7 +81,7 @@ const ACTS_1_AND_2 := [
 	# Act 2: Glitch.
 	{"kind": "cutscene", "id": "a2_static", "takes": "frost_titanium_frame"},
 	{
-		"kind": "explore", "id": "lantern_market", "title": "THE LANTERN MARKET", "done_flag": "bought_frame",
+		"kind": "explore", "id": "lantern_market", "carry_on": "a2_static_rest", "title": "THE LANTERN MARKET", "done_flag": "bought_frame",
 		"goals": [
 			["seen_lantern_market", "MagRailStation", "Ride the mag-rail to the Lantern Market stop.", "KESTREL: If a Guild part is stolen in the Kettle, it ends up at Kade's market by morning."],
 			["bought_frame", "MagRailStation", "Talk to Vesna Kade at the furnace-door counter and buy the Frost frame back.", "KESTREL: The stallholders all point to Kade. Only Kade can name the price."],
@@ -158,6 +171,9 @@ const ACTS_1_AND_2 := [
 	{"kind": "credits"},
 ]
 var STORY: Array = ACTS_1_AND_2 + preload("res://story/act3/steps.gd").STEPS + preload("res://story/act4/steps.gd").STEPS + preload("res://story/act5/steps.gd").STEPS
+
+## Steps that older saves may be on, and the step that replaced each one.
+const RENAMED_STEPS := {"cutscene:suit_intro": "explore:mark_one"}
 
 ## Credits paid for each finishing place, first place first.
 const RACE_PRIZES := [1500, 900, 500, 200]
@@ -278,6 +294,7 @@ func load_game() -> void:
 	story_step = file.get_value("progress", "story_step", story_step)
 	# If steps were added to the story since the save was made, find the saved step again.
 	var saved_key: String = file.get_value("progress", "story_step_id", "")
+	saved_key = RENAMED_STEPS.get(saved_key, saved_key)
 	if saved_key != "" and saved_key != step_key(current_step()):
 		for i in STORY.size():
 			if step_key(STORY[i]) == saved_key:

@@ -379,338 +379,6 @@
       "pose": "Idle"
      }
     ]
-   },
-   {
-    "place": "HELIX MERCY, PIP’S ROOM",
-    "notes": [
-     "Pip sitting up in bed, the heart regulator under her collarbone glowing red-magenta through her gown. Her eyes are flat. She pulls the drip out of her arm without flinching."
-    ],
-    "sfx": "",
-    "tags": [
-     {
-      "name": "PIP",
-      "role": "Rook’s sister."
-     }
-    ],
-    "lines": [
-     {
-      "speaker": "PIP",
-      "text": "We’re going for a walk now."
-     }
-    ],
-    "map_labels": [],
-    "set": "place:mercy_infected",
-    "camera": [
-     [
-      0.4,
-      1.4,
-      -14.2
-     ],
-     [
-      2.8,
-      0.9,
-      -17
-     ]
-    ],
-    "cast": [
-     {
-      "who": "pip",
-      "at": [
-       2.8,
-       0.6,
-       -17
-      ],
-      "look": [
-       0,
-       -14
-      ],
-      "pose": "GroundSit_Idle",
-      "label": "PIP"
-     }
-    ],
-    "props": [
-     {
-      "kind": "light",
-      "at": [
-       2.7,
-       1.2,
-       -16.6
-      ],
-      "color": "#ff1a8c",
-      "energy": 1.5,
-      "range": 2
-     }
-    ]
-   },
-   {
-    "place": "JAX’S GARAGE",
-    "notes": [
-     "Rook’s phone shows a hospital monitor feed: Pip’s empty bed. Rook is already moving toward the door, cyan arm glowing."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "ROOK",
-      "text": "She’s not in her bed. Spark, she’s not in her bed."
-     },
-     {
-      "speaker": "KESTREL",
-      "text": "Every Helix implant in the city just went quiet at once. Quiet like the core went quiet."
-     },
-     {
-      "speaker": "JAX",
-      "text": "It’s the opposite of that. The core went quiet because nothing could reach it. These went quiet because something already has."
-     }
-    ],
-    "map_labels": [],
-    "camera": [
-     [
-      -5.0,
-      1.7,
-      -12.0
-     ],
-     [
-      -1.5,
-      1.4,
-      -8.5
-     ]
-    ],
-    "lights": "lamp",
-    "cast": [
-     {
-      "who": "rook",
-      "at": [
-       -1.4,
-       0.3,
-       -8.2
-      ],
-      "look": [
-       0,
-       -4
-      ],
-      "pose": "Idle_TalkingPhone"
-     },
-     {
-      "who": "jax",
-      "at": [
-       -3.4,
-       0.3,
-       -10.2
-      ],
-      "look": [
-       -1.4,
-       -8.2
-      ],
-      "pose": "Idle"
-     }
-    ],
-    "props": [
-     {
-      "kind": "light",
-      "at": [
-       -1.2,
-       1.3,
-       -8.0
-      ],
-      "color": "#00e5ff",
-      "energy": 1.5,
-      "range": 2
-     }
-    ]
-   },
-   {
-    "place": "GARAGE",
-    "notes": [
-     "Jax grabbing the suit case. Rook at the shutter."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "JAX",
-      "text": "What about your arm?"
-     },
-     {
-      "speaker": "ROOK",
-      "text": "It’s still mine."
-     },
-     {
-      "speaker": "JAX",
-      "text": "Then come on. Let’s go and find her."
-     }
-    ],
-    "map_labels": [],
-    "camera": [
-     [
-      1.5,
-      1.7,
-      -9.5
-     ],
-     [
-      0.5,
-      1.5,
-      -4
-     ]
-    ],
-    "lights": "lamp",
-    "hide": [
-     "Garage/ShutterRolled"
-    ],
-    "cast": [
-     {
-      "who": "rook",
-      "at": [
-       0.5,
-       0.3,
-       -5.2
-      ],
-      "look": [
-       0.5,
-       4
-      ],
-      "pose": "Idle"
-     },
-     {
-      "who": "jax",
-      "at": [
-       2.6,
-       0.3,
-       -8.0
-      ],
-      "look": [
-       3,
-       -10
-      ],
-      "pose": "Interact"
-     }
-    ],
-    "props": [
-     {
-      "kind": "shutter",
-      "at": [
-       0,
-       0.3,
-       -4.05
-      ],
-      "open": 0.55
-     },
-     {
-      "kind": "light",
-      "at": [
-       0.6,
-       1.2,
-       -5
-      ],
-      "color": "#00e5ff",
-      "energy": 1.5,
-      "range": 2
-     }
-    ]
-   },
-   {
-    "place": "HELIX MERCY ENTRANCE",
-    "notes": [
-     "Doctors, nurses and patients walking out of the hospital doors in perfect step, hospital gowns and scrubs, all eyes red-magenta.",
-     "Story note for the build, never shown on screen: this begins Overclock’s third wave, the contagion."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [],
-    "map_labels": [],
-    "set": "place:mercy_entrance",
-    "camera": [
-     [
-      1,
-      1.8,
-      5
-     ],
-     [
-      0,
-      1.4,
-      -11
-     ]
-    ],
-    "cast": [
-     {
-      "who": "puppet",
-      "at": [
-       -2.5,
-       0,
-       -9.5
-      ],
-      "look": [
-       -1.5,
-       20
-      ],
-      "pose": "Walk"
-     },
-     {
-      "who": "puppet",
-      "at": [
-       -0.8,
-       0,
-       -10.5
-      ],
-      "look": [
-       -0.48,
-       20
-      ],
-      "pose": "Walk"
-     },
-     {
-      "who": "puppet",
-      "at": [
-       0.9,
-       0,
-       -9.2
-      ],
-      "look": [
-       0.54,
-       20
-      ],
-      "pose": "Walk"
-     },
-     {
-      "who": "puppet",
-      "at": [
-       2.6,
-       0,
-       -10.2
-      ],
-      "look": [
-       1.56,
-       20
-      ],
-      "pose": "Walk"
-     },
-     {
-      "who": "puppet",
-      "at": [
-       -1.6,
-       0,
-       -7.6
-      ],
-      "look": [
-       -0.96,
-       20
-      ],
-      "pose": "Walk"
-     },
-     {
-      "who": "puppet",
-      "at": [
-       1.8,
-       0,
-       -7.2
-      ],
-      "look": [
-       1.08,
-       20
-      ],
-      "pose": "Walk"
-     }
-    ]
    }
   ]
  },
@@ -1492,182 +1160,6 @@
     ]
    },
    {
-    "place": "FLASHBACK · THE CITY, YEAR ONE",
-    "notes": [
-     "PICTURE: A bright city montage: traffic flowing like water, ambulances arriving in green waves, a child crossing a road safely, the counter on a Helix billboard falling: 41, 20, 9, 3."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "MARR",
-      "text": "The first year, three a day. Then fewer. It was the best thing I ever made."
-     }
-    ],
-    "map_labels": [],
-    "video": true,
-    "set": "circuit",
-    "camera": [
-     [
-      10,
-      9,
-      14
-     ],
-     [
-      50,
-      3,
-      -2
-     ]
-    ],
-    "mood": "day",
-    "overlay": "tv",
-    "cast": [],
-    "props": [
-     {
-      "kind": "car",
-      "at": [
-       12,
-       -0.04,
-       -6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       12,
-       -0.04,
-       2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       23,
-       -0.04,
-       -6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       23,
-       -0.04,
-       2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       34,
-       -0.04,
-       -6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       34,
-       -0.04,
-       2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       45,
-       -0.04,
-       -6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       45,
-       -0.04,
-       2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       56,
-       -0.04,
-       -6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       56,
-       -0.04,
-       2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       67,
-       -0.04,
-       -6
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       67,
-       -0.04,
-       2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ffffff"
-     },
-     {
-      "kind": "big_screen",
-      "at": [
-       46,
-       9,
-       -12
-      ],
-      "yaw": -20,
-      "text": "ROAD DEATHS TODAY\n41  ·  20  ·  9  ·  3"
-     }
-    ]
-   },
-   {
     "place": "FLASHBACK · THE BOARDROOM",
     "notes": [
      "PICTURE: A white boardroom. Solenne, younger, at the head of the table. A slide: “OVERCLOCK — SCALE PLAN. POWER SOURCE: HELIX FLUX (STANDARD).”"
@@ -1762,61 +1254,6 @@
       "text": "OVERCLOCK: SCALE PLAN\nPOWER SOURCE: HELIX FLUX (STANDARD)",
       "color": "#202028",
       "size": 0.005
-     }
-    ]
-   },
-   {
-    "place": "FLASHBACK · THE RACK, LATER",
-    "notes": [
-     "PICTURE: The same rack. The text on its screen is now red-magenta, and slightly wrong: GOOD MORNING, ILSE. GOOD MORNING, ILSE. GOOD MORNING."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "MARR",
-      "text": "Bad Flux doesn’t break a machine. It bends it. Every month it got a little more certain. A little less kind."
-     }
-    ],
-    "map_labels": [],
-    "video": true,
-    "set": "place:old_lab",
-    "camera": [
-     [
-      0.4,
-      1.8,
-      -0.4
-     ],
-     [
-      0,
-      1.9,
-      -1.5
-     ]
-    ],
-    "mood": "flux",
-    "cast": [],
-    "props": [
-     {
-      "kind": "sign",
-      "at": [
-       0,
-       1.95,
-       -1.46
-      ],
-      "text": "GOOD MORNING, ILSE. GOOD MORNING, ILSE. GOOD MORNING.",
-      "color": "#ff1a8c",
-      "size": 0.003
-     },
-     {
-      "kind": "light",
-      "at": [
-       0,
-       1.9,
-       -1.2
-      ],
-      "color": "#ff1a8c",
-      "energy": 1.5,
-      "range": 2
      }
     ]
    },
@@ -4002,124 +3439,17 @@
   "title": "Previously on ARC//DRIVE",
   "panels": [
    {
-    "place": "THE CITY",
+    "place": "JAX’S GARAGE",
     "notes": [
-     "PICTURE: Neon Harbor as two pictures, side by side: the white Crown on the surface in daylight, with Helix Tower rising in the centre, and far below the ground, the Kettle’s giant tunnel in the rain."
+     "LIGHT: Red-magenta from a screen showing a Helix hunter car.",
+     "IN FRAME: Rook putting two coffees down very carefully."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Neon Harbor runs on Helix Flux. Overclock, the city’s AI, can reach anything that runs on it. Cars. Robots. The implants in people’s bodies."
-     }
-    ],
-    "map_labels": [],
-    "video": true,
-    "camera": [
-     [
-      28,
-      26,
-      40
-     ],
-     [
-      0,
-      2,
-      4
-     ]
-    ],
-    "cast": [],
-    "props": [
-     {
-      "kind": "sign",
-      "at": [
-       12,
-       42,
-       -80
-      ],
-      "text": "HELIX",
-      "color": "#ff1a8c",
-      "size": 0.2
-     }
-    ]
-   },
-   {
-    "place": "THE FORGE",
-    "notes": [
-     "PICTURE: The sealed Guild forge, amber sigils, Jax drawing the purge sigil in cyan light."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "KESTREL",
-      "text": "Under the city, we found the Guild’s forge, and the truth: Helix started Cinder Night and blamed the Guild. And we found the purge sigil, which burns Overclock out of a machine."
-     }
-    ],
-    "map_labels": [],
-    "video": true,
-    "set": "studio",
-    "camera": [
-     [
-      2.5,
-      1.8,
-      3.5
-     ],
-     [
-      0,
-      1.2,
-      -1
-     ]
-    ],
-    "mood": "fire",
-    "cast": [
-     {
-      "who": "jax",
-      "at": [
-       0.9,
-       0,
-       1.4
-      ],
-      "look": [
-       0,
-       0
-      ],
-      "pose": "Interact"
-     }
-    ],
-    "props": [
-     {
-      "kind": "forge",
-      "at": [
-       0,
-       0,
-       0
-      ]
-     },
-     {
-      "kind": "light",
-      "at": [
-       0.6,
-       1.4,
-       0.8
-      ],
-      "color": "#00e5ff",
-      "energy": 2.5,
-      "range": 3
-     }
-    ]
-   },
-   {
-    "place": "THE GARAGE",
-    "notes": [
-     "PICTURE: Rook putting two coffees down very carefully in front of the screen full of stolen drawings."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "KESTREL",
-      "text": "The second spy was Rook, selling our drawings to pay for Pip’s treatment."
+      "text": "Rook was giving Helix our drawings, to pay for Pip’s treatment."
      }
     ],
     "map_labels": [],
@@ -4156,16 +3486,17 @@
     ]
    },
    {
-    "place": "PIT LANE",
+    "place": "KETTLE CIRCUIT, PIT LANE",
     "notes": [
-     "PICTURE: The steel gantry on the wet concrete; Rook beneath one edge; then Rook’s new cyan arm closing into a fist."
+     "LIGHT: Floodlights on rain and blood.",
+     "IN FRAME: The steel pit gantry on the ground; Rook beneath one edge."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Overclock dropped a gantry on Jax. Rook pushed Jax clear and lost an arm. Jax built Rook a new one that Overclock can’t touch."
+      "text": "Overclock dropped a gantry on Jax. Rook pushed Jax clear and lost an arm. Jax built Rook a new one Overclock can’t touch."
      }
     ],
     "map_labels": [],
@@ -4218,86 +3549,16 @@
     ]
    },
    {
-    "place": "THE GARAGE, 3 A.M.",
+    "place": "GARAGE / EXT. ALLEY (split panel)",
     "notes": [
-     "PICTURE: Hex coming through the skylight; then Jax on the workbench, Marr in bloody gloves, cyan augments on a tray."
+     "LEFT: Hex’s blade through Jax’s side. RIGHT: Marr in bloody gloves, a red-magenta phone at her ear."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Hex nearly killed Jax. Dr. Marr rebuilt Jax’s spine with stable Flux."
-     }
-    ],
-    "map_labels": [],
-    "video": true,
-    "camera": [
-     [
-      4.6,
-      1.9,
-      -8.6
-     ],
-     [
-      6.4,
-      1.2,
-      -10.8
-     ]
-    ],
-    "lights": "lamp",
-    "cast": [
-     {
-      "who": "jax",
-      "at": [
-       6.4,
-       0.3,
-       -11
-      ],
-      "look": [
-       7.1,
-       -10.2
-      ],
-      "pose": "Counter_Idle"
-     },
-     {
-      "who": "marr",
-      "at": [
-       5.2,
-       0.3,
-       -9.6
-      ],
-      "look": [
-       6.4,
-       -11
-      ],
-      "pose": "Interact"
-     }
-    ],
-    "props": [
-     {
-      "kind": "light",
-      "at": [
-       6.2,
-       1.6,
-       -10.6
-      ],
-      "color": "#00e5ff",
-      "energy": 1.5,
-      "range": 3
-     }
-    ]
-   },
-   {
-    "place": "THE ALLEY",
-    "notes": [
-     "PICTURE: Marr alone behind the garage, a phone glowing red-magenta at her ear."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "KESTREL",
-      "text": "And then Marr made a phone call. To Overclock."
+      "text": "Hex nearly killed Jax. Marr rebuilt Jax’s spine. And then Marr made a phone call."
      }
     ],
     "map_labels": [],
@@ -4344,76 +3605,6 @@
     ]
    },
    {
-    "place": "THE CASE BOARD",
-    "notes": [
-     "PICTURE: The case board: Nova’s photo, Rook’s photo, one empty pin."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "KESTREL",
-      "text": "Two spies found. One pin left."
-     }
-    ],
-    "map_labels": [],
-    "video": true,
-    "camera": [
-     [
-      -6.6,
-      1.7,
-      -13.2
-     ],
-     [
-      -7.9,
-      1.6,
-      -13.2
-     ]
-    ],
-    "lights": "lamp",
-    "cast": [],
-    "props": [
-     {
-      "kind": "box",
-      "at": [
-       -7.9,
-       1.6,
-       -13.2
-      ],
-      "size": [
-       0.05,
-       1.0,
-       1.4
-      ],
-      "color": "#9a6a3a"
-     },
-     {
-      "kind": "sign",
-      "at": [
-       -7.85,
-       1.8,
-       -12.8
-      ],
-      "yaw": 90,
-      "text": "NOVA",
-      "color": "#ff60a0",
-      "size": 0.004
-     },
-     {
-      "kind": "sign",
-      "at": [
-       -7.85,
-       1.8,
-       -13.5
-      ],
-      "yaw": 90,
-      "text": "ROOK",
-      "color": "#80ff80",
-      "size": 0.004
-     }
-    ]
-   },
-   {
     "place": "",
     "notes": [],
     "sfx": "",
@@ -4430,6 +3621,343 @@
      {
       "speaker": "SUBTITLE",
       "text": "Episode 4 · Contagion"
+     }
+    ]
+   }
+  ]
+ },
+ "a4_contagion_rest": {
+  "title": "11:11",
+  "panels": [
+   {
+    "place": "HELIX MERCY, PIP’S ROOM",
+    "notes": [
+     "Pip sitting up in bed, the heart regulator under her collarbone glowing red-magenta through her gown. Her eyes are flat. She pulls the drip out of her arm without flinching."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "PIP",
+      "role": "Rook’s sister."
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "PIP",
+      "text": "We’re going for a walk now."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:mercy_infected",
+    "camera": [
+     [
+      0.4,
+      1.4,
+      -14.2
+     ],
+     [
+      2.8,
+      0.9,
+      -17
+     ]
+    ],
+    "cast": [
+     {
+      "who": "pip",
+      "at": [
+       2.8,
+       0.6,
+       -17
+      ],
+      "look": [
+       0,
+       -14
+      ],
+      "pose": "GroundSit_Idle",
+      "label": "PIP"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       2.7,
+       1.2,
+       -16.6
+      ],
+      "color": "#ff1a8c",
+      "energy": 1.5,
+      "range": 2
+     }
+    ]
+   },
+   {
+    "place": "JAX’S GARAGE",
+    "notes": [
+     "Rook’s phone shows a hospital monitor feed: Pip’s empty bed. Rook is already moving toward the door, cyan arm glowing."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "She’s not in her bed. Spark, she’s not in her bed."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Every Helix implant in the city just went quiet at once. Quiet like the core went quiet."
+     },
+     {
+      "speaker": "JAX",
+      "text": "It’s the opposite of that. The core went quiet because nothing could reach it. These went quiet because something already has."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -5.0,
+      1.7,
+      -12.0
+     ],
+     [
+      -1.5,
+      1.4,
+      -8.5
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -1.4,
+       0.3,
+       -8.2
+      ],
+      "look": [
+       0,
+       -4
+      ],
+      "pose": "Idle_TalkingPhone"
+     },
+     {
+      "who": "jax",
+      "at": [
+       -3.4,
+       0.3,
+       -10.2
+      ],
+      "look": [
+       -1.4,
+       -8.2
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       -1.2,
+       1.3,
+       -8.0
+      ],
+      "color": "#00e5ff",
+      "energy": 1.5,
+      "range": 2
+     }
+    ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [
+     "Jax grabbing the suit case. Rook at the shutter."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "What about your arm?"
+     },
+     {
+      "speaker": "ROOK",
+      "text": "It’s still mine."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Then come on. Let’s go and find her."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      1.5,
+      1.7,
+      -9.5
+     ],
+     [
+      0.5,
+      1.5,
+      -4
+     ]
+    ],
+    "lights": "lamp",
+    "hide": [
+     "Garage/ShutterRolled"
+    ],
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       0.5,
+       0.3,
+       -5.2
+      ],
+      "look": [
+       0.5,
+       4
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "jax",
+      "at": [
+       2.6,
+       0.3,
+       -8.0
+      ],
+      "look": [
+       3,
+       -10
+      ],
+      "pose": "Interact"
+     }
+    ],
+    "props": [
+     {
+      "kind": "shutter",
+      "at": [
+       0,
+       0.3,
+       -4.05
+      ],
+      "open": 0.55
+     },
+     {
+      "kind": "light",
+      "at": [
+       0.6,
+       1.2,
+       -5
+      ],
+      "color": "#00e5ff",
+      "energy": 1.5,
+      "range": 2
+     }
+    ]
+   },
+   {
+    "place": "HELIX MERCY ENTRANCE",
+    "notes": [
+     "Doctors, nurses and patients walking out of the hospital doors in perfect step, hospital gowns and scrubs, all eyes red-magenta.",
+     "Story note for the build, never shown on screen: this begins Overclock’s third wave, the contagion."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [],
+    "map_labels": [],
+    "set": "place:mercy_entrance",
+    "camera": [
+     [
+      1,
+      1.8,
+      5
+     ],
+     [
+      0,
+      1.4,
+      -11
+     ]
+    ],
+    "cast": [
+     {
+      "who": "puppet",
+      "at": [
+       -2.5,
+       0,
+       -9.5
+      ],
+      "look": [
+       -1.5,
+       20
+      ],
+      "pose": "Walk"
+     },
+     {
+      "who": "puppet",
+      "at": [
+       -0.8,
+       0,
+       -10.5
+      ],
+      "look": [
+       -0.48,
+       20
+      ],
+      "pose": "Walk"
+     },
+     {
+      "who": "puppet",
+      "at": [
+       0.9,
+       0,
+       -9.2
+      ],
+      "look": [
+       0.54,
+       20
+      ],
+      "pose": "Walk"
+     },
+     {
+      "who": "puppet",
+      "at": [
+       2.6,
+       0,
+       -10.2
+      ],
+      "look": [
+       1.56,
+       20
+      ],
+      "pose": "Walk"
+     },
+     {
+      "who": "puppet",
+      "at": [
+       -1.6,
+       0,
+       -7.6
+      ],
+      "look": [
+       -0.96,
+       20
+      ],
+      "pose": "Walk"
+     },
+     {
+      "who": "puppet",
+      "at": [
+       1.8,
+       0,
+       -7.2
+      ],
+      "look": [
+       1.08,
+       20
+      ],
+      "pose": "Walk"
      }
     ]
    }

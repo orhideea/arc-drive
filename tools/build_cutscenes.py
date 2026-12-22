@@ -561,7 +561,7 @@ def parse_rows(panel, rows):
         # Speakers are written in capitals, so any other line is a note on the picture.
         name = re.sub(r"\(.*?\)", "", speaker).strip()
         is_note = not words or (name != name.upper() and speaker != "Under it, smaller")
-        if is_note or speaker in ("SET", "LIGHT", "IN FRAME", "PICTURE"):
+        if is_note or speaker in ("SET", "LIGHT", "IN FRAME", "PICTURE", "LEFT"):
             panel["notes"].append(row)
         elif speaker == "CHAPTER":
             # Shown small in the corner of a video, like a documentary's chapter title.
@@ -591,7 +591,7 @@ VOICED = ("NARRATOR", "HELIX ADVERT")
 
 
 def parse_video(title, body, staging):
-    shots = re.split(r"^Shot \d+ · ", body, flags=re.M)[1:]
+    shots = re.split(r"^(?:Shot|Recap) \d+ · ", body, flags=re.M)[1:]
     assert len(shots) == len(staging), (len(shots), len(staging))
     panels = []
     for number, (chunk, stage) in enumerate(zip(shots, staging), 1):
@@ -673,6 +673,48 @@ STAGING.update({
 })
 
 
+# Cutscenes are kept short, so the player is soon back in control.
+# Lines left out of the videos, by shot number and line number (from 0). None drops the shot.
+VIDEO_CUTS = {
+    "Neon Harbor": dict.fromkeys([1, 3, 5, 6, 8, 9, 10, 17, 18, 20, 21, 22, 24, 26, 27]),
+    "First Light": dict.fromkeys([1, 2]),
+    "The Crucible": {1: None, 3: [2, 3, 4], 5: [0, 2, 3], 6: None},
+    "What I Saw": {7: [0, 2, 3]},
+    "Good Morning": {2: None, 4: None},
+    "Outside": {1: None, 3: None, 5: [0], 6: None},
+}
+
+
+def shorten(title, panels):
+    cuts = VIDEO_CUTS[title]
+    kept, tags = [], []
+    for number, panel in enumerate(panels, 1):
+        if number in cuts and cuts[number] is None:
+            # A name card from a dropped shot moves to the next one.
+            tags += panel["tags"]
+            continue
+        panel["lines"] = [line for i, line in enumerate(panel["lines"]) if i not in cuts.get(number, [])]
+        panel["tags"] = tags + panel["tags"]
+        tags = []
+        kept.append(panel)
+    return kept
+
+
+# The "Previously on" recap is the script's three-panel version, using shots from the recap video.
+def recap(path, shots):
+    body = next(body for heading, body in sections(read_script(path)) if "panel version" in heading)
+    staging = VIDEO_STAGING["Previously on ARC//DRIVE"]
+    return parse_video("Recap", body, [staging[i] for i in shots])
+
+
+# The first cutscene of Acts 2 to 5 stops after its third panel. The rest is kept as
+# "<id>_rest", which the hub plays as talk once the player can walk.
+def split_first_cutscene(cutscenes, cid):
+    cutscene = cutscenes[cid]
+    cutscenes[cid + "_rest"] = {"title": cutscene["title"], "panels": cutscene["panels"][3:]}
+    cutscene["panels"] = cutscene["panels"][:3]
+
+
 # Acts 3 to 5 each keep their staging in tools/staging/actN.py, which adds to STAGING and
 # VIDEO_STAGING using the helpers above, and defines assemble(cutscenes, videos) to put the
 # videos in place. Their cutscenes go to story/actN/cutscenes.json.
@@ -696,11 +738,21 @@ if later_act:
     assemble(cutscenes, videos)
     out = "story/act%s/cutscenes.json" % later_act.group(1)
 else:
-    # Videos replace some panels: in the intro, panels 1 to 9 and 11 to 15.
+    # The videos replace the intro's panels 1 to 15. Panel 16 is dropped, and 17 to 20,
+    # where Rook arrives, are played as talk in the garage.
     intro = cutscenes["intro"]["panels"]
-    cutscenes["intro"]["panels"] = videos["Neon Harbor"] + intro[9:10] + videos["First Light"] + intro[15:]
-    cutscenes["a2_static"]["panels"] = videos["Previously on ARC//DRIVE"] + [EPISODE_TITLE(2, "Glitch")] + cutscenes["a2_static"]["panels"]
-    cutscenes["crucible"] = {"title": "The Crucible", "panels": videos["The Crucible"]}
+    harbor = shorten("Neon Harbor", videos["Neon Harbor"])
+    # Jax's line from panel 10 is heard over the title.
+    harbor[-1]["lines"].append(intro[9]["lines"][0])
+    cutscenes["intro"]["panels"] = harbor
+    cutscenes["first_light"] = {"title": "First Light", "panels": shorten("First Light", videos["First Light"])}
+    cutscenes["rook_arrives"] = {"title": "Rook Arrives", "panels": intro[16:]}
+    # Nova with the tablet and Rook counting the rent are dropped.
+    del cutscenes["invitation"]["panels"][1:3]
+    split_first_cutscene(cutscenes, "a2_static")
+    act2 = next(path for path in sys.argv[1:] if "act2" in path)
+    cutscenes["a2_static"]["panels"] = recap(act2, [1, 2, 4]) + [EPISODE_TITLE(2, "Glitch")] + cutscenes["a2_static"]["panels"]
+    cutscenes["crucible"] = {"title": "The Crucible", "panels": shorten("The Crucible", videos["The Crucible"])}
     out = "story/cutscenes.json"
 json.dump(cutscenes, open(out, "w"), indent=1, ensure_ascii=False)
 print({k: len(v["panels"]) for k, v in cutscenes.items()})

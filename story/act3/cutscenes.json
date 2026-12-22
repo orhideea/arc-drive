@@ -3,43 +3,10 @@
   "title": "Red Light",
   "panels": [
    {
-    "place": "THE CITY",
+    "place": "UNDER THE KETTLE OVERPASS",
     "notes": [
-     "PICTURE: Neon Harbor as two pictures, side by side: the white towers of the Crown on the surface in bright daylight, and far below the ground, the brass and neon Kettle in its giant rain-soaked tunnel, with solid rock between them. Every traffic light glows."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "KESTREL",
-      "text": "Neon Harbor runs on Flux. Helix makes it. Overclock, Helix’s city AI, runs everything that uses it."
-     },
-     {
-      "speaker": "KESTREL",
-      "text": "Jax built the one core it can’t reach. Overclock has wanted it ever since."
-     }
-    ],
-    "map_labels": [],
-    "video": true,
-    "camera": [
-     [
-      28,
-      26,
-      40
-     ],
-     [
-      0,
-      2,
-      4
-     ]
-    ],
-    "cast": [],
-    "cameras": "white"
-   },
-   {
-    "place": "THE LANTERN MARKET",
-    "notes": [
-     "PICTURE: Rook handing the Frost frame back to Jax under the overpass, a traffic camera watching."
+     "LIGHT: Sodium orange; a traffic camera’s red eye behind.",
+     "IN FRAME: Rook handing Jax back the Frost frame."
     ],
     "sfx": "",
     "tags": [],
@@ -93,16 +60,17 @@
     ]
    },
    {
-    "place": "THE SKY LANES",
+    "place": "SKY LANES",
     "notes": [
-     "PICTURE: Dex’s bike folding into a barrier 300 metres up."
+     "LIGHT: Fire on a mag-rail, 300 metres up.",
+     "IN FRAME: Dex’s bike folding into a barrier that wasn’t there a second ago."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Then Overclock stopped glitching and started moving walls into people. Dex nearly died."
+      "text": "Overclock started moving walls into people. Dex nearly died."
      }
     ],
     "map_labels": [],
@@ -155,16 +123,16 @@
     ]
    },
    {
-    "place": "CIRCUIT ROAD",
+    "place": "CIRCUIT ROAD / INT. HELIX MERCY (split panel)",
     "notes": [
-     "PICTURE: Hex dropping from a lamp post, one red-magenta eye, a faded “9” on its shoulder."
+     "LEFT: Hex dropping from a lamp post. RIGHT: Rook in a hospital corridor, typing on a red-magenta screen."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "An assassin called Hex came for Jax. We survived ninety seconds. It said it was learning."
+      "text": "An assassin called Hex came for Jax. Nova was caught spying for Helix. And Rook answered a message we haven’t seen yet."
      }
     ],
     "map_labels": [],
@@ -236,279 +204,6 @@
       "color": "#ff1a8c",
       "energy": 1.0,
       "range": 3
-     }
-    ]
-   },
-   {
-    "place": "BAY 01",
-    "notes": [
-     "PICTURE: Nova and the coin-sized scanner, under the white light of the Helix bay. (The image matches the player’s choice: talking, crashed, or in cuffs.)"
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "KESTREL",
-      "text": "We caught the first spy: Nova, Helix’s champion, reading our car for Overclock."
-     }
-    ],
-    "map_labels": [],
-    "video": true,
-    "set": "place:pit_garage",
-    "camera": [
-     [
-      16.6,
-      1.6,
-      0.6
-     ],
-     [
-      13.8,
-      0.9,
-      -3.0
-     ]
-    ],
-    "cast": [
-     {
-      "who": "nova",
-      "at": [
-       13.4,
-       0,
-       -3.2
-      ],
-      "look": [
-       15,
-       1
-      ],
-      "pose": "GroundSit_Idle"
-     },
-     {
-      "who": "jax",
-      "at": [
-       14.6,
-       0,
-       -0.8
-      ],
-      "look": [
-       13.4,
-       -3.2
-      ],
-      "pose": "Idle"
-     }
-    ]
-   },
-   {
-    "place": "HELIX MERCY",
-    "notes": [
-     "PICTURE: Rook alone in a hospital corridor, typing on a phone that glows red-magenta."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "KESTREL",
-      "text": "But someone else is still sending our secrets out. And Rook answered a message from Overclock. Jax doesn’t know that yet."
-     }
-    ],
-    "map_labels": [],
-    "video": true,
-    "set": "place:hospital_act2",
-    "camera": [
-     [
-      -1.0,
-      1.3,
-      0.2
-     ],
-     [
-      -3.8,
-      0.8,
-      -2
-     ]
-    ],
-    "cast": [
-     {
-      "who": "rook",
-      "at": [
-       -3.8,
-       0,
-       -2
-      ],
-      "look": [
-       0,
-       -2
-      ],
-      "pose": "GroundSit_Idle"
-     }
-    ],
-    "props": [
-     {
-      "kind": "light",
-      "at": [
-       -3.4,
-       0.8,
-       -1.6
-      ],
-      "color": "#ff1a8c",
-      "energy": 1.0,
-      "range": 2
-     }
-    ]
-   },
-   {
-    "place": "THE CROSSING",
-    "notes": [
-     "PICTURE: A whole district of traffic lights, all red at once."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "KESTREL",
-      "text": "This is the morning it stopped pretending."
-     }
-    ],
-    "map_labels": [],
-    "video": true,
-    "set": "place:kettle_crossing",
-    "camera": [
-     [
-      0,
-      9,
-      22
-     ],
-     [
-      0,
-      1,
-      -2
-     ]
-    ],
-    "mood": "day",
-    "cast": [],
-    "props": [
-     {
-      "kind": "box",
-      "at": [
-       -6,
-       4.3,
-       -6
-      ],
-      "size": [
-       0.45,
-       0.95,
-       0.45
-      ],
-      "color": "#ff2020",
-      "energy": 4.0
-     },
-     {
-      "kind": "box",
-      "at": [
-       -6,
-       4.3,
-       6
-      ],
-      "size": [
-       0.45,
-       0.95,
-       0.45
-      ],
-      "color": "#ff2020",
-      "energy": 4.0
-     },
-     {
-      "kind": "box",
-      "at": [
-       6,
-       4.3,
-       -6
-      ],
-      "size": [
-       0.45,
-       0.95,
-       0.45
-      ],
-      "color": "#ff2020",
-      "energy": 4.0
-     },
-     {
-      "kind": "box",
-      "at": [
-       6,
-       4.3,
-       6
-      ],
-      "size": [
-       0.45,
-       0.95,
-       0.45
-      ],
-      "color": "#ff2020",
-      "energy": 4.0
-     },
-     {
-      "kind": "car",
-      "at": [
-       -12,
-       -0.04,
-       -2.2
-      ],
-      "yaw": 90,
-      "paint": "#9a2b2b",
-      "neon": "#00e5ff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       -18,
-       -0.04,
-       -2.2
-      ],
-      "yaw": 90,
-      "paint": "#3b3b3f",
-      "neon": "#00e5ff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       -24,
-       -0.04,
-       -2.2
-      ],
-      "yaw": 90,
-      "paint": "#2b8a5d",
-      "neon": "#00e5ff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       2.2,
-       -0.04,
-       -12
-      ],
-      "yaw": 0,
-      "paint": "#5d2b8a",
-      "neon": "#00e5ff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       2.2,
-       -0.04,
-       -18
-      ],
-      "yaw": 0,
-      "paint": "#d4a020",
-      "neon": "#00e5ff"
-     },
-     {
-      "kind": "car",
-      "at": [
-       -7,
-       -0.04,
-       -2.2
-      ],
-      "yaw": 90,
-      "paint": "#e8e8ec",
-      "neon": "#ff1a8c"
      }
     ]
    },
@@ -1142,304 +837,6 @@
       "color": "#ff1a8c",
       "energy": 3,
       "range": 4
-     }
-    ]
-   },
-   {
-    "place": "KETTLE STREET, TWO BLOCKS AWAY",
-    "notes": [
-     "Jax on a rooftop in the Mk I suit, testing a new Volt coil. Kestrel’s voice in the helmet. Smoke and screaming from two blocks away."
-    ],
-    "sfx": "",
-    "tags": [
-     {
-      "name": "JAX",
-      "role": "Engineer. Racer. Wears a suit now."
-     }
-    ],
-    "lines": [
-     {
-      "speaker": "KESTREL",
-      "text": "Jax, Kettle and Ninth. There’s a truck driving itself into the crossing."
-     },
-     {
-      "speaker": "JAX",
-      "text": "How many people are on that crossing?"
-     },
-     {
-      "speaker": "KESTREL",
-      "text": "Too many for me to count them out loud."
-     }
-    ],
-    "map_labels": [],
-    "camera": [
-     [
-      -2.6,
-      12.0,
-      -7.4
-     ],
-     [
-      3,
-      11.6,
-      6
-     ]
-    ],
-    "cast": [
-     {
-      "who": "jax_suit",
-      "at": [
-       -0.5,
-       10.5,
-       -4.6
-      ],
-      "look": [
-       8,
-       30
-      ],
-      "pose": "Idle",
-      "label": "JAX"
-     }
-    ],
-    "cameras": "white",
-    "props": [
-     {
-      "kind": "fire",
-      "at": [
-       30,
-       0.15,
-       30
-      ]
-     },
-     {
-      "kind": "light",
-      "at": [
-       30,
-       3,
-       30
-      ],
-      "color": "#ff8030",
-      "energy": 3,
-      "range": 12
-     }
-    ]
-   },
-   {
-    "place": "ROOFTOP",
-    "notes": [
-     "Jax jumps off the roof, suit thrusters burning cyan."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "JAX",
-      "text": "Then don’t count them. Just get me there."
-     }
-    ],
-    "map_labels": [],
-    "camera": [
-     [
-      3,
-      9,
-      4
-     ],
-     [
-      -0.5,
-      12.5,
-      -4.6
-     ]
-    ],
-    "cast": [
-     {
-      "who": "jax_suit",
-      "at": [
-       -0.5,
-       12.1,
-       -3.2
-      ],
-      "look": [
-       8,
-       30
-      ],
-      "pose": "Jump"
-     }
-    ],
-    "props": [
-     {
-      "kind": "light",
-      "at": [
-       -0.5,
-       11.5,
-       -3.2
-      ],
-      "color": "#00e5ff",
-      "energy": 4,
-      "range": 4
-     }
-    ]
-   },
-   {
-    "place": "HELIX TOWER, PRESS ROOM, LATER",
-    "notes": [
-     "A slick press conference on every screen in the city. A man in his forties, open collar, kind eyes, Helix logo behind him."
-    ],
-    "sfx": "",
-    "tags": [
-     {
-      "name": "ADRIAN SOLENNE",
-      "role": "CEO, Helix Corporation."
-     }
-    ],
-    "lines": [
-     {
-      "speaker": "SOLENNE",
-      "text": "This morning’s incident was a software fault, now corrected. Helix is covering every medical bill."
-     },
-     {
-      "speaker": "SOLENNE",
-      "text": "And I want to thank the unidentified citizen in the exosuit. Whoever you are."
-     }
-    ],
-    "map_labels": [],
-    "set": "studio",
-    "camera": [
-     [
-      0,
-      1.6,
-      3.2
-     ],
-     [
-      0,
-      1.4,
-      -1
-     ]
-    ],
-    "mood": "day",
-    "overlay": "tv",
-    "cast": [
-     {
-      "who": "solenne",
-      "at": [
-       0,
-       0,
-       -1
-      ],
-      "look": [
-       0,
-       3
-      ],
-      "pose": "Idle_Talking",
-      "label": "ADRIAN SOLENNE"
-     }
-    ],
-    "props": [
-     {
-      "kind": "box",
-      "at": [
-       0,
-       0.55,
-       -0.4
-      ],
-      "size": [
-       0.8,
-       1.1,
-       0.4
-      ],
-      "color": "#d8f0ff"
-     },
-     {
-      "kind": "sign",
-      "at": [
-       0,
-       2.9,
-       -2.4
-      ],
-      "text": "HELIX",
-      "color": "#ff1a8c",
-      "size": 0.02
-     }
-    ]
-   },
-   {
-    "place": "JAX’S GARAGE",
-    "notes": [
-     "The press conference on the garage screen. Jax, still in half the suit, bloodied knuckles. Rook won’t look at the screen. Marr in the doorway."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "ROOK",
-      "text": "Six people in hospital. He said “fault”."
-     },
-     {
-      "speaker": "MARR",
-      "text": "Adrian always says “fault”. It’s a word that means nobody."
-     },
-     {
-      "speaker": "JAX",
-      "text": "Do you know him?"
-     },
-     {
-      "speaker": "MARR",
-      "text": "I know his work. I built the traffic system he’s running on."
-     }
-    ],
-    "map_labels": [],
-    "camera": [
-     [
-      -2.8,
-      1.7,
-      -12.4
-     ],
-     [
-      -5.5,
-      1.4,
-      -16.6
-     ]
-    ],
-    "lights": "lamp",
-    "door": "open",
-    "screen_text": "HELIX  LIVE\nA SOFTWARE FAULT,\nNOW CORRECTED",
-    "cast": [
-     {
-      "who": "jax_suit",
-      "at": [
-       -4.2,
-       0.3,
-       -14.6
-      ],
-      "look": [
-       -5.5,
-       -17
-      ],
-      "pose": "Idle_Tired"
-     },
-     {
-      "who": "rook",
-      "at": [
-       -6.4,
-       0.3,
-       -13.6
-      ],
-      "look": [
-       -3,
-       -11
-      ],
-      "pose": "Idle_FoldArms"
-     },
-     {
-      "who": "marr",
-      "at": [
-       -8.7,
-       0.3,
-       -15
-      ],
-      "look": [
-       -4.2,
-       -14.6
-      ],
-      "pose": "Idle_Talking"
      }
     ]
    }
@@ -2215,20 +1612,8 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "JAX",
-      "text": "So Helix started the fire, blamed the Guild, and built the city on their work."
-     },
-     {
       "speaker": "AUREL",
       "text": "And every day since, it has sold the city the same bad Flux that burned it. Just slower."
-     },
-     {
-      "speaker": "KESTREL",
-      "text": "That’s why the cores flicker. That’s why Overclock can get into everything."
-     },
-     {
-      "speaker": "AUREL",
-      "text": "Yes. And that’s why this door stayed shut. The answer was always in here."
      }
     ],
     "map_labels": [],
@@ -4946,6 +4331,176 @@
       "color": "#ff2020",
       "energy": 4,
       "range": 12
+     }
+    ]
+   }
+  ]
+ },
+ "a3_red_light_rest": {
+  "title": "Red Light",
+  "panels": [
+   {
+    "place": "HELIX TOWER, PRESS ROOM, LATER",
+    "notes": [
+     "A slick press conference on every screen in the city. A man in his forties, open collar, kind eyes, Helix logo behind him."
+    ],
+    "sfx": "",
+    "tags": [
+     {
+      "name": "ADRIAN SOLENNE",
+      "role": "CEO, Helix Corporation."
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "SOLENNE",
+      "text": "This morning’s incident was a software fault, now corrected. Helix is covering every medical bill."
+     },
+     {
+      "speaker": "SOLENNE",
+      "text": "And I want to thank the unidentified citizen in the exosuit. Whoever you are."
+     }
+    ],
+    "map_labels": [],
+    "set": "studio",
+    "camera": [
+     [
+      0,
+      1.6,
+      3.2
+     ],
+     [
+      0,
+      1.4,
+      -1
+     ]
+    ],
+    "mood": "day",
+    "overlay": "tv",
+    "cast": [
+     {
+      "who": "solenne",
+      "at": [
+       0,
+       0,
+       -1
+      ],
+      "look": [
+       0,
+       3
+      ],
+      "pose": "Idle_Talking",
+      "label": "ADRIAN SOLENNE"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.55,
+       -0.4
+      ],
+      "size": [
+       0.8,
+       1.1,
+       0.4
+      ],
+      "color": "#d8f0ff"
+     },
+     {
+      "kind": "sign",
+      "at": [
+       0,
+       2.9,
+       -2.4
+      ],
+      "text": "HELIX",
+      "color": "#ff1a8c",
+      "size": 0.02
+     }
+    ]
+   },
+   {
+    "place": "JAX’S GARAGE",
+    "notes": [
+     "The press conference on the garage screen. Jax, still in half the suit, bloodied knuckles. Rook won’t look at the screen. Marr in the doorway."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "Six people in hospital. He said “fault”."
+     },
+     {
+      "speaker": "MARR",
+      "text": "Adrian always says “fault”. It’s a word that means nobody."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Do you know him?"
+     },
+     {
+      "speaker": "MARR",
+      "text": "I know his work. I built the traffic system he’s running on."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -2.8,
+      1.7,
+      -12.4
+     ],
+     [
+      -5.5,
+      1.4,
+      -16.6
+     ]
+    ],
+    "lights": "lamp",
+    "door": "open",
+    "screen_text": "HELIX  LIVE\nA SOFTWARE FAULT,\nNOW CORRECTED",
+    "cast": [
+     {
+      "who": "jax_suit",
+      "at": [
+       -4.2,
+       0.3,
+       -14.6
+      ],
+      "look": [
+       -5.5,
+       -17
+      ],
+      "pose": "Idle_Tired"
+     },
+     {
+      "who": "rook",
+      "at": [
+       -6.4,
+       0.3,
+       -13.6
+      ],
+      "look": [
+       -3,
+       -11
+      ],
+      "pose": "Idle_FoldArms"
+     },
+     {
+      "who": "marr",
+      "at": [
+       -8.7,
+       0.3,
+       -15
+      ],
+      "look": [
+       -4.2,
+       -14.6
+      ],
+      "pose": "Idle_Talking"
      }
     ]
    }

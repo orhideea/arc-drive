@@ -315,7 +315,7 @@ func set_glow(glow: StandardMaterial3D, color: Color, energy: float) -> void:
 	glow.emission_energy_multiplier = energy
 
 
-func should_show_line(line: Dictionary) -> bool:
+static func should_show_line(line: Dictionary) -> bool:
 	match line.get("if", ""):
 		"won":
 			return Game.last_place == 1
