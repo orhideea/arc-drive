@@ -345,6 +345,36 @@ func add_sim() -> void:
 	for column in 7:
 		var offset := -1.2 + column * 0.4
 		box(Vector3(0.02, 1.6, 0.02), on_wall(wall, 0.03, 1.4, along + offset), wire)
+	add_perfect_day()
+
+
+## The Globe's idea of a nice room: the same window onto the same sunny sky, with the same
+## cloud in it, and the same round bush under each one.
+func add_perfect_day() -> void:
+	var sky := glow(Color(0.35, 0.65, 1), 0.7)
+	var cloud := paint(Color.WHITE)
+	var frame := paint(Color(0.92, 0.93, 0.95))
+	var pot := paint(Color(0.85, 0.87, 0.9))
+	var leaves := paint(Color(0.16, 0.5, 0.2))
+	for wall: Wall in walls():
+		# Turns a size given as across, up and out so that "across" runs along the wall.
+		var turned := func(across: float, up: float, out: float) -> Vector3:
+			return Vector3(across, up, out) if wall.along == Vector3.RIGHT else Vector3(out, up, across)
+		var along := -wall.length / 2.0 + 2.5
+		while along < wall.length / 2.0 - 1.5:
+			var middle := minf(height - 1.0, 2.0)
+			if is_free(AABB(on_wall(wall, 0.3, middle, along) - Vector3(1, 0.8, 1), Vector3(2, 1.6, 2))):
+				box(turned.call(1.8, 1.4, 0.03), on_wall(wall, 0.02, middle, along), sky)
+				for bar: float in [-0.9, 0.0, 0.9]:
+					box(turned.call(0.07, 1.47, 0.07), on_wall(wall, 0.04, middle, along + bar), frame)
+				for edge: float in [-0.7, 0.7]:
+					box(turned.call(1.87, 0.07, 0.07), on_wall(wall, 0.04, middle + edge, along), frame)
+				for puff: Array in [[-0.55, 0.3, 0.16], [-0.38, 0.36, 0.22], [-0.2, 0.29, 0.15]]:
+					box(turned.call(puff[2], puff[2] * 0.6, 0.02), on_wall(wall, 0.04, middle + puff[1], along + puff[0]), cloud)
+				if is_free(AABB(on_wall(wall, 0.45, 0.5, along) - Vector3(0.35, 0.5, 0.35), Vector3(0.7, 1.0, 0.7))):
+					cylinder(0.22, 0.4, on_wall(wall, 0.45, 0.2, along), pot)
+					sphere(0.3, on_wall(wall, 0.45, 0.65, along), leaves)
+			along += 4.0
 
 
 func add_street() -> void:

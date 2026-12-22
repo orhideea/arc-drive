@@ -758,7 +758,7 @@
   "walls": "#dfe4ea",
   "ambient": [
    "#ff7090",
-   0.55
+   0.35
   ],
   "lights": [
    {
@@ -768,7 +768,7 @@
      15
     ],
     "color": "#ff3050",
-    "energy": 2.0,
+    "energy": 1.0,
     "range": 10
    },
    {
@@ -778,7 +778,7 @@
      5
     ],
     "color": "#ff3050",
-    "energy": 2.0,
+    "energy": 1.0,
     "range": 10
    },
    {
@@ -788,7 +788,7 @@
      -5
     ],
     "color": "#ff3050",
-    "energy": 2.0,
+    "energy": 1.0,
     "range": 10
    },
    {
@@ -798,7 +798,7 @@
      -16
     ],
     "color": "#ff1a8c",
-    "energy": 2.5,
+    "energy": 1.4,
     "range": 9
    }
   ],
@@ -1538,7 +1538,7 @@
   "floor": "#2a2e2a",
   "ambient": [
    "#8a93a8",
-   0.45
+   0.9
   ],
   "lights": [
    {
@@ -1917,7 +1917,7 @@
    "to": "street",
    "spot": "station"
   },
-  "next": "Get back to the garage. Something's wrong with your back."
+  "next": "Read the plaque, then take the mag-rail on to find Marr."
  },
  "old_lab": {
   "name": "OLD HELIX LAB",
@@ -1940,7 +1940,7 @@
   "walls": "#4a4640",
   "ambient": [
    "#8090b0",
-   0.45
+   0.9
   ],
   "lights": [
    {

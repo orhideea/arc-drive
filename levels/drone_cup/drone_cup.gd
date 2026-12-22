@@ -18,6 +18,8 @@ const ENEMY_BOLT_DAMAGE := 15.0
 const ENEMY_HEALTH := 3
 const FIRE_COOLDOWN := 0.25
 const ROUNDS := [2, 3, 4]
+## A drone this close to the crosshair is what Kestrel shoots at, in radians.
+const AIM_HELP := 0.12
 
 static var knockouts := 0
 
@@ -43,6 +45,8 @@ var playing := false
 
 func _ready() -> void:
 	add_child(Place.make_set("the_pit"))
+	add_ring_lights()
+	add_crosshair()
 	drone = make_drone(CYAN)
 	add_child(drone)
 	drone.position = RING + Vector3(0, 0, -4)
@@ -59,6 +63,7 @@ func _ready() -> void:
 	health = max_health
 	hud.show_health(health, max_health)
 	hud.show_heat(0.0, false)
+	hud.show_fighter("KESTREL", "FLY  W A S D     UP  Space     DOWN  Ctrl     AIM  drag right mouse     FIRE  Left mouse     DASH  Shift")
 
 	hud.show_message("UNDERGROUND DRONE CUP\nThree rounds. Kestrel flies.", 4.0)
 	Messages.show_tip("combat_drone", "[W] [A] [S] [D] to fly, [Space] up, [Ctrl] down, hold the right mouse button and drag to aim, [Left mouse] to fire, [Shift] to dash.")
@@ -67,6 +72,12 @@ func _ready() -> void:
 	Messages.say("MOXIE: First AI in the league! Somebody check the rulebook. No, don't. I don't care.")
 	await get_tree().create_timer(5.0).timeout
 	start_round()
+
+
+## The league lights the ring so the drones can be seen.
+func add_ring_lights() -> void:
+	for x: float in [-6.0, 6.0]:
+		PROPS.add_light(self, RING + Vector3(x, 4.0, 0), Color(1, 0.92, 0.8), 5.0, 18.0)
 
 
 ## A small drone: a body, four rotors and a light in its own colour.
@@ -80,8 +91,9 @@ func make_drone(color: Color) -> CharacterBody3D:
 	body.add_child(shape)
 	PROPS.add_box(body, Vector3(0.5, 0.18, 0.5), Vector3.ZERO, Color(0.15, 0.16, 0.2))
 	PROPS.add_box(body, Vector3(0.2, 0.06, 0.08), Vector3(0, 0, -0.27), color, 3.0)
+	PROPS.add_box(body, Vector3(0.36, 0.05, 0.03), Vector3(0, 0.08, 0.26), color, 3.0)
 	for corner: Vector3 in [Vector3(-0.35, 0.1, -0.35), Vector3(0.35, 0.1, -0.35), Vector3(-0.35, 0.1, 0.35), Vector3(0.35, 0.1, 0.35)]:
-		PROPS.add_box(body, Vector3(0.3, 0.02, 0.3), corner, Color(0.5, 0.52, 0.58))
+		PROPS.add_box(body, Vector3(0.22, 0.02, 0.22), corner, Color(0.5, 0.52, 0.58))
 	PROPS.add_light(body, Vector3(0, -0.2, 0), color, 1.5, 3.0)
 	return body
 
@@ -117,9 +129,35 @@ func _physics_process(delta: float) -> void:
 	fire_cooldown -= delta
 	if Input.is_action_pressed("attack_light") and fire_cooldown <= 0.0:
 		fire_cooldown = FIRE_COOLDOWN
-		fire(drone.global_position, -aim_basis().z, true)
+		fire(drone.global_position, drone.global_position.direction_to(aim_point()), true)
 	move_enemies(delta)
 	move_bolts(delta)
+
+
+## What the crosshair is on: a league drone close to the middle of the screen, or a point
+## far down the middle of it.
+func aim_point() -> Vector3:
+	var forward := -camera.global_basis.z
+	for enemy in enemies:
+		var at: Vector3 = enemy.body.global_position
+		if camera.global_position.direction_to(at).angle_to(forward) < AIM_HELP:
+			return at
+	return camera.global_position + forward * 14.0
+
+
+func add_crosshair() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	var crosshair := Label.new()
+	crosshair.text = "+"
+	crosshair.add_theme_font_size_override("font_size", 36)
+	crosshair.add_theme_color_override("font_color", CYAN)
+	crosshair.add_theme_color_override("font_outline_color", Color.BLACK)
+	crosshair.add_theme_constant_override("outline_size", 6)
+	crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	crosshair.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	crosshair.grow_vertical = Control.GROW_DIRECTION_BOTH
+	layer.add_child(crosshair)
 
 
 func aim_basis() -> Basis:
