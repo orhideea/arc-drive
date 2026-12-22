@@ -114,9 +114,12 @@ NEON_HARBOR = [
   dict(set="studio", camera=[[-1.5, 1.8, 5], [-1, 1.5, -8]], mood="night", props=[{"kind": "vault_yard", "at": [0, 0, 0]}],
        cast=[at("scientist", 3.0, -4.2, (1.5, -3), "OverhandThrow", 0), at("exec", -0.4, -4.6, (1.5, -3), "Idle_FoldArms", 0),
              at("scientist", -4, -12.8, (-4, -14.4), "Walk_Carry", 0)]),
-  # Helix seals the old city under a concrete roof. The Crown and the Kettle are never seen
-  # in one shot: there is no opening between them, only sealed ladders into the Crown's sewers.
-  dict(set="studio", camera=[[6, 2.5, 45], [0, 45, -120]], mood="dawn", cast=[], props=[{"kind": "sealing", "at": [0, 0, 0]}]),
+  # Everyone who can't pay is sent down into the Guild's old mine tunnels. The Crown and the
+  # Kettle are never seen in one shot: there is no opening between them, only sealed ladders.
+  dict(set="studio", camera=[[1.6, 2.0, 5.5], [-0.2, 1.2, -6]], mood="mine", props=[{"kind": "mine", "at": [0, 0, 0]}],
+       cast=[at(who, x, z, (x, -20), pose, 0, scale) | {"walk": 2.5} for who, x, z, pose, scale in
+             (("father", -0.9, -0.5, "Walk_Carry", 1.0), ("mother", 0.2, -1.6, "Walk", 1.0), ("child", 0.9, -1.2, "Walk", 0.6),
+              ("miner", -0.3, -4.0, "Walk_Carry", 1.0), ("guild", 1.0, -6.0, "Walk", 1.0))]),
   dict(set="studio", camera=[[5, 1.7, 40], [0, 60, -150]], mood="crown", props=[{"kind": "crown", "at": [0, 0, 0]}] +
        [{"kind": "drone", "at": [x, 22, z], "color": "#ffffff", "move": [0, 0, -2]} for x, z in ((-8, 0), (6, -20), (-2, -45))],
        cast=[at("exec", 2, 30, (2, 0), "Walk", 0.35), at("mother", -3.5, 26, (-3.5, 40), "Walk", 0.35), at("father", -2.6, 25.6, (-2.6, 40), "Walk", 0.35),

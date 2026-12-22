@@ -2415,9 +2415,7 @@
   "panels": [
    {
     "place": "HELIX TOWER, CEO OFFICE, 120TH FLOOR",
-    "notes": [
-     "A glass office above the clouds, city burning red-magenta below. Adrian Solenne behind his desk, tie gone, shirt soaked through, hands shaking around a glass."
-    ],
+    "notes": [],
     "sfx": "",
     "tags": [
      {
@@ -2426,6 +2424,10 @@
      }
     ],
     "lines": [
+     {
+      "speaker": "A glass office high above the Crown in hard morning sunlight; smoke from fires across the white city rises past the windows. Adrian Solenne behind his desk, tie gone, shirt soaked through, hands shaking around a glass.",
+      "text": ""
+     },
      {
       "speaker": "SOLENNE",
       "text": "You! Thank god you’re here. You have to shut it down. I’ll give you anything you want."
@@ -3698,7 +3700,7 @@
    {
     "place": "THE CITY",
     "notes": [
-     "PICTURE: Neon Harbor in cross-section at night: the Crown on its deck, the Kettle underneath, and the Helix Tower spire rising through the middle of both."
+     "PICTURE: Neon Harbor as two pictures, side by side: the white Crown on the surface in daylight, with Helix Tower rising in the centre, and far below the ground, the Kettle’s giant tunnel in the rain."
     ],
     "sfx": "",
     "tags": [],

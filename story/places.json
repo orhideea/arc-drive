@@ -5,8 +5,7 @@
   "subtitle": "Third floor, above Kettle Street",
   "reach": "door",
   "open": {
-   "from_step": 1,
-   "before_step": 5
+   "steps": ["qualifier", "suit_test", "grand_prix"]
   },
   "closed_note": "Rook's out. The door's locked.",
   "size": [
@@ -881,8 +880,7 @@
   "reach": "train",
   "stop": "Helix Mercy hospital",
   "open": {
-   "from_step": 4,
-   "before_step": 5
+   "steps": ["grand_prix"]
   },
   "closed_note": "Visiting hours are after the Qualifier.",
   "size": [
@@ -1381,8 +1379,7 @@
   "reach": "train",
   "stop": "Kettle Cemetery",
   "open": {
-   "from_step": 4,
-   "before_step": 5,
+   "steps": ["grand_prix"],
    "after_flag": "seen_pip"
   },
   "closed_note": "Marr wants to meet you there after you've seen Pip.",

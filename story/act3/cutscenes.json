@@ -5,7 +5,7 @@
    {
     "place": "THE CITY",
     "notes": [
-     "PICTURE: Neon Harbor in cross-section: the white Crown in daylight on the deck, the brass Kettle in the rain underneath, every traffic light glowing."
+     "PICTURE: Neon Harbor as two pictures, side by side: the white towers of the Crown on the surface in bright daylight, and far below the ground, the brass and neon Kettle in its giant rain-soaked tunnel, with solid rock between them. Every traffic light glows."
     ],
     "sfx": "",
     "tags": [],
@@ -535,14 +535,14 @@
    {
     "place": "KETTLE & 9TH CROSSING, 8:05 A.M.",
     "notes": [
-     "A wide, busy crossing in morning sun. Kids in school uniforms, commuters with coffee, a mag-rail overhead. Every traffic light glows red. Hundreds of cars wait."
+     "No caption. The morning commute and the open noodle stalls show that it’s early morning in the Kettle."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
-      "speaker": "CAPTION",
-      "text": "No caption. The morning commute and the open noodle stalls show that it’s early morning in the Kettle."
+      "speaker": "A wide, busy crossing under the bright morning vault lamps. Kids in school uniforms, commuters with coffee, a mag-rail overhead. Every traffic light glows red. Hundreds of cars wait.",
+      "text": ""
      }
     ],
     "map_labels": [],

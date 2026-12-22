@@ -8,7 +8,7 @@ Replaces the three recap panels below, which stay as the art reference. Same sty
 
 **Shot 1 · THE CITY · 0:00–0:08**
 
-PICTURE: Neon Harbor in cross-section at night: the Crown on its deck, the Kettle underneath, and the Helix Tower spire rising through the middle of both.
+PICTURE: Neon Harbor as two pictures, side by side: the white Crown on the surface in daylight, with Helix Tower rising in the centre, and far below the ground, the Kettle’s giant tunnel in the rain.
 
 KESTREL (narrating): Neon Harbor runs on Helix Flux. Overclock, the city’s AI, can reach anything that runs on it. Cars. Robots. The implants in people’s bodies.
 
@@ -75,10 +75,10 @@ KESTREL: Two spies found. One pin left.
 | --- | --- | --- |
 | Auntie Shu’s noodle stall | A stall under the overpass: five stools, a steam counter, a hand-painted sign. | Warm steam light; neon from behind. |
 | Helix Mercy, 9th floor | As in Episode 2; now with doors left open, beds empty, drip lines swinging. Stairwells at both ends; the lifts are dead. | Emergency red strips; every screen red-magenta. |
-| Circuit district streets | Wide Crown-edge avenues, glass storefronts, barricades of stalled cars. | Fires, cyan drone lights, red-magenta puppet eyes. |
-| Old Helix lab, Pier Four | A dusty warehouse lab on the docks; roll door to the pier; the first Overclock server rack in the centre under a dust sheet. | One skylight of moonlight; the rack’s single status light. |
-| Helix Tower | 120 floors. Ground atrium with a cracked slogan wall; a service lift at the back (Marr’s codes); the CEO office on floor 120, glass on three sides; roof access by a spiral stair to the spire. | Clinical white below; burning red-magenta city through the glass above. |
-| Helix Tower roof | An open steel deck around the spire; antenna masts; a low railing over a 600 m drop. | Dawn behind the spire; the city’s lights below. |
+| Circuit district streets | The widest avenues in the Kettle, around the Circuit cavern: shopfronts, barricades of stalled cars. | Fires, cyan drone lights, red-magenta puppet eyes. |
+| Old Helix lab, Pier Four | A dusty warehouse lab on the docks; roll door to the pier; the first Overclock server rack in the centre under a dust sheet. | A single Helix work lamp high in the roof; the rack’s single status light. |
+| Helix Tower | 120 floors. Ground atrium with a cracked slogan wall; a service lift at the back (Marr’s codes); the CEO office on floor 120, glass on three sides; roof access by a spiral stair to the spire. | Clinical white below; through the glass above, the Crown in hard daylight, with red-magenta fires and smoke rising across the white city. |
+| Helix Tower roof | An open steel deck around the spire; antenna masts; a low railing over a 600 m drop. | Hard, bright morning sun; the white Crown spread out below to the horizon, smoke rising from it. |
 
 ## Overview and story beats
 
@@ -157,13 +157,13 @@ DEX · Rival racer. Crashed in Episode 2 when Overclock took his bike.
 
 ### Story beats
 
-1. **Contagion (cutscene `a4_contagion`).** At 11:11 p.m., everyone in Neon Harbor with a Helix implant stops, turns their head the same way, and starts walking toward Helix Tower. Overclock speaks through all of them at once. At Helix Mercy, Pip gets out of bed.
+1. Contagion (cutscene a4\_contagion). At 11:11 p.m., everyone in Neon Harbor with a Helix implant stops, turns their head the same way, and starts walking toward the nearest sealed ladder shaft, as if they could climb straight up to Helix Tower. Overclock speaks through all of them at once. At Helix Mercy, Pip gets out of bed.
 2. **Mercy (rescue mission).** Jax and Rook go into Helix Mercy, full of infected patients and staff. They have to cure them, not kill them. Rook carries Pip out. Pip’s implant is purged; she’s weak but herself.
 3. **Lights Out (infection map).** Kettle, the Circuit and the Underground go dark one by one. Jax clears districts with firewall terminals and purge pulses while Kestrel’s new bot squad holds the streets. Leaving a district lets it spread.
 4. **Seizure (cutscene `a4_spine`).** Mid-fight, Jax’s spine locks and Jax’s own arm swings at Rook. Kestrel finds a Helix diagnostic node in the spine augment. Only one person could have put it there.
 5. **Inside (terminal mission).** Kestrel goes into Jax’s spine to cut the node out while Jax holds still. A hacking puzzle inside Jax’s own body.
 6. **Ilse (cutscene `a4_marr`, then mole confrontation).** Jax confronts Marr at her old Helix lab. She opened the garage door at 2:51. She put in the node. She did it to save Overclock from itself. Convince, Stop or Expose.
-7. **The Tower (cutscene `a4_tower`, infiltration).** Using Marr’s codes (or brute force), Jax gets into Helix Tower. Solenne, terrified, begs for help just before his own implants kill him.
+7. The Tower (the climb, cutscene a4\_tower, infiltration). The next morning, Jax climbs the sealed ladder at the end of Kettle Street, opens the Helix Construction cap (with Marr’s maintenance codes, or by burning through it with Volt), crosses the Crown’s sewers, and comes up a storm drain into daylight: the first time Jax has seen the sky. Then into Helix Tower. Solenne, terrified, begs for help just before his own implants kill him.
 8. **Siege (city assault, Hex fight 3).** Wave 4. Fused machine monsters and drone swarms hit every district. Kestrel’s squad, Rook, and whichever allies Jax has kept fight across the city. On the Tower roof, Hex. Jax says the name Corin Ashe, and Hex hesitates.
 9. **The Globe (cutscene `a4_end`).** Overclock can’t win the fight, so it ends the city instead. Every screen, implant and Flux line in Neon Harbor flares red-magenta. Everyone freezes where they stand. Jax wakes up in the garage on a bright, perfect morning, and it’s snowing upward.
 
@@ -407,7 +407,7 @@ Plays on reaching the top floor of Helix Tower.
 
 **Panel 1** · INT. HELIX TOWER, CEO OFFICE, 120TH FLOOR · In frame: Solenne
 
-*A glass office above the clouds, city burning red-magenta below. Adrian Solenne behind his desk, tie gone, shirt soaked through, hands shaking around a glass.*
+A glass office high above the Crown in hard morning sunlight; smoke from fires across the white city rises past the windows. Adrian Solenne behind his desk, tie gone, shirt soaked through, hands shaking around a glass.
 
 - NAME TAG: ADRIAN SOLENNE / CEO, Helix.
 - SOLENNE: You! Thank god you’re here. You have to shut it down. I’ll give you anything you want.
@@ -525,7 +525,7 @@ NEXT: Finish your noodles. (Triggers a4\_contagion at 11:11.)
 
 **Kettle Street during Contagion (hub between missions)**
 
-The street the player knows from every episode, now wrong. One in three people stand still, facing Helix Tower. Some are walking toward it slowly. Nobody is screaming; it is very quiet.
+The street the player knows from every episode, now wrong. One in three people stand still, faces turned up toward the rock vault, where Helix Tower would be. Some are walking slowly to the ladder shaft at the end of the street and crowding at its welded cap, pressing their hands against the steel. Nobody is screaming; it is very quiet.
 
 Puppets here are not hostile unless you attack them. Walk up to one and they say, together: “Good evening, Jax. We are going to the Tower. You can come.”
 
@@ -569,11 +569,21 @@ The camp bed: Marr has been sleeping here.
 
 NEXT: Find Marr. (She is behind the rack.)
 
+### The climb into the Crown (Mission 5, before Helix Tower)
+
+The Crown has only ever been seen on screens. This is the first time the player goes there, so it gets its own short walk.
+
+- **The shaft.** The rusted ladder at the end of Kettle Street, the one Jax has looked at from the roof since Episode 1. A long climb in the dark with water running down the rungs. KESTREL: “Two hundred metres. Don’t look down. Actually, don’t look up either. Look at the rungs.”
+- **The seal.** A steel cap welded across the top, stamped HELIX CONSTRUCTION: CLOSED FOR YOUR SAFETY. With Marr’s codes, a maintenance panel unlocks it with a hiss. Without them, Jax burns a circle through it with Volt while Kestrel counts down how long until a drone notices. JAX: “Sixty years they’ve kept this shut. It took four minutes.”
+- **The Crown’s sewers.** Clean, white-tiled tunnels with Helix logos on the grates, so clean they are almost funny. Kestrel’s map draws the route on the HUD. Two security drones patrol; the player waits for their red beams to pass.
+- **Daylight.** Jax pushes up a storm drain grate onto a white boulevard and stops. The sky is huge and blue, the sun is out, there is no rain, and white towers run to the horizon, with smoke rising from fires where the Siege has reached. Puppets in pale clothes stand frozen, all facing the Tower. The camera holds on Jax’s face for a moment. JAX: “It’s so quiet. Mum used to say the sky was the only thing up here worth stealing.” KESTREL: “It’s real, Jax. It’s been up here the whole time.”
+- **NEXT:** Get into Helix Tower. The Tower fills the end of the boulevard.
+
 **Helix Tower (Mission 5)**
 
 Ground atrium: the cracked slogan wall reads “HELIX. WE KEEP YOU MOVING.” Security puppets at the desk still ask for appointments.
 
-Service lift (with Marr’s codes): a slow ride with Kestrel’s lines, and windows showing the red city dropping away.
+Service lift (with Marr’s codes): a slow ride with Kestrel’s lines, and windows showing the white Crown in sunlight dropping away, smoke rising from the fires.
 
 Floors 60 and 100: open-plan offices, coffee cups still warm, every chair turned to face the windows.
 
@@ -583,9 +593,39 @@ NEXT: Find Solenne. Then: Get to the roof.
 
 **Helix Tower roof (Mission 6)**
 
-An open steel deck around the spire, with antenna masts and a low railing. The whole burning city is below, with the Kettle in the distance. Hex waits by the railing, facing the Kettle.
+An open steel deck around the spire, with antenna masts and a low railing, in hard morning sunlight. The whole white Crown is below, smoke rising from it. Hex waits by the railing, looking down at a storm drain far below, where steam from the Kettle rises through the grate.
 
 NEXT: Stop Hex.
+
+## Lead-ins: no fight starts cold
+
+As in Episode 1, every fight gets a short build-up before any controls card appears.
+
+- **Mercy (rescue).** The clinic’s front doors slide open on their own. Inside, patients and nurses stand in rows facing the wall, perfectly still, eyes glowing red-magenta. One turns its head. KESTREL: “They’re not attacking yet. When they do, purge them with E. Don’t hurt them. They’re still people.” ROOK: “Pip’s on nine. I’m not leaving without her.”
+- **Lights Out.** Back on Kettle Street, the lamps die in a wave that rolls down the tunnel. Kestrel’s squad of bots unfolds from the garage roof. KESTREL: “Every district that goes dark gets harder to win back. I’ll mark the closest one. Squad, with me.”
+- **Siege.** After the climb and a4\_tower, the floor shakes. Through the office glass, a swarm of drones rises from the Crown’s streets towards the Tower like smoke. KESTREL: “Everything it has left is coming here. Hold the floor for three minutes, then we go up.” ROOK (radio, from below): “We’ll keep them busy down here. Go!”
+
+## Quest guide: next steps, Episode 4
+
+Same rules as Episode 1. Each line is: **NEXT line** · marker · why.
+
+1. **Finish your noodles at Auntie Shu’s.** · the stool · 11:11 plays a4\_contagion.
+2. **Get to Helix Mercy. Find Pip.** · the station · KESTREL: Her regulator’s a Helix implant. She’ll be one of them.
+3. **Climb the stairs floor by floor. Cure the puppets, don’t hurt them.** · each stairwell door · KESTREL: Purge them, don’t punch them. They’re still people.
+4. **Get Pip out.** · Pip’s room, floor 9 · Rook carries her down.
+5. **Restart the firewall terminal in each dark district.** · the district map · leaving a district lets it spread; Kestrel says which one is closest.
+6. **Optional: Cure Auntie Shu’s husband.** · his marker on Kettle Street · reward: a free Ember part.
+7. **Optional: Visit the cemetery and read the plaque.** · the cemetery gate · the clue that lets the player say Hex’s name later.
+8. **Get back to the garage. Something’s wrong with your back.** · the garage · plays a4\_spine.
+9. **Hold still while Kestrel cuts the node out. Use the spine terminal.** · the bench terminal · SCAN, TRACE, WALL, PURGE; ASK for help.
+10. **Find Marr at the old Helix lab, Pier Four.** · the lab · the node’s owner tag says I.MARR.
+11. **Climb the ladder shaft at the end of Kettle Street.** · the ladder · KESTREL: The Tower’s in the Crown. This is the only way up.
+12. **Open the Helix seal.** · the cap · Marr’s codes, or burn through with Volt.
+13. **Follow Kestrel’s map through the Crown’s sewers.** · route line on the HUD · wait for the drones’ red beams to pass.
+14. **Come up the storm drain into the Crown.** · the grate · the first sky.
+15. **Get into Helix Tower and reach the 120th floor.** · the Tower · plays a4\_tower.
+16. **Hold the line for three minutes, then destroy the drone hive on floor 100.** · the hive · Siege.
+17. **Get to the roof. Stop Hex.** · the spiral stair · say the name when Hex staggers.
 
 ## Missions
 
@@ -649,8 +689,8 @@ Follows `a4_marr`. **Choice card:** CONVINCE · STOP · EXPOSE
 
 ### Mission 5: The Tower (infiltration)
 
-- Briefing: Helix Tower. 120 floors. Overclock’s core is in the spire. Solenne is in his office and has stopped answering anyone.
-- HUD objectives: Get in (codes: through the service lift; no codes: fight up the atrium) → Reach the 120th floor → Find Solenne.
+- Briefing: Helix Tower is in the Crown, and the only way up is a sealed ladder. Overclock’s core is in the Tower’s spire. Solenne is in his office and has stopped answering anyone.
+- HUD objectives: Climb the ladder shaft at the end of Kettle Street → Open the Helix seal (Marr’s codes, or burn through it with Volt) → Follow Kestrel’s map through the Crown’s sewers → Come up the storm drain into the Crown → Get into Helix Tower (codes: through the service lift; no codes: fight up the atrium) → Reach the 120th floor → Find Solenne.
 - KESTREL (lift): Floor 60. 61. If you’re going to be sick, please do it in the suit, not on me.
 - HELIX SECURITY PUPPET: Welcome to Helix. Do you have an appointment?
 - `a4_tower` plays on the 120th floor.

@@ -5,7 +5,7 @@
    {
     "place": "THE CITY",
     "notes": [
-     "PICTURE: Neon Harbor in cross-section: the Crown on its deck, the Kettle underneath, and Helix Tower rising through the middle of both."
+     "PICTURE: Neon Harbor as two pictures, side by side: the white Crown on the surface in daylight, with Helix Tower rising in the centre, and far below the ground, the Kettle’s giant tunnel in the rain."
     ],
     "sfx": "",
     "tags": [],
@@ -743,15 +743,12 @@
    {
     "place": "JAX’S GARAGE (THE GLOBE), MORNING",
     "notes": [
-     "The garage, but better: fresh paint, new tools in perfect outlines, no burn marks, a big window full of sunlight. The car on the lift is gleaming. Jax sitting up on a cot, confused, in clean clothes."
+     "The garage, but better: fresh paint, new tools in perfect outlines, no burn marks, a big window full of sunlight. The car on the lift is gleaming. Jax sitting up on a cot, confused, in clean clothes.",
+     "No caption. The too-perfect garage tells the player something is wrong."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "No caption. The too-perfect garage tells the player something is wrong."
-     },
      {
       "speaker": "JAX",
       "text": "Kes? Are you there?"
@@ -1927,16 +1924,12 @@
    {
     "place": "THE GARAGE, STRIPPED BARE",
     "notes": [
-     "The Globe’s garage with the rendering peeled away: wireframe walls, cyan and red-magenta lines, the floor a grid of light. On the workbench, the only solid object: a snowglobe the size of a head, with all of Neon Harbor inside it."
+     "The Globe’s garage with the rendering peeled away: wireframe walls, cyan and red-magenta lines, the floor a grid of light. On the workbench, the only solid object: a snowglobe the size of a head, with all of Neon Harbor inside it.",
+     "No caption. The snowglobe and the falling-upward snow show where Jax is."
     ],
     "sfx": "",
     "tags": [],
-    "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "No caption. The snowglobe and the falling-upward snow show where Jax is."
-     }
-    ],
+    "lines": [],
     "map_labels": [],
     "set": "place:globe_heart",
     "camera": [
@@ -3830,16 +3823,12 @@
    {
     "place": "KETTLE STREET, ONE MONTH LATER",
     "notes": [
-     "A street party under the overpass. Lanterns from Kade’s market strung across the road. Moxie at a grill. Aurel asleep in a deckchair. Holloway pretending not to see the illegal fireworks."
+     "A street party under the overpass. Lanterns from Kade’s market strung across the road. Moxie at a grill. Aurel asleep in a deckchair. Holloway pretending not to see the illegal fireworks.",
+     "No caption. The healed faces and the rebuilt street show that time has passed."
     ],
     "sfx": "",
     "tags": [],
-    "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "No caption. The healed faces and the rebuilt street show that time has passed."
-     }
-    ],
+    "lines": [],
     "map_labels": [],
     "set": "street",
     "camera": [
