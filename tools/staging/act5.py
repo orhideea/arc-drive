@@ -206,7 +206,7 @@ STAGING.update({
 
 def assemble(cutscenes, videos):
     split_first_cutscene(cutscenes, "a5_morning")
-    cutscenes["a5_morning"]["panels"] = recap(sys.argv[1], [4, 3, 5]) + [EPISODE_TITLE(5, "The Globe")] + cutscenes["a5_morning"]["panels"]
+    cutscenes["a5_morning"]["panels"] = videos["Previously on ARC//DRIVE"] + [EPISODE_TITLE(5, "The Globe")] + cutscenes["a5_morning"]["panels"]
     cutscenes["a5_outside"] = {"title": "Outside", "panels": shorten("Outside", videos["Outside"])}
     # The endings and the secret epilogue have their own kind of heading in the script.
     for heading, body in sections(read_script(sys.argv[1])):

@@ -5,6 +5,9 @@ extends CanvasLayer
 
 const StoryDataScript := preload("res://story/story_data.gd")
 
+## Seconds the loading screen takes to fade in or out.
+const FADE_TIME := 0.3
+
 const TIPS := [
 	"Drift into a corner, boost out of it.",
 	"Sit in a rival's slipstream to gain speed without spending boost.",
@@ -76,10 +79,14 @@ func go_to(path: String, title := "", subtitle := "") -> void:
 	$Root/Skyline.set_neon(place[2])
 	%Tip.text = "TIP   " + (place[3] if place[3] != "" else TIPS.pick_random())
 	bar.value = 0.0
+	$Root.modulate.a = 0.0
 	show()
+	# The scene being left holds still while the screen fades in.
+	get_tree().paused = true
+	Messages.clear()
+	await fade_root(1.0)
 	get_tree().paused = false
 	Messages.clear()
-	await get_tree().process_frame
 
 	# Load in the background so the bar can move, then swap scenes.
 	ResourceLoader.load_threaded_request(path)
@@ -91,10 +98,18 @@ func go_to(path: String, title := "", subtitle := "") -> void:
 	var scene: PackedScene = ResourceLoader.load_threaded_get(path)
 	await get_tree().process_frame
 	get_tree().change_scene_to_packed(scene)
-	# Give the new scene a couple of frames to draw before the loading screen goes.
+	# Give the new scene a couple of frames to draw, then fade the loading screen away.
 	await get_tree().process_frame
 	await get_tree().process_frame
+	await fade_root(0.0)
 	hide()
+
+
+## Fades the loading screen in or out, so scenes never cut straight from one to the next.
+func fade_root(alpha: float) -> void:
+	var tween := create_tween()
+	tween.tween_property($Root, "modulate:a", alpha, FADE_TIME)
+	await tween.finished
 
 
 ## For a cutscene: the episode it belongs to, and the cutscene's own title.
