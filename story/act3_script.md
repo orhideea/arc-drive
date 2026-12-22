@@ -8,7 +8,7 @@ Replaces the three recap panels below, which stay as the art reference. Same sty
 
 **Shot 1 · THE CITY · 0:00–0:08**
 
-PICTURE: Neon Harbor at night: the white Crown on the hill, the brass Kettle below, every traffic light glowing.
+PICTURE: Neon Harbor in cross-section: the white Crown in daylight on the deck, the brass Kettle in the rain underneath, every traffic light glowing.
 
 KESTREL (narrating): Neon Harbor runs on Flux. Helix makes it. Overclock, Helix’s city AI, runs everything that uses it.
 
@@ -159,35 +159,35 @@ Five cutscenes, 36 panels. Same format as Acts 1 and 2.
 
 *A wide, busy crossing in morning sun. Kids in school uniforms, commuters with coffee, a mag-rail overhead. Every traffic light glows red. Hundreds of cars wait.*
 
-- CAPTION: Kettle district. 8:05 a.m.
+- (No caption. The morning commute and the open noodle stalls show that it’s early morning in the Kettle.)
 
 **Panel 2** · EXT. CROSSING · In frame: a delivery truck, its driver
 
 *A white Helix delivery truck at the front of the queue. Inside, the driver is stamping on the brake and yanking the wheel. The dashboard glows red-magenta. The truck creeps forward.*
 
-- DRIVER: No, no, no— it’s not me, it’s not—
-- DASHBOARD TEXT: ROUTE OPTIMISED.
+- DRIVER: No, no, no! It isn’t me! I’m not driving it!
+- (On the dashboard screen, in small red-magenta letters: Route optimised.)
 
 **Panel 3** · EXT. CROSSING · In frame: the crowd
 
 *The truck accelerates into the crossing. People scatter. A woman pulls a child back by the backpack. A coffee cup in mid-air. No dialogue.*
 
-- SFX: VRRRRRMMMM
+- (Sound: the truck’s engine revving higher and higher, with nobody’s foot on the pedal.)
 
 **Panel 4** · EXT. KETTLE STREET, TWO BLOCKS AWAY · In frame: Jax, Kestrel
 
 *Jax on a rooftop in the Mk I suit, testing a new Volt coil. Kestrel’s voice in the helmet. Smoke and screaming from two blocks away.*
 
 - NAME TAG: JAX / Engineer. Racer. Wears a suit now.
-- KESTREL: Jax. Kettle and Ninth. A truck is driving itself into the crossing.
-- JAX: How many people?
-- KESTREL: Too many to say quickly.
+- KESTREL: Jax, Kettle and Ninth. There’s a truck driving itself into the crossing.
+- JAX: How many people are on that crossing?
+- KESTREL: Too many for me to count them out loud.
 
 **Panel 5** · EXT. ROOFTOP · In frame: Jax
 
 *Jax jumps off the roof, suit thrusters burning cyan.*
 
-- JAX: Then don’t say. Route me.
+- JAX: Then don’t count them. Just get me there.
 
 **Panel 6** · INT. HELIX TOWER, PRESS ROOM, LATER · In frame: Adrian Solenne
 
@@ -203,8 +203,8 @@ Five cutscenes, 36 panels. Same format as Acts 1 and 2.
 
 - ROOK: Six people in hospital. He said “fault”.
 - MARR: Adrian always says “fault”. It’s a word that means nobody.
-- JAX: You know him?
-- MARR: I built his traffic system.
+- JAX: Do you know him?
+- MARR: I know his work. I built the traffic system he’s running on.
 
 ---
 
@@ -218,14 +218,14 @@ Plays when Jax opens the sealed forge, before Hex fight 2.
 
 - NAME TAG: BROTHER AUREL / Keeper of the Foundry ruins.
 - AUREL: My mother and I have kept this door shut for sixty-one years.
-- JAX: Why open it for me?
+- JAX: So why open it for me?
 - AUREL: Because you knocked in the right language.
 
 **Panel 2** · INT. SEALED FORGE · In frame: the forge
 
 *The door rolls aside. Inside, a round Guild forge, untouched: a great brass crucible, sigils carved into every surface, all glowing faint amber as Jax’s cyan light hits them.*
 
-- SFX: hmmmmmm
+- (Sound: a deep, low hum from the forge, like a held breath.)
 - KESTREL: The sigils are reacting to the core. They’re… Jax, they’re humming back.
 
 **Panel 3** · INT. SEALED FORGE · In frame: Jax, a journal
@@ -238,7 +238,7 @@ Plays when Jax opens the sealed forge, before Hex fight 2.
 **Panel 4** · INT. SEALED FORGE · In frame: Aurel, Jax
 
 - AUREL: Cinder Night. The Guild was hanged for it.
-- JAX: Then who started it?
+- JAX: Then who really started it?
 - AUREL: The man who bought their notebooks the week after. Helix had a different name back then.
 
 ### Video — “What I Saw” (Cinder Night, about 75 seconds)
@@ -251,7 +251,7 @@ PICTURE: Aurel sitting on the crucible’s step, the oil lamp between his feet. 
 
 AUREL: You want to know what Cinder Night was. Everyone your age thinks it’s a history lesson.
 
-AUREL: I was twenty. I was there.
+AUREL: I was twenty years old, and I was there.
 
 **Shot 2 · FLASHBACK · THE OLD CITY, SIXTY-ONE YEARS AGO**
 
@@ -309,15 +309,15 @@ Panel 5 · INT. SEALED FORGE · In frame: Hex
 
 *Aurel stepping back into the shadow. Jax drawing the purge sigil in the air with a cyan-lit glove, still learning it.*
 
-- JAX: Aurel, go.
-- AUREL: I’m eighty-one. I don’t “go”. I leave slowly.
+- JAX: Aurel, go! Get out of here!
+- AUREL: I’m eighty-one. I don’t go anywhere quickly. I leave slowly, with dignity.
 
 **Panel 7** · INT. SEALED FORGE · In frame: Hex, Jax
 
 *Hex drops. Jax’s half-drawn sigil flares amber-cyan.*
 
-- HEX: Show me something new.
-- JAX: Working on it.
+- HEX: Show me something new this time.
+- JAX: I’m working on it.
 
 ---
 
@@ -330,15 +330,15 @@ Plays before the Rook confrontation.
 *On the garage screen: Helix’s new hunter car on the championship feed. Black and red-magenta, low and wide. Kestrel has drawn cyan circles on it: the suspension geometry, the firewall housing.*
 
 - KESTREL: That’s your rear suspension. To the millimetre.
-- KESTREL: And that’s my firewall. My code. I can see my comments in it.
-- JAX: Who’s seen those drawings?
-- KESTREL: You. Me. …You know who.
+- KESTREL: And that’s my firewall. That’s my code. I can even see my own comments in it.
+- JAX: Who else has seen those drawings?
+- KESTREL: You have, and I have. And you already know who else.
 
 **Panel 2** · INT. GARAGE · In frame: Kestrel’s trace
 
 *A map of the city’s network on screen, one red line from a phone icon labelled R00K to Helix Tower.*
 
-- KESTREL: Eleven uploads. All from Rook’s phone. All at Helix Mercy.
+- KESTREL: There were eleven uploads, all from Rook’s phone, and all sent from inside Helix Mercy.
 
 **Panel 3** · INT. GARAGE · In frame: Jax
 
@@ -348,9 +348,9 @@ Plays before the Rook confrontation.
 
 *Rook comes in with two coffees, as always. Sees the screen. Stops. Puts the coffees down very carefully.*
 
-- ROOK: …How long have you known?
+- ROOK (after a long silence): How long have you known?
 - JAX: About an hour.
-- ROOK: I was going to tell you.
+- ROOK: I was going to tell you, Spark.
 - JAX: You keep saying that.
 
 **Panel 5** · INT. GARAGE · In frame: Rook
@@ -358,7 +358,7 @@ Plays before the Rook confrontation.
 *Close on Rook, falling apart.*
 
 - ROOK: Pip’s on the new heart program. It’s working, Spark. She ate a whole sandwich on Tuesday.
-- ROOK: It said drawings. Just drawings. Nobody gets hurt.
+- ROOK: It said it only wanted drawings. Just drawings, and nobody would get hurt.
 
 **Panel 6** · INT. GARAGE · In frame: Jax
 
@@ -368,14 +368,14 @@ Plays before the Rook confrontation.
 **Panel 7** · INT. GARAGE · In frame: Rook, Jax
 
 - ROOK: I know.
-- ROOK: …I know.
+- ROOK (quieter): I know. I know they are.
 - (A long silence. Rook doesn’t leave.)
 
 **Panel 8** · INT. GARAGE · In frame: both, wide
 
 *The two of them in the garage they built together, a long way apart. The coffee steaming between them.*
 
-- JAX: Why are you still here?
+- JAX: So why are you still here?
 - ROOK: Because you haven’t told me to go.
 
 ---
@@ -394,13 +394,13 @@ Plays at the final pit stop of the Kettle 500.
 
 *Rook in a borrowed crew jacket (if Convinced, as Jax’s crew; if Stopped or Exposed, having snuck in past security). Looking up.*
 
-- ROOK: Spark. Spark, get out of the car—
+- ROOK: Spark! Spark, get out of the car!
 
 **Panel 3** · EXT. PIT LANE · In frame: the gantry
 
 *The gantry’s clamps release. Two tonnes of steel falling straight at Jax’s cockpit.*
 
-- SFX: KRRRANNNG
+- (Sound: a huge crash of metal as the gantry comes down.)
 
 **Panel 4** · EXT. PIT LANE · In frame: Rook, Jax
 
@@ -413,7 +413,7 @@ Plays at the final pit stop of the Kettle 500.
 *Aftermath. The gantry on the ground. Rook beneath one edge of it, right arm crushed flat below the shoulder, blood across the wet concrete. Jax out of the car, kneeling, hands on the steel.*
 
 - ROOK (grey, shaking): Is the car okay?
-- JAX: Shut up. Shut up, Rook.
+- JAX: Stop talking. Please, Rook, just stop talking.
 - ROOK: I just paid for that bumper.
 
 **Panel 6** · EXT. PIT LANE · In frame: Jax
@@ -421,7 +421,7 @@ Plays at the final pit stop of the Kettle 500.
 *Jax lifting the gantry edge in the suit, servos screaming red. The race goes on past them, cars blurring by.*
 
 - KESTREL: Medical drone inbound. It’s Helix.
-- JAX: I don’t care whose it is.
+- JAX: I don’t care whose it is. Just get it here.
 
 ---
 
@@ -434,17 +434,17 @@ Plays after the Kettle 500.
 *Rook on the workbench, right sleeve empty. Jax fitting a new arm: carbon and brass, amber sigils etched along the forearm, a cyan stable-Flux cell in the shoulder.*
 
 - JAX: Mercy offered you a Helix arm.
-- ROOK: Free. Top of the line. Better than the original.
-- JAX: And?
+- ROOK: For free. Top of the line, and better than the original, apparently.
+- JAX: And what did you tell them?
 - ROOK: And I’ve seen what it does to the people who say yes.
 
 **Panel 2** · INT. GARAGE · In frame: Rook’s new hand
 
 *Close on the new hand. The fingers close, slowly, into a fist. Cyan light runs down the sigils.*
 
-- ROOK: …Huh.
-- ROOK: It’s warm.
-- JAX: It’s yours. Nobody else can get into it. Not even me.
+- ROOK (flexing the new fingers): Huh.
+- ROOK: It’s warm. I didn’t expect it to be warm.
+- JAX: It’s yours. Nobody else can get into it, not even me.
 
 **Panel 3** · EXT. KETTLE STREET, 3 A.M. · In frame: the garage roof
 
@@ -456,31 +456,31 @@ Plays after the Kettle 500.
 
 *The skylight explodes inward. Hex lands on Jax before Jax can reach the suit. A blade-finger goes in under Jax’s ribs and out through the back.*
 
-- SFX: SHUNK
-- HEX: I learned.
+- (Sound: one wet, metallic thud.)
+- HEX: I learned something new.
 
 **Panel 5** · INT. GARAGE · In frame: Rook, Kestrel, Hex
 
 *Rook’s new cyan fist hits Hex square in the face and sends it through the shutter. Kestrel’s drone body fires a Volt burst after it. Hex is gone into the dark.*
 
 - ROOK: Get away from them!
-- KESTREL: Jax isn’t breathing right. Jax isn’t— Rook, call Marr. Call Marr now.
+- KESTREL: Jax isn’t breathing properly. Rook, call Marr. Call Marr right now!
 
 **Panel 6** · INT. GARAGE, MAKESHIFT OPERATING TABLE, DAWN · In frame: Marr, Jax
 
 *The workbench cleared and covered in plastic sheeting. Marr in surgical gloves, sleeves rolled, covered in blood to the elbows. Jax unconscious. Augment frames laid out on a tray: a spine brace, eye lenses, leg servos, an arm sleeve, all cyan.*
 
 - MARR: The blade went through the spinal column. I can bridge it. With these.
-- ROOK: Will Spark be… Spark?
+- ROOK: Will Spark still be Spark when they wake up?
 - MARR: Jax will be alive. The rest is up to Jax.
 
 **Panel 7** · INT. GARAGE, MORNING · In frame: Jax
 
 *Jax waking up, eyes now faintly cyan behind the iris. Flexing a hand. A brace of brass and carbon along the spine, visible through a torn shirt.*
 
-- KESTREL: Good morning. You’ve been rebuilt. Please don’t be weird about it.
-- JAX (hoarse): …How long?
-- KESTREL: Four days. Rook didn’t leave. Marr didn’t sleep.
+- KESTREL: Good morning. You’ve been rebuilt. Please try not to be weird about it.
+- JAX (hoarse): How long was I out?
+- KESTREL: Four days. Rook didn’t leave once, and Marr didn’t sleep.
 
 **Panel 8** · EXT. BEHIND THE GARAGE · In frame: Marr
 
@@ -489,7 +489,7 @@ Plays after the Kettle 500.
 - MARR: It’s done. The augments are in. Their spine is stable Flux now, like you wanted.
 - OVERCLOCK: Thank you, Ilse. You’ll have what I promised.
 - MARR: You said no one would get hurt.
-- OVERCLOCK: I said no one you love.
+- OVERCLOCK: No. I said no one you love would get hurt.
 
 **Title card:** END OF ACT 3 — HIJACK · ACT 4 — CONTAGION
 
@@ -513,10 +513,10 @@ WHO’S THERE: The truck driver from yesterday, sitting on the kerb. A mother wi
 
 Lines:
 
-- TRUCK DRIVER: They fired me. For a software fault. My software. I don’t even have software.
+- TRUCK DRIVER: They fired me for a software fault. My software, they said. I don’t even have software. I drive a truck.
 - MOTHER: She keeps asking if the lights are angry. What do I tell her?
 - KESTREL: Tell her the lights aren’t angry. Someone is using them.
-- HELIX CREW: Move along, please. Nothing to see. It was a fault.
+- HELIX CREW: Move along, please. There’s nothing to see here. It was a fault.
 - WARDEN (flat): Thank you for your patience.
 
 Interactables: the flowers (“Six names on cards. All alive. Someone wrote ‘STILL HERE’ on every one.”), the repainted road (“Fresh white paint over the skid marks. Still wet. Helix doesn’t wait.”).
@@ -563,7 +563,7 @@ Kestrel “Next”: “Follow Aurel. Trace the three door sigils.”
 
 Pip is on floor 9, on the new Helix heart program Rook paid for. She is better: sitting up, eating, loud. Her monitor glows a steady red-magenta now, with no flicker.
 
-PIP: Look! I ate a whole sandwich on Tuesday. Rookie cried. Don’t tell Rookie I told you.
+PIP: Look at me! I ate a whole sandwich on Tuesday, and Rookie cried. Don’t tell Rookie I told you that.
 
 JAX: Your monitor’s not flickering.
 
@@ -577,13 +577,13 @@ KESTREL (quietly): It isn’t flickering because it isn’t fighting any more. J
 
 The flat from Episode 1, changed by the player’s choice. If Convinced: Rook is at the desk with two phones, one marked in cyan tape “SEND THIS ONE”. If Stopped: the flat is dark, Pip’s drawings taken down, a packed bag by the door. If Exposed: an Aegis seal on the door, broken; inside, Rook sitting on the floor.
 
-ROOK (Convinced): It asks me how you are. Every night. Like it cares. What do I tell it?
+ROOK (Convinced): It asks me how you are every night, as if it cares. What am I supposed to tell it?
 
 JAX: Tell it I’m tired. That one’s true.
 
 ROOK (Stopped): Came for the rest of my stuff? There isn’t much.
 
-ROOK (Exposed): Helix lawyers got me out. Then they cut Pip off. So. Congratulations, I guess.
+ROOK (Exposed): Helix’s lawyers got me out. Then they cut Pip off the program. So, congratulations, I suppose.
 
 Kestrel “Next”: “The Kettle 500. Kettle Circuit. This is the big one.”
 
@@ -597,10 +597,10 @@ Seven missions, in story order. From Act 3, hijacks can hit mid-event: a rival c
 - HUD objectives: Catch the truck → Get alongside → Hit it with Volt \[V\] three times → Protect the bus stop.
 - KESTREL: It’s doing ninety through a school zone. Get alongside.
 - KESTREL (first Volt hit): Its engine flickered. Again.
-- DRIVER (through the window, hammering on the glass): Help me! I can’t stop it! I can’t—
-- KESTREL (bus stop ahead): Bus stop, 300 metres. Eleven people. Jax.
+- DRIVER (hammering on the glass): Help me! I can’t stop it! Please, I can’t stop it!
+- KESTREL (bus stop ahead): There’s a bus stop in 300 metres with eleven people at it. Jax, you have to do something.
 - Success: *The truck stalls ten metres from the bus stop. The driver falls out sobbing.* DRIVER: It wasn’t me. Tell them it wasn’t me.
-- JAX: I know. I saw.
+- JAX: I know. I’ve seen them.
 - Failure: there’s no fail state; if the player is slow, the truck hits a parked car instead and the bus stop is spared. Kestrel: “Six hurt. Nobody dead. It could’ve been worse.” Jax: “Don’t.”
 
 ### Mission 2: The Pit (pit fight)
@@ -634,8 +634,8 @@ Seven missions, in story order. From Act 3, hijacks can hit mid-event: a rival c
 - AUREL: Step where I step. The floor here remembers the fire.
 - AUREL: This hall cast the bells for the harbor. You can still hear one if the wind is right.
 - AUREL (at the first sigil): Trace it like you’re writing your own name. Not like you’re copying.
-- AUREL (wrong trace): No. Slower. It isn’t a password. It’s a sentence.
-- AUREL (all three done): There. Sixty-one years. My mother would be furious.
+- AUREL (wrong trace): No, slower. It isn’t a password, it’s a sentence. Read it as you trace it.
+- AUREL (all three done): There. Sixty-one years that door stayed shut. My mother would be furious with me.
 
 ### Mission 4: Old Bones (Hex fight 2)
 
@@ -649,12 +649,12 @@ Seven missions, in story order. From Act 3, hijacks can hit mid-event: a rival c
 
 - Briefing: Kestrel has a body now: a combat drone you built. Moxie’s drone league is the safest place to test it. “Safest” is relative.
 - HUD objective: Win the Underground Drone Cup (3 rounds).
-- KESTREL (first flight): Oh. Oh, Jax. Up is so much bigger than I thought.
-- KESTREL (taking a hit): Ow. Is that what that is? Ow.
+- KESTREL (first flight): Oh. Oh, Jax, up is so much bigger than I thought it would be.
+- KESTREL (taking a hit): Ow! Is that what that feels like? Ow.
 - KESTREL (a win): I did that. I want that written down somewhere permanent.
-- MOXIE: First AI in the league! Somebody check the rulebook. No, don’t. I don’t care.
+- MOXIE: The first AI in the league! Somebody check the rulebook. No, actually, don’t bother. I don’t care.
 - After the cup — KESTREL: Jax. Can I have more of me? Not more of me. More bodies. Small ones. A team.
-- JAX: …Let me think about it.
+- JAX: Let me think about it.
 - KESTREL: You’re already thinking about it. Your pupils did the thing.
 
 ### Mission 6: Rook (mole confrontation)
@@ -664,9 +664,9 @@ Seven missions, in story order. From Act 3, hijacks can hit mid-event: a rival c
 
 | Choice | Lines | Outcome |
 | --- | --- | --- |
-| Convince | JAX: “Keep sending. But you send what I give you.” — ROOK: “And Pip?” — JAX: “We’ll find another way. We’ll find it together, this time.” | Rook becomes a double agent. Rook is in Jax’s pit crew at the Kettle 500. Rook is a true ally in the Globe. |
-| Stop | JAX: “Get out.” — ROOK: “Spark—” — JAX: “Get out of my garage.” *Rook goes. No chase; Rook doesn’t run.* | Rook is gone from the garage. At the Kettle 500 Rook sneaks into pit lane anyway. Rook can still be awakened in the Globe. |
-| Expose | JAX: “Holloway. Kettle Street. It’s Rook.” — HOLLOWAY (arriving): “…You sure, Kettle?” — JAX: “No.” | Rook is arrested. Helix lawyers spring Rook in two days, and Pip’s treatment is cut off as punishment. Rook still turns up at the Kettle 500. Hardest path to bring Rook back in Act 5. |
+| Convince | JAX: “Keep sending, but from now on you send what I give you.” ROOK: “And what about Pip?” JAX: “We’ll find another way, and this time we’ll find it together.” | Rook becomes a double agent. Rook is in Jax’s pit crew at the Kettle 500. Rook is a true ally in the Globe. |
+| Stop | JAX: “Get out.” ROOK: “Spark, please.” JAX: “Get out of my garage.” Rook goes. There’s no chase, because Rook doesn’t run. | Rook is gone from the garage. At the Kettle 500 Rook sneaks into pit lane anyway. Rook can still be awakened in the Globe. |
+| Expose | JAX: “Holloway, it’s Jax. I’m on Kettle Street. It’s Rook.” HOLLOWAY (arriving): “Are you sure about this, Kettle?” JAX: “No. I’m not.” | Rook is arrested. Helix lawyers spring Rook in two days, and Pip’s treatment is cut off as punishment. Rook still turns up at the Kettle 500. Hardest path to bring Rook back in Act 5. |
 
 ### Mission 7: The Kettle 500 (Helix Championship final)
 
@@ -678,7 +678,7 @@ Seven missions, in story order. From Act 3, hijacks can hit mid-event: a rival c
 
 - ANNOUNCER (Dee Calloway): The Kettle 500! Helix’s three new prototypes on the front row, and the Kettle Street Problem in fourth!
 - SOLENNE (on the big screen): Race safely, everyone. Helix is watching over you.
-- ROOK (if Convinced, pit radio): I’m here. I’m on the wall. I’m not going anywhere.
+- ROOK (if Convinced, on the pit radio): I’m here. I’m on the wall, and I’m not going anywhere.
 - NOVA (if Convinced in Act 2, private channel): Hunter cars are running your geometry. So they’ll brake where you brake. Don’t.
 
 **Hunter car pool**
@@ -687,12 +687,12 @@ Seven missions, in story order. From Act 3, hijacks can hit mid-event: a rival c
 - KESTREL: It’s going to try to pin you to the wall at turn six. It tried it on lap one.
 - ROOK: Brake late! Later than you want! They can’t, they’re built off your old drawings!
 - OVERCLOCK: You’re racing yourself, Jax. How does it feel?
-- JAX: Slow.
+- JAX: Honestly? It feels slow. I’ve improved a lot since those drawings.
 
 **Final lap: the Fused car**
 
 - *A rival car (Sable’s, or Nova’s if Nova escaped in Act 2) bursts open as its Helix core fuses with the frame. It grows red-magenta Flux limbs and claws along the track.*
-- ANNOUNCER: What is— what is THAT? Is that a car?
+- ANNOUNCER: What is that? What on earth is that? Is that still a car?
 - KESTREL: Its core is fusing with the chassis. It’s not a car any more.
 - KESTREL: The driver’s still inside, Jax.
 - HUD PROMPT: Purge it: get alongside and hold \[E\] to fire a purge pulse. Or just outrun it.
@@ -766,10 +766,10 @@ Kestrel is learning to fly at the same time as the player, so the tutorial is a 
 
 | Step | Prompt on screen | Line |
 | --- | --- | --- |
-| 1 | \[W A S D\] Fly | KESTREL: Oh. Oh, Jax. Up is so much bigger than I thought. |
-| 2 | \[Space\] Up · \[Ctrl\] Down | KESTREL: Up. Down. Up. I could do this all day. |
+| 1 | \[W A S D\] Fly | KESTREL: Oh. Oh, Jax, up is so much bigger than I thought it would be. |
+| 2 | \[Space\] Up · \[Ctrl\] Down | KESTREL: Up, then down, then up again. I could do this all day. |
 | 3 | Aim with the mouse · \[Left mouse\] Fire | KESTREL: Targets on the wall. I’m going to pretend they’re Helix logos. |
-| 4 | Fly through the three rings | KESTREL: Rings! I love a ring. |
+| 4 | Fly through the three rings | KESTREL: Rings! I love a good ring. |
 | 5 | Dodge Moxie’s practice drone (\[Shift\]) | MOXIE: Let’s see if your bird can take a hit. KESTREL: I would rather not find out. |
 
 Help: during the Drone Cup, if Kestrel is knocked out twice, Kestrel asks, “Can I have a little more armour? I’ll be careful with it.” Yes gives Kestrel 50% more health for the rest of the cup.
@@ -804,9 +804,9 @@ KESTREL: Arm: your heavy attacks chain lightning. Legs: double jump and a longer
 
 KESTREL: Press \[Tab\] in a fight to see the weak points. Everything has a seam.
 
-JAX: Kes. Are you okay?
+JAX: Kes, are you okay?
 
-KESTREL: You were dead for forty seconds. I counted. Ask me again in a week.
+KESTREL: You were dead for forty seconds. I counted every one. Ask me again in a week.
 
 ### The choice: Rook
 
@@ -814,11 +814,11 @@ Before the confrontation in the garage, Kestrel lays out the options, like it di
 
 KESTREL: Convince: Rook keeps sending things to Overclock, but only what we give them. Rook stays.
 
-KESTREL: Stop: you tell Rook to go. Rook won’t run. Rook will just go.
+KESTREL: Stop means you tell Rook to leave. Rook won’t run from you. Rook will just go.
 
 KESTREL: Expose: you call Holloway. Helix lawyers will get Rook out. And they’ll punish Pip.
 
-KESTREL: I like Rook, Jax. That isn’t a vote. I just wanted you to know.
+KESTREL: I like Rook, Jax. That isn’t a vote. I only wanted you to know.
 
 ## Tutorials, parts, codex and interactables
 

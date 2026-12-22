@@ -5,7 +5,7 @@
    {
     "place": "THE CITY",
     "notes": [
-     "PICTURE: Neon Harbor at night: the white Crown on the hill, the brass Kettle below, every traffic light glowing."
+     "PICTURE: Neon Harbor in cross-section: the white Crown in daylight on the deck, the brass Kettle in the rain underneath, every traffic light glowing."
     ],
     "sfx": "",
     "tags": [],
@@ -542,7 +542,7 @@
     "lines": [
      {
       "speaker": "CAPTION",
-      "text": "Kettle district. 8:05 a.m."
+      "text": "No caption. The morning commute and the open noodle stalls show that it’s early morning in the Kettle."
      }
     ],
     "map_labels": [],
@@ -768,11 +768,11 @@
     "lines": [
      {
       "speaker": "DRIVER",
-      "text": "No, no, no— it’s not me, it’s not—"
+      "text": "No, no, no! It isn’t me! I’m not driving it!"
      },
      {
-      "speaker": "DASHBOARD TEXT",
-      "text": "ROUTE OPTIMISED."
+      "speaker": "CAPTION",
+      "text": "On the dashboard screen, in small red-magenta letters: Route optimised."
      }
     ],
     "map_labels": [],
@@ -947,7 +947,7 @@
     "notes": [
      "The truck accelerates into the crossing. People scatter. A woman pulls a child back by the backpack. A coffee cup in mid-air. No dialogue."
     ],
-    "sfx": "VRRRRRMMMM",
+    "sfx": "the truck’s engine revving higher and higher, with nobody’s foot on the pedal.",
     "tags": [],
     "lines": [],
     "map_labels": [],
@@ -1164,15 +1164,15 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Jax. Kettle and Ninth. A truck is driving itself into the crossing."
+      "text": "Jax, Kettle and Ninth. There’s a truck driving itself into the crossing."
      },
      {
       "speaker": "JAX",
-      "text": "How many people?"
+      "text": "How many people are on that crossing?"
      },
      {
       "speaker": "KESTREL",
-      "text": "Too many to say quickly."
+      "text": "Too many for me to count them out loud."
      }
     ],
     "map_labels": [],
@@ -1237,7 +1237,7 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "Then don’t say. Route me."
+      "text": "Then don’t count them. Just get me there."
      }
     ],
     "map_labels": [],
@@ -1382,11 +1382,11 @@
      },
      {
       "speaker": "JAX",
-      "text": "You know him?"
+      "text": "Do you know him?"
      },
      {
       "speaker": "MARR",
-      "text": "I built his traffic system."
+      "text": "I know his work. I built the traffic system he’s running on."
      }
     ],
     "map_labels": [],
@@ -1471,7 +1471,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "Why open it for me?"
+      "text": "So why open it for me?"
      },
      {
       "speaker": "AUREL",
@@ -1551,7 +1551,7 @@
     "notes": [
      "The door rolls aside. Inside, a round Guild forge, untouched: a great brass crucible, sigils carved into every surface, all glowing faint amber as Jax’s cyan light hits them."
     ],
-    "sfx": "hmmmmmm",
+    "sfx": "a deep, low hum from the forge, like a held breath.",
     "tags": [],
     "lines": [
      {
@@ -1674,7 +1674,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "Then who started it?"
+      "text": "Then who really started it?"
      },
      {
       "speaker": "AUREL",
@@ -1738,7 +1738,7 @@
      },
      {
       "speaker": "AUREL",
-      "text": "I was twenty. I was there."
+      "text": "I was twenty years old, and I was there."
      }
     ],
     "map_labels": [],
@@ -2345,11 +2345,11 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "Aurel, go."
+      "text": "Aurel, go! Get out of here!"
      },
      {
       "speaker": "AUREL",
-      "text": "I’m eighty-one. I don’t “go”. I leave slowly."
+      "text": "I’m eighty-one. I don’t go anywhere quickly. I leave slowly, with dignity."
      }
     ],
     "map_labels": [],
@@ -2429,11 +2429,11 @@
     "lines": [
      {
       "speaker": "HEX",
-      "text": "Show me something new."
+      "text": "Show me something new this time."
      },
      {
       "speaker": "JAX",
-      "text": "Working on it."
+      "text": "I’m working on it."
      }
     ],
     "map_labels": [],
@@ -2533,15 +2533,15 @@
      },
      {
       "speaker": "KESTREL",
-      "text": "And that’s my firewall. My code. I can see my comments in it."
+      "text": "And that’s my firewall. That’s my code. I can even see my own comments in it."
      },
      {
       "speaker": "JAX",
-      "text": "Who’s seen those drawings?"
+      "text": "Who else has seen those drawings?"
      },
      {
       "speaker": "KESTREL",
-      "text": "You. Me. …You know who."
+      "text": "You have, and I have. And you already know who else."
      }
     ],
     "map_labels": [],
@@ -2585,7 +2585,7 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Eleven uploads. All from Rook’s phone. All at Helix Mercy."
+      "text": "There were eleven uploads, all from Rook’s phone, and all sent from inside Helix Mercy."
      }
     ],
     "map_labels": [],
@@ -2654,7 +2654,7 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "…How long have you known?"
+      "text": "How long have you known?"
      },
      {
       "speaker": "JAX",
@@ -2662,7 +2662,7 @@
      },
      {
       "speaker": "ROOK",
-      "text": "I was going to tell you."
+      "text": "I was going to tell you, Spark."
      },
      {
       "speaker": "JAX",
@@ -2757,7 +2757,7 @@
      },
      {
       "speaker": "ROOK",
-      "text": "It said drawings. Just drawings. Nobody gets hurt."
+      "text": "It said it only wanted drawings. Just drawings, and nobody would get hurt."
      }
     ],
     "map_labels": [],
@@ -2848,7 +2848,7 @@
      },
      {
       "speaker": "ROOK",
-      "text": "…I know."
+      "text": "I know. I know they are."
      },
      {
       "speaker": "CAPTION",
@@ -2908,7 +2908,7 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "Why are you still here?"
+      "text": "So why are you still here?"
      },
      {
       "speaker": "ROOK",
@@ -3082,7 +3082,7 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "Spark. Spark, get out of the car—"
+      "text": "Spark! Spark, get out of the car!"
      }
     ],
     "map_labels": [],
@@ -3187,7 +3187,7 @@
     "notes": [
      "The gantry’s clamps release. Two tonnes of steel falling straight at Jax’s cockpit."
     ],
-    "sfx": "KRRRANNNG",
+    "sfx": "a huge crash of metal as the gantry comes down.",
     "tags": [],
     "lines": [],
     "map_labels": [],
@@ -3381,7 +3381,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "Shut up. Shut up, Rook."
+      "text": "Stop talking. Please, Rook, just stop talking."
      },
      {
       "speaker": "ROOK",
@@ -3487,7 +3487,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "I don’t care whose it is."
+      "text": "I don’t care whose it is. Just get it here."
      }
     ],
     "map_labels": [],
@@ -3602,11 +3602,11 @@
      },
      {
       "speaker": "ROOK",
-      "text": "Free. Top of the line. Better than the original."
+      "text": "For free. Top of the line, and better than the original, apparently."
      },
      {
       "speaker": "JAX",
-      "text": "And?"
+      "text": "And what did you tell them?"
      },
      {
       "speaker": "ROOK",
@@ -3690,15 +3690,15 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "…Huh."
+      "text": "Huh."
      },
      {
       "speaker": "ROOK",
-      "text": "It’s warm."
+      "text": "It’s warm. I didn’t expect it to be warm."
      },
      {
       "speaker": "JAX",
-      "text": "It’s yours. Nobody else can get into it. Not even me."
+      "text": "It’s yours. Nobody else can get into it, not even me."
      }
     ],
     "map_labels": [],
@@ -3801,12 +3801,12 @@
     "notes": [
      "The skylight explodes inward. Hex lands on Jax before Jax can reach the suit. A blade-finger goes in under Jax’s ribs and out through the back."
     ],
-    "sfx": "SHUNK",
+    "sfx": "one wet, metallic thud.",
     "tags": [],
     "lines": [
      {
       "speaker": "HEX",
-      "text": "I learned."
+      "text": "I learned something new."
      }
     ],
     "map_labels": [],
@@ -3887,7 +3887,7 @@
      },
      {
       "speaker": "KESTREL",
-      "text": "Jax isn’t breathing right. Jax isn’t— Rook, call Marr. Call Marr now."
+      "text": "Jax isn’t breathing properly. Rook, call Marr. Call Marr right now!"
      }
     ],
     "map_labels": [],
@@ -3986,7 +3986,7 @@
      },
      {
       "speaker": "ROOK",
-      "text": "Will Spark be… Spark?"
+      "text": "Will Spark still be Spark when they wake up?"
      },
      {
       "speaker": "MARR",
@@ -4093,15 +4093,15 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Good morning. You’ve been rebuilt. Please don’t be weird about it."
+      "text": "Good morning. You’ve been rebuilt. Please try not to be weird about it."
      },
      {
       "speaker": "JAX",
-      "text": "…How long?"
+      "text": "How long was I out?"
      },
      {
       "speaker": "KESTREL",
-      "text": "Four days. Rook didn’t leave. Marr didn’t sleep."
+      "text": "Four days. Rook didn’t leave once, and Marr didn’t sleep."
      }
     ],
     "map_labels": [],
@@ -4170,7 +4170,7 @@
      },
      {
       "speaker": "OVERCLOCK",
-      "text": "I said no one you love."
+      "text": "No. I said no one you love would get hurt."
      }
     ],
     "map_labels": [],

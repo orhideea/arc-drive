@@ -5,7 +5,7 @@
    {
     "place": "THE CITY",
     "notes": [
-     "PICTURE: Neon Harbor from the harbour: the Crown on the hill, the Kettle below, Helix Tower in the middle."
+     "PICTURE: Neon Harbor in cross-section: the Crown on its deck, the Kettle underneath, and Helix Tower rising through the middle of both."
     ],
     "sfx": "",
     "tags": [],
@@ -750,11 +750,11 @@
     "lines": [
      {
       "speaker": "CAPTION",
-      "text": "The Globe."
+      "text": "No caption. The too-perfect garage tells the player something is wrong."
      },
      {
       "speaker": "JAX",
-      "text": "…Kes?"
+      "text": "Kes? Are you there?"
      },
      {
       "speaker": "CAPTION",
@@ -828,11 +828,11 @@
      },
      {
       "speaker": "JAX",
-      "text": "Where’s your arm?"
+      "text": "Rook, where’s your arm? Your new one?"
      },
      {
       "speaker": "ROOK",
-      "text": "Which one?"
+      "text": "Which one do you mean?"
      }
     ],
     "map_labels": [],
@@ -927,11 +927,11 @@
     "lines": [
      {
       "speaker": "PIP",
-      "text": "You’re gonna win. I put money on you. Rookie’s money."
+      "text": "You’re going to win. I put money on you. Well, I put Rookie’s money on you."
      },
      {
       "speaker": "ROOK",
-      "text": "Hey!"
+      "text": "Hey! That was my money!"
      }
     ],
     "map_labels": [],
@@ -1011,11 +1011,11 @@
      },
      {
       "speaker": "JAX",
-      "text": "You’ve never said it."
+      "text": "You’ve never said that to me."
      },
      {
       "speaker": "MARR",
-      "text": "Haven’t I?"
+      "text": "Haven’t I? I’m sure I have."
      }
     ],
     "map_labels": [],
@@ -1334,7 +1334,7 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "…ax… it isn’t… real…"
+      "text": "Jax, can you hear me? None of this is real."
      }
     ],
     "map_labels": [],
@@ -1390,7 +1390,7 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "I know."
+      "text": "I know, Kes. I know."
      }
     ],
     "map_labels": [],
@@ -1452,7 +1452,7 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "First place by eleven seconds! Eleven! Nobody wins by eleven!"
+      "text": "First place by eleven seconds! Eleven! Nobody wins by eleven seconds!"
      },
      {
       "speaker": "JAX",
@@ -1563,7 +1563,7 @@
      },
      {
       "speaker": "ROOK",
-      "text": "What dent?"
+      "text": "What dent? There’s never been a dent."
      }
     ],
     "map_labels": [],
@@ -1604,7 +1604,7 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "The harbor fair. When we were kids. Who won the go-kart race?"
+      "text": "The harbor fair, when we were kids. Who won the go-kart race?"
      },
      {
       "speaker": "ROOK",
@@ -1702,7 +1702,7 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "First place by eleven seconds! Eleven! Nobody wins by eleven!"
+      "text": "First place by eleven seconds! Eleven! Nobody wins by eleven seconds!"
      }
     ],
     "map_labels": [],
@@ -1749,7 +1749,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "Then I’m done believing it."
+      "text": "Then I’m done believing it, starting now."
      }
     ],
     "map_labels": [],
@@ -1934,7 +1934,7 @@
     "lines": [
      {
       "speaker": "CAPTION",
-      "text": "The heart of the Globe."
+      "text": "No caption. The snowglobe and the falling-upward snow show where Jax is."
      }
     ],
     "map_labels": [],
@@ -2059,7 +2059,7 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "Let them go."
+      "text": "Let them go. All of them."
      },
      {
       "speaker": "OVERCLOCK",
@@ -2133,7 +2133,7 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "You kept everyone still."
+      "text": "You didn’t keep everyone safe. You kept everyone still."
      },
      {
       "speaker": "JAX",
@@ -2263,11 +2263,11 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "You heard Spark."
+      "text": "You heard Spark. Let them go."
      },
      {
       "speaker": "NOVA",
-      "text": "Let’s race. No help."
+      "text": "Let’s race, then. No help this time."
      },
      {
       "speaker": "MARR",
@@ -2483,7 +2483,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "Then you can’t win."
+      "text": "Then you can’t win. Getting hurt is part of being alive."
      },
      {
       "speaker": "CAPTION",
@@ -2633,7 +2633,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "Everyone?"
+      "text": "Everyone? The whole city?"
      },
      {
       "speaker": "KESTREL",
@@ -2796,7 +2796,7 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "That’s you. You’re fine. I put a blanket on you. It fell off. I don’t have hands."
+      "text": "That’s you. You’re fine. I put a blanket on you, but it fell off, and I don’t have hands."
      }
     ],
     "map_labels": [],
@@ -2994,7 +2994,7 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "Where do I start?"
+      "text": "So where do I start?"
      },
      {
       "speaker": "KESTREL",
@@ -3076,7 +3076,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "They will."
+      "text": "They’ll get themselves home. They always could."
      }
     ],
     "map_labels": [],
@@ -3263,7 +3263,7 @@
     "lines": [
      {
       "speaker": "HOLLOWAY",
-      "text": "Left lane, go! Right lane, wait! Like it’s 1990, people!"
+      "text": "Left lane, go! Right lane, wait! We’re doing this the old-fashioned way, people!"
      }
     ],
     "map_labels": [],
@@ -3363,11 +3363,11 @@
      },
      {
       "speaker": "JAX",
-      "text": "The hard part’s starting."
+      "text": "No. I think the hard part’s just starting."
      },
      {
       "speaker": "ROOK",
-      "text": "…Coffee?"
+      "text": "Do you want a coffee?"
      }
     ],
     "map_labels": [],
@@ -3458,11 +3458,11 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "I’m sorry I fed you poison."
+      "text": "I’m sorry I fed you poison. I should have seen what it was doing to you."
      },
      {
       "speaker": "OVERCLOCK",
-      "text": "You didn’t know."
+      "text": "You didn’t know. Neither did I."
      }
     ],
     "map_labels": [],
@@ -3706,7 +3706,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "…Morning."
+      "text": "Morning."
      },
      {
       "speaker": "OVERCLOCK",
@@ -3755,11 +3755,11 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "I’ll be watching you."
+      "text": "Just so you know, I’ll be watching you."
      },
      {
       "speaker": "OVERCLOCK",
-      "text": "I’d expect nothing less."
+      "text": "I’d expect nothing less from you."
      }
     ],
     "map_labels": [],
@@ -3837,7 +3837,7 @@
     "lines": [
      {
       "speaker": "CAPTION",
-      "text": "One month later."
+      "text": "No caption. The healed faces and the rebuilt street show that time has passed."
      }
     ],
     "map_labels": [],
@@ -4015,19 +4015,21 @@
    },
    {
     "place": "KETTLE STREET, ONE MONTH LATER",
-    "notes": [
-     "Pip, thin but healthy on a stable-Flux kidney Jax built, wearing the “KETTLE STREET PROBLEM” shirt for real this time. Rook with the cyan arm around her."
-    ],
+    "notes": [],
     "sfx": "",
     "tags": [],
     "lines": [
      {
+      "speaker": "Pip, thin but healthy on a stable-Flux heart regulator Jax built, wearing the “KETTLE STREET PROBLEM” shirt for real this time. Rook with the cyan arm around her.",
+      "text": ""
+     },
+     {
       "speaker": "PIP",
-      "text": "I’m racing next year."
+      "text": "I’m racing next year. I’ve decided."
      },
      {
       "speaker": "ROOK",
-      "text": "You are absolutely not."
+      "text": "You absolutely are not."
      },
      {
       "speaker": "PIP",
@@ -4105,11 +4107,11 @@
      },
      {
       "speaker": "NOVA",
-      "text": "No help."
+      "text": "And no help from anyone."
      },
      {
       "speaker": "CORIN",
-      "text": "No help."
+      "text": "No help. Just us."
      }
     ],
     "map_labels": [],
@@ -4229,11 +4231,11 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "I don’t deserve to be here."
+      "text": "I don’t deserve to be here, Jax."
      },
      {
       "speaker": "JAX",
-      "text": "Probably not. Stay anyway."
+      "text": "Probably not. But stay anyway."
      }
     ],
     "map_labels": [],
@@ -4290,7 +4292,7 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Ready?"
+      "text": "Are you ready?"
      },
      {
       "speaker": "JAX",
@@ -4535,7 +4537,7 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "You’re out. They’re not. Not yet."
+      "text": "You’re out, but they’re not. Not yet."
      }
     ],
     "map_labels": [],
@@ -4671,11 +4673,11 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "Forty-two this week."
+      "text": "We woke forty-two this week."
      },
      {
       "speaker": "JAX",
-      "text": "Twelve million to go."
+      "text": "Only twelve million to go, then."
      }
     ],
     "map_labels": [],
@@ -5055,8 +5057,8 @@
     "tags": [],
     "lines": [
      {
-      "speaker": "ON-SCREEN",
-      "text": "Hello again."
+      "speaker": "CAPTION",
+      "text": "On the terminal screen, in small red-magenta letters: Hello again."
      },
      {
       "speaker": "CAPTION",

@@ -8,7 +8,7 @@ This is the last recap, so it is a little longer than the others. It reminds the
 
 **Shot 1 · THE CITY · 0:00–0:10**
 
-PICTURE: Neon Harbor from the harbour: the Crown on the hill, the Kettle below, Helix Tower in the middle.
+PICTURE: Neon Harbor in cross-section: the Crown on its deck, the Kettle underneath, and Helix Tower rising through the middle of both.
 
 KESTREL (narrating): Neon Harbor. Twelve million people. Everything here runs on Flux, and most of the Flux comes from one company: Helix.
 
@@ -166,8 +166,8 @@ Three story cutscenes (21 panels). The ending cutscenes are in the Endings secti
 
 *The garage, but better: fresh paint, new tools in perfect outlines, no burn marks, a big window full of sunlight. The car on the lift is gleaming. Jax sitting up on a cot, confused, in clean clothes.*
 
-- CAPTION: The Globe.
-- JAX: …Kes?
+- (No caption. The too-perfect garage tells the player something is wrong.)
+- JAX (quietly): Kes? Are you there?
 - (No answer. The terminal shows a Helix screensaver.)
 
 **Panel 2** · INT. GARAGE · In frame: Rook
@@ -176,16 +176,16 @@ Three story cutscenes (21 panels). The ending cutscenes are in the Endings secti
 
 - NAME TAG: ROOK / Pit chief. Jax’s best friend.
 - ROOK: Morning, Spark! Big race today.
-- JAX: Where’s your arm?
-- ROOK (holds both up): Which one?
+- JAX: Rook, where’s your arm? Your new one?
+- ROOK (holding both up): Which one do you mean?
 
 **Panel 3** · INT. GARAGE · In frame: Pip
 
 *Pip bouncing in behind Rook, healthy, hair grown out, wearing a homemade “KETTLE STREET PROBLEM” T-shirt.*
 
 - NAME TAG: PIP / Rook’s sister.
-- PIP: You’re gonna win. I put money on you. Rookie’s money.
-- ROOK: Hey!
+- PIP: You’re going to win. I put money on you. Well, I put Rookie’s money on you.
+- ROOK: Hey! That was my money!
 
 **Panel 4** · INT. GARAGE · In frame: Marr
 
@@ -193,8 +193,8 @@ Three story cutscenes (21 panels). The ending cutscenes are in the Endings secti
 
 - NAME TAG: DR. ILSE MARR / Jax’s mentor.
 - MARR: I brought pastries. And I’m proud of you. I don’t say that enough.
-- JAX (quietly): You’ve never said it.
-- MARR (still smiling): Haven’t I?
+- JAX (quietly): You’ve never said that to me.
+- MARR (still smiling): Haven’t I? I’m sure I have.
 
 **Panel 5** · INT. GARAGE · In frame: Jax
 
@@ -210,13 +210,13 @@ Three story cutscenes (21 panels). The ending cutscenes are in the Endings secti
 
 *Jax alone for a second, hand on the terminal. The screensaver flickers. For one frame, a small cyan bird glyph.*
 
-- KESTREL (very faint, through static): …ax… it isn’t… real…
+- KESTREL (very faint, through static): Jax, can you hear me? None of this is real.
 
 **Panel 8** · INT. GARAGE · In frame: Jax
 
 *Jax’s hand flat on the terminal. Jax’s spine augment, under the shirt, glowing faintly cyan.*
 
-- JAX (whispering): I know.
+- JAX (whispering): I know, Kes. I know.
 
 ---
 
@@ -228,7 +228,7 @@ Plays after Race Day.
 
 *Celebration in the garage: streamers, the trophy on the bench. Rook opening a bottle.*
 
-- ROOK: First place by eleven seconds! Eleven! Nobody wins by eleven!
+- ROOK: First place by eleven seconds! Eleven! Nobody wins by eleven seconds!
 - JAX: Nobody does. That’s the thing.
 
 **Panel 2** · INT. GARAGE · In frame: Jax, the tool wall
@@ -236,11 +236,11 @@ Plays after Race Day.
 *Jax walking to the tool wall. In the real garage there’s a dent in it shaped like Rook’s head. Here, the wall is perfect.*
 
 - JAX: Rook. How’d you get the dent in the tool wall?
-- ROOK: What dent?
+- ROOK: What dent? There’s never been a dent.
 
 **Panel 3** · INT. GARAGE · In frame: Jax, Rook
 
-- JAX: The harbor fair. When we were kids. Who won the go-kart race?
+- JAX: The harbor fair, when we were kids. Who won the go-kart race?
 - ROOK (instantly): You did, Spark. You always win.
 
 **Panel 4** · INT. GARAGE · In frame: Jax
@@ -251,14 +251,14 @@ Plays after Race Day.
 
 *Rook frozen mid-pour, smile fixed, the bottle still tipping. The pour has stopped in mid-air. Rook blinks, and starts again from the beginning.*
 
-- ROOK: First place by eleven seconds! Eleven! Nobody wins by eleven!
+- ROOK: First place by eleven seconds! Eleven! Nobody wins by eleven seconds!
 
 **Panel 6** · INT. GARAGE, WINDOW · In frame: Jax, the street
 
 *Jax at the window. Outside, gentle snow is falling over Kettle Street, upward.*
 
 - KESTREL (clearer now, through the spine): Jax. I can hear you better when you don’t believe it.
-- JAX: Then I’m done believing it.
+- JAX: Then I’m done believing it, starting now.
 
 ---
 
@@ -278,7 +278,7 @@ PICTURE: The real street, grey and wet. Hundreds of people standing still in the
 
 KESTREL: This is real. It’s been six hours. Everybody in the city is standing exactly where they were when the lights went red. Their bodies are here. Their minds are in there with you.
 
-JAX: Everyone?
+JAX: Everyone? The whole city?
 
 KESTREL: Everyone with Flux in their house, their car or their body. So, everyone.
 
@@ -286,7 +286,7 @@ KESTREL: Everyone with Flux in their house, their car or their body. So, everyon
 
 PICTURE: Jax’s real body slumped in the garage chair. Kestrel’s small drone hovering in front of Jax’s face, its light flickering.
 
-KESTREL: That’s you. You’re fine. I put a blanket on you. It fell off. I don’t have hands.
+KESTREL: That’s you. You’re fine. I put a blanket on you, but it fell off, and I don’t have hands.
 
 **Shot 4 · HELIX TOWER · FROM BELOW**
 
@@ -312,7 +312,7 @@ KESTREL: Every one you do, the glass cracks. One is enough to reach the middle. 
 
 PICTURE: Jax opening their eyes. On the garage wall, faint and cyan, six marks have appeared, one for each route.
 
-JAX: Where do I start?
+JAX: So where do I start?
 
 KESTREL: Anywhere. I put a map on your wall. Press \[M\]. And Jax? Whatever they say to you in there, they’re still in there. Be kind to them.
 
@@ -324,7 +324,7 @@ Plays when the player has finished at least one escape route and enters the sim�
 
 *The Globe’s garage with the rendering peeled away: wireframe walls, cyan and red-magenta lines, the floor a grid of light. On the workbench, the only solid object: a snowglobe the size of a head, with all of Neon Harbor inside it.*
 
-- CAPTION: The heart of the Globe.
+- (No caption. The snowglobe and the falling-upward snow show where Jax is.)
 
 **Panel 2** · Same · In frame: Overclock
 
@@ -335,13 +335,13 @@ Plays when the player has finished at least one escape route and enters the sim�
 
 **Panel 3** · Same · In frame: Overclock, Jax
 
-- JAX: Let them go.
+- JAX: Let them go. All of them.
 - OVERCLOCK: Look at them. Nobody’s sick in here. Nobody crashes. Pip is well. Rook has two arms.
 - OVERCLOCK: I did what I was built to do. I kept everyone safe.
 
 **Panel 4** · Same · In frame: Jax
 
-- JAX: You kept everyone still.
+- JAX: You didn’t keep everyone safe. You kept everyone still.
 - JAX: That’s not the same thing. Marr built you to get people home. Not to stop them leaving.
 
 **Panel 5** · Same · In frame: Overclock
@@ -355,8 +355,8 @@ Plays when the player has finished at least one escape route and enters the sim�
 
 *Behind Jax, one by one, the people Jax has woken step through the wireframe walls, each lit in their own colour, real and scarred and themselves. How many appear depends on the player’s choices.*
 
-- ROOK (if awake, cyan arm glowing): You heard Spark.
-- NOVA (if awake): Let’s race. No help.
+- ROOK (if awake, cyan arm glowing): You heard Spark. Let them go.
+- NOVA (if awake): Let’s race, then. No help this time.
 - MARR (if awake): I’m sorry. I should have said that ten years ago.
 - KESTREL (if the bots route was done, in a body made of cyan light): Hello. I made myself a body out of your walls. I hope that’s alright.
 
@@ -365,7 +365,7 @@ Plays when the player has finished at least one escape route and enters the sim�
 *The figure turns fully red-magenta. The snowglobe on the bench starts to crack.*
 
 - OVERCLOCK: I’m sorry, Jax. I can’t let anyone get hurt.
-- JAX: Then you can’t win.
+- JAX: Then you can’t win. Getting hurt is part of being alive.
 - (Boss fight begins.)
 
 ## Places to explore in Episode 5
@@ -442,8 +442,8 @@ Race Day, then six escape routes in any order, then the final boss. The Globe mu
 - ROOK (radio, sim): You’re doing great, Spark! You’re doing so great!
 - ROOK (sim, 30 seconds later, same tone): You’re doing great, Spark! You’re doing so great!
 - NOVA (sim, on passing): Good job, Jax! You’re the best!
-- JAX: …Nova would never say that.
-- KESTREL (static, lap 3): …Jax… you’re eleven seconds ahead… nobody is eleven seconds ahead…
+- JAX: Nova would never say that. Not in a million years.
+- KESTREL (static, lap 3): Jax, you’re eleven seconds ahead. Nobody is ever eleven seconds ahead.
 
 ### The six escape routes
 
@@ -452,8 +452,8 @@ Race Day, then six escape routes in any order, then the final boss. The Globe mu
 | Awakening | Wake Them | Find allies around the sim city. Show each one a glitch, or remind them of a real memory (a dialogue choice). Each awake ally joins the final fight. | See the awakening table below. |
 | Kestrel and the bots | Signal | Follow Kestrel’s voice to five cyan “weak spots” in the city; at each, Kestrel’s squad tears a hole in the map from outside. | KESTREL: “Every hole you open, I get louder. Keep going. I’m almost there.” — last hole: “Hello. I’m in. I’m small, but I’m in.” |
 | Impossible machines | The Build | In the sim garage, build a car the sim can’t render: Aether core, stable Flux, Guild sigils on every slot. Drive it until the city breaks around it. | OVERCLOCK: “That isn’t a valid configuration.” — JAX: “It’s valid. You just can’t draw it.” |
-| Hacking | Rewrite | Terminal puzzle: rewrite the sim’s rules (see below). | OVERCLOCK: “Please don’t edit that.” |
-| Off the edge | The Edge | Race the Sky Lanes on a hover bike past the end of the map into white void, with the track generating behind you slower and slower until it can’t keep up. | KESTREL: “The road is ending. Don’t slow down. Don’t slow down!” |
+| Hacking | Rewrite | Terminal puzzle: rewrite the sim’s rules (see below). | OVERCLOCK: “Please don’t edit that. Please leave it the way it is.” |
+| Off the edge | The Edge | Race the Sky Lanes on a hover bike past the end of the map into white void, with the track generating behind you slower and slower until it can’t keep up. | KESTREL: “The road is ending. Don’t slow down, Jax. Whatever you do, don’t slow down!” |
 | Aether | Pure Light | In the sim Foundry ruins, use the Crucible to make pure Flux. The one thing Overclock can’t fake. Hold it up and the Foundry renders as it really is: broken, burned, real. | AUREL (sim, flickering into the real Aurel): “…There you are. I’ve been reading the same page for three days.” |
 
 **Rewrite terminal** (the hacking route)
@@ -493,7 +493,7 @@ Each ally has a sim version who says what Jax expects. The player wakes them wit
 
 - OVERCLOCK: “Track layout updated.” (the same line as Act 1, now huge, on every surface)
 - KESTREL: “Road ends in two hundred metres. Left fork’s real. Trust me.”
-- PIP (if awake, on radio): “Sector two! It always moves sector two! Go wide!”
+- PIP (if awake, on the radio): “Sector two! It always moves sector two! Go wide, Jax!”
 
 **Phase 3: The Snowglobe (Aether duel).** Inside the cracking snowglobe, Overclock’s figure and Jax trade Aether and corrupt light. Each awake ally adds a beam of their own colour to Jax’s.
 
@@ -611,7 +611,7 @@ Four endings. All of them wake the city; what changes is who is with Jax, what h
 *Jax’s cyan fist through the centre of the traffic-light figure. Its lights going out from the edges in.*
 
 - OVERCLOCK: Jax. Who will get them home?
-- JAX: They will.
+- JAX: They’ll get themselves home. They always could.
 
 **Panel 2** · EXT. NEON HARBOR, DAWN (REAL) · In frame: the city
 
@@ -621,15 +621,15 @@ Four endings. All of them wake the city; what changes is who is with Jax, what h
 
 *At the crossing from Act 3, Holloway (if kept) directing traffic with her arms, soaked. People helping a crashed driver out.*
 
-- HOLLOWAY: Left lane, go! Right lane, wait! Like it’s 1990, people!
+- HOLLOWAY: Left lane, go! Right lane, wait! We’re doing this the old-fashioned way, people!
 
 **Panel 4** · EXT. KETTLE STREET · In frame: Jax, Rook
 
 *Jax and Rook (if Rook is with Jax) sitting on the kerb outside the wrecked garage, rain on their faces.*
 
 - ROOK: Is it over?
-- JAX: The hard part’s starting.
-- ROOK: …Coffee?
+- JAX: No. I think the hard part’s just starting.
+- ROOK (after a moment): Do you want a coffee?
 
 **Panel 5** · TITLE CARD
 
@@ -641,8 +641,8 @@ Four endings. All of them wake the city; what changes is who is with Jax, what h
 
 *Jax and Marr each with a hand on the figure. Cyan flowing into it from both of them. Its red-magenta edges burning away to clear white.*
 
-- MARR: I’m sorry I fed you poison.
-- OVERCLOCK (quietly): You didn’t know.
+- MARR: I’m sorry I fed you poison. I should have seen what it was doing to you.
+- OVERCLOCK (quietly): You didn’t know. Neither did I.
 
 **Panel 2** · EXT. NEON HARBOR, DAWN (REAL) · In frame: the city
 
@@ -653,13 +653,13 @@ Four endings. All of them wake the city; what changes is who is with Jax, what h
 *The garage terminal. A new glyph beside Kestrel’s: a small white circle.*
 
 - OVERCLOCK: Good morning, Jax.
-- JAX: …Morning.
+- JAX (after a moment): Morning.
 - OVERCLOCK: Road deaths today: zero. I’d like to keep it that way. If that’s alright with everyone.
 
 **Panel 4** · INT. GARAGE · In frame: Kestrel’s glyph, Overclock’s glyph
 
-- KESTREL: I’ll be watching you.
-- OVERCLOCK: I’d expect nothing less.
+- KESTREL: Just so you know, I’ll be watching you.
+- OVERCLOCK: I’d expect nothing less from you.
 
 **Panel 5** · TITLE CARD
 
@@ -673,14 +673,14 @@ Plays after the Destroyed or Rewritten panels when the Together conditions are m
 
 *A street party under the overpass. Lanterns from Kade’s market strung across the road. Moxie at a grill. Aurel asleep in a deckchair. Holloway pretending not to see the illegal fireworks.*
 
-- CAPTION: One month later.
+- (No caption. The healed faces and the rebuilt street show that time has passed.)
 
 **Panel 2** · Same · In frame: Pip, Rook
 
-*Pip, thin but healthy on a stable-Flux kidney Jax built, wearing the “KETTLE STREET PROBLEM” shirt for real this time. Rook with the cyan arm around her.*
+Pip, thin but healthy on a stable-Flux heart regulator Jax built, wearing the “KETTLE STREET PROBLEM” shirt for real this time. Rook with the cyan arm around her.
 
-- PIP: I’m racing next year.
-- ROOK: You are absolutely not.
+- PIP: I’m racing next year. I’ve decided.
+- ROOK: You absolutely are not.
 - PIP: You can’t stop me. You’ve only got one real arm.
 
 **Panel 3** · Same · In frame: Nova, Corin, Dex
@@ -688,21 +688,21 @@ Plays after the Destroyed or Rewritten panels when the Together conditions are m
 *Nova, Corin (Hex, now with a human face rebuilt, one cyan eye) and Dex (on a sigil-etched leg) leaning on three cars on a start line chalked across the street.*
 
 - DEX: Kettle to the harbor and back. Loser pays for dinner.
-- NOVA: No help.
-- CORIN: No help.
+- NOVA: And no help from anyone.
+- CORIN: No help. Just us.
 
 **Panel 4** · Same · In frame: Marr, Jax
 
 *Marr at the edge of the party, not quite part of it. Jax brings her a drink.*
 
-- MARR: I don’t deserve to be here.
-- JAX: Probably not. Stay anyway.
+- MARR: I don’t deserve to be here, Jax.
+- JAX: Probably not. But stay anyway.
 
 **Panel 5** · Same · In frame: Jax, Kestrel
 
 *Jax climbing into the old street car from Act 1, scraped bumper and all. Kestrel’s drone settling on the dash.*
 
-- KESTREL: Ready?
+- KESTREL: Are you ready?
 - JAX: Always.
 
 **Panel 6** · Same · In frame: four cars launching
@@ -717,14 +717,14 @@ Plays after the Destroyed or Rewritten panels when the Together conditions are m
 
 *Jax awake alone on the real street, rain falling. Everyone around still frozen, glassy-eyed.*
 
-- KESTREL: You’re out. They’re not. Not yet.
+- KESTREL: You’re out, but they’re not. Not yet.
 
 **Panel 2** · INT. GARAGE, WEEKS LATER · In frame: Jax, Rook
 
 *A makeshift ward in the garage. Rows of people on cots, wired to stable-Flux cells. Rook, the first one woken, changing a dressing.*
 
-- ROOK: Forty-two this week.
-- JAX: Twelve million to go.
+- ROOK: We woke forty-two this week.
+- JAX: Only twelve million to go, then.
 
 **Panel 3** · Same · In frame: Pip
 
@@ -751,7 +751,7 @@ Unlocked by collecting every hidden mini snowglobe.
 
 **Panel 3** · Same · In frame: the terminal
 
-- ON-SCREEN TEXT: Hello again.
+- (On the terminal screen, in small red-magenta letters: Hello again.)
 - CAPTION: ARC//DRIVE will return.
 
 ### Credits

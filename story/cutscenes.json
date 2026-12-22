@@ -6758,7 +6758,7 @@
    {
     "place": "THE CITY AT NIGHT",
     "notes": [
-     "PICTURE: Neon Harbor from above: the white towers of the Crown on the hill, the brass and neon Kettle below."
+     "PICTURE: Neon Harbor in cross-section: the white towers of the Crown in daylight on top of the deck, and underneath it, the brass and neon Kettle in the rain."
     ],
     "sfx": "",
     "tags": [],
@@ -6931,7 +6931,7 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Two weeks ago, Jax used an old Foundry Guild sigil to make stable Flux. Cyan. Steady. The one power source in the city Overclock can’t get into."
+      "text": "Two weeks ago, Jax used an old Foundry Guild sigil to make stable Flux. It burns a steady cyan, and it’s the one power source in the city that Overclock can’t get into."
      },
      {
       "speaker": "KESTREL",
@@ -6980,7 +6980,7 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Overclock offered forty million for it. Jax said no."
+      "text": "Overclock offered forty million credits for it, and Jax turned the offer down."
      }
     ],
     "map_labels": [],
@@ -7016,7 +7016,7 @@
      },
      {
       "speaker": "KESTREL",
-      "text": "Then Overclock switched Vey off through his own implants. Like a light."
+      "text": "Then Overclock reached into Vey’s implants and switched him off, as easily as you’d switch off a light."
      }
     ],
     "map_labels": [],
@@ -7192,7 +7192,7 @@
     "lines": [
      {
       "speaker": "CAPTION",
-      "text": "Two weeks later."
+      "text": "No caption. The time jump shows in the picture: Jax’s cuts have healed and the garage shutter has been patched."
      }
     ],
     "map_labels": [],
@@ -7262,11 +7262,11 @@
      },
      {
       "speaker": "JAX",
-      "text": "By who?"
+      "text": "Removed by who, though?"
      },
      {
       "speaker": "KESTREL",
-      "text": "The rack sensor is a hook, Jax. It doesn’t know who."
+      "text": "The rack sensor is a hook, Jax. It knows when something comes off it, but it has no idea who took it."
      }
     ],
     "map_labels": [],
@@ -7319,7 +7319,7 @@
      },
      {
       "speaker": "ROOK",
-      "text": "The— no. Did I? No. Tuesday I was at Mercy all day with Pip, they had her on the new drip, the one that makes her throw up, so I was… no."
+      "text": "No, I don’t think so. Did I? No, I didn’t. I was at Mercy with Pip all day Tuesday. They’ve got her on the new drip, the one that makes her sick, so I wasn’t even here."
      },
      {
       "speaker": "JAX",
@@ -7431,19 +7431,19 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "Kestrel said Tuesday. Just now. I heard it from the door."
+      "text": "Kestrel said Tuesday just now. I heard it from the doorway."
      },
      {
       "speaker": "KESTREL",
-      "text": "I did say Tuesday."
+      "text": "That’s true. I did say Tuesday."
      },
      {
       "speaker": "JAX",
-      "text": "…Okay."
+      "text": "Okay. If you say so."
      },
      {
       "speaker": "ROOK",
-      "text": "Okay. Coffee?"
+      "text": "Okay. Good. Do you want a coffee? I’m making coffee."
      }
     ],
     "map_labels": [],
@@ -7495,7 +7495,7 @@
     "notes": [
      "The street lights flicker in a rolling pattern down the street, one after another, like something breathing. A giant ad screen for Helix prosthetics shows, for a single frame, Jax’s face in red-magenta."
     ],
-    "sfx": "tik. tik. tik. tik.",
+    "sfx": "the advert on the garage screen starts to tick and stutter, four times, like a skipping record.",
     "tags": [],
     "lines": [],
     "map_labels": [],
@@ -7545,15 +7545,15 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Did you see that?"
+      "text": "Jax, did you see that?"
      },
      {
       "speaker": "JAX",
-      "text": "See what."
+      "text": "See what, Kes?"
      },
      {
       "speaker": "KESTREL",
-      "text": "…Then I didn’t either."
+      "text": "Nothing, then. If you didn’t see it, I suppose I didn’t either."
      }
     ],
     "map_labels": [],
@@ -7624,11 +7624,11 @@
      },
      {
       "speaker": "JAX",
-      "text": "That’s my frame."
+      "text": "That’s my frame. I built that."
      },
      {
       "speaker": "KADE",
-      "text": "It was. Now it’s my frame. That’s how frames work."
+      "text": "It was your frame. Now it’s mine, sweetheart. That’s how buying things works."
      }
     ],
     "map_labels": [],
@@ -7683,7 +7683,7 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "Who sold it to you?"
+      "text": "Then tell me who sold it to you."
      },
      {
       "speaker": "KADE",
@@ -7751,11 +7751,11 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "You got it back. Great. That’s great."
+      "text": "You got it back, then. That’s great. That’s really great."
      },
      {
       "speaker": "JAX",
-      "text": "Four thousand."
+      "text": "It cost me four thousand, Rook."
      },
      {
       "speaker": "ROOK",
@@ -7818,7 +7818,7 @@
      },
      {
       "speaker": "ROOK",
-      "text": "You’ve seen the public ward. I couldn’t— I sold a frame, Spark. One frame."
+      "text": "You’ve seen the public ward, Spark. I couldn’t let her go there. I sold one frame, that’s all I did."
      }
     ],
     "map_labels": [],
@@ -7858,19 +7858,19 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "Was it just the frame?"
+      "text": "Was it only the frame?"
      },
      {
       "speaker": "ROOK",
-      "text": "Yes."
+      "text": "Yes, it was only the frame."
      },
      {
       "speaker": "JAX",
-      "text": "Rook."
+      "text": "Rook, look at me."
      },
      {
       "speaker": "ROOK",
-      "text": "Yes! It was a frame. It wasn’t the core, it wasn’t drawings. I’m not… I wouldn’t."
+      "text": "Yes! It was the frame and nothing else. Not the core, not the drawings. I wouldn’t do that to you, and you know I wouldn’t."
      }
     ],
     "map_labels": [],
@@ -7925,7 +7925,7 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "Next time ask me."
+      "text": "Next time, ask me first."
      },
      {
       "speaker": "ROOK",
@@ -7933,7 +7933,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "No. But you’d have asked."
+      "text": "No, I don’t. But you’d still have asked me, and that would have been enough."
      }
     ],
     "map_labels": [],
@@ -8133,11 +8133,11 @@
     "lines": [
      {
       "speaker": "CONSULTANT",
-      "text": "Mr. Varga, Helix covers everything. Full recovery, free of charge. Just sign here."
+      "text": "Mr. Varga, Helix will cover everything. A full recovery, free of charge. All you need to do is sign here."
      },
      {
       "speaker": "DEX",
-      "text": "…Free?"
+      "text": "Free? Nothing Helix does is free."
      }
     ],
     "map_labels": [],
@@ -8283,7 +8283,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "It did."
+      "text": "It did move. I saw it."
      },
      {
       "speaker": "PIP",
@@ -8435,7 +8435,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "The car’s in pieces."
+      "text": "The car’s in pieces, Kes."
      },
      {
       "speaker": "KESTREL",
@@ -8549,11 +8549,11 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Jax. The cameras aren’t broken. They’re looking away."
+      "text": "Jax, the cameras aren’t broken. They’re all turning away from you."
      },
      {
       "speaker": "JAX",
-      "text": "Why would they—"
+      "text": "Why would they look away?"
      }
     ],
     "map_labels": [],
@@ -8729,11 +8729,11 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "Who are you?"
+      "text": "Who are you? What do you want?"
      },
      {
       "speaker": "HEX",
-      "text": "Someone who used to race. Before."
+      "text": "I’m someone who used to race, before all this."
      },
      {
       "speaker": "HEX",
@@ -8822,11 +8822,11 @@
      },
      {
       "speaker": "JAX",
-      "text": "Easy."
+      "text": "Ninety seconds. That sounds easy enough."
      },
      {
       "speaker": "KESTREL",
-      "text": "I didn’t say it was easy."
+      "text": "I didn’t say it would be easy. I said ninety seconds."
      }
     ],
     "map_labels": [],
@@ -9417,15 +9417,15 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "One. Nova didn’t have the garage code, though."
+      "text": "That’s one answer. But Nova never had our garage code."
      },
      {
       "speaker": "JAX",
-      "text": "No."
+      "text": "No, Nova didn’t. So there’s someone else."
      },
      {
       "speaker": "KESTREL",
-      "text": "So who opened the door at 2:51?"
+      "text": "Then who opened the door at 2:51 that morning?"
      },
      {
       "speaker": "CAPTION",
@@ -9513,15 +9513,15 @@
     "lines": [
      {
       "speaker": "DOCTOR",
-      "text": "Her heart regulator is failing faster than projected. Without the Helix replacement program—"
+      "text": "Her heart regulator is failing faster than we projected. Without a place on the Helix replacement program, she has weeks, not months."
      },
      {
       "speaker": "ROOK",
-      "text": "Then put her on it!"
+      "text": "Then put her on the program!"
      },
      {
       "speaker": "DOCTOR",
-      "text": "It’s not covered."
+      "text": "I’m sorry. Her plan doesn’t cover it."
      }
     ],
     "map_labels": [],
@@ -9654,7 +9654,7 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "What do you need."
+      "text": "What do you need from me?"
      },
      {
       "speaker": "OVERCLOCK",
@@ -9701,7 +9701,7 @@
     "lines": [
      {
       "speaker": "CAPTION",
-      "text": "Wave 2."
+      "text": "Story note for the build, never shown on screen: this begins Overclock’s second wave."
      }
     ],
     "map_labels": [],
@@ -9960,7 +9960,7 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "Close the door. All the way. Thank you."
+      "text": "Close the door behind you, all the way. Thank you."
      },
      {
       "speaker": "JAX",
@@ -10042,11 +10042,11 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "That’s Guild work. Real Guild work. Where did you get it?"
+      "text": "That’s Guild work, real Guild work. Where on earth did you get it?"
      },
      {
       "speaker": "MARR",
-      "text": "The Underground. Before Helix sealed it. I was younger and less sensible."
+      "text": "From the Underground, before Helix sealed it off. I was younger then, and a lot less sensible."
      }
     ],
     "map_labels": [],
@@ -10104,7 +10104,7 @@
      },
      {
       "speaker": "MARR",
-      "text": "Ember. Heat and speed. Frost. Cold and control. Volt. Lightning; it jumps between machines and scrambles them. Iron. Weight. Armour. Things that don’t move when hit."
+      "text": "Ember is heat and speed. Frost is cold and control. Volt is lightning: it jumps from machine to machine and scrambles them. And Iron is weight and armour, the kind of thing that doesn’t move when you hit it."
      },
      {
       "speaker": "KESTREL",
@@ -10164,7 +10164,7 @@
      },
      {
       "speaker": "MARR",
-      "text": "The sigils go cyan. Your sigils. Your core. That’s why this works for you and not for Helix."
+      "text": "When it’s right, the sigils turn cyan. Your sigils, powered by your core. That’s why this works for you and has never worked for Helix."
      }
     ],
     "map_labels": [],
@@ -10227,7 +10227,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "And Iron?"
+      "text": "And what does Iron cost?"
      },
      {
       "speaker": "MARR",
@@ -10299,19 +10299,19 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "Marr. The night of the ambush. Someone used our door code."
+      "text": "Marr, about the night of the ambush. Someone opened the garage with our door code."
      },
      {
       "speaker": "MARR",
-      "text": "Then change it."
+      "text": "Then you should change it."
      },
      {
       "speaker": "JAX",
-      "text": "I did."
+      "text": "I already have."
      },
      {
       "speaker": "MARR",
-      "text": "Good. Go and win something."
+      "text": "Good. Now go and win something."
      }
     ],
     "map_labels": [],

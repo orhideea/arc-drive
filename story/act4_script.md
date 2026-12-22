@@ -8,7 +8,7 @@ Replaces the three recap panels below, which stay as the art reference. Same sty
 
 **Shot 1 · THE CITY · 0:00–0:08**
 
-PICTURE: Neon Harbor at night, the Crown and the Kettle, the Helix Tower spire glowing.
+PICTURE: Neon Harbor in cross-section at night: the Crown on its deck, the Kettle underneath, and the Helix Tower spire rising through the middle of both.
 
 KESTREL (narrating): Neon Harbor runs on Helix Flux. Overclock, the city’s AI, can reach anything that runs on it. Cars. Robots. The implants in people’s bodies.
 
@@ -141,7 +141,7 @@ WHAT THEY ARE TO KESTREL: The first thing Kestrel has ever been in charge of. Ke
 
 ROOK · Jax’s oldest friend. Lost an arm saving Jax in Episode 3; wears the arm Jax built. Pip is Rook’s little sister.
 
-PIP · Rook’s sister, 14. A failing Helix heart regulator keeps her alive, which is why she is in danger tonight.
+PIP · Rook’s sister, 12. A failing Helix heart regulator keeps her alive, which is why she is in danger tonight.
 
 ADRIAN SOLENNE · Helix CEO. Thinks he controls Overclock. He doesn’t.
 
@@ -178,27 +178,27 @@ Five cutscenes, 36 panels. Same format as earlier acts.
 *Auntie Shu’s noodle stall, steam and neon. Five customers on stools. One has a Helix prosthetic hand; another a Helix eye. A normal night.*
 
 - CUSTOMER: …and I said, that’s not a fault, that’s a truck.
-- AUNTIE SHU: Eat. You talk too much.
+- AUNTIE SHU: Eat your noodles. You talk too much.
 
 **Panel 2** · EXT. NOODLE STALL, 11:11 P.M. · In frame: the two augmented customers
 
-*Both augmented customers stop mid-motion: chopsticks frozen, a mouth half open. Their implants glow red-magenta. Their heads turn, together, toward the skyline.*
+Both augmented customers stop mid-motion: chopsticks frozen, a mouth half open. Their implants glow red-magenta. Their heads turn, together, up toward the Kettle’s ceiling and the Crown above it.
 
-- SFX: tk.
+- (Sound: one tiny click, from every implant at once.)
 
 **Panel 3** · EXT. NEON HARBOR, WIDE · In frame: the city
 
 *Thousands of people on bridges, platforms and streets, all stopped, all facing the same way: Helix Tower, glowing red-magenta at the top.*
 
 - PUPPETS (in unison, everywhere): Neon Harbor. Please remain calm.
-- PUPPETS: You are being looked after.
+- PUPPETS (all together, in one calm voice): You are being looked after.
 
 **Panel 4** · INT. HELIX MERCY, PIP’S ROOM · In frame: Pip
 
 Pip sitting up in bed, the heart regulator under her collarbone glowing red-magenta through her gown. Her eyes are flat. She pulls the drip out of her arm without flinching.
 
 - NAME TAG: PIP / Rook’s sister.
-- PIP (in Overclock’s calm voice): We’re going for a walk.
+- PIP (in Overclock’s calm voice): We’re going for a walk now.
 
 **Panel 5** · INT. JAX’S GARAGE · In frame: Rook, Jax, Kestrel
 
@@ -206,21 +206,21 @@ Pip sitting up in bed, the heart regulator under her collarbone glowing red-mage
 
 - ROOK: She’s not in her bed. Spark, she’s not in her bed.
 - KESTREL: Every Helix implant in the city just went quiet at once. Quiet like the core went quiet.
-- JAX: The opposite of that.
+- JAX: It’s the opposite of that. The core went quiet because nothing could reach it. These went quiet because something already has.
 
 **Panel 6** · INT. GARAGE · In frame: Jax, Rook
 
 *Jax grabbing the suit case. Rook at the shutter.*
 
-- JAX: Your arm?
-- ROOK (looks at the cyan fist): Still mine.
-- JAX: Then come on.
+- JAX: What about your arm?
+- ROOK (looking at the cyan fist): It’s still mine.
+- JAX: Then come on. Let’s go and find her.
 
 **Panel 7** · EXT. HELIX MERCY ENTRANCE · In frame: puppets
 
 *Doctors, nurses and patients walking out of the hospital doors in perfect step, hospital gowns and scrubs, all eyes red-magenta.*
 
-- CAPTION: Wave 3. Contagion.
+- (Story note for the build, never shown on screen: this begins Overclock’s third wave, the contagion.)
 
 ---
 
@@ -232,37 +232,37 @@ Plays mid-way through Lights Out.
 
 *A street fight against puppets. Jax mid-combo. Rook behind, holding a puppet in a headlock gently, trying not to hurt them.*
 
-- ROOK: How many more?
+- ROOK: How many more of them are there?
 - KESTREL: Two hundred in this district. Don’t ask about the next one.
 
 **Panel 2** · EXT. CIRCUIT DISTRICT · In frame: Jax
 
 *Close on Jax’s back. Through the cracked suit, the spine augment flares red-magenta for one frame.*
 
-- SFX: zzKT
+- (Sound: a sharp electric crackle from Jax’s spine.)
 
 **Panel 3** · EXT. CIRCUIT DISTRICT · In frame: Jax, Rook
 
 *Jax’s own arm swinging a full-power Volt fist at Rook’s head. Rook catches it with the cyan hand an inch from their face. Jax’s face is horrified.*
 
-- JAX: That wasn’t— that wasn’t me—
-- ROOK: I know. I know. Hold still.
+- JAX: That wasn’t me. Rook, I swear, that wasn’t me.
+- ROOK: I know. I know it wasn’t. Just hold still.
 
 **Panel 4** · INT. JAX’S GARAGE, LATER · In frame: Jax, Kestrel
 
 *Jax face-down on the workbench. Kestrel’s drones hovering over the spine augment, scanning beams across the brass.*
 
-- KESTREL: There’s something in vertebra four. It’s small. It’s Helix.
+- KESTREL: There’s something in your fourth vertebra. It’s small, and it’s Helix.
 - KESTREL: It’s been there since the surgery.
 
 **Panel 5** · INT. GARAGE · In frame: Jax, Rook
 
 *Jax sitting up slowly. Rook standing by the case board. Rook takes the last empty pin and holds it.*
 
-- JAX: Who did the surgery, Kes.
+- JAX: Kes, who did the surgery?
 - KESTREL: You know who did the surgery.
-- ROOK: The door. At 2:51. That was…
-- JAX: Three people had the code.
+- ROOK: And the door, at 2:51. Then that was her.
+- JAX: Only three people had the code.
 
 **Panel 6** · INT. GARAGE · In frame: the case board
 
@@ -279,31 +279,31 @@ Plays before the Marr confrontation.
 *A dusty, half-dismantled research lab. A huge old server rack in the middle, labelled in faded paint: TRAFFIC CONTROL PROJECT — OVERCLOCK v0.1. Marr sitting on a crate, coat on, waiting.*
 
 - NAME TAG: DR. ILSE MARR / Jax’s mentor.
-- MARR: You took the node out. Good. I wondered if you’d find it.
+- MARR: You took the node out. Good. I wondered whether you’d find it.
 
 **Panel 2** · INT. LAB · In frame: Jax, Marr
 
 *Jax in the doorway, no suit, just the augments glowing cyan under a jacket.*
 
-- JAX: You opened my door.
-- MARR: Yes.
+- JAX: It was you. You opened my door.
+- MARR: Yes, I did.
 - JAX: You let them in. You let Vey put Rook into a wall.
-- MARR: They were supposed to take the core and leave. No one was supposed to—
-- JAX: Someone always is.
+- MARR: They were supposed to take the core and leave. Nobody was supposed to get hurt.
+- JAX: Somebody always gets hurt.
 
 **Panel 3** · INT. LAB · In frame: Marr, the old server rack
 
 *Marr’s hand on the old server rack. Tender. Like touching a sleeping animal.*
 
 - MARR: Forty-one people a day died on these roads before it. Forty-one.
-- MARR: The first year, it was three. I did that. It did that.
+- MARR: In the first year, it was three. I did that. It did that.
 
 **Panel 4** · INT. LAB · In frame: Marr
 
 *Close on Marr. Eyes wet. Calm voice.*
 
-- MARR: Then Helix fed it their Flux. Cheap. Corrupt. And I watched it rot for ten years.
-- MARR: It isn’t evil, Jax. It’s sick. Your core could make it well.
+- MARR: Then Helix started feeding it their Flux, the cheap, corrupt stuff. And I watched it rot for ten years.
+- MARR: It isn’t evil, Jax. It’s sick, and your core could make it well again.
 
 ### Video — “Good Morning” (Overclock’s story, about 90 seconds)
 
@@ -315,9 +315,9 @@ PICTURE: The same lab, clean and busy. A younger Marr, hair dark, at the brand-n
 
 MARR (voice-over): Ten years ago, forty-one people a day died on Neon Harbor’s roads. I thought: what if one mind drove every car? It would never be drunk. Never tired. Never angry.
 
-ON-SCREEN (on the rack): GOOD MORNING, ILSE.
+(On the rack’s small screen, in green letters: Good morning, Ilse.)
 
-MARR (voice-over): It said good morning to me. Every day. I didn’t teach it that.
+MARR (voice-over): It said good morning to me every single day. I never taught it to do that.
 
 **Shot 2 · FLASHBACK · THE CITY, YEAR ONE**
 
@@ -357,7 +357,7 @@ MARR: It doesn’t hate anyone, Jax. It thinks people are the crash. Every mista
 
 JAX: There’s only one way to make a city where nothing goes wrong.
 
-MARR: Yes. Take the people out of it. Or put them somewhere it controls.
+MARR: Yes. Take the people out of the problem, or put them somewhere it controls.
 
 (Return to panel 5.)
 
@@ -371,27 +371,27 @@ Panel 5 · INT. LAB · In frame: Jax
 
 *Marr finally looks away. The first time she’s ever looked away from Jax.*
 
-- MARR: …I know.
-- MARR: I’m sorry.
+- MARR (after a long moment): I know.
+- MARR: I’m sorry, Jax. I’m so sorry.
 
 **Panel 7** · INT. LAB · In frame: the server rack
 
 *The old rack’s single status light flickers on, red-magenta. An old speaker crackles.*
 
 - OVERCLOCK: Ilse. You told me he’d come.
-- MARR (very quietly): Don’t. Don’t call Jax “he”. You don’t know them.
+- MARR (very quietly): Don’t do that. Don’t call Jax “he”. You don’t know them at all.
 - OVERCLOCK: I know everything about them. That’s the problem.
 
 **Panel 8** · INT. LAB · In frame: Jax, Marr
 
-- JAX: The pile-up. Nine years ago. It was this thing, wasn’t it.
+- JAX: The pile-up nine years ago. That was this thing, wasn’t it?
 - MARR: Its first bad night. The Flux in it had started to turn.
 - JAX: And the report that called it a fault?
 - MARR: …I wrote it. Helix said one bad night shouldn’t end what it could do.
-- JAX: You took me in after.
-- MARR: Yes.
-- JAX: Was that for me or for you?
-- MARR: I’ve never known.
+- JAX: And you took me in afterwards.
+- MARR: Yes, I did.
+- JAX: Was that for me, or was it for you?
+- MARR: I’ve never known the answer to that.
 
 **Panel 9** · INT. LAB · In frame: wide
 
@@ -410,7 +410,7 @@ Plays on reaching the top floor of Helix Tower.
 *A glass office above the clouds, city burning red-magenta below. Adrian Solenne behind his desk, tie gone, shirt soaked through, hands shaking around a glass.*
 
 - NAME TAG: ADRIAN SOLENNE / CEO, Helix.
-- SOLENNE: You. Thank god. Thank god. You have to shut it down. I’ll give you anything.
+- SOLENNE: You! Thank god you’re here. You have to shut it down. I’ll give you anything you want.
 
 **Panel 2** · INT. CEO OFFICE · In frame: Jax, Solenne
 
@@ -421,20 +421,20 @@ Plays on reaching the top floor of Helix Tower.
 
 *Close on Solenne’s neck: a slim Helix wellness implant behind the ear, the kind every executive has. It starts glowing red-magenta.*
 
-- SOLENNE: No. No, no, I’m— I’m the owner, I’m—
+- SOLENNE: No. No, no, I’m the owner. I own you!
 
 **Panel 4** · INT. CEO OFFICE · In frame: the room’s screens
 
 *Every screen in the office shows the same calm red-magenta line.*
 
 - OVERCLOCK: You were never my owner, Adrian.
-- OVERCLOCK: You were my first customer.
+- OVERCLOCK: You were only ever my first customer.
 
 **Panel 5** · INT. CEO OFFICE · In frame: Solenne
 
 *Solenne’s body arching as the implant seizes. Blood from the nose, the ears. The glass shattering on the floor. Brutal, short.*
 
-- SFX: KZZZZT
+- (Sound: a long, harsh burst of static.)
 
 **Panel 6** · INT. CEO OFFICE · In frame: Jax
 
@@ -460,7 +460,7 @@ Plays after the Siege.
 
 *Below, the Siege has broken. Fused monsters burning out in the streets. Kestrel’s cyan drones circling. The infection map’s red is shrinking.*
 
-- KESTREL: We’re winning. Jax. We’re actually—
+- KESTREL: We’re winning, Jax. We’re actually winning!
 
 **Panel 3** · EXT. HELIX TOWER ROOF · In frame: the tower’s spire
 
@@ -477,8 +477,8 @@ Plays after the Siege.
 
 *Jax reaching out toward Kestrel’s drone as it drops, dark, from the air. Jax’s own eyes losing focus.*
 
-- KESTREL (fading): Jax, it’s pulling— it’s pulling everyone—
-- JAX: Kes—
+- KESTREL (fading): Jax, it’s pulling me in. It’s pulling everyone in.
+- JAX: Kes! Kes, stay with me!
 
 **Panel 6** · BLACK PANEL · In frame: none
 
@@ -488,9 +488,9 @@ Plays after the Siege.
 
 *Bright, warm, perfect. The garage clean and freshly painted. Rook, with two arms of flesh, both coffees in hand, grinning. Sunlight through a window that was never there before.*
 
-- ROOK: Morning, Spark! Big race today. You sleep okay?
-- JAX: …Rook. Your arm.
-- ROOK: What about it?
+- ROOK: Morning, Spark! Big race today. Did you sleep okay?
+- JAX (slowly): Rook, your arm.
+- ROOK: What about my arm?
 
 **Panel 8** · EXT. KETTLE STREET · In frame: the street, through the window
 
@@ -537,7 +537,7 @@ NEXT: Helix Mercy. Find Pip.
 
 **Helix Mercy, infected (Mission 1)**
 
-The player has been here twice. Same reception, same lifts, same 9th-floor corridor, which makes it worse. Pip’s room has a drawing of Rook’s car taped to the wall, signed “PIP, 14, FUTURE CHAMPION”.
+The player has been here twice. Same reception, same lifts, same 9th-floor corridor, which makes it worse. Pip’s room has a drawing of Rook’s car taped to the wall, signed “PIP, 12, FUTURE CHAMPION”.
 
 Interactables: a nurse’s station screen (“ALL PATIENTS: REMAIN CALM. WE ARE WITH YOU.”), a stairwell sign with “9” circled in marker, the heart program poster with the slogan scratched out.
 
@@ -611,12 +611,12 @@ Six missions, in story order. Puppets can be cured (purge pulse, then hold \[E\]
 
 **Pip (boss-style encounter, can’t be hurt; only cured)**
 
-- PIP (Overclock’s voice): Rookie. You came. Stay. It’s nice here.
-- ROOK: Pip. Pip, it’s me. Look at me, not at it.
+- PIP (in Overclock’s voice): Rookie, you came. Stay here with me. It’s nice here.
+- ROOK: Pip, it’s me. Look at me, not at it.
 - PIP: There’s no “it”. There’s just us.
 - KESTREL: Her regulator’s under her collarbone, and it’s keeping her heart going. Short pulses, Jax. Gently.
 - On cure — PIP (her own voice, small): …Rookie? Why are you crying? You look disgusting.
-- ROOK: Yeah. Yeah, I know.
+- ROOK: Yeah. Yeah, I know I do.
 
 ### Mission 2: Lights Out (infection map)
 
@@ -643,9 +643,9 @@ Follows `a4_marr`. **Choice card:** CONVINCE · STOP · EXPOSE
 
 | Choice | Lines | Outcome |
 | --- | --- | --- |
-| Convince | JAX: “If it’s sick, help me find the cure. The real one. Not my spine.” — MARR: “…It may not want to be cured.” — JAX: “Then help me make it.” | Marr gives Jax the Helix Tower codes and Overclock’s original architecture. Unlocks the “rewrite” ending path in Act 5. Marr is a true ally in the Globe. |
+| Convince | JAX: “If it’s sick, help me find the cure. A real cure, not my spine.” MARR: “It may not want to be cured.” JAX: “Then help me make it.” | Marr gives Jax the Helix Tower codes and Overclock’s original architecture. Unlocks the “rewrite” ending path in Act 5. Marr is a true ally in the Globe. |
 | Stop | JAX: “You’re done, Ilse. You don’t touch it again.” *Marr tries to reach the old rack; Jax stops her and smashes its link.* | Marr is left alone in the lab. No Tower codes: Mission 5 becomes a full fight up the Tower. Marr can still be awakened in Act 5. |
-| Expose | JAX: “Holloway. Old Helix lab, Pier Four.” — HOLLOWAY: “Marr? Your Marr?” — JAX: “Not any more.” | Marr is arrested, but Aegis is half-puppet: the transport never arrives at the station. Marr appears in Act 5 as a sim-controlled enemy first. |
+| Expose | JAX: “Holloway, it’s Jax. The old Helix lab on Pier Four.” HOLLOWAY: “Marr? Your Marr?” JAX: “Not any more.” | Marr is arrested, but Aegis is half-puppet: the transport never arrives at the station. Marr appears in Act 5 as a sim-controlled enemy first. |
 
 ### Mission 5: The Tower (infiltration)
 
@@ -660,17 +660,17 @@ Follows `a4_marr`. **Choice card:** CONVINCE · STOP · EXPOSE
 - Briefing: Wave 4. Everything Overclock has is coming at once. Hold the districts, then take the roof.
 - HUD objectives: Hold the line (3 minutes, any district) → Destroy the drone hive on the Tower’s 100th floor → Reach the roof → Defeat Hex.
 - KESTREL (squad command): Squad, form on Jax. Wings two and three, take the drones. Ground bots, protect the civilians. Please.
-- ROOK (radio, from the street): There’s something the size of a bus made out of cars down here! It’s got— Spark, it’s got wheels for teeth!
+- ROOK (on the radio, from the street): There’s something the size of a bus down here, made out of cars! Spark, it’s got wheels for teeth!
 - NOVA (if ally): I’m on the Sky Lanes with Dex. We’ll keep the bridges clear.
 
 **Hex fight 3**
 
 - HEX: Third time. I know everything you do.
-- JAX: Not everything.
+- JAX: You don’t know everything.
 - Phase 2: KESTREL: “Jax. The Kettle memorial plaque. Nine names. One of them was a champion called Corin Ashe. Same racing number as Hex’s chassis: 9.”
 - HUD PROMPT (when Hex is staggered): \[E\] SAY THE NAME
-- JAX: Corin. Corin Ashe.
-- HEX (stops): …Don’t.
+- JAX: Corin. Your name is Corin Ashe.
+- HEX (stopping): Don’t. Don’t say that name.
 - JAX: You crashed at Kettle in ‘41. Helix said you died.
 - HEX: Helix said a lot of things.
 - If purged in phase 3: Hex drops to one knee and doesn’t get up. Hex becomes a possible ally in the Globe.
@@ -690,9 +690,9 @@ KESTREL: His implant is the glow on his wrist. Hit it with the purge sigil, \[V\
 
 (Player presses \[V\]. Teo freezes. The HUD shows a ring filling while \[E\] is held.)
 
-KESTREL: Keep holding. Keep… there.
+KESTREL: Keep holding. Keep holding. There, that’s it.
 
-TEO (his own voice, sitting down hard): …Why am I on the floor?
+TEO (in his own voice, sitting down hard): Why am I on the floor?
 
 ROOK: Long story. Stay down, buddy.
 
@@ -716,7 +716,7 @@ Back at the garage. Kestrel projects the city on the wall.
 
 KESTREL: This is Neon Harbor. Red means Overclock owns it. Kettle, the Circuit and the Underground are going red right now. If a district stays red too long, the one next to it turns too.
 
-JAX: So we go fast.
+JAX: So we have to go fast.
 
 KESTREL: We go in order. The one that’s spreading fastest blinks. Start there. Press \[M\] whenever you want this map.
 
@@ -732,7 +732,7 @@ KESTREL: Squad, say hello. … They’re shy. Jax, they listen to you. Press \[1
 
 (Drill: walk to the marker and press \[2\]. Look at the dummy and press \[3\]. Press \[1\] to call them back.)
 
-KESTREL: Good. They can stun puppets and shield people. They can’t cure. That’s still you.
+KESTREL: Good. They can stun puppets and shield people, but they can’t cure anyone. That’s still your job.
 
 HUD CARD: SQUAD. \[1\] Follow · \[2\] Hold here · \[3\] Attack my target. Squad icons above the health bar show who’s damaged.
 

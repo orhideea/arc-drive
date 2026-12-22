@@ -16,7 +16,7 @@
      },
      {
       "speaker": "AUNTIE SHU",
-      "text": "Eat. You talk too much."
+      "text": "Eat your noodles. You talk too much."
      }
     ],
     "map_labels": [],
@@ -129,12 +129,15 @@
    },
    {
     "place": "NOODLE STALL, 11:11 P.M.",
-    "notes": [
-     "Both augmented customers stop mid-motion: chopsticks frozen, a mouth half open. Their implants glow red-magenta. Their heads turn, together, toward the skyline."
-    ],
-    "sfx": "tk.",
+    "notes": [],
+    "sfx": "one tiny click, from every implant at once.",
     "tags": [],
-    "lines": [],
+    "lines": [
+     {
+      "speaker": "Both augmented customers stop mid-motion",
+      "text": "chopsticks frozen, a mouth half open. Their implants glow red-magenta. Their heads turn, together, up toward the Kettle’s ceiling and the Crown above it."
+     }
+    ],
     "map_labels": [],
     "set": "place:noodle_stall",
     "camera": [
@@ -395,7 +398,7 @@
     "lines": [
      {
       "speaker": "PIP",
-      "text": "We’re going for a walk."
+      "text": "We’re going for a walk now."
      }
     ],
     "map_labels": [],
@@ -460,7 +463,7 @@
      },
      {
       "speaker": "JAX",
-      "text": "The opposite of that."
+      "text": "It’s the opposite of that. The core went quiet because nothing could reach it. These went quiet because something already has."
      }
     ],
     "map_labels": [],
@@ -529,15 +532,15 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "Your arm?"
+      "text": "What about your arm?"
      },
      {
       "speaker": "ROOK",
-      "text": "Still mine."
+      "text": "It’s still mine."
      },
      {
       "speaker": "JAX",
-      "text": "Then come on."
+      "text": "Then come on. Let’s go and find her."
      }
     ],
     "map_labels": [],
@@ -618,7 +621,7 @@
     "lines": [
      {
       "speaker": "CAPTION",
-      "text": "Wave 3. Contagion."
+      "text": "Story note for the build, never shown on screen: this begins Overclock’s third wave, the contagion."
      }
     ],
     "map_labels": [],
@@ -731,7 +734,7 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "How many more?"
+      "text": "How many more of them are there?"
      },
      {
       "speaker": "KESTREL",
@@ -838,7 +841,7 @@
     "notes": [
      "Close on Jax’s back. Through the cracked suit, the spine augment flares red-magenta for one frame."
     ],
-    "sfx": "zzKT",
+    "sfx": "a sharp electric crackle from Jax’s spine.",
     "tags": [],
     "lines": [],
     "map_labels": [],
@@ -895,11 +898,11 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "That wasn’t— that wasn’t me—"
+      "text": "That wasn’t me. Rook, I swear, that wasn’t me."
      },
      {
       "speaker": "ROOK",
-      "text": "I know. I know. Hold still."
+      "text": "I know. I know it wasn’t. Just hold still."
      }
     ],
     "map_labels": [],
@@ -968,7 +971,7 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "There’s something in vertebra four. It’s small. It’s Helix."
+      "text": "There’s something in your fourth vertebra. It’s small, and it’s Helix."
      },
      {
       "speaker": "KESTREL",
@@ -1039,7 +1042,7 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "Who did the surgery, Kes."
+      "text": "Kes, who did the surgery?"
      },
      {
       "speaker": "KESTREL",
@@ -1047,11 +1050,11 @@
      },
      {
       "speaker": "ROOK",
-      "text": "The door. At 2:51. That was…"
+      "text": "And the door, at 2:51. Then that was her."
      },
      {
       "speaker": "JAX",
-      "text": "Three people had the code."
+      "text": "Only three people had the code."
      }
     ],
     "map_labels": [],
@@ -1233,7 +1236,7 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "You took the node out. Good. I wondered if you’d find it."
+      "text": "You took the node out. Good. I wondered whether you’d find it."
      }
     ],
     "map_labels": [],
@@ -1277,11 +1280,11 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "You opened my door."
+      "text": "It was you. You opened my door."
      },
      {
       "speaker": "MARR",
-      "text": "Yes."
+      "text": "Yes, I did."
      },
      {
       "speaker": "JAX",
@@ -1289,11 +1292,11 @@
      },
      {
       "speaker": "MARR",
-      "text": "They were supposed to take the core and leave. No one was supposed to—"
+      "text": "They were supposed to take the core and leave. Nobody was supposed to get hurt."
      },
      {
       "speaker": "JAX",
-      "text": "Someone always is."
+      "text": "Somebody always gets hurt."
      }
     ],
     "map_labels": [],
@@ -1353,7 +1356,7 @@
      },
      {
       "speaker": "MARR",
-      "text": "The first year, it was three. I did that. It did that."
+      "text": "In the first year, it was three. I did that. It did that."
      }
     ],
     "map_labels": [],
@@ -1396,11 +1399,11 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "Then Helix fed it their Flux. Cheap. Corrupt. And I watched it rot for ten years."
+      "text": "Then Helix started feeding it their Flux, the cheap, corrupt stuff. And I watched it rot for ten years."
      },
      {
       "speaker": "MARR",
-      "text": "It isn’t evil, Jax. It’s sick. Your core could make it well."
+      "text": "It isn’t evil, Jax. It’s sick, and your core could make it well again."
      }
     ],
     "map_labels": [],
@@ -1446,12 +1449,8 @@
       "text": "Ten years ago, forty-one people a day died on Neon Harbor’s roads. I thought: what if one mind drove every car? It would never be drunk. Never tired. Never angry."
      },
      {
-      "speaker": "ON-SCREEN",
-      "text": "GOOD MORNING, ILSE."
-     },
-     {
       "speaker": "MARR",
-      "text": "It said good morning to me. Every day. I didn’t teach it that."
+      "text": "It said good morning to me every single day. I never taught it to do that."
      }
     ],
     "map_labels": [],
@@ -2070,7 +2069,7 @@
      },
      {
       "speaker": "MARR",
-      "text": "Yes. Take the people out of it. Or put them somewhere it controls."
+      "text": "Yes. Take the people out of the problem, or put them somewhere it controls."
      }
     ],
     "map_labels": [],
@@ -2189,11 +2188,11 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "…I know."
+      "text": "I know."
      },
      {
       "speaker": "MARR",
-      "text": "I’m sorry."
+      "text": "I’m sorry, Jax. I’m so sorry."
      }
     ],
     "map_labels": [],
@@ -2240,7 +2239,7 @@
      },
      {
       "speaker": "MARR",
-      "text": "Don’t. Don’t call Jax “he”. You don’t know them."
+      "text": "Don’t do that. Don’t call Jax “he”. You don’t know them at all."
      },
      {
       "speaker": "OVERCLOCK",
@@ -2284,7 +2283,7 @@
     "lines": [
      {
       "speaker": "JAX",
-      "text": "The pile-up. Nine years ago. It was this thing, wasn’t it."
+      "text": "The pile-up nine years ago. That was this thing, wasn’t it?"
      },
      {
       "speaker": "MARR",
@@ -2300,19 +2299,19 @@
      },
      {
       "speaker": "JAX",
-      "text": "You took me in after."
+      "text": "And you took me in afterwards."
      },
      {
       "speaker": "MARR",
-      "text": "Yes."
+      "text": "Yes, I did."
      },
      {
       "speaker": "JAX",
-      "text": "Was that for me or for you?"
+      "text": "Was that for me, or was it for you?"
      },
      {
       "speaker": "MARR",
-      "text": "I’ve never known."
+      "text": "I’ve never known the answer to that."
      }
     ],
     "map_labels": [],
@@ -2429,7 +2428,7 @@
     "lines": [
      {
       "speaker": "SOLENNE",
-      "text": "You. Thank god. Thank god. You have to shut it down. I’ll give you anything."
+      "text": "You! Thank god you’re here. You have to shut it down. I’ll give you anything you want."
      }
     ],
     "map_labels": [],
@@ -2530,7 +2529,7 @@
     "lines": [
      {
       "speaker": "SOLENNE",
-      "text": "No. No, no, I’m— I’m the owner, I’m—"
+      "text": "No. No, no, I’m the owner. I own you!"
      }
     ],
     "map_labels": [],
@@ -2591,7 +2590,7 @@
      },
      {
       "speaker": "OVERCLOCK",
-      "text": "You were my first customer."
+      "text": "You were only ever my first customer."
      }
     ],
     "map_labels": [],
@@ -2630,7 +2629,7 @@
     "notes": [
      "Solenne’s body arching as the implant seizes. Blood from the nose, the ears. The glass shattering on the floor. Brutal, short."
     ],
-    "sfx": "KZZZZT",
+    "sfx": "a long, harsh burst of static.",
     "tags": [],
     "lines": [],
     "map_labels": [],
@@ -2839,7 +2838,7 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "We’re winning. Jax. We’re actually—"
+      "text": "We’re winning, Jax. We’re actually winning!"
      }
     ],
     "map_labels": [],
@@ -3077,11 +3076,11 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Jax, it’s pulling— it’s pulling everyone—"
+      "text": "Jax, it’s pulling me in. It’s pulling everyone in."
      },
      {
       "speaker": "JAX",
-      "text": "Kes—"
+      "text": "Kes! Kes, stay with me!"
      }
     ],
     "map_labels": [],
@@ -3148,15 +3147,15 @@
     "lines": [
      {
       "speaker": "ROOK",
-      "text": "Morning, Spark! Big race today. You sleep okay?"
+      "text": "Morning, Spark! Big race today. Did you sleep okay?"
      },
      {
       "speaker": "JAX",
-      "text": "…Rook. Your arm."
+      "text": "Rook, your arm."
      },
      {
       "speaker": "ROOK",
-      "text": "What about it?"
+      "text": "What about my arm?"
      }
     ],
     "map_labels": [],
@@ -3699,7 +3698,7 @@
    {
     "place": "THE CITY",
     "notes": [
-     "PICTURE: Neon Harbor at night, the Crown and the Kettle, the Helix Tower spire glowing."
+     "PICTURE: Neon Harbor in cross-section at night: the Crown on its deck, the Kettle underneath, and the Helix Tower spire rising through the middle of both."
     ],
     "sfx": "",
     "tags": [],
