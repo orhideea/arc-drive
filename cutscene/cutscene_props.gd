@@ -106,6 +106,9 @@ static func make(info: Dictionary) -> Node3D:
 			prop = Node3D.new()
 			var size: Array = info.size
 			add_box(prop, Vector3(size[0], size[1], size[2]), Vector3.ZERO, color, info.get("energy", 0.0))
+		_:
+			push_warning("Unknown cutscene prop: " + str(info.kind))
+			prop = Node3D.new()
 	prop.position = Vector3(info.at[0], info.at[1], info.at[2])
 	prop.rotation_degrees = Vector3(info.get("pitch", 0.0), info.get("yaw", 0.0), info.get("roll", 0.0))
 	# "move" makes the prop travel, in metres per second, such as a car driving down a road.

@@ -409,11 +409,11 @@ VIDEO_STAGING = {
   dict(camera=[[-2.6, 12.0, -7.4], [3, 11.6, 6]], cast=[], cameras="white"),
   dict(set="circuit", camera=[[64, 1.0, -7], [52, 0.8, 0]], cast=[], mood="red", props=NINE_CARS),
   dict(camera=[[5.0, 1.7, -9.2], [6.6, 1.4, -10.6]], lights="lamp", core="bright", cast=[at("jax", 6.3, -11.0, CORE, "Idle_Torch")]),
-  dict(camera=[[-5.5, 1.6, -14.8], [-5.5, 1.3, -17.15]], lights="lamp", screen="overclock", screen_text="FORTY MILLION CREDITS", cast=[]),
+  dict(camera=[[-5.5, 1.6, -14.8], [-5.5, 1.3, -17.15]], lights="lamp", screen="overclock", screen_text="FORTY MILLION\nCREDITS", cast=[]),
   dict(camera=[[1.6, 1.6, -7.4], [-0.6, 1.0, -10]], lights="blackout", hide=["Garage/ShutterRolled"],
        cast=[at("vey", -1.6, -10, (2, -10), "GroundSit_Idle"), at("jax_suit", 0.6, -10.2, (-1.6, -10), "Idle_Tired")],
        props=[{"kind": "debris", "at": [0, F, -8]}, light(0, 2, -9, "#ffb070", 2, 6)]),
-  dict(camera=[[-4.0, 1.6, -15.2], [-5.5, 1.35, -17.1]], lights="lamp", screen_text="02:51  SHUTTER  OPENED\nVALID CODE", cast=[]),
+  dict(camera=[[-4.0, 1.6, -15.2], [-5.5, 1.35, -17.1]], lights="lamp", screen_text="02:51\nSHUTTER OPENED\nVALID CODE", cast=[]),
   dict(set="studio", camera=[[0, 1.5, 2.0], [0, 1.4, 0]], mood="flux", cast=[],
        props=[{"kind": "sign", "at": [0, 1.4, 0], "text": "Pip's treatment at Helix Mercy\ncan start tomorrow.\nFully covered.", "color": MAGENTA, "size": 0.004}]),
  ],
@@ -488,6 +488,9 @@ def parse_rows(panel, rows):
             continue
         if row.startswith("(Sound: ") and row.endswith(")"):
             panel["sfx"] = (panel["sfx"] + " " + row[len("(Sound: "):-1]).strip()
+            continue
+        if row.startswith("(No caption"):
+            panel["notes"].append(row.strip("()"))
             continue
         if row.startswith("(") and row.endswith(")"):
             panel["lines"].append({"speaker": "CAPTION", "text": row.strip("()")})

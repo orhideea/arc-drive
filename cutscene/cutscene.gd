@@ -15,40 +15,41 @@ const NOT_ON_SET := ["Player", "HubHud", "ChaseCamera", "Garage/Rook", "Objectiv
 		"RaceHud", "Race", "Overclock", "Pickups", "BoostPads", "Cars"]
 
 ## The people who can be put on set, by the name the cutscene data uses.
+## They load when a panel needs them, so one broken character never stops the whole cutscene.
 const ACTORS := {
-	"jax": preload("res://characters/jax.tscn"),
-	"jax_suit": preload("res://characters/jax_suit.tscn"),
-	"rook": preload("res://characters/rook.tscn"),
-	"marr": preload("res://characters/marr.tscn"),
-	"vey": preload("res://characters/vey.tscn"),
-	"trooper": preload("res://characters/trooper.tscn"),
-	"warden_white": preload("res://characters/warden_white.tscn"),
-	"hex": preload("res://characters/hex.tscn"),
-	"sol": preload("res://characters/sol.tscn"),
-	"corin": preload("res://characters/corin.tscn"),
-	"nova": preload("res://characters/nova.tscn"),
-	"exec": preload("res://characters/helix_exec.tscn"),
-	"father": preload("res://characters/ad_father.tscn"),
-	"mother": preload("res://characters/ad_mother.tscn"),
-	"child": preload("res://characters/ad_child.tscn"),
-	"guild": preload("res://characters/guild_worker.tscn"),
-	"kade": preload("res://characters/kade.tscn"),
-	"dex": preload("res://characters/dex.tscn"),
-	"pip": preload("res://characters/pip.tscn"),
-	"holloway": preload("res://characters/holloway.tscn"),
-	"doctor": preload("res://characters/ad_mother.tscn"),
-	"moxie": preload("res://characters/moxie.tscn"),
-	"aurel": preload("res://characters/aurel.tscn"),
-	"solenne": preload("res://characters/solenne.tscn"),
-	"auntie_shu": preload("res://characters/auntie_shu.tscn"),
-	"puppet": preload("res://characters/puppet.tscn"),
-	"overclock_figure": preload("res://characters/overclock_figure.tscn"),
-	"globe_moxie": preload("res://characters/globe_moxie.tscn"),
-	"globe_aurel": preload("res://characters/globe_aurel.tscn"),
-	"kestrel_light": preload("res://characters/kestrel_light.tscn"),
-	"scientist": preload("res://characters/scientist.tscn"),
-	"miner": preload("res://characters/miner.tscn"),
-	"marshal": preload("res://characters/marshal.tscn"),
+	"jax": "res://characters/jax.tscn",
+	"jax_suit": "res://characters/jax_suit.tscn",
+	"rook": "res://characters/rook.tscn",
+	"marr": "res://characters/marr.tscn",
+	"vey": "res://characters/vey.tscn",
+	"trooper": "res://characters/trooper.tscn",
+	"warden_white": "res://characters/warden_white.tscn",
+	"hex": "res://characters/hex.tscn",
+	"sol": "res://characters/sol.tscn",
+	"corin": "res://characters/corin.tscn",
+	"nova": "res://characters/nova.tscn",
+	"exec": "res://characters/helix_exec.tscn",
+	"father": "res://characters/ad_father.tscn",
+	"mother": "res://characters/ad_mother.tscn",
+	"child": "res://characters/ad_child.tscn",
+	"guild": "res://characters/guild_worker.tscn",
+	"kade": "res://characters/kade.tscn",
+	"dex": "res://characters/dex.tscn",
+	"pip": "res://characters/pip.tscn",
+	"holloway": "res://characters/holloway.tscn",
+	"doctor": "res://characters/ad_mother.tscn",
+	"moxie": "res://characters/moxie.tscn",
+	"aurel": "res://characters/aurel.tscn",
+	"solenne": "res://characters/solenne.tscn",
+	"auntie_shu": "res://characters/auntie_shu.tscn",
+	"puppet": "res://characters/puppet.tscn",
+	"overclock_figure": "res://characters/overclock_figure.tscn",
+	"globe_moxie": "res://characters/globe_moxie.tscn",
+	"globe_aurel": "res://characters/globe_aurel.tscn",
+	"kestrel_light": "res://characters/kestrel_light.tscn",
+	"scientist": "res://characters/scientist.tscn",
+	"miner": "res://characters/miner.tscn",
+	"marshal": "res://characters/marshal.tscn",
 }
 const OVERCLOCK_COLOR := Color(1, 0.1, 0.5)
 const KESTREL_COLOR := Color(0, 0.9, 1)
@@ -110,16 +111,17 @@ func _ready() -> void:
 	var cutscenes: Dictionary = StoryData.load_file("cutscenes.json")
 	var cutscene: Dictionary = cutscenes[Game.current_step().id]
 	panels = cutscene.panels
-	# Build every set this cutscene needs now, so changing panels never stalls.
-	for panel in panels:
-		var set_name: String = panel.get("set", "street")
-		if not sets.has(set_name):
-			sets[set_name] = build_set(set_name)
+	# The buttons are connected first, so they work even if a set fails to build.
 	%Back.pressed.connect(go_back)
 	%Next.pressed.connect(advance)
 	%Skip.pressed.connect(finish)
 	%Pause.pressed.connect(toggle_pause)
 	add_child(voice)
+	# Build every set this cutscene needs now, so changing panels never stalls.
+	for panel in panels:
+		var set_name: String = panel.get("set", "street")
+		if not sets.has(set_name):
+			sets[set_name] = build_set(set_name)
 	open_panel(0, 0)
 
 
@@ -149,6 +151,9 @@ func build_set(set_name: String) -> Node3D:
 	# "place:lantern_market" uses a place from story/places.json as the set.
 	if set_name.begins_with("place:"):
 		return Place.make_set(set_name.trim_prefix("place:"))
+	if not SETS.has(set_name):
+		push_warning("Unknown cutscene set: " + set_name)
+		return Node3D.new()
 	var level: Node3D = load(SETS[set_name]).instantiate()
 	level.set_script(null)
 	for path in NOT_ON_SET:
@@ -207,7 +212,10 @@ func open_panel(index: int, first_line: int) -> void:
 
 
 func use_set(set_name: String) -> void:
-	var wanted: Node3D = sets[set_name]
+	var wanted: Node3D = sets.get(set_name)
+	if wanted == null:
+		wanted = build_set(set_name)
+		sets[set_name] = wanted
 	if current_set == wanted:
 		return
 	if current_set:
@@ -318,7 +326,10 @@ func stage_cast(cast: Array) -> void:
 	for actor in %Actors.get_children():
 		actor.free()
 	for info in cast:
-		var person: Person = ACTORS[info.who].instantiate()
+		if not ACTORS.has(info.who):
+			push_warning("Unknown cutscene actor: " + info.who)
+			continue
+		var person: Person = load(ACTORS[info.who]).instantiate()
 		person.idle_animation = info.pose
 		%Actors.add_child(person)
 		person.position = array_to_vector(info.at)
