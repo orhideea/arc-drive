@@ -26,7 +26,7 @@ static func make(info: Dictionary) -> Node3D:
 		"van":
 			prop = van()
 		"shutter":
-			prop = shutter(info.get("open", 0.0), info.get("hole", false))
+			prop = shutter(info.get("open", 0.0), info.get("hole", false), info.get("cutting", false))
 		"debris":
 			prop = debris()
 		"big_screen":
@@ -75,6 +75,8 @@ static func make(info: Dictionary) -> Node3D:
 			prop = vault_yard()
 		"pillars":
 			prop = pillars()
+		"sealing":
+			prop = sealing()
 		"crown":
 			prop = crown()
 		"kettle":
@@ -106,8 +108,21 @@ static func make(info: Dictionary) -> Node3D:
 			prop = Node3D.new()
 			var size: Array = info.size
 			add_box(prop, Vector3(size[0], size[1], size[2]), Vector3.ZERO, color, info.get("energy", 0.0))
+		"pit_row":
+			prop = pit_row()
+		"loader_suit":
+			prop = loader_suit(info.get("tarp", "off"), info.get("live", false))
+		"dummy":
+			prop = dummy()
+		"tyres":
+			prop = tyres(info.get("count", 3))
+		"helmet":
+			prop = helmet()
+		"smoke":
+			prop = Node3D.new()
+			add_smoke(prop, Vector3.ZERO, Vector3(1, 0.5, 1), info.get("size", 1.0), color)
 		_:
-			push_warning("Unknown cutscene prop: " + str(info.kind))
+			push_warning("Unknown cutscene prop: %s" % info.kind)
 			prop = Node3D.new()
 	prop.position = Vector3(info.at[0], info.at[1], info.at[2])
 	prop.rotation_degrees = Vector3(info.get("pitch", 0.0), info.get("yaw", 0.0), info.get("roll", 0.0))
@@ -162,7 +177,7 @@ static func add_light(parent: Node3D, position: Vector3, color: Color, energy: f
 
 ## A race car, frozen in place. "paint" and "neon" colour it.
 static func car(info: Dictionary) -> Node3D:
-	var body: Car = CAR.instantiate()
+	var body := CAR.instantiate()
 	body.player_controlled = false
 	body.freeze = true
 	var design: Dictionary = Game.DEFAULT_DESIGN.duplicate()
@@ -223,7 +238,8 @@ static func van() -> Node3D:
 
 ## The garage's roll-up shutter, filling the doorway. "open" lifts it (0 closed, 1 fully open).
 ## "hole" cuts a door-sized hole in the middle, the way Retrieval came in.
-static func shutter(open: float, hole: bool) -> Node3D:
+## "cutting" shows that hole being cut: a white-hot line half way round it, throwing sparks.
+static func shutter(open: float, hole: bool, cutting := false) -> Node3D:
 	var result := Node3D.new()
 	var height := 4.2 * (1.0 - open)
 	var steel := Color(0.25, 0.26, 0.28)
@@ -239,6 +255,12 @@ static func shutter(open: float, hole: bool) -> Node3D:
 		add_box(result, Vector3(0.05, 2.4, 0.08), Vector3(0.92, 1.2, 0), Color(1, 0.7, 0.3), 6.0)
 	for i in int(height / 0.3):
 		add_box(result, Vector3(6.2 if not hole else 0.0, 0.02, 0.08), Vector3(0, 4.2 - i * 0.3, 0), steel.darkened(0.3))
+	if cutting:
+		add_box(result, Vector3(0.05, 1.6, 0.1), Vector3(-0.92, 1.6, 0), Color(1, 0.85, 0.6), 8.0)
+		add_box(result, Vector3(1.0, 0.05, 0.1), Vector3(-0.42, 2.4, 0), Color(1, 0.85, 0.6), 8.0)
+		add_sparks(result, Vector3(0.08, 2.4, 0.1), Color(1, 0.8, 0.5))
+		var torch := add_light(result, Vector3(0.08, 2.4, 0.6), Color(1, 0.8, 0.6), 6.0, 8.0)
+		torch.add_to_group("flicker")
 	return result
 
 
@@ -1082,16 +1104,41 @@ static func pillars() -> Node3D:
 	return result
 
 
+## Helix sealing the old city underground, seen from its burned streets: giant concrete
+## ribs arch 110 m overhead, and the roof poured between them closes off the last strip
+## of sky towards the camera. Nothing of the new city above can be seen from down here.
+static func sealing() -> Node3D:
+	var result := Node3D.new()
+	add_box(result, Vector3(700, 1, 900), Vector3(0, -0.5, -300), Color(0.08, 0.07, 0.06))
+	var burnt := facade(Color(0.1, 0.08, 0.07), [Color(1, 0.6, 0.3)], 0.05)
+	for i in 120:
+		var height := randf_range(4, 22)
+		add_shape(result, Vector3(randf_range(6, 12), height, randf_range(6, 12)),
+				Vector3(randf_range(-100, 100), height / 2.0, randf_range(-500, 30)), burnt)
+	var concrete := Color(0.4, 0.4, 0.42)
+	var radius := 110.0
+	for i in 16:
+		var z := 20.0 - i * 35.0
+		# Far ribs already have the roof poured between them; the nearest ones are bare.
+		var depth := 35.0 if i > 4 else 6.0
+		for k in 12:
+			var angle := PI * (k + 0.5) / 12.0
+			var segment := add_box(result, Vector3(4, radius * PI / 12.0 + 1.0, depth), Vector3(cos(angle) * radius, sin(angle) * radius, z), concrete)
+			segment.rotation.z = angle
+		if i % 3 == 0:
+			add_box(result, Vector3(1.5, 1.5, 1.5), Vector3(0, radius - 3, z), Color(1, 0.75, 0.2), 6.0)
+			add_light(result, Vector3(0, radius - 6, z), Color(1, 0.75, 0.3), 6.0, 60.0)
+	return result
+
+
 ## The Crown: a deck of white stone in endless daylight, covered in crystalline glass
 ## towers. A boulevard runs down -Z along x = 0 with gardens on both sides; Helix Tower stands
 ## at its far end. The deck's top is at y = 0 and its front edge at z = 60.
 static func crown() -> Node3D:
 	var deck := Node3D.new()
-	add_shape(deck, Vector3(640, 6, 620), Vector3(0, -3, -250), Surfaces.tinted(Surfaces.WHITE_PANEL, Color(0.82, 0.83, 0.85)))
+	# White stone all the way to the horizon, so the city never seems to end.
+	add_box(deck, Vector3(5000, 6, 5000), Vector3(0, -3, -250), Color(0.82, 0.83, 0.85))
 	add_shape(deck, Vector3(640, 0.3, 620), Vector3(0, 0.1, -250), Surfaces.WHITE_PANEL)
-	# Pipes and beams under the deck, seen from the Kettle.
-	for i in 12:
-		add_box(deck, Vector3(640, 2, 2), Vector3(0, -7, 50 - i * 50.0), Color(0.4, 0.4, 0.42))
 	# The boulevard, its lanes and the gardens either side.
 	add_box(deck, Vector3(26, 0.1, 600), Vector3(0, 0.3, -240), Color(0.55, 0.57, 0.6))
 	for x in [-6.5, 0.0, 6.5]:
@@ -1132,6 +1179,15 @@ static func crown() -> Node3D:
 			if randf() < 0.25:
 				# A garden terrace halfway up.
 				add_box(deck, Vector3(width + 4, 1.2, width + 4), Vector3(x, height * 0.5, z), Color(0.45, 0.72, 0.42))
+	# More of the city, out to the horizon in every direction.
+	for i in 90:
+		var angle := randf() * TAU
+		var distance := randf_range(420, 1600)
+		var width := randf_range(25, 60)
+		var height := randf_range(80, 320)
+		var spot := Vector3(cos(angle) * distance, height / 2.0, -250 + sin(angle) * distance)
+		add_shape(deck, Vector3(width, height, width), spot, looks[i % 3])
+		add_cone(deck, width * 0.7, 0.5, height * 0.2, spot + Vector3(0, height * 0.6, 0), Color(0.9, 0.95, 1), 0.4, 4)
 	# Helix Tower at the end of the boulevard.
 	add_shape(deck, Vector3(50, 380, 50), Vector3(0, 190, -560), looks[1])
 	add_cone(deck, 30, 1.0, 120, Vector3(0, 440, -560), Color(0.92, 0.96, 1), 0.5, 6)
@@ -1146,16 +1202,25 @@ static func crown() -> Node3D:
 ## One giant pillar at (-20, 0, -60) has a ladder up to a hatch sealed by Helix Construction.
 static func kettle() -> Node3D:
 	var under := Node3D.new()
-	add_shape(under, Vector3(16, 0.2, 280), Vector3(0, -0.1, -100), Surfaces.WET_ASPHALT)
-	add_shape(under, Vector3(200, 0.2, 280), Vector3(0, -0.3, -100), Surfaces.tinted(Surfaces.WET_CONCRETE, Color(0.1, 0.09, 0.08)))
-	# The ceiling: the underside of the Crown's deck, with ribs, pipes and hanging lamps.
-	add_box(under, Vector3(200, 4, 280), Vector3(0, 57, -100), Color(0.14, 0.14, 0.15))
-	for i in 12:
-		add_box(under, Vector3(200, 3, 3), Vector3(0, 54, 30 - i * 25.0), Color(0.2, 0.2, 0.21))
-		add_box(under, Vector3(0.6, 0.6, 0.6), Vector3(randf_range(-30, 30), 50, 30 - i * 25.0), Color(1, 0.75, 0.4), 6.0)
-		add_light(under, Vector3(randf_range(-20, 20), 48, 30 - i * 25.0), Color(1, 0.7, 0.4), 4.0, 30.0)
-	for x in [-24.0, -12.0, 10.0, 26.0]:
-		var pipe := add_cylinder(under, 0.9, 280, Vector3(x, 52.5, -100), Color(0.35, 0.28, 0.2))
+	add_shape(under, Vector3(16, 0.2, 620), Vector3(0, -0.1, -250), Surfaces.WET_ASPHALT)
+	add_shape(under, Vector3(200, 0.2, 620), Vector3(0, -0.3, -250), Surfaces.tinted(Surfaces.WET_CONCRETE, Color(0.1, 0.09, 0.08)))
+	# The tunnel: a flat concrete roof down the middle, sloping down to walls 100 m out on each
+	# side, with ribs, pipes and hanging lamps. There is no sky anywhere.
+	var concrete := Color(0.14, 0.14, 0.15)
+	add_box(under, Vector3(84, 4, 620), Vector3(0, 59, -250), concrete)
+	for side: float in [-1.0, 1.0]:
+		var slope := add_box(under, Vector3(64, 4, 620), Vector3(side * 69, 46, -250), concrete)
+		slope.rotation.z = side * -0.5
+		add_box(under, Vector3(4, 36, 620), Vector3(side * 100, 18, -250), concrete)
+	add_box(under, Vector3(200, 60, 4), Vector3(0, 30, -560), concrete)
+	for i in 24:
+		var z := 30.0 - i * 25.0
+		add_box(under, Vector3(84, 3, 3), Vector3(0, 56, z), Color(0.2, 0.2, 0.21))
+		add_box(under, Vector3(0.6, 0.6, 0.6), Vector3(randf_range(-30, 30), 52, z), Color(1, 0.75, 0.4), 6.0)
+		if i % 2 == 0:
+			add_light(under, Vector3(randf_range(-20, 20), 50, z), Color(1, 0.7, 0.4), 4.0, 30.0)
+	for x: float in [-24.0, -12.0, 10.0, 26.0]:
+		var pipe := add_cylinder(under, 0.9, 620, Vector3(x, 54.5, -250), Color(0.35, 0.28, 0.2))
 		pipe.rotation.x = PI / 2
 	# Buildings stacked up both sides of the street, in front of a taller back row.
 	var ledge := Surfaces.tinted(Surfaces.CONCRETE, Color(0.2, 0.19, 0.18))
@@ -1167,7 +1232,7 @@ static func kettle() -> Node3D:
 		facade(Color(0.22, 0.12, 0.14), [NEON[5], NEON[0], NEON[4]], 0.5),
 	]
 	for side in [-1.0, 1.0]:
-		for i in 26:
+		for i in 60:
 			var z := 10.0 - i * 9.0
 			if side < 0.0 and z < -48.0 and z > -72.0:
 				continue
@@ -1198,13 +1263,13 @@ static func kettle() -> Node3D:
 			if i % 3 == 0:
 				add_box(under, Vector3(18, 0.05, 0.05), Vector3(0, randf_range(8, 16), z + 3), Color(0.05, 0.05, 0.05))
 		# Lamp posts, each with a Helix camera on top.
-		for i in 14:
+		for i in 30:
 			var post := traffic_camera()
 			post.position = Vector3(side * 7.2, 0, 4 - i * 18.0)
 			post.rotation.y = PI / 2 * -side
 			under.add_child(post)
 	# The pillar, its ladder and the sealed hatch above.
-	add_cylinder(under, 6, 56, Vector3(-20, 28, -60), Color(0.42, 0.42, 0.44), 0.0, 24)
+	add_cylinder(under, 6, 58, Vector3(-20, 29, -60), Color(0.42, 0.42, 0.44), 0.0, 24)
 	for i in 100:
 		add_box(under, Vector3(0.8, 0.06, 0.06), Vector3(-13.7, 0.5 + i * 0.5, -60), Color(0.45, 0.25, 0.15))
 	for z in [-60.4, -59.6]:
@@ -1214,7 +1279,7 @@ static func kettle() -> Node3D:
 		var barrier := add_box(under, Vector3(3.6, 0.5, 0.15), Vector3(-13.5, 54.2 - i * 0.02, -61.2 + i * 0.5), Color(1, 0.8, 0.1) if i % 2 else Color(0.08, 0.08, 0.08), 0.8)
 		barrier.rotation.y = 0.2 * (i % 3)
 	add_box(under, Vector3(0.1, 1.4, 3.4), Vector3(-13.3, 50.8, -60), Color(1, 0.85, 0.15), 1.0)
-	var warning := add_text(under, "HELIX CONSTRUCTION\nCLOSED FOR YOUR SAFETY", Vector3(-13.2, 50.8, -60), Color(0.05, 0.05, 0.05), 0.0035)
+	var warning := add_text(under, "CROWN SEWER ACCESS 14\nSEALED BY HELIX CONSTRUCTION\nCLOSED FOR YOUR SAFETY", Vector3(-13.2, 50.8, -60), Color(0.05, 0.05, 0.05), 0.0035)
 	warning.rotation.y = PI / 2
 	warning.width = 800
 	var pillar_camera := traffic_camera()
@@ -1223,7 +1288,7 @@ static func kettle() -> Node3D:
 	under.add_child(pillar_camera)
 	add_light(under, Vector3(-11, 50, -60), Color(1, 0.8, 0.3), 3.0, 12.0)
 	# Red-lit drones patrolling under the ceiling.
-	for i in 8:
+	for i in 14:
 		var patrol := drone(Color(1, 0.1, 0.15))
 		patrol.position = Vector3(randf_range(-14, 14), randf_range(28, 44), 10 - i * 24.0)
 		patrol.set_meta("velocity", Vector3(0, 0, randf_range(-3, -1)))
@@ -1482,3 +1547,143 @@ static func backstreet() -> Node3D:
 	add_light(street, Vector3(-6, 4.5, 1), NEON[0], 2.0, 8.0)
 	add_rain(street, Vector3(14, 12, 12))
 	return street
+
+
+## A row of pit garages along +X with their roll-up doors facing +Z, each 6 m wide.
+## The second is Jax's rented bay, its door stuck half open. The last is Helix bay 01:
+## white, spotless and glass-fronted, lit like an operating theatre.
+static func pit_row() -> Node3D:
+	var row := Node3D.new()
+	var wall := Color(0.3, 0.3, 0.32)
+	var door := Color(0.32, 0.33, 0.35)
+	for i in 6:
+		var x := 3.0 + i * 6.0
+		var is_helix := i == 5
+		var paint := Color(0.92, 0.93, 0.95) if is_helix else wall
+		add_box(row, Vector3(6, 4.2, 0.3), Vector3(x, 2.1, -5), paint)
+		add_box(row, Vector3(0.3, 4.2, 5), Vector3(x - 3, 2.1, -2.5), paint)
+		add_box(row, Vector3(6.3, 0.3, 5.4), Vector3(x, 4.35, -2.5), paint)
+		add_box(row, Vector3(6, 0.25, 5), Vector3(x, 0.02, -2.5), paint.darkened(0.4))
+		if is_helix:
+			add_shape(row, Vector3(5.6, 3.6, 0.05), Vector3(x, 1.9, 0), glass(Color(0.75, 0.85, 0.95)))
+			add_box(row, Vector3(4, 0.08, 1.2), Vector3(x, 4.1, -2.5), Color(1, 1, 1), 4.0)
+			add_light(row, Vector3(x, 3.2, -1.5), Color(0.95, 0.97, 1), 4.0, 9.0)
+			add_text(row, "HELIX  01", Vector3(x, 3.85, 0.2), Color(1, 0.3, 0.75), 0.012)
+			continue
+		# The roll-up door: down on most bays, stuck half open and crooked on Jax's.
+		var bottom := 2.1 if i == 1 else 0.0
+		var curtain := add_box(row, Vector3(5.6, 4.0 - bottom, 0.06), Vector3(x, bottom + (4.0 - bottom) / 2.0, 0), door.darkened(0.1 * (i % 3)))
+		if i == 1:
+			curtain.rotation.z = 0.04
+			add_light(row, Vector3(x, 2.4, -2.5), Color(1, 0.75, 0.45), 2.0, 6.0)
+		for k in int((4.0 - bottom) / 0.3):
+			add_box(row, Vector3(5.6, 0.02, 0.08), Vector3(x, 4.0 - k * 0.3, 0.02), door.darkened(0.35))
+		add_text(row, "%02d" % (i + 2), Vector3(x + 2.4, 3.85, 0.1), Color(0.9, 0.9, 0.8), 0.006)
+	add_box(row, Vector3(0.3, 4.2, 5), Vector3(36, 2.1, -2.5), Color(0.92, 0.93, 0.95))
+	# The floodlit pit lane in front of the bays.
+	for x: float in [6.0, 18.0, 30.0]:
+		add_light(row, Vector3(x, 6.0, 4.0), Color(0.85, 0.9, 1), 3.0, 14.0)
+	return row
+
+
+## Jax's Mark One: a cargo-loader exosuit on a stand, facing +Z. Mismatched carbon plates
+## on its right side, bare frame on its left, an empty core slot in its chest, MK I on the
+## shoulder. "tarp" is "on", "half" (half pulled off) or "off" (in a heap on the floor).
+## "live" lights the core slot and the piping cyan.
+static func loader_suit(tarp: String, live: bool) -> Node3D:
+	var suit := Node3D.new()
+	var frame := Color(0.22, 0.22, 0.24)
+	var plate := Color(0.09, 0.09, 0.1)
+	var yellow := Color(0.75, 0.55, 0.1)
+	# The stand.
+	add_box(suit, Vector3(1.3, 0.08, 1.0), Vector3(0, 0.04, 0), Color(0.15, 0.15, 0.16))
+	for x: float in [-0.6, 0.6]:
+		add_box(suit, Vector3(0.08, 2.3, 0.08), Vector3(x, 1.15, -0.42), frame)
+	add_box(suit, Vector3(1.28, 0.08, 0.08), Vector3(0, 2.3, -0.42), frame)
+	# Legs and feet.
+	for side: float in [-1.0, 1.0]:
+		add_box(suit, Vector3(0.3, 0.12, 0.45), Vector3(side * 0.22, 0.14, 0.05), yellow.darkened(0.3))
+		add_box(suit, Vector3(0.22, 0.6, 0.26), Vector3(side * 0.22, 0.5, 0), frame)
+		add_box(suit, Vector3(0.26, 0.55, 0.3), Vector3(side * 0.22, 1.05, 0), plate if side > 0 else frame)
+	# Hips and the chest cage.
+	add_box(suit, Vector3(0.62, 0.22, 0.36), Vector3(0, 1.42, 0), frame)
+	for x: float in [-0.36, 0.36]:
+		add_box(suit, Vector3(0.05, 0.75, 0.5), Vector3(x, 1.88, 0), frame)
+	add_box(suit, Vector3(0.78, 0.05, 0.5), Vector3(0, 2.25, 0), frame)
+	add_box(suit, Vector3(0.78, 0.05, 0.5), Vector3(0, 1.52, 0), frame)
+	# Carbon plates on the right only. The left is still bare frame.
+	add_box(suit, Vector3(0.36, 0.62, 0.05), Vector3(0.18, 1.88, 0.26), plate)
+	add_box(suit, Vector3(0.34, 0.6, 0.05), Vector3(0.18, 1.88, -0.26), plate)
+	for y: float in [1.65, 1.88, 2.1]:
+		add_box(suit, Vector3(0.36, 0.03, 0.03), Vector3(-0.18, y, 0.25), frame.lightened(0.2))
+	# The core slot in the middle of the chest.
+	var core_glow := 4.0 if live else 0.0
+	var slot := add_cylinder(suit, 0.12, 0.08, Vector3(0, 1.9, 0.27), CYAN if live else Color(0.05, 0.05, 0.06), core_glow)
+	slot.rotation.x = PI / 2
+	add_cylinder(suit, 0.15, 0.05, Vector3(0, 1.9, 0.25), Color(0.45, 0.45, 0.48)).rotation.x = PI / 2
+	# Shoulders, arms and the loader clamps.
+	for side: float in [-1.0, 1.0]:
+		var bare := side < 0.0
+		add_box(suit, Vector3(0.32, 0.24, 0.42), Vector3(side * 0.56, 2.15, 0), frame if bare else plate)
+		add_box(suit, Vector3(0.12 if bare else 0.2, 0.55, 0.14 if bare else 0.22), Vector3(side * 0.6, 1.75, 0), frame if bare else plate)
+		add_box(suit, Vector3(0.22, 0.5, 0.26), Vector3(side * 0.6, 1.22, 0.06), yellow.darkened(0.2))
+		for z: float in [-0.06, 0.18]:
+			add_box(suit, Vector3(0.06, 0.22, 0.06), Vector3(side * 0.6, 0.86, z), Color(0.5, 0.5, 0.52))
+	add_text(suit, "MK I", Vector3(0.56, 2.2, 0.22), Color(0.92, 0.92, 0.9), 0.004)
+	# The head cage, open at the front.
+	add_box(suit, Vector3(0.42, 0.05, 0.4), Vector3(0, 2.62, 0), frame)
+	for x: float in [-0.19, 0.19]:
+		add_box(suit, Vector3(0.04, 0.35, 0.04), Vector3(x, 2.45, 0.17), frame)
+	if live:
+		add_box(suit, Vector3(0.02, 0.6, 0.02), Vector3(0.0, 1.88, 0.28), CYAN, 3.0)
+		add_light(suit, Vector3(0, 1.9, 0.7), CYAN, 2.5, 4.0)
+	# The tarp.
+	var cloth := Color(0.12, 0.18, 0.14)
+	match tarp:
+		"on":
+			add_box(suit, Vector3(1.4, 2.5, 1.05), Vector3(0, 1.3, 0), cloth)
+		"half":
+			add_box(suit, Vector3(0.75, 2.5, 1.05), Vector3(-0.35, 1.3, 0), cloth)
+			var hanging := add_box(suit, Vector3(0.7, 1.2, 0.06), Vector3(0.45, 0.6, 0.55), cloth)
+			hanging.rotation.x = -0.35
+		"off":
+			var heap := add_box(suit, Vector3(1.2, 0.18, 0.9), Vector3(1.1, 0.09, 0.5), cloth)
+			heap.rotation.y = 0.4
+	return suit
+
+
+## A Helix crash test dummy on a stack of three tyres, the kind Rook sets up for the suit test.
+static func dummy() -> Node3D:
+	var result := tyres(3)
+	var skin := Color(0.85, 0.7, 0.45)
+	add_box(result, Vector3(0.45, 0.62, 0.26), Vector3(0, 1.13, 0), skin)
+	add_box(result, Vector3(0.47, 0.06, 0.27), Vector3(0, 1.2, 0), MAGENTA, 1.0)
+	add_cylinder(result, 0.13, 0.26, Vector3(0, 1.6, 0), skin)
+	for side: float in [-1.0, 1.0]:
+		var arm := add_box(result, Vector3(0.12, 0.5, 0.12), Vector3(side * 0.3, 1.1, 0.05), skin.darkened(0.1))
+		arm.rotation.z = side * 0.25
+	add_text(result, "HELIX", Vector3(0, 1.3, 0.14), Color(0.1, 0.1, 0.1), 0.0025)
+	return result
+
+
+## Old tyres stacked on their sides.
+static func tyres(count: int) -> Node3D:
+	var result := Node3D.new()
+	for i in count:
+		add_cylinder(result, 0.38, 0.25, Vector3(sin(i * 1.7) * 0.04, 0.13 + i * 0.26, 0), Color(0.05, 0.05, 0.05))
+	return result
+
+
+## A racing helmet with a dark visor, facing +Z.
+static func helmet() -> Node3D:
+	var result := Node3D.new()
+	var shell := MeshInstance3D.new()
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.16
+	mesh.height = 0.3
+	mesh.material = material(Color(0.85, 0.85, 0.82))
+	shell.mesh = mesh
+	result.add_child(shell)
+	add_box(result, Vector3(0.22, 0.08, 0.04), Vector3(0, 0.02, 0.14), Color(0.05, 0.05, 0.07))
+	add_box(result, Vector3(0.02, 0.2, 0.3), Vector3(0, 0.08, 0), CYAN, 1.5)
+	return result

@@ -933,16 +933,16 @@
     ]
    },
    {
-    "place": "Building the Crown",
+    "place": "Sealing the old city",
     "notes": [
-     "PICTURE: A time-lapse over the ruins. Enormous steel pillars rise out of the burned city, and a vast deck of steel and glass is laid across the top of them like a lid, blocking out the sky. On top of the deck, gleaming towers grow. Underneath, the old city sinks into shadow."
+     "PICTURE: From the burned streets, looking up. Giant concrete ribs arch a hundred metres overhead, and the roof poured between them closes off the last strip of sky. Construction lamps glow along the ribs. Nothing of the new city can be seen from down here."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "Helix didn’t rebuild the old city. They built a brand-new one on top of it, on a deck held up by pillars, and sold places up there to anyone who could pay.",
+      "text": "Helix didn’t rebuild the old city. They sealed it under a concrete roof, built a gleaming new city up above, and sold places in it to anyone who could pay.",
       "voice": "res://audio/voice/neon_harbor_12_1.wav"
      }
     ],
@@ -951,32 +951,24 @@
     "set": "studio",
     "camera": [
      [
-      -30,
-      40,
-      150
+      6,
+      2.5,
+      45
      ],
      [
       0,
-      62,
-      -80
+      45,
+      -120
      ]
     ],
-    "mood": "crown",
+    "mood": "dawn",
     "cast": [],
     "props": [
      {
-      "kind": "pillars",
+      "kind": "sealing",
       "at": [
        0,
        0,
-       0
-      ]
-     },
-     {
-      "kind": "crown",
-      "at": [
-       0,
-       60,
        0
       ]
      }
@@ -985,7 +977,7 @@
    {
     "place": "The Crown",
     "notes": [
-     "PICTURE: Up on the deck in bright daylight. Crystalline white and glass skyscrapers, clean wide boulevards, gardens on every terrace, people in pale, expensive clothes. Not a drop of rain, not a speck of dirt. White Helix drones drift overhead."
+     "PICTURE: A separate world in bright daylight, at the scale of a real city. Crystalline white and glass skyscrapers out to the horizon, clean wide boulevards, gardens on every terrace, people in pale, expensive clothes. Not a drop of rain, not a speck of dirt. White Helix drones drift overhead. No sign of the Kettle anywhere."
     ],
     "sfx": "",
     "tags": [],
@@ -1122,7 +1114,7 @@
    {
     "place": "The Kettle",
     "notes": [
-     "PICTURE: Down underneath, the same city from below. The underside of the Crown’s deck is the only sky: a concrete ceiling far overhead, crossed with pipes and hanging work lamps. Water leaks through and falls as constant rain. Below it, crooked brass and brick buildings stacked on the old ruins, covered in graffiti and pink, cyan and amber neon. Helix drones with red lights patrol under the ceiling, and a camera sits on top of every lamp post."
+     "PICTURE: Underground, in a tunnel the size of a city. Its concrete roof is the only sky: a vault far overhead, crossed with pipes and hanging work lamps, sloping down to walls a hundred metres out on each side. Water leaks through and falls as constant rain. Below it, crooked brass and brick buildings stacked on the old ruins, covered in graffiti and pink, cyan and amber neon. Helix drones with red lights patrol under the ceiling, and a camera sits on top of every lamp post."
     ],
     "sfx": "",
     "tags": [],
@@ -1228,14 +1220,14 @@
    {
     "place": "The way up",
     "notes": [
-     "PICTURE: A rusted ladder bolted to one of the giant pillars, climbing to a round hole in the ceiling. The hole is sealed with yellow Helix Construction barriers and a sign: “Closed for your safety.” A Helix camera on the pillar turns to watch."
+     "PICTURE: A rusted ladder bolted to one of the tunnel’s giant pillars, climbing to a round sewer hatch in the roof, the old way up into the Crown’s sewers. The hatch is sealed with yellow Helix Construction barriers and a sign: “Crown sewer access 14. Closed for your safety.” A Helix camera on the pillar turns to watch."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "There used to be ways up. Helix closed them one by one, for everybody’s safety, they said.",
+      "text": "There used to be ways up, through the Crown’s sewers. Helix sealed them one by one, for everybody’s safety, they said.",
       "voice": "res://audio/voice/neon_harbor_15_1.wav"
      }
     ],
@@ -4225,67 +4217,107 @@
     "set": "circuit",
     "camera": [
      [
-      4,
-      1.7,
-      -0.5
+      10.6,
+      1.6,
+      -7.0
      ],
      [
-      10,
-      1.4,
-      -5
+      9.6,
+      1.3,
+      -13.2
      ]
     ],
+    "mood": "night",
     "cast": [
      {
       "who": "jax",
       "at": [
        8,
        0,
-       -6
+       -13.2
       ],
       "look": [
        12,
-       -3
+       -12
       ],
       "pose": "Idle"
      },
      {
       "who": "nova",
       "at": [
-       12.5,
+       12.8,
        0,
-       -2.8
+       -11.6
       ],
       "look": [
-       8,
-       -6
+       8.6,
+       -13
       ],
       "pose": "Walk",
+      "walk": 1.6,
       "label": "NOVA"
      }
     ],
     "props": [
      {
-      "kind": "car",
+      "kind": "pit_row",
       "at": [
-       5,
-       -0.04,
-       -7.5
-      ],
-      "yaw": 90,
-      "paint": "#4d525e",
-      "neon": "#00e5ff"
+       -1,
+       0,
+       -16
+      ]
      },
      {
       "kind": "car",
       "at": [
-       16,
+       8,
        -0.04,
-       -0.5
+       -15.0
+      ],
+      "yaw": 180,
+      "paint": "#4d525e",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "tyres",
+      "at": [
+       6.2,
+       0,
+       -14.2
+      ]
+     },
+     {
+      "kind": "helmet",
+      "at": [
+       6.2,
+       0.93,
+       -14.2
+      ],
+      "yaw": 40
+     },
+     {
+      "kind": "car",
+      "at": [
+       15,
+       -0.04,
+       -10.5
       ],
       "yaw": 90,
       "paint": "#e8e8ec",
       "neon": "#ff40b0"
+     },
+     {
+      "kind": "rain",
+      "at": [
+       10,
+       0,
+       -12
+      ],
+      "size": [
+       24,
+       14,
+       24
+      ]
      }
     ]
    },
@@ -4307,66 +4339,92 @@
     "set": "circuit",
     "camera": [
      [
-      14,
-      1.7,
-      -7.2
+      35,
+      1.65,
+      -9.2
      ],
      [
-      22,
-      1.4,
-      -4.5
+      29,
+      1.35,
+      -12.6
      ]
     ],
+    "mood": "night",
     "cast": [
-     {
-      "who": "nova",
-      "at": [
-       18,
-       0,
-       -4
-      ],
-      "look": [
-       26,
-       -5
-      ],
-      "pose": "Walk"
-     },
      {
       "who": "exec",
       "at": [
-       26,
+       31.3,
        0,
-       -5
+       -14.0
       ],
       "look": [
-       18,
-       -4
+       27,
+       -12.4
       ],
-      "pose": "Idle_TalkingPhone"
+      "pose": "Interact"
+     },
+     {
+      "who": "nova",
+      "at": [
+       26.5,
+       0,
+       -12.4
+      ],
+      "look": [
+       33.5,
+       -11.6
+      ],
+      "pose": "Walk"
      }
     ],
     "props": [
      {
+      "kind": "pit_row",
+      "at": [
+       -1,
+       0,
+       -16
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       30.95,
+       1.2,
+       -13.75
+      ],
+      "size": [
+       0.26,
+       0.02,
+       0.18
+      ],
+      "color": "#80c8ff",
+      "energy": 1.5
+     },
+     {
       "kind": "car",
       "at": [
-       29,
+       26,
        -0.04,
-       -2
+       -8.5
       ],
       "yaw": 90,
       "paint": "#e8e8ec",
       "neon": "#ff40b0"
      },
      {
-      "kind": "sign",
+      "kind": "rain",
       "at": [
        30,
-       4,
-       -9
+       0,
+       -12
       ],
-      "text": "HELIX  01",
-      "color": "#ffffff",
-      "size": 0.03
+      "size": [
+       24,
+       14,
+       24
+      ]
      }
     ]
    },
@@ -4431,11 +4489,11 @@
       "at": [
        6.4,
        0.3,
-       -12
+       -11.3
       ],
       "look": [
        7.1,
-       -12
+       -11.3
       ],
       "pose": "Counter_Idle",
       "label": "ROOK"
@@ -4443,16 +4501,57 @@
     ],
     "props": [
      {
+      "kind": "box",
+      "at": [
+       7.0,
+       1.12,
+       -11.5
+      ],
+      "size": [
+       0.18,
+       0.22,
+       0.18
+      ],
+      "color": "#8a6a2a"
+     },
+     {
       "kind": "sign",
       "at": [
-       6.9,
-       1.25,
-       -12.3
+       6.88,
+       1.32,
+       -11.5
       ],
       "text": "RENT",
       "color": "#ffd080",
-      "size": 0.004,
-      "yaw": -90
+      "size": 0.003
+     },
+     {
+      "kind": "box",
+      "at": [
+       6.95,
+       1.02,
+       -11.05
+      ],
+      "size": [
+       0.12,
+       0.01,
+       0.06
+      ],
+      "color": "#d8c070"
+     },
+     {
+      "kind": "box",
+      "at": [
+       7.05,
+       1.025,
+       -10.95
+      ],
+      "size": [
+       0.12,
+       0.01,
+       0.06
+      ],
+      "color": "#d8c070"
      }
     ]
    },
@@ -4539,6 +4638,19 @@
       "color": "#ffb040",
       "energy": 2.5,
       "range": 4
+     },
+     {
+      "kind": "rain",
+      "at": [
+       -9.8,
+       0,
+       -15
+      ],
+      "size": [
+       2.4,
+       4.5,
+       2.4
+      ]
      }
     ]
    },
@@ -4605,6 +4717,23 @@
        -10.2
       ],
       "pose": "Idle_Talking"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       6.95,
+       1.03,
+       -10.75
+      ],
+      "size": [
+       0.4,
+       0.03,
+       0.3
+      ],
+      "color": "#7a7468",
+      "yaw": 20
      }
     ]
    },
@@ -4822,6 +4951,21 @@
       "color": "#ff1a8c",
       "energy": 3,
       "range": 6
+     },
+     {
+      "kind": "box",
+      "at": [
+       -3.45,
+       0.95,
+       -13.2
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.55
+      ],
+      "color": "#9a9aa0",
+      "pitch": 60
      }
     ]
    },
@@ -5011,7 +5155,7 @@
      {
       "who": "marr",
       "at": [
-       -9.0,
+       -8.8,
        0.3,
        -15
       ],
@@ -5019,7 +5163,8 @@
        -12,
        -15
       ],
-      "pose": "Walk"
+      "pose": "Walk",
+      "walk": 1.2
      },
      {
       "who": "jax",
@@ -5059,8 +5204,515 @@
       "color": "#ffb040",
       "energy": 2.5,
       "range": 4
+     },
+     {
+      "kind": "rain",
+      "at": [
+       -9.8,
+       0,
+       -15
+      ],
+      "size": [
+       2.4,
+       4.5,
+       2.4
+      ]
      }
     ]
+   }
+  ]
+ },
+ "suit_intro": {
+  "title": "Mark One",
+  "panels": [
+   {
+    "place": "JAX’S GARAGE, THE BACK · THE MORNING AFTER MARR’S VISIT",
+    "notes": [
+     "SET: The back of the garage past the car lift, by the door to the back room. A tarp over something the height of a person, Marr’s old safe beside it, a stack of tyres.",
+     "LIGHT: Grey morning light through the grimy windows; the work lamp still on from the night before.",
+     "IN FRAME: Jax with one hand on the tarp. Rook coming over with two coffees."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "You haven’t slept, have you? You’ve got the face you make right before you show me something that cost money."
+     },
+     {
+      "speaker": "JAX",
+      "text": "It didn’t cost anything. Most of it is scrap I pulled off the docks."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "You said that about the lift too, Spark, and we’re still paying for the lift."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      0.2,
+      1.75,
+      -12.4
+     ],
+     [
+      2.4,
+      1.3,
+      -16
+     ]
+    ],
+    "lights": "lamp",
+    "hide": [
+     "Garage/Tarp",
+     "Garage/SuitFrame",
+     "Garage/SuitStencil"
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       2.3,
+       0.3,
+       -15.7
+      ],
+      "look": [
+       1.5,
+       -16.6
+      ],
+      "pose": "Interact"
+     },
+     {
+      "who": "rook",
+      "at": [
+       4.4,
+       0.3,
+       -13.2
+      ],
+      "look": [
+       2.6,
+       -15.4
+      ],
+      "pose": "Walk_Carry",
+      "walk": 1.0
+     }
+    ],
+    "props": [
+     {
+      "kind": "loader_suit",
+      "at": [
+       1.5,
+       0.3,
+       -16.6
+      ],
+      "tarp": "on"
+     }
+    ]
+   },
+   {
+    "place": "GARAGE, THE BACK",
+    "notes": [
+     "LIGHT: Jax pulls the tarp off; dust drifts through the lamp light.",
+     "IN FRAME: A cargo-loader exosuit on a stand, the kind dock crews use to lift engines. Mismatched carbon plates on the right side, the left side still bare frame, an empty core slot in the chest. Stencilled on the shoulder: MK I."
+    ],
+    "sfx": "the tarp slides off and dust settles.",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "That’s a dock loader. You rebuilt a dock loader in the back of our garage?"
+     },
+     {
+      "speaker": "JAX",
+      "text": "It’s more than a loader now. It has new servos, carbon plates on one side, and a slot in the chest made for the core."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "I would like it noted that Jax promised me it would never be tested on a person."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      2.9,
+      1.75,
+      -13.0
+     ],
+     [
+      1.6,
+      1.5,
+      -16.6
+     ]
+    ],
+    "lights": "lamp",
+    "hide": [
+     "Garage/Tarp",
+     "Garage/SuitFrame",
+     "Garage/SuitStencil"
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       2.7,
+       0.3,
+       -15.9
+      ],
+      "look": [
+       1.5,
+       -16.4
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "loader_suit",
+      "at": [
+       1.5,
+       0.3,
+       -16.6
+      ]
+     },
+     {
+      "kind": "smoke",
+      "at": [
+       1.5,
+       1.8,
+       -16.2
+      ],
+      "size": 0.4,
+      "color": "#bbb5a8"
+     }
+    ]
+   },
+   {
+    "place": "GARAGE, THE BACK",
+    "notes": [
+     "IN FRAME: Jax and Rook on either side of the suit. Rook’s arms folded."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "ROOK",
+      "text": "Why now, though? The Grand Prix is in two nights and the bumper is still hanging off."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Because Marr was right. Helix asked politely once, and now that we’ve said no, the next thing it sends is Retrieval."
+     },
+     {
+      "speaker": "JAX",
+      "text": "If they come through that shutter for the core, I don’t want to be standing here holding a spanner."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "So the plan is to fight a whole company in a forklift."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      1.5,
+      1.7,
+      -12.3
+     ],
+     [
+      1.5,
+      1.5,
+      -16
+     ]
+    ],
+    "lights": "lamp",
+    "hide": [
+     "Garage/Tarp",
+     "Garage/SuitFrame",
+     "Garage/SuitStencil"
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       0.3,
+       0.3,
+       -15.4
+      ],
+      "look": [
+       2.8,
+       -15.4
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "rook",
+      "at": [
+       2.8,
+       0.3,
+       -15.4
+      ],
+      "look": [
+       0.3,
+       -15.4
+      ],
+      "pose": "Idle_FoldArms"
+     }
+    ],
+    "props": [
+     {
+      "kind": "loader_suit",
+      "at": [
+       1.5,
+       0.3,
+       -16.6
+      ]
+     }
+    ]
+   },
+   {
+    "place": "GARAGE, THE SAFE",
+    "notes": [
+     "LIGHT: Cyan floods up as Jax lifts the stable core out of the safe.",
+     "IN FRAME: Jax holding the core up beside the empty slot in the suit’s chest. Rook behind, holding the fire extinguisher."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "A normal cell would cook in that frame inside a minute. The core is the only thing in the city that can run it without burning out."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Nobody knows yet how the frame takes the load. If something is going to break, I would rather it broke today, in here, with Rook watching."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "I’m not watching. I’m standing by with the extinguisher."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      2.6,
+      1.7,
+      -13.8
+     ],
+     [
+      2.6,
+      1.4,
+      -16.3
+     ]
+    ],
+    "lights": "lamp",
+    "core": "bright",
+    "hide": [
+     "Garage/Tarp",
+     "Garage/SuitFrame",
+     "Garage/SuitStencil"
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       3.0,
+       0.3,
+       -15.9
+      ],
+      "look": [
+       1.5,
+       -16.6
+      ],
+      "pose": "Idle_Torch"
+     },
+     {
+      "who": "rook",
+      "at": [
+       4.6,
+       0.3,
+       -14.4
+      ],
+      "look": [
+       3,
+       -15.9
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "loader_suit",
+      "at": [
+       1.5,
+       0.3,
+       -16.6
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.65,
+       1.45,
+       -16.15
+      ],
+      "size": [
+       0.14,
+       0.14,
+       0.14
+      ],
+      "color": "#00e5ff",
+      "energy": 5.0
+     },
+     {
+      "kind": "light",
+      "at": [
+       2.6,
+       1.5,
+       -15.9
+      ],
+      "color": "#00e5ff",
+      "energy": 3,
+      "range": 4
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.35,
+       0.95,
+       -14.25
+      ],
+      "size": [
+       0.15,
+       0.45,
+       0.15
+      ],
+      "color": "#c02020"
+     }
+    ]
+   },
+   {
+    "place": "GARAGE, BAY 2",
+    "notes": [
+     "SET: The floor cleared. Three tyre stacks with a Helix crash test dummy on each.",
+     "LIGHT: The suit’s chest glowing cyan.",
+     "IN FRAME: Jax in the suit, visor up. Rook by the dummies."
+    ],
+    "sfx": "the suit clamps shut around Jax and hums.",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Mark One is live. I’ve set up a short test, and nothing in here can hurt you, except possibly Rook’s broom."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Then let’s find out what it can do before Helix finds out for us."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      2.0,
+      1.8,
+      -6.6
+     ],
+     [
+      1.5,
+      1.3,
+      -13.6
+     ]
+    ],
+    "hide": [
+     "Garage/Tarp",
+     "Garage/SuitFrame",
+     "Garage/SuitStencil"
+    ],
+    "cast": [
+     {
+      "who": "jax_suit",
+      "at": [
+       1.5,
+       0.3,
+       -13.6
+      ],
+      "look": [
+       1.5,
+       -10
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "rook",
+      "at": [
+       4.8,
+       0.3,
+       -12.6
+      ],
+      "look": [
+       1.5,
+       -13.6
+      ],
+      "pose": "Idle_Talking"
+     }
+    ],
+    "props": [
+     {
+      "kind": "dummy",
+      "at": [
+       -0.2,
+       0.3,
+       -10.6
+      ],
+      "yaw": 180
+     },
+     {
+      "kind": "dummy",
+      "at": [
+       2.3,
+       0.3,
+       -10.0
+      ],
+      "yaw": 180
+     },
+     {
+      "kind": "dummy",
+      "at": [
+       4.4,
+       0.3,
+       -11.0
+      ],
+      "yaw": 180
+     },
+     {
+      "kind": "light",
+      "at": [
+       1.5,
+       1.5,
+       -12.8
+      ],
+      "color": "#00e5ff",
+      "energy": 2.5,
+      "range": 4
+     }
+    ]
+   },
+   {
+    "place": "",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "TITLE",
+      "text": "SUIT TEST"
+     },
+     {
+      "speaker": "SUBTITLE",
+      "text": "Two nights before the Grand Prix. Learn the suit in the garage, where it’s safe, before Helix comes for the core."
+     }
+    ],
+    "map_labels": [],
+    "camera": null,
+    "cast": []
    }
   ]
  },
@@ -5149,6 +5801,36 @@
        0.3,
        -4.05
       ]
+     },
+     {
+      "kind": "tyres",
+      "at": [
+       -7.2,
+       0.3,
+       -7.7
+      ]
+     },
+     {
+      "kind": "tyres",
+      "at": [
+       -5.9,
+       0.3,
+       -7.75
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -6.55,
+       0.38,
+       -8.6
+      ],
+      "size": [
+       0.12,
+       0.15,
+       0.12
+      ],
+      "color": "#e8e0d0"
      }
     ]
    },
@@ -5369,19 +6051,6 @@
        -4
       ],
       "pose": "Pistol_Idle"
-     },
-     {
-      "who": "trooper",
-      "at": [
-       1.4,
-       0.15,
-       7.4
-      ],
-      "look": [
-       0,
-       -4
-      ],
-      "pose": "Pistol_Idle"
      }
     ],
     "props": [
@@ -5436,14 +6105,14 @@
     "map_labels": [],
     "camera": [
      [
-      -1,
-      4.2,
-      -5.2
+      -6.6,
+      1.8,
+      -13.6
      ],
      [
-      1,
-      1.8,
-      -16
+      3,
+      2.4,
+      -8
      ]
     ],
     "lights": "blackout",
@@ -5485,12 +6154,13 @@
        0,
        0.3,
        -4.05
-      ]
+      ],
+      "cutting": true
      },
      {
       "kind": "light",
       "at": [
-       -9,
+       -8.6,
        1.5,
        -15
       ],
@@ -5499,26 +6169,30 @@
       "range": 6
      },
      {
-      "kind": "light",
+      "kind": "box",
       "at": [
        7.1,
-       5,
-       -17.3
+       5.33,
+       -16.65
+      ],
+      "size": [
+       1.3,
+       0.03,
+       0.05
       ],
       "color": "#ffffff",
-      "energy": 3,
-      "range": 4
+      "energy": 4.0
      },
      {
       "kind": "light",
       "at": [
-       0,
-       1.5,
-       -4.6
+       7.1,
+       5.0,
+       -17
       ],
-      "color": "#ffb070",
-      "energy": 4,
-      "range": 6
+      "color": "#ffffff",
+      "energy": 2,
+      "range": 4
      }
     ]
    },
@@ -5554,6 +6228,7 @@
      ]
     ],
     "lights": "blackout",
+    "door": "open",
     "hide": [
      "Garage/ShutterRolled"
     ],
@@ -5631,6 +6306,105 @@
       "color": "#ffb070",
       "energy": 3,
       "range": 6
+     },
+     {
+      "kind": "sparks",
+      "at": [
+       -4.0,
+       1.7,
+       -8.1
+      ],
+      "color": "#ff1a8c"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -6.6,
+       0.33,
+       -10.2
+      ],
+      "size": [
+       0.05,
+       0.04,
+       0.35
+      ],
+      "color": "#8a8a90",
+      "yaw": 0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -6.3,
+       0.33,
+       -10.6
+      ],
+      "size": [
+       0.05,
+       0.04,
+       0.35
+      ],
+      "color": "#8a8a90",
+      "yaw": 40
+     },
+     {
+      "kind": "box",
+      "at": [
+       -6.0,
+       0.33,
+       -11.0
+      ],
+      "size": [
+       0.05,
+       0.04,
+       0.35
+      ],
+      "color": "#8a8a90",
+      "yaw": 80
+     },
+     {
+      "kind": "box",
+      "at": [
+       -5.699999999999999,
+       0.33,
+       -10.2
+      ],
+      "size": [
+       0.05,
+       0.04,
+       0.35
+      ],
+      "color": "#8a8a90",
+      "yaw": 120
+     },
+     {
+      "kind": "box",
+      "at": [
+       -5.3999999999999995,
+       0.33,
+       -10.6
+      ],
+      "size": [
+       0.05,
+       0.04,
+       0.35
+      ],
+      "color": "#8a8a90",
+      "yaw": 160
+     },
+     {
+      "kind": "box",
+      "at": [
+       -5.1,
+       0.33,
+       -11.0
+      ],
+      "size": [
+       0.05,
+       0.04,
+       0.35
+      ],
+      "color": "#8a8a90",
+      "yaw": 200
      }
     ]
    },
@@ -5756,24 +6530,35 @@
     "lights": "blackout",
     "hide": [
      "Garage/ShutterRolled",
-     "Garage/Tarp"
+     "Garage/Tarp",
+     "Garage/SuitFrame",
+     "Garage/SuitStencil"
     ],
     "cast": [
      {
       "who": "jax",
       "at": [
-       1.3,
+       1.4,
        0.3,
-       -15.4
+       -15.2
       ],
       "look": [
-       2,
+       1.8,
        -10
       ],
       "pose": "Idle_LookAround"
      }
     ],
     "props": [
+     {
+      "kind": "loader_suit",
+      "at": [
+       1.5,
+       0.3,
+       -16.9
+      ],
+      "tarp": "half"
+     },
      {
       "kind": "light",
       "at": [
@@ -5818,7 +6603,8 @@
     "hide": [
      "Garage/ShutterRolled",
      "Garage/Tarp",
-     "Garage/SuitFrame"
+     "Garage/SuitFrame",
+     "Garage/SuitStencil"
     ],
     "cast": [
      {
@@ -5842,10 +6628,10 @@
        -11.2
       ],
       "look": [
-       1.5,
-       -15.6
+       7,
+       -11.2
       ],
-      "pose": "Idle_FoldArms"
+      "pose": "Interact"
      },
      {
       "who": "trooper",
@@ -5898,6 +6684,35 @@
       "color": "#00e5ff",
       "energy": 4,
       "range": 7
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.7,
+       0.36,
+       -16.4
+      ],
+      "size": [
+       1.3,
+       0.12,
+       0.9
+      ],
+      "color": "#1e2e24",
+      "yaw": 20
+     },
+     {
+      "kind": "box",
+      "at": [
+       6.9,
+       1.07,
+       -11.2
+      ],
+      "size": [
+       0.08,
+       0.11,
+       0.08
+      ],
+      "color": "#f0ece4"
      }
     ]
    },
@@ -6017,6 +6832,126 @@
       "range": 6
      }
     ]
+   },
+   {
+    "place": "GARAGE",
+    "notes": [
+     "LIGHT: Cyan from the suit’s chest; red-magenta Warden eyes all round the edge of the panel.",
+     "IN FRAME: Jax in the suit, visor down. Rook on the floor behind, against the tool wall."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Five Wardens, and Vey will hang back until they’ve worn you down. Keep them on your right, where the armour is."
+     },
+     {
+      "speaker": "JAX",
+      "text": "Rook, stay down by the tool wall. Kes, tell me the moment one of them starts to glow."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -2.7,
+      1.75,
+      -6.3
+     ],
+     [
+      -4.5,
+      1.6,
+      -6.9
+     ]
+    ],
+    "lights": "blackout",
+    "hide": [
+     "Garage/ShutterRolled",
+     "Garage/Tarp",
+     "Garage/SuitFrame"
+    ],
+    "cast": [
+     {
+      "who": "jax_suit",
+      "at": [
+       -4.5,
+       0.3,
+       -6.8
+      ],
+      "look": [
+       1,
+       -7
+      ],
+      "pose": "Idle_Shield"
+     },
+     {
+      "who": "rook",
+      "at": [
+       -6.6,
+       0.3,
+       -8.4
+      ],
+      "look": [
+       0,
+       -8.4
+      ],
+      "pose": "GroundSit_Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       -4.0,
+       1.5,
+       -6.6
+      ],
+      "color": "#00e5ff",
+      "energy": 3,
+      "range": 4
+     },
+     {
+      "kind": "light",
+      "at": [
+       -2.3,
+       1.7,
+       -5.0
+      ],
+      "color": "#ff1a8c",
+      "energy": 2,
+      "range": 4
+     },
+     {
+      "kind": "light",
+      "at": [
+       -2.5,
+       1.7,
+       -8.8
+      ],
+      "color": "#ff1a8c",
+      "energy": 2,
+      "range": 4
+     }
+    ]
+   },
+   {
+    "place": "",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "TITLE",
+      "text": "AMBUSH AT THE GARAGE"
+     },
+     {
+      "speaker": "SUBTITLE",
+      "text": "Helix sent Corso Vey and his Wardens for the core. Hold the garage and keep them away from Rook."
+     }
+    ],
+    "map_labels": [],
+    "camera": null,
+    "cast": []
    }
   ]
  },
@@ -6121,6 +7056,53 @@
       "color": "#ffb070",
       "energy": 1.5,
       "range": 3
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.5,
+       0.42,
+       -8.7
+      ],
+      "size": [
+       0.22,
+       0.22,
+       0.9
+      ],
+      "color": "#3a3a40",
+      "yaw": 30
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.9,
+       0.31,
+       -9.5
+      ],
+      "size": [
+       1.2,
+       0.01,
+       0.9
+      ],
+      "color": "#1a0808"
+     },
+     {
+      "kind": "sparks",
+      "at": [
+       -2.2,
+       2.2,
+       -9.6
+      ],
+      "color": "#ffd080"
+     },
+     {
+      "kind": "smoke",
+      "at": [
+       -0.5,
+       0.4,
+       -7
+      ],
+      "color": "#555555"
      }
     ]
    },
@@ -6185,6 +7167,15 @@
       "color": "#ff1a8c",
       "energy": 2,
       "range": 2.5
+     },
+     {
+      "kind": "sparks",
+      "at": [
+       -1.5,
+       1.05,
+       -9.9
+      ],
+      "color": "#ff1a8c"
      }
     ]
    },
@@ -6403,7 +7394,8 @@
        20,
        6
       ],
-      "pose": "Walk"
+      "pose": "Walk",
+      "walk": 3.0
      }
     ],
     "props": [
@@ -6414,6 +7406,28 @@
        0.3,
        -7
       ]
+     },
+     {
+      "kind": "light",
+      "at": [
+       16,
+       2.5,
+       8
+      ],
+      "color": "#ff2020",
+      "energy": 4,
+      "range": 14
+     },
+     {
+      "kind": "light",
+      "at": [
+       19,
+       2.5,
+       8
+      ],
+      "color": "#2050ff",
+      "energy": 4,
+      "range": 14
      }
     ]
    },
@@ -6547,11 +7561,20 @@
       "color": "#00e5ff",
       "energy": 2,
       "range": 4
+     },
+     {
+      "kind": "loader_suit",
+      "at": [
+       5.4,
+       0.3,
+       -11.6
+      ],
+      "yaw": 20
      }
     ]
    },
    {
-    "place": "HELIX TRANSMITTER TOWER, HIGH ABOVE THE KETTLE",
+    "place": "HELIX TRANSMITTER TOWER, UNDER THE TUNNEL ROOF, HIGH ABOVE THE KETTLE",
     "notes": [
      "LIGHT: Dawn behind; the figure is a silhouette with one red-magenta eye.",
      "IN FRAME: A thin, tall figure crouched on the tower top, long blade-like fingers. On its shoulder, a faded racing number: 9. Far below, the garage is a speck of cyan."
@@ -6576,17 +7599,16 @@
     "map_labels": [],
     "camera": [
      [
-      -19.0,
-      45.6,
-      -30.0
+      -23.6,
+      46.8,
+      -35.8
      ],
      [
-      -22,
-      44.9,
-      -34
+      -11,
+      23,
+      -22.5
      ]
     ],
-    "mood": "dawn",
     "cast": [
      {
       "who": "hex",
@@ -6601,6 +7623,34 @@
       ],
       "pose": "Crouch_Idle",
       "label": "HEX"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       1.5,
+       -1.5
+      ],
+      "size": [
+       0.6,
+       0.6,
+       0.6
+      ],
+      "color": "#00e5ff",
+      "energy": 6.0
+     },
+     {
+      "kind": "light",
+      "at": [
+       0,
+       2,
+       -1.5
+      ],
+      "color": "#00e5ff",
+      "energy": 4,
+      "range": 10
      }
     ]
    },
@@ -6667,14 +7717,14 @@
     "map_labels": [],
     "camera": [
      [
-      -15.5,
+      -15.8,
       1.7,
-      12.5
+      13.8
      ],
      [
       -14,
       1.3,
-      16.3
+      17
      ]
     ],
     "auto": 3.0,
@@ -6684,13 +7734,51 @@
       "at": [
        -14,
        0.15,
-       15.6
+       16.4
       ],
       "look": [
-       -15.5,
-       12.5
+       -14,
+       18
       ],
-      "pose": "Interact"
+      "pose": "Idle_LookAround"
+     },
+     {
+      "who": "kade",
+      "at": [
+       -14,
+       0.15,
+       18.2
+      ],
+      "look": [
+       -14,
+       16.4
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "market_stall",
+      "at": [
+       -14,
+       0.15,
+       17.4
+      ],
+      "yaw": 180
+     },
+     {
+      "kind": "box",
+      "at": [
+       -14,
+       1.05,
+       16.85
+      ],
+      "size": [
+       0.3,
+       0.15,
+       0.2
+      ],
+      "color": "#8a7a5a"
      }
     ]
    },

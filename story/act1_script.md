@@ -168,7 +168,7 @@ The dialogue should sound like real people talking: warm, natural and complete, 
 
 ## Cutscene scripts
 
-Four cutscenes, 52 panels, one per `cutscene` id. Every panel lists the **set** (layout, doors, signs, so the artist knows the space), the **light** (source, colour, mood), who is **in frame**, the **action**, then the text in reading order. NAME TAG boxes identify each character the first time they appear in a cutscene. Text in red-magenta is Overclock; cyan is Kestrel. The player clicks or presses Space to advance.
+Five cutscenes, 60 panels, one per `cutscene` id. Every panel lists the **set** (layout, doors, signs, so the artist knows the space), the **light** (source, colour, mood), who is **in frame**, the **action**, then the text in reading order. NAME TAG boxes identify each character the first time they appear in a cutscene. Text in red-magenta is Overclock; cyan is Kestrel. The player clicks or presses Space to advance.
 
 ### The Kettle garage: fixed layout
 
@@ -260,29 +260,29 @@ PICTURE: A Helix clerk slides the notebooks into a wall of numbered brass safe-d
 
 NARRATOR: Then they locked the records in a vault and burned every sigil they could find. It was cheaper and faster that way, and for a long time it seemed to work.
 
-**Shot 12 · Building the Crown**
+**Shot 12 · Sealing the old city**
 
-PICTURE: A time-lapse over the ruins. Enormous steel pillars rise out of the burned city, and a vast deck of steel and glass is laid across the top of them like a lid, blocking out the sky. On top of the deck, gleaming towers grow. Underneath, the old city sinks into shadow.
+PICTURE: From the burned streets, looking up. Giant concrete ribs arch a hundred metres overhead, and the roof poured between them closes off the last strip of sky. Construction lamps glow along the ribs. Nothing of the new city can be seen from down here.
 
-NARRATOR: Helix didn’t rebuild the old city. They built a brand-new one on top of it, on a deck held up by pillars, and sold places up there to anyone who could pay.
+NARRATOR: Helix didn’t rebuild the old city. They sealed it under a concrete roof, built a gleaming new city up above, and sold places in it to anyone who could pay.
 
 **Shot 13 · The Crown**
 
-PICTURE: Up on the deck in bright daylight. Crystalline white and glass skyscrapers, clean wide boulevards, gardens on every terrace, people in pale, expensive clothes. Not a drop of rain, not a speck of dirt. White Helix drones drift overhead.
+PICTURE: A separate world in bright daylight, at the scale of a real city. Crystalline white and glass skyscrapers out to the horizon, clean wide boulevards, gardens on every terrace, people in pale, expensive clothes. Not a drop of rain, not a speck of dirt. White Helix drones drift overhead. No sign of the Kettle anywhere.
 
 NARRATOR: Up top is the Crown. It never rains there, and the lights never go down. That’s where Helix lives, along with everyone who can afford to.
 
 **Shot 14 · The Kettle**
 
-PICTURE: Down underneath, the same city from below. The underside of the Crown’s deck is the only sky: a concrete ceiling far overhead, crossed with pipes and hanging work lamps. Water leaks through and falls as constant rain. Below it, crooked brass and brick buildings stacked on the old ruins, covered in graffiti and pink, cyan and amber neon. Helix drones with red lights patrol under the ceiling, and a camera sits on top of every lamp post.
+PICTURE: Underground, in a tunnel the size of a city. Its concrete roof is the only sky: a vault far overhead, crossed with pipes and hanging work lamps, sloping down to walls a hundred metres out on each side. Water leaks through and falls as constant rain. Below it, crooked brass and brick buildings stacked on the old ruins, covered in graffiti and pink, cyan and amber neon. Helix drones with red lights patrol under the ceiling, and a camera sits on top of every lamp post.
 
 NARRATOR: Underneath is the Kettle, where everybody else lives. The water from up top leaks through, so down here it never stops raining, and nobody ever sees the sky.
 
 **Shot 15 · The way up**
 
-PICTURE: A rusted ladder bolted to one of the giant pillars, climbing to a round hole in the ceiling. The hole is sealed with yellow Helix Construction barriers and a sign: “Closed for your safety.” A Helix camera on the pillar turns to watch.
+PICTURE: A rusted ladder bolted to one of the tunnel’s giant pillars, climbing to a round sewer hatch in the roof, the old way up into the Crown’s sewers. The hatch is sealed with yellow Helix Construction barriers and a sign: “Crown sewer access 14. Closed for your safety.” A Helix camera on the pillar turns to watch.
 
-NARRATOR: There used to be ways up. Helix closed them one by one, for everybody’s safety, they said.
+NARRATOR: There used to be ways up, through the Crown’s sewers. Helix sealed them one by one, for everybody’s safety, they said.
 
 **Shot 16 · The advert: home**
 
@@ -768,7 +768,61 @@ Plays after the Helix Qualifier.
 
 ---
 
-### Cutscene `ambush` — “Retrieval” (9 panels)
+### Cutscene `suit_intro` — “Mark One” (6 panels)
+
+Plays straight after `invitation`, and leads into the suit test.
+
+**Panel 1** · INT. JAX’S GARAGE, THE BACK · THE MORNING AFTER MARR’S VISIT
+
+- SET: The back of the garage past the car lift, by the door to the back room. A tarp over something the height of a person, Marr’s old safe beside it, a stack of tyres.
+- LIGHT: Grey morning light through the grimy windows; the work lamp still on from the night before.
+- IN FRAME: Jax with one hand on the tarp. Rook coming over with two coffees.
+- ROOK: You haven’t slept, have you? You’ve got the face you make right before you show me something that cost money.
+- JAX: It didn’t cost anything. Most of it is scrap I pulled off the docks.
+- ROOK: You said that about the lift too, Spark, and we’re still paying for the lift.
+
+**Panel 2** · INT. GARAGE, THE BACK, CLOSE ON THE SUIT
+
+- LIGHT: Jax pulls the tarp off; dust drifts through the lamp light.
+- IN FRAME: A cargo-loader exosuit on a stand, the kind dock crews use to lift engines. Mismatched carbon plates on the right side, the left side still bare frame, an empty core slot in the chest. Stencilled on the shoulder: MK I.
+- (Sound: the tarp slides off and dust settles.)
+- ROOK: That’s a dock loader. You rebuilt a dock loader in the back of our garage?
+- JAX: It’s more than a loader now. It has new servos, carbon plates on one side, and a slot in the chest made for the core.
+- KESTREL: I would like it noted that Jax promised me it would never be tested on a person.
+
+**Panel 3** · INT. GARAGE, THE BACK
+
+- IN FRAME: Jax and Rook on either side of the suit. Rook’s arms folded.
+- ROOK: Why now, though? The Grand Prix is in two nights and the bumper is still hanging off.
+- JAX: Because Marr was right. Helix asked politely once, and now that we’ve said no, the next thing it sends is Retrieval.
+- JAX: If they come through that shutter for the core, I don’t want to be standing here holding a spanner.
+- ROOK: So the plan is to fight a whole company in a forklift.
+
+**Panel 4** · INT. GARAGE, THE SAFE, CLOSE ON JAX
+
+- LIGHT: Cyan floods up as Jax lifts the stable core out of the safe.
+- IN FRAME: Jax holding the core up beside the empty slot in the suit’s chest. Rook behind, holding the fire extinguisher.
+- JAX: A normal cell would cook in that frame inside a minute. The core is the only thing in the city that can run it without burning out.
+- KESTREL: Nobody knows yet how the frame takes the load. If something is going to break, I would rather it broke today, in here, with Rook watching.
+- ROOK: I’m not watching. I’m standing by with the extinguisher.
+
+**Panel 5** · INT. GARAGE, BAY 2
+
+- SET: The floor cleared. Three tyre stacks with a Helix crash test dummy on each.
+- LIGHT: The suit’s chest glowing cyan.
+- IN FRAME: Jax in the suit, visor up. Rook by the dummies.
+- (Sound: the suit clamps shut around Jax and hums.)
+- KESTREL: Mark One is live. I’ve set up a short test, and nothing in here can hurt you, except possibly Rook’s broom.
+- JAX: Then let’s find out what it can do before Helix finds out for us.
+
+**Panel 6** · TITLE CARD
+
+- TITLE: SUIT TEST
+- SUBTITLE: Two nights before the Grand Prix. Learn the suit in the garage, where it’s safe, before Helix comes for the core.
+
+---
+
+### Cutscene `ambush` — “Retrieval” (11 panels)
 
 Plays after the Grand Prix.
 
@@ -852,6 +906,18 @@ Plays after the Grand Prix.
 - VEY: Fine. Have it your way.
 - JAX: Get out of my garage.
 
+**Panel 10** · INT. GARAGE, CLOSE ON JAX IN THE SUIT
+
+- LIGHT: Cyan from the suit’s chest; red-magenta Warden eyes all round the edge of the panel.
+- IN FRAME: Jax in the suit, visor down. Rook on the floor behind, against the tool wall.
+- KESTREL: Five Wardens, and Vey will hang back until they’ve worn you down. Keep them on your right, where the armour is.
+- JAX: Rook, stay down by the tool wall. Kes, tell me the moment one of them starts to glow.
+
+**Panel 11** · TITLE CARD
+
+- TITLE: AMBUSH AT THE GARAGE
+- SUBTITLE: Helix sent Corso Vey and his Wardens for the core. Hold the garage and keep them away from Rook.
+
 ---
 
 ### Cutscene `ending` — “Clean Lines” (12 panels)
@@ -916,7 +982,7 @@ Plays after the fight.
 - JAX: Now it knows it can’t buy the core.
 - JAX: So we have to build faster than it can take things from us.
 
-**Panel 8** · EXT. HELIX TRANSMITTER TOWER, HIGH ABOVE THE KETTLE
+**Panel 8** · EXT. HELIX TRANSMITTER TOWER, UNDER THE TUNNEL ROOF, HIGH ABOVE THE KETTLE
 
 - LIGHT: Dawn behind; the figure is a silhouette with one red-magenta eye.
 - IN FRAME: A thin, tall figure crouched on the tower top, long blade-like fingers. On its shoulder, a faded racing number: 9. Far below, the garage is a speck of cyan.
