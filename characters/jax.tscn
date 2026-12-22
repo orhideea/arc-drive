@@ -6,7 +6,7 @@
 script = ExtResource("1_person")
 hair = "undercut"
 gear = PackedStringArray("goggles")
-skin_color = Color(0.55, 0.38, 0.27, 1)
+skin_color = Color(0.93, 0.77, 0.67, 1)
 hand_color = Color(0.2, 0.2, 0.22, 1)
 top_color = Color(0.06, 0.08, 0.14, 1)
 sleeve_color = Color(0.06, 0.08, 0.14, 1)

@@ -177,6 +177,7 @@ const DEFAULT_SETTINGS := {
 	"fullscreen": true,
 	"subtitles": true,
 	"muted": false,
+	"high_detail": true,
 }
 
 var credits := STARTING_CREDITS
@@ -206,6 +207,8 @@ func _ready() -> void:
 	reset_progress()
 	load_game()
 	load_settings()
+	# Every scene's sky and lighting get the same detail settings when they appear.
+	get_tree().node_added.connect(_on_node_added)
 
 
 func reset_progress() -> void:
@@ -289,12 +292,51 @@ func apply_settings() -> void:
 	set_bus_volume("Master", settings.master_volume)
 	set_bus_volume("Music", settings.music_volume)
 	set_bus_volume("Effects", settings.effects_volume)
+	apply_graphics()
 	if OS.has_feature("editor"):
 		return
 	if settings.fullscreen:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+
+
+## Sharper edges, softer shadows and crisper textures with high detail on; a lighter load
+## for slower computers with it off.
+func apply_graphics() -> void:
+	var high: bool = settings.high_detail
+	var window := get_tree().root
+	window.msaa_3d = Viewport.MSAA_4X if high else Viewport.MSAA_DISABLED
+	window.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED if high else Viewport.SCREEN_SPACE_AA_FXAA
+	window.anisotropic_filtering_level = Viewport.ANISOTROPY_16X if high else Viewport.ANISOTROPY_4X
+	window.mesh_lod_threshold = 0.5 if high else 2.0
+	window.positional_shadow_atlas_size = 8192 if high else 2048
+	var shadow_quality := RenderingServer.SHADOW_QUALITY_SOFT_HIGH if high else RenderingServer.SHADOW_QUALITY_SOFT_LOW
+	RenderingServer.directional_shadow_atlas_set_size(8192 if high else 2048, true)
+	RenderingServer.directional_soft_shadow_filter_set_quality(shadow_quality)
+	RenderingServer.positional_soft_shadow_filter_set_quality(shadow_quality)
+	for world_environment in window.find_children("*", "WorldEnvironment", true, false):
+		apply_environment_detail(world_environment)
+
+
+## Ambient occlusion darkens corners and creases, and indirect light lets neon spill onto
+## nearby walls, which makes the blocky sets read as solid, lit places.
+func apply_environment_detail(world_environment: WorldEnvironment) -> void:
+	var environment := world_environment.environment
+	if environment == null:
+		return
+	var high: bool = settings.high_detail
+	environment.ssao_enabled = high
+	environment.ssao_intensity = 2.5
+	environment.ssao_detail = 0.7
+	environment.ssil_enabled = high
+	environment.ssil_intensity = 1.2
+	environment.ssr_enabled = high
+
+
+func _on_node_added(node: Node) -> void:
+	if node is WorldEnvironment:
+		apply_environment_detail.call_deferred(node)
 
 
 func set_bus_volume(bus_name: String, volume: float) -> void:

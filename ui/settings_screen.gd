@@ -17,6 +17,7 @@ const CHECKBOXES := [
 	["fullscreen", "FULLSCREEN  (F11)"],
 	["invert_mouse_y", "INVERT LOOK UP/DOWN"],
 	["subtitles", "SUBTITLES"],
+	["high_detail", "HIGH DETAIL GRAPHICS"],
 ]
 const PAGE_NAMES := ["OPTIONS", "CONTROLS"]
 const LABEL_SIZE := 20

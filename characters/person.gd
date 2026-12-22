@@ -62,7 +62,7 @@ const REGION_COUNT := 8.0
 		female = value
 		rebuild()
 @export_group("Clothes")
-@export var skin_color := Color(0.78, 0.57, 0.44):
+@export var skin_color := Color(0.93, 0.77, 0.67):
 	set(value):
 		skin_color = value
 		rebuild()
