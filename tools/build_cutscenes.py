@@ -676,8 +676,8 @@ STAGING.update({
 # Cutscenes are kept short, so the player is soon back in control.
 # Lines left out of the videos, by shot number and line number (from 0). None drops the shot.
 VIDEO_CUTS = {
-    "Neon Harbor": dict.fromkeys([1, 3, 5, 6, 8, 9, 10, 17, 18, 20, 21, 22, 24, 26, 27]),
-    "First Light": dict.fromkeys([1, 2]),
+    "Neon Harbor": dict.fromkeys([1, 3, 4, 5, 6, 8, 9, 10, 11, 17, 18, 20, 21, 22, 24, 25, 26, 27]),
+    "First Light": {1: None, 2: None, 3: [2, 3, 4], 5: [1]},
     "The Crucible": {1: None, 3: [2, 3, 4], 5: [0, 2, 3], 6: None},
     "What I Saw": {7: [0, 2, 3]},
     "Good Morning": {2: None, 4: None},
