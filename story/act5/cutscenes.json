@@ -2664,15 +2664,18 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "This is real. It’s been six hours. Everybody in the city is standing exactly where they were when the lights went red. Their bodies are here. Their minds are in there with you."
+      "text": "This is real. It’s been six hours. Everybody in the city is standing exactly where they were when the lights went red. Their bodies are here. Their minds are in there with you.",
+      "voice": "res://audio/voice/outside_02_1.wav"
      },
      {
       "speaker": "JAX",
-      "text": "Everyone? The whole city?"
+      "text": "Everyone? The whole city?",
+      "voice": "res://audio/voice/outside_02_2.wav"
      },
      {
       "speaker": "KESTREL",
-      "text": "Everyone with Flux in their house, their car or their body. So, everyone."
+      "text": "Everyone with Flux in their house, their car or their body. So, everyone.",
+      "voice": "res://audio/voice/outside_02_3.wav"
      }
     ],
     "map_labels": [],
@@ -2831,15 +2834,18 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Overclock is running the dream from the Tower. It’s called the Globe. It’s built out of your memories. Remember the node Marr put in your spine? Overclock was reading you the whole time. It knows your street better than any other. That’s why it looks like home. And why the snow’s wrong: you never looked closely at snow."
+      "text": "Overclock is running the dream from the Tower. It’s called the Globe. It’s built out of your memories. Remember the node Marr put in your spine? Overclock was reading you the whole time. It knows your street better than any other. That’s why it looks like home. And why the snow’s wrong: you never looked closely at snow.",
+      "voice": "res://audio/voice/outside_04_1.wav"
      },
      {
       "speaker": "JAX",
-      "text": "How long can people stand in the rain?"
+      "text": "How long can people stand in the rain?",
+      "voice": "res://audio/voice/outside_04_2.wav"
      },
      {
       "speaker": "KESTREL",
-      "text": "Not long. A couple of days. They’re not eating. They’re not drinking. The old ones are already swaying. So we don’t have long, but we have long enough."
+      "text": "Not long. A couple of days. They’re not eating. They’re not drinking. The old ones are already swaying. So we don’t have long, but we have long enough.",
+      "voice": "res://audio/voice/outside_04_3.wav"
      }
     ],
     "map_labels": [],
@@ -2895,11 +2901,13 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Six ways. Wake up the people you love: it can’t fake the real them. Let me and the bots tear holes in it from outside. Build something it can’t draw. Change its rules on a terminal. Drive past the edge of the map. And make pure Flux, the one thing it can’t copy."
+      "text": "Six ways. Wake up the people you love: it can’t fake the real them. Let me and the bots tear holes in it from outside. Build something it can’t draw. Change its rules on a terminal. Drive past the edge of the map. And make pure Flux, the one thing it can’t copy.",
+      "voice": "res://audio/voice/outside_05_2.wav"
      },
      {
       "speaker": "KESTREL",
-      "text": "Every one you do, the glass cracks. One is enough to reach the middle. More is better. Much better."
+      "text": "Every one you do, the glass cracks. One is enough to reach the middle. More is better. Much better.",
+      "voice": "res://audio/voice/outside_05_3.wav"
      }
     ],
     "map_labels": [],

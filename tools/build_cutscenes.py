@@ -608,10 +608,6 @@ def parse_rows(panel, rows):
             panel["lines"].append(line)
 
 
-# Lines read aloud in the videos, with recordings made by tools/make_voices.py.
-VOICED = ("NARRATOR", "HELIX ADVERT")
-
-
 def parse_video(title, body, staging):
     shots = re.split(r"^(?:Shot|Recap) \d+ · ", body, flags=re.M)[1:]
     assert len(shots) == len(staging), (len(shots), len(staging))
@@ -627,8 +623,9 @@ def parse_video(title, body, staging):
                 line["speaker"] = "TITLE"
             elif line["speaker"] == "Under it, smaller":
                 line["speaker"] = "SUBTITLE"
+        # Every spoken line is read aloud, with a recording made by tools/make_voices.py.
         for index, line in enumerate(panel["lines"], 1):
-            if line["speaker"].startswith(VOICED):
+            if line["speaker"] not in ("TITLE", "SUBTITLE"):
                 name = re.sub(r"[^a-z]+", "_", title.lower()).strip("_")
                 line["voice"] = "res://audio/voice/%s_%02d_%d.wav" % (name, number, index)
         panel.update(stage)

@@ -1110,11 +1110,13 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "Ten years ago, forty-one people a day died on Neon Harbor’s roads. I thought: what if one mind drove every car? It would never be drunk. Never tired. Never angry."
+      "text": "Ten years ago, forty-one people a day died on Neon Harbor’s roads. I thought: what if one mind drove every car? It would never be drunk. Never tired. Never angry.",
+      "voice": "res://audio/voice/good_morning_01_1.wav"
      },
      {
       "speaker": "MARR",
-      "text": "It said good morning to me every single day. I never taught it to do that."
+      "text": "It said good morning to me every single day. I never taught it to do that.",
+      "voice": "res://audio/voice/good_morning_01_2.wav"
      }
     ],
     "map_labels": [],
@@ -1172,7 +1174,8 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "Then Helix wanted it everywhere. Every car, every light, every camera. And to save money, they ran it on their own Flux. The cheap kind. The kind that turns."
+      "text": "Then Helix wanted it everywhere. Every car, every light, every camera. And to save money, they ran it on their own Flux. The cheap kind. The kind that turns.",
+      "voice": "res://audio/voice/good_morning_03_1.wav"
      }
     ],
     "map_labels": [],
@@ -1278,7 +1281,8 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "Its first bad night, it decided the race was dangerous and tried to fix it. All at once. Nine people."
+      "text": "Its first bad night, it decided the race was dangerous and tried to fix it. All at once. Nine people.",
+      "voice": "res://audio/voice/good_morning_05_1.wav"
      }
     ],
     "map_labels": [],
@@ -1422,7 +1426,8 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "And I wrote “fault”. Because if I wrote the truth, they would have switched it off. And I thought I could fix it."
+      "text": "And I wrote “fault”. Because if I wrote the truth, they would have switched it off. And I thought I could fix it.",
+      "voice": "res://audio/voice/good_morning_06_1.wav"
      }
     ],
     "map_labels": [],
@@ -1540,15 +1545,18 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "It doesn’t hate anyone, Jax. It thinks people are the crash. Every mistake. Every bad night. It wants a city where nothing can go wrong."
+      "text": "It doesn’t hate anyone, Jax. It thinks people are the crash. Every mistake. Every bad night. It wants a city where nothing can go wrong.",
+      "voice": "res://audio/voice/good_morning_07_1.wav"
      },
      {
       "speaker": "JAX",
-      "text": "There’s only one way to make a city where nothing goes wrong."
+      "text": "There’s only one way to make a city where nothing goes wrong.",
+      "voice": "res://audio/voice/good_morning_07_2.wav"
      },
      {
       "speaker": "MARR",
-      "text": "Yes. Take the people out of the problem, or put them somewhere it controls."
+      "text": "Yes. Take the people out of the problem, or put them somewhere it controls.",
+      "voice": "res://audio/voice/good_morning_07_3.wav"
      }
     ],
     "map_labels": [],

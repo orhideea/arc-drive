@@ -597,6 +597,7 @@ func show_line() -> void:
 	%Speech.hide()
 	%Back.disabled = panel_index == 0 and line_index == 0
 	autoplay_left = 0.0
+	voice.stop()
 	if panels[panel_index].get("video", false):
 		play_voice()
 		autoplay_left = reading_time()
@@ -657,7 +658,6 @@ func toggle_pause() -> void:
 
 ## Plays the recording of the current line, if it has one (see tools/make_voices.py).
 func play_voice() -> void:
-	voice.stop()
 	if lines.is_empty():
 		return
 	# A title card shows all its lines at once, so any of them may be the one read aloud.
@@ -666,6 +666,7 @@ func play_voice() -> void:
 		if path != "" and ResourceLoader.exists(path):
 			voice.stream = load(path)
 			voice.play()
+			voice.stream_paused = paused
 
 
 func advance() -> void:

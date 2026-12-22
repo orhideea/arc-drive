@@ -1131,11 +1131,13 @@
     "lines": [
      {
       "speaker": "AUREL",
-      "text": "You want to know what Cinder Night was. Everyone your age thinks it’s a history lesson."
+      "text": "You want to know what Cinder Night was. Everyone your age thinks it’s a history lesson.",
+      "voice": "res://audio/voice/what_i_saw_01_1.wav"
      },
      {
       "speaker": "AUREL",
-      "text": "I was twenty years old, and I was there."
+      "text": "I was twenty years old, and I was there.",
+      "voice": "res://audio/voice/what_i_saw_01_2.wav"
      }
     ],
     "map_labels": [],
@@ -1205,7 +1207,8 @@
     "lines": [
      {
       "speaker": "AUREL",
-      "text": "The Guild worked Flux by hand. Slowly. Every crucible marked with sigils, every batch checked by a master. It was expensive. It was safe."
+      "text": "The Guild worked Flux by hand. Slowly. Every crucible marked with sigils, every batch checked by a master. It was expensive. It was safe.",
+      "voice": "res://audio/voice/what_i_saw_02_1.wav"
      }
     ],
     "map_labels": [],
@@ -1286,7 +1289,8 @@
     "lines": [
      {
       "speaker": "AUREL",
-      "text": "Then a man called Ashgrove built a foundry across the canal. No sigils. No masters. Ten times faster. He called our marks superstition, and the city loved him for being cheap."
+      "text": "Then a man called Ashgrove built a foundry across the canal. No sigils. No masters. Ten times faster. He called our marks superstition, and the city loved him for being cheap.",
+      "voice": "res://audio/voice/what_i_saw_03_1.wav"
      }
     ],
     "map_labels": [],
@@ -1338,7 +1342,8 @@
     "lines": [
      {
       "speaker": "AUREL",
-      "text": "His Flux went bad, the way unmarked Flux does. It caught. Half the city burned before morning."
+      "text": "His Flux went bad, the way unmarked Flux does. It caught. Half the city burned before morning.",
+      "voice": "res://audio/voice/what_i_saw_04_1.wav"
      }
     ],
     "map_labels": [],
@@ -1420,11 +1425,13 @@
     "lines": [
      {
       "speaker": "AUREL",
-      "text": "By noon, the papers said it was our fault. Our “sorcery”. Ashgrove owned two of the papers."
+      "text": "By noon, the papers said it was our fault. Our “sorcery”. Ashgrove owned two of the papers.",
+      "voice": "res://audio/voice/what_i_saw_05_1.wav"
      },
      {
       "speaker": "AUREL",
-      "text": "They hanged the masters. They sealed the forges. And the week after, Ashgrove bought our notebooks at auction."
+      "text": "They hanged the masters. They sealed the forges. And the week after, Ashgrove bought our notebooks at auction.",
+      "voice": "res://audio/voice/what_i_saw_05_2.wav"
      }
     ],
     "map_labels": [],
@@ -1607,7 +1614,8 @@
     "lines": [
      {
       "speaker": "AUREL",
-      "text": "He changed the company’s name twice. The second time, he called it Helix."
+      "text": "He changed the company’s name twice. The second time, he called it Helix.",
+      "voice": "res://audio/voice/what_i_saw_06_1.wav"
      }
     ],
     "map_labels": [],
@@ -1723,7 +1731,8 @@
     "lines": [
      {
       "speaker": "AUREL",
-      "text": "And every day since, it has sold the city the same bad Flux that burned it. Just slower."
+      "text": "And every day since, it has sold the city the same bad Flux that burned it. Just slower.",
+      "voice": "res://audio/voice/what_i_saw_07_2.wav"
      }
     ],
     "map_labels": [],

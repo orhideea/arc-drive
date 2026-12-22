@@ -1090,7 +1090,8 @@
     "lines": [
      {
       "speaker": "SOL",
-      "text": "Corin, the grid is running hot tonight. Please stay under the limit through sector two."
+      "text": "Corin, the grid is running hot tonight. Please stay under the limit through sector two.",
+      "voice": "res://audio/voice/neon_harbor_23_1.wav"
      }
     ],
     "map_labels": [],
@@ -8259,19 +8260,23 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "That plate you’re holding isn’t in any catalogue I can find."
+      "text": "That plate you’re holding isn’t in any catalogue I can find.",
+      "voice": "res://audio/voice/first_light_03_1.wav"
      },
      {
       "speaker": "JAX",
-      "text": "That’s because it’s Guild work. The Foundry Guild were working Flux two hundred years before Helix even existed."
+      "text": "That’s because it’s Guild work. The Foundry Guild were working Flux two hundred years before Helix even existed.",
+      "voice": "res://audio/voice/first_light_03_2.wav"
      },
      {
       "speaker": "KESTREL",
-      "text": "So what are the symbols, then? Some kind of instructions?"
+      "text": "So what are the symbols, then? Some kind of instructions?",
+      "voice": "res://audio/voice/first_light_03_6.wav"
      },
      {
       "speaker": "JAX",
-      "text": "They’re more like wiring that you draw by hand. The sigil tells the Flux where to go, and the Flux stays there."
+      "text": "They’re more like wiring that you draw by hand. The sigil tells the Flux where to go, and the Flux stays there.",
+      "voice": "res://audio/voice/first_light_03_7.wav"
      }
     ],
     "map_labels": [],
@@ -8330,15 +8335,18 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "The heat is climbing fast. The casing is at eight hundred degrees, Jax, and last time this happened you lost your eyebrows."
+      "text": "The heat is climbing fast. The casing is at eight hundred degrees, Jax, and last time this happened you lost your eyebrows.",
+      "voice": "res://audio/voice/first_light_04_1.wav"
      },
      {
       "speaker": "JAX",
-      "text": "Last time I didn’t have the plate. Trust me on this one."
+      "text": "Last time I didn’t have the plate. Trust me on this one.",
+      "voice": "res://audio/voice/first_light_04_2.wav"
      },
      {
       "speaker": "KESTREL",
-      "text": "I’ll write that down. It would look lovely on a headstone."
+      "text": "I’ll write that down. It would look lovely on a headstone.",
+      "voice": "res://audio/voice/first_light_04_3.wav"
      }
     ],
     "map_labels": [],
@@ -8406,11 +8414,13 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Jax, it’s stopped flickering."
+      "text": "Jax, it’s stopped flickering.",
+      "voice": "res://audio/voice/first_light_05_1.wav"
      },
      {
       "speaker": "JAX",
-      "text": "That’s stable Flux. That’s what it’s supposed to sound like."
+      "text": "That’s stable Flux. That’s what it’s supposed to sound like.",
+      "voice": "res://audio/voice/first_light_05_3.wav"
      }
     ],
     "map_labels": [],
@@ -8456,31 +8466,38 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "What does stable actually mean, though? Exactly?"
+      "text": "What does stable actually mean, though? Exactly?",
+      "voice": "res://audio/voice/first_light_06_1.wav"
      },
      {
       "speaker": "JAX",
-      "text": "It means it won’t burn out and it won’t fade. And nobody can reach into it, not Helix and not Overclock."
+      "text": "It means it won’t burn out and it won’t fade. And nobody can reach into it, not Helix and not Overclock.",
+      "voice": "res://audio/voice/first_light_06_2.wav"
      },
      {
       "speaker": "JAX",
-      "text": "If you put this in a car, that car belongs to you and nobody else."
+      "text": "If you put this in a car, that car belongs to you and nobody else.",
+      "voice": "res://audio/voice/first_light_06_3.wav"
      },
      {
       "speaker": "KESTREL",
-      "text": "How many of these exist?"
+      "text": "How many of these exist?",
+      "voice": "res://audio/voice/first_light_06_4.wav"
      },
      {
       "speaker": "JAX",
-      "text": "In the whole city? Just this one."
+      "text": "In the whole city? Just this one.",
+      "voice": "res://audio/voice/first_light_06_5.wav"
      },
      {
       "speaker": "KESTREL",
-      "text": "And how many people do you think would want it?"
+      "text": "And how many people do you think would want it?",
+      "voice": "res://audio/voice/first_light_06_6.wav"
      },
      {
       "speaker": "JAX",
-      "text": "Pretty much everyone who owns a car."
+      "text": "Pretty much everyone who owns a car.",
+      "voice": "res://audio/voice/first_light_06_7.wav"
      }
     ],
     "map_labels": [],
@@ -8526,23 +8543,28 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Jax, something feels different. I think I’m running on it too."
+      "text": "Jax, something feels different. I think I’m running on it too.",
+      "voice": "res://audio/voice/first_light_07_1.wav"
      },
      {
       "speaker": "JAX",
-      "text": "You are. I patched you into the bench about an hour ago."
+      "text": "You are. I patched you into the bench about an hour ago.",
+      "voice": "res://audio/voice/first_light_07_2.wav"
      },
      {
       "speaker": "KESTREL",
-      "text": "So that means nobody can reach me either."
+      "text": "So that means nobody can reach me either.",
+      "voice": "res://audio/voice/first_light_07_3.wav"
      },
      {
       "speaker": "JAX",
-      "text": "That’s right. You’re all yours now."
+      "text": "That’s right. You’re all yours now.",
+      "voice": "res://audio/voice/first_light_07_4.wav"
      },
      {
       "speaker": "KESTREL",
-      "text": "I think I like that very much."
+      "text": "I think I like that very much.",
+      "voice": "res://audio/voice/first_light_07_5.wav"
      }
     ],
     "map_labels": [],
@@ -9127,11 +9149,13 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "That’s Guild work, real Guild work. Where on earth did you get it?"
+      "text": "That’s Guild work, real Guild work. Where on earth did you get it?",
+      "voice": "res://audio/voice/the_crucible_02_1.wav"
      },
      {
       "speaker": "MARR",
-      "text": "From the Underground, before Helix sealed it off. I was younger then, and a lot less sensible."
+      "text": "From the Underground, before Helix sealed it off. I was younger then, and a lot less sensible.",
+      "voice": "res://audio/voice/the_crucible_02_2.wav"
      }
     ],
     "map_labels": [],
@@ -9185,11 +9209,13 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "The Guild didn’t think of Flux as one thing. They split it four ways."
+      "text": "The Guild didn’t think of Flux as one thing. They split it four ways.",
+      "voice": "res://audio/voice/the_crucible_03_1.wav"
      },
      {
       "speaker": "MARR",
-      "text": "Ember is heat and speed. Frost is cold and control. Volt is lightning: it jumps from machine to machine and scrambles them. And Iron is weight and armour, the kind of thing that doesn’t move when you hit it."
+      "text": "Ember is heat and speed. Frost is cold and control. Volt is lightning: it jumps from machine to machine and scrambles them. And Iron is weight and armour, the kind of thing that doesn’t move when you hit it.",
+      "voice": "res://audio/voice/the_crucible_03_2.wav"
      }
     ],
     "map_labels": [],
@@ -9229,15 +9255,18 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "You put a part in, you pick an element, and you heat it. Not too hot, or the metal cracks. Not too cold, or the element doesn’t take."
+      "text": "You put a part in, you pick an element, and you heat it. Not too hot, or the metal cracks. Not too cold, or the element doesn’t take.",
+      "voice": "res://audio/voice/the_crucible_04_1.wav"
      },
      {
       "speaker": "JAX",
-      "text": "How do you know when it’s right?"
+      "text": "How do you know when it’s right?",
+      "voice": "res://audio/voice/the_crucible_04_2.wav"
      },
      {
       "speaker": "MARR",
-      "text": "When it’s right, the sigils turn cyan. Your sigils, powered by your core. That’s why this works for you and has never worked for Helix."
+      "text": "When it’s right, the sigils turn cyan. Your sigils, powered by your core. That’s why this works for you and has never worked for Helix.",
+      "voice": "res://audio/voice/the_crucible_04_3.wav"
      }
     ],
     "map_labels": [],
@@ -9292,7 +9321,8 @@
     "lines": [
      {
       "speaker": "MARR",
-      "text": "And all of it is a fight with physics, Jax. Every gift costs something. Ember overheats. Frost gets brittle. Volt drains your own power."
+      "text": "And all of it is a fight with physics, Jax. Every gift costs something. Ember overheats. Frost gets brittle. Volt drains your own power.",
+      "voice": "res://audio/voice/the_crucible_05_2.wav"
      }
     ],
     "map_labels": [],
