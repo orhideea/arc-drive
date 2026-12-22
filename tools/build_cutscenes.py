@@ -726,7 +726,13 @@ def shorten(title, panels):
 def recap(path, shots):
     body = next(body for heading, body in sections(read_script(path)) if "panel version" in heading)
     staging = VIDEO_STAGING["Previously on ARC//DRIVE"]
-    return parse_video("Recap", body, [staging[i] for i in shots])
+    panels = parse_video("Recap", body, [staging[i] for i in shots])
+    # Each act's recap has recordings of its own.
+    act = re.search(r"act(\d)", path).group(1)
+    for number, panel in enumerate(panels, 1):
+        for index, line in enumerate(panel["lines"], 1):
+            line["voice"] = "res://audio/voice/recap_act%s_%d_%d.wav" % (act, number, index)
+    return panels
 
 
 # The first cutscene of Acts 2 to 5 stops after its third panel. The rest is kept as
@@ -765,7 +771,7 @@ else:
     intro = cutscenes["intro"]["panels"]
     harbor = shorten("Neon Harbor", videos["Neon Harbor"])
     # Jax's line from panel 10 is heard over the title.
-    harbor[-1]["lines"].append(intro[9]["lines"][0])
+    harbor[-1]["lines"].append(intro[9]["lines"][0] | {"voice": "res://audio/voice/jax_title.wav"})
     cutscenes["intro"]["panels"] = harbor
     cutscenes["first_light"] = {"title": "First Light", "panels": shorten("First Light", videos["First Light"])}
     cutscenes["rook_arrives"] = {"title": "Rook Arrives", "panels": intro[16:]}

@@ -2,6 +2,7 @@ extends Node3D
 const Surfaces := preload("res://materials/surfaces.gd")
 const City := preload("res://hub/kettle_city.gd")
 const Streetfront := preload("res://hub/kettle_streetfront.gd")
+const Crowd := preload("res://hub/kettle_crowd.gd")
 ## Dresses Kettle Street and Jax's garage on top of hub.tscn.
 ##
 ## The Kettle is a whole city underground, built in one giant tunnel: its roof is the
@@ -175,6 +176,7 @@ func build_tunnel() -> void:
 
 	add_child(City.new())
 	add_child(Streetfront.new())
+	add_child(Crowd.new())
 	add_street_ends()
 	for mouth: Array in [[Vector3(-TUNNEL_END, 0, 20), 90.0, 40.0], [Vector3(TUNNEL_END, 0, -60), -90.0, 40.0],
 			[Vector3(-260, 0, TUNNEL_NORTH), 0.0, 30.0], [Vector3(150, 0, TUNNEL_NORTH), 0.0, 30.0],

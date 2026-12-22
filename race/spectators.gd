@@ -37,8 +37,9 @@ func _ready() -> void:
 	add_multimesh(BoxMesh.new(), metalwork, colors)
 
 
-## Draws one person at each spot, with random clothes, skin and hair.
-func add_people(spots: Array[Transform3D], arms_up: bool) -> void:
+## Draws one person at each spot, with random clothes, skin and hair. Returns the legs, tops,
+## skin and hair, in that order.
+func add_people(spots: Array[Transform3D], arms_up: bool, shirts := SHIRT_COLORS, coats := false) -> Array[MultiMeshInstance3D]:
 	var legs: Array[Array] = []
 	var top: Array[Array] = [[capsule(0.18, 0.66), Vector3(0, 1.14, 0), 0.0, 0.62]]
 	var skin: Array[Array] = [[ball(0.12), Vector3(0, 1.63, 0), 0.0, 1.0], [tube(0.045, 0.05, 0.1), Vector3(0, 1.48, 0), 0.0, 1.0]]
@@ -51,10 +52,14 @@ func add_people(spots: Array[Transform3D], arms_up: bool) -> void:
 		var reach := Vector3(0, -0.56, 0).rotated(Vector3.BACK, lean)
 		top.append([tube(0.06, 0.038, 0.56), shoulder + reach / 2.0, lean, 1.0])
 		skin.append([ball(0.045), shoulder + reach * 1.06, 0.0, 1.0])
-	add_multimesh(join(legs), spots, pick(TROUSER_COLORS, spots.size()))
-	add_multimesh(join(top), spots, pick(SHIRT_COLORS, spots.size()))
-	add_multimesh(join(skin), spots, pick(SKIN_COLORS, spots.size()))
-	add_multimesh(join(hair), spots, pick(HAIR_COLORS, spots.size()))
+	if coats:
+		top.append([tube(0.17, 0.27, 0.42), Vector3(0, 0.74, 0), 0.0, 0.75])
+	return [
+		add_multimesh(join(legs), spots, pick(TROUSER_COLORS, spots.size())),
+		add_multimesh(join(top), spots, pick(shirts, spots.size())),
+		add_multimesh(join(skin), spots, pick(SKIN_COLORS, spots.size())),
+		add_multimesh(join(hair), spots, pick(HAIR_COLORS, spots.size())),
+	]
 
 
 ## A rounded body.
@@ -103,7 +108,7 @@ func pick(colors: Array, count: int) -> Array[Color]:
 	return result
 
 
-func add_multimesh(mesh: Mesh, transforms: Array[Transform3D], colors: Array[Color]) -> void:
+func add_multimesh(mesh: Mesh, transforms: Array[Transform3D], colors: Array[Color]) -> MultiMeshInstance3D:
 	var material := StandardMaterial3D.new()
 	material.vertex_color_use_as_albedo = true
 	var multimesh := MultiMesh.new()
@@ -118,6 +123,7 @@ func add_multimesh(mesh: Mesh, transforms: Array[Transform3D], colors: Array[Col
 	instance.multimesh = multimesh
 	instance.material_override = material
 	add_child(instance)
+	return instance
 
 
 ## A spot beside the track: `side` is metres to the left of the centre line, negative for right.

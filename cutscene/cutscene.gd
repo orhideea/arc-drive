@@ -660,10 +660,12 @@ func play_voice() -> void:
 	voice.stop()
 	if lines.is_empty():
 		return
-	var path: String = lines[line_index].get("voice", "")
-	if path != "" and ResourceLoader.exists(path):
-		voice.stream = load(path)
-		voice.play()
+	# A title card shows all its lines at once, so any of them may be the one read aloud.
+	for line: Dictionary in lines if %Card.visible else [lines[line_index]]:
+		var path: String = line.get("voice", "")
+		if path != "" and ResourceLoader.exists(path):
+			voice.stream = load(path)
+			voice.play()
 
 
 func advance() -> void:

@@ -13,7 +13,8 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Overclock took over everyone with a Helix implant. Pip too. We got her back."
+      "text": "Overclock took over everyone with a Helix implant. Pip too. We got her back.",
+      "voice": "res://audio/voice/recap_act5_1_1.wav"
      }
     ],
     "map_labels": [],
@@ -173,7 +174,8 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Marr built Overclock. She covered up the crash that killed Jax’s mother, and she opened our door to Helix. She said she was trying to save it."
+      "text": "Marr built Overclock. She covered up the crash that killed Jax’s mother, and she opened our door to Helix. She said she was trying to save it.",
+      "voice": "res://audio/voice/recap_act5_2_1.wav"
      }
     ],
     "map_labels": [],
@@ -260,7 +262,8 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "We were winning. So Overclock put the whole city to sleep inside a dream. Everyone except me."
+      "text": "We were winning. So Overclock put the whole city to sleep inside a dream. Everyone except me.",
+      "voice": "res://audio/voice/recap_act5_3_1.wav"
      }
     ],
     "map_labels": [],

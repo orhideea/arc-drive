@@ -13,7 +13,8 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Rook sold one of our parts to pay for Pip’s hospital. Rook swore that was all."
+      "text": "Rook sold one of our parts to pay for Pip’s hospital. Rook swore that was all.",
+      "voice": "res://audio/voice/recap_act3_1_1.wav"
      }
     ],
     "map_labels": [],
@@ -70,7 +71,8 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Overclock started moving walls into people. Dex nearly died."
+      "text": "Overclock started moving walls into people. Dex nearly died.",
+      "voice": "res://audio/voice/recap_act3_2_1.wav"
      }
     ],
     "map_labels": [],
@@ -132,7 +134,8 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "An assassin called Hex came for Jax. Nova was caught spying for Helix. And Rook answered a message we haven’t seen yet."
+      "text": "An assassin called Hex came for Jax. Nova was caught spying for Helix. And Rook answered a message we haven’t seen yet.",
+      "voice": "res://audio/voice/recap_act3_3_1.wav"
      }
     ],
     "map_labels": [],

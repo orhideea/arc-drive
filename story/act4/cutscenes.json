@@ -3749,7 +3749,8 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Rook was giving Helix our drawings, to pay for Pip’s treatment."
+      "text": "Rook was giving Helix our drawings, to pay for Pip’s treatment.",
+      "voice": "res://audio/voice/recap_act4_1_1.wav"
      }
     ],
     "map_labels": [],
@@ -3796,7 +3797,8 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Overclock dropped a gantry on Jax. Rook pushed Jax clear and lost an arm. Jax built Rook a new one Overclock can’t touch."
+      "text": "Overclock dropped a gantry on Jax. Rook pushed Jax clear and lost an arm. Jax built Rook a new one Overclock can’t touch.",
+      "voice": "res://audio/voice/recap_act4_2_1.wav"
      }
     ],
     "map_labels": [],
@@ -3858,7 +3860,8 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Hex nearly killed Jax. Marr rebuilt Jax’s spine. And then Marr made a phone call."
+      "text": "Hex nearly killed Jax. Marr rebuilt Jax’s spine. And then Marr made a phone call.",
+      "voice": "res://audio/voice/recap_act4_3_1.wav"
      }
     ],
     "map_labels": [],

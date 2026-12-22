@@ -15,6 +15,9 @@ const GREEN := Color(0.65, 1, 0.35)
 const VIOLET := Color(0.65, 0.35, 1)
 const RED := Color(1, 0.18, 0.12)
 const GAS := Color(0.72, 0.95, 0.32)
+## The undercity's own colours, further out: old brass, moss and dirty lamp light.
+const OLD_BRASS := Color(0.85, 0.62, 0.22)
+const MOSS := Color(0.45, 0.62, 0.22)
 const NEON := [MAGENTA, CYAN, AMBER, GREEN, VIOLET, RED]
 ## The roofs of the street's own buildings: [west edge, east edge, front, roof height].
 ## The front is the side facing the street; north roofs run back towards -Z.
@@ -61,14 +64,17 @@ func _ready() -> void:
 	]
 	old_windows = [
 		window_material([AMBER, AMBER, GAS, Color(1, 0.75, 0.4)], 4),
-		window_material([GAS, Color(0.35, 0.8, 0.55), AMBER], 5),
+		window_material([GAS, OLD_BRASS, AMBER], 5),
 	]
+	# Their walls are weathered a mossy brown, not the grey of the newer blocks.
+	for look in old_windows:
+		look.albedo_color = Color(1.5, 1.25, 0.6)
 	concrete = Surfaces.tinted(Surfaces.CONCRETE, Color(0.17, 0.17, 0.19))
 	steel = Surfaces.tinted(Surfaces.DARK_METAL, Color(0.16, 0.17, 0.19))
 	rust = Surfaces.tinted(Surfaces.RUSTY_METAL, Color(0.3, 0.19, 0.13))
 	brass = polished(Color(0.62, 0.44, 0.17))
 	verdigris = polished(Color(0.17, 0.42, 0.33))
-	stone = Surfaces.tinted(Surfaces.BRICK, Color(0.38, 0.32, 0.22))
+	stone = Surfaces.tinted(Surfaces.BRICK, Color(0.36, 0.34, 0.18))
 	halo = mist(Color(GAS, 0.28))
 	meshes["quad"] = QuadMesh.new()
 	var dome := SphereMesh.new()
@@ -89,7 +95,7 @@ func _ready() -> void:
 		add_bridge(spot[0], spot[1], spot[2], -40.0, 54.0)
 	for spot: Array in FAR_BRIDGES:
 		add_bridge(spot[0], spot[1], spot[2], -70.0, 84.0)
-	var lamp_haze := mist(Color(0.62, 0.65, 0.25, 0.2))
+	var lamp_haze := mist(Color(0.6, 0.55, 0.18, 0.24))
 	for spot: Array in VIADUCTS:
 		for z: float in [-90.0, 8.0, 110.0]:
 			add_to("quad", lamp_haze, Transform3D(Basis.from_scale(Vector3(75, 45, 1)), Vector3(spot[0] + 9.0, spot[1] * 0.6, z)))
@@ -127,11 +133,12 @@ func add_floor_blocks() -> void:
 
 ## A building standing on `foot`: a block, a narrower block on top and something on the roof.
 func add_building(foot: Vector3, plan: Vector2, height: float) -> void:
-	var far := Vector2(foot.x / 1.6, foot.z).length() > 110.0
-	var looks := old_windows if far and dice.randf() < 0.75 else windows
+	var far := Vector2(foot.x / 1.6, foot.z).length() > 85.0
+	var old := far and dice.randf() < 0.9
+	var looks := old_windows if old else windows
 	var look: StandardMaterial3D = looks[dice.randi() % looks.size()]
 	block(Vector3(plan.x, height, plan.y), foot + Vector3(0, height / 2.0, 0), look)
-	block(Vector3(plan.x + 0.8, 0.8, plan.y + 0.8), foot + Vector3(0, height, 0), concrete)
+	block(Vector3(plan.x + 0.8, 0.8, plan.y + 0.8), foot + Vector3(0, height, 0), brass if old else concrete)
 	var top := dice.randf_range(4, 14)
 	block(Vector3(plan.x * 0.6, top, plan.y * 0.6), foot + Vector3(0, height + top / 2.0, 0), look)
 	if dice.randf() < (0.4 if far else 0.15):
@@ -159,7 +166,7 @@ func add_wall_districts() -> void:
 			block(Vector3(960, 2.0, depth), Vector3(0, top - 1.0, wall_z + inward * depth / 2.0), concrete)
 			var x := -470.0
 			while x < 470.0:
-				lamp(Vector3(x, top - 2.4, edge), AMBER if tier != 1 else CYAN, 0.5)
+				lamp(Vector3(x, top - 2.4, edge), OLD_BRASS if tier != 1 else GAS, 0.5)
 				x += 9.0
 			x = -460.0
 			while x < 470.0:
@@ -535,7 +542,7 @@ func add_words(words: String, at: Vector3, turn: float, color: Color, letter_siz
 ## Great arches from one wall of the tunnel to the other under its roof, lit all the way
 ## over, so its size shows.
 func add_roof_arches() -> void:
-	var rock := Surfaces.tinted(Surfaces.TUNNEL_ROCK, Color(0.2, 0.19, 0.19))
+	var rock := Surfaces.tinted(Surfaces.TUNNEL_ROCK, Color(0.22, 0.2, 0.13))
 	# These lamps stay bright through the haze, so the curve of the roof can be followed.
 	var far_lamp := glow(Color(1, 0.6, 0.22), 2.0).duplicate() as StandardMaterial3D
 	far_lamp.disable_fog = true
@@ -596,7 +603,7 @@ func add_steam() -> void:
 ## Banks of lit mist hanging between the far districts, warm over the markets and green or
 ## violet elsewhere.
 func add_glow_banks() -> void:
-	var colors := [Color(1, 0.55, 0.2), Color(0.35, 0.8, 0.45), Color(0.75, 0.25, 0.7), Color(0.75, 0.75, 0.25)]
+	var colors := [OLD_BRASS, MOSS, Color(0.3, 0.55, 0.3), Color(0.65, 0.6, 0.2)]
 	var looks: Array[StandardMaterial3D] = []
 	for color: Color in colors:
 		looks.append(mist(Color(color, 0.3)))
@@ -609,14 +616,14 @@ func add_glow_banks() -> void:
 		add_to("quad", looks[i % looks.size()], Transform3D(Basis.from_scale(Vector3(bank[3], bank[4], 1)), Vector3(bank[0], bank[1], bank[2])))
 
 
-## The damp air of the tunnel: further things fade into a dim blue green.
+## The damp air of the tunnel: further things fade into a murky green brown.
 func add_haze() -> void:
 	var world: WorldEnvironment = get_parent().get_parent().get_node("WorldEnvironment")
 	world.environment = world.environment.duplicate()
-	world.environment.fog_light_color = Color(0.18, 0.24, 0.22)
-	world.environment.fog_density = 0.0048
+	world.environment.fog_light_color = Color(0.25, 0.23, 0.1)
+	world.environment.fog_density = 0.0058
 	world.environment.fog_sky_affect = 1.0
-	world.environment.ambient_light_color = Color(0.38, 0.42, 0.52)
+	world.environment.ambient_light_color = Color(0.46, 0.43, 0.34)
 	world.environment.ambient_light_energy = 1.3
 
 

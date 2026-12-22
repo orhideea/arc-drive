@@ -1241,7 +1241,8 @@
      },
      {
       "speaker": "JAX",
-      "text": "Nine years later, I still don’t believe it was a fault."
+      "text": "Nine years later, I still don’t believe it was a fault.",
+      "voice": "res://audio/voice/jax_title.wav"
      }
     ],
     "map_labels": [],
@@ -4697,7 +4698,8 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Nine years ago, the city’s traffic system crashed nine cars. Jax’s mother was in the pit lane. Helix called it a fault."
+      "text": "Nine years ago, the city’s traffic system crashed nine cars. Jax’s mother was in the pit lane. Helix called it a fault.",
+      "voice": "res://audio/voice/recap_act2_1_1.wav"
      }
     ],
     "map_labels": [],
@@ -4830,7 +4832,8 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Then Jax made stable Flux: power Overclock can’t reach. Overclock offered forty million for it. Jax said no."
+      "text": "Then Jax made stable Flux: power Overclock can’t reach. Overclock offered forty million for it. Jax said no.",
+      "voice": "res://audio/voice/recap_act2_2_1.wav"
      }
     ],
     "map_labels": [],
@@ -4876,7 +4879,8 @@
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "So Helix sent people to take it. Someone let them in with our own door code. We still don’t know who."
+      "text": "So Helix sent people to take it. Someone let them in with our own door code. We still don’t know who.",
+      "voice": "res://audio/voice/recap_act2_3_1.wav"
      }
     ],
     "map_labels": [],
