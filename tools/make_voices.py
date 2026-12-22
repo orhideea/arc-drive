@@ -6,7 +6,7 @@ import glob, json, os, subprocess
 
 # The narrator is Dr. Marr, so they share a voice, and so does Kestrel.
 VOICES = {"NARRATOR": "Moira", "MARR": "Moira", "KESTREL": "Moira", "JAX": "Daniel",
-          "HELIX ADVERT": "Samantha", "SOL": "Karen", "AUREL": "Rishi"}
+          "HELIX ADVERT": "Samantha", "SOL": "Karen", "AUREL": "Rishi", "CORIN": "Ralph"}
 
 os.makedirs("audio/voice", exist_ok=True)
 for story_file in ["story/cutscenes.json"] + sorted(glob.glob("story/act*/cutscenes.json")):

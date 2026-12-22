@@ -693,15 +693,15 @@ STAGING.update({
 })
 
 
-# Cutscenes are kept short, so the player is soon back in control.
 # Lines left out of the videos, by shot number and line number (from 0). None drops the shot.
+# Nothing is left out: the player asked for the full story to be told.
 VIDEO_CUTS = {
-    "Neon Harbor": dict.fromkeys([1, 3, 4, 5, 6, 8, 9, 10, 11, 17, 18, 20, 21, 22, 24, 25, 26, 27]),
-    "First Light": {1: None, 2: None, 3: [2, 3, 4], 5: [1]},
-    "The Crucible": {1: None, 3: [2, 3, 4], 5: [0, 2, 3], 6: None},
-    "What I Saw": {7: [0, 2, 3]},
-    "Good Morning": {2: None, 4: None},
-    "Outside": {1: None, 3: None, 5: [0], 6: None},
+    "Neon Harbor": {},
+    "First Light": {},
+    "The Crucible": {},
+    "What I Saw": {},
+    "Good Morning": {},
+    "Outside": {},
 }
 
 
@@ -773,11 +773,8 @@ else:
     cutscenes["intro"]["panels"] = harbor
     cutscenes["first_light"] = {"title": "First Light", "panels": shorten("First Light", videos["First Light"])}
     cutscenes["rook_arrives"] = {"title": "Rook Arrives", "panels": intro[16:]}
-    # Nova with the tablet and Rook counting the rent are dropped.
-    del cutscenes["invitation"]["panels"][1:3]
     split_first_cutscene(cutscenes, "a2_static")
-    act2 = next(path for path in sys.argv[1:] if "act2" in path)
-    cutscenes["a2_static"]["panels"] = recap(act2, [1, 2, 4]) + [EPISODE_TITLE(2, "Glitch")] + cutscenes["a2_static"]["panels"]
+    cutscenes["a2_static"]["panels"] = videos["Previously on ARC//DRIVE"] + [EPISODE_TITLE(2, "Glitch")] + cutscenes["a2_static"]["panels"]
     cutscenes["crucible"] = {"title": "The Crucible", "panels": shorten("The Crucible", videos["The Crucible"])}
     out = "story/cutscenes.json"
 json.dump(cutscenes, open(out, "w"), indent=1, ensure_ascii=False)
