@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/person.gd" id="1_person"]
+
+[node name="DinerOld" type="Node3D"]
+script = ExtResource("1_person")
+hair = "short"
+gear = PackedStringArray("glasses", "coat")
+skin_color = Color(0.93, 0.77, 0.67, 1)
+hand_color = Color(0.93, 0.77, 0.67, 1)
+top_color = Color(0.3, 0.2, 0.13, 1)
+sleeve_color = Color(0.3, 0.2, 0.13, 1)
+bottom_color = Color(0.2, 0.2, 0.22, 1)
+shoe_color = Color(0.08, 0.06, 0.04, 1)
+seam_color = Color(0, 0, 0, 1)
+hair_color = Color(0.6, 0.6, 0.62, 1)

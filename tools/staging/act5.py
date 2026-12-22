@@ -172,7 +172,7 @@ STAGING.update({
        cast=[at("rook", -1.2, -11.2, (-2.6, -12), "Interact")] + [at(who, x, z, (x, -4), "GroundSit_Idle", F + 0.45) for who, x, z in (("father", -4, -14), ("mother", -1, -14), ("guild", 2, -14), ("exec", -4, -9))],
        props=[box(x, 0.5, z, [0.9, 0.4, 2.0], "#d8d4c8") for x, z in ((-4, -14), (-1, -14), (2, -14), (-4, -9))] + [light(-1, 2, -12, CYAN, 1.5, 6)]),
   dict(camera=[[0.8, 1.4, -6.0], [2.4, 0.9, -7.6]], lights="lamp",
-       cast=[at("pip", 2.4, -7.6, (-1, -5), "GroundSit_Idle", F + 0.45), at("rook", 1.4, -6.6, (2.4, -7.6), "GroundSit_Idle")], props=[COT]),
+       cast=[at("pip", 2.4, -7.6, (-1, -5), "GroundSit_Idle", F + 0.45), at("rook", 1.4, -6.6, (2.4, -7.6), "Sitting_Idle")], props=[COT]),
   TITLE,
  ],
  "a5_secret": [

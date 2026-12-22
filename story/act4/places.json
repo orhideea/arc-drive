@@ -96,7 +96,7 @@
      1.13,
      -2
     ],
-    "color": "#d8c8a8",
+    "color": "#8a6440",
     "solid": false
    },
    {
@@ -110,22 +110,7 @@
      2.8,
      -2.5
     ],
-    "color": "#ffb040",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     1.2,
-     0.5,
-     0.7
-    ],
-    "at": [
-     -1.8,
-     1.4,
-     -2.3
-    ],
-    "color": "#e8e4dc",
+    "color": "#5a1c18",
     "solid": false
    },
    {
@@ -144,41 +129,12 @@
     "solid": false
    },
    {
-    "box": [
-     0.5,
-     0.5,
-     0.05
-    ],
+    "kind": "noodle_counter",
     "at": [
-     2.5,
-     2.2,
-     -3.4
-    ],
-    "color": "#f0e8d0",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "grid": [
-     0.4,
-     0.6,
-     0.4
-    ],
-    "from": [
-     -2,
-     0.3,
-     -0.9
-    ],
-    "step": [
-     1,
+     0,
      0,
      0
-    ],
-    "count": [
-     5,
-     1
-    ],
-    "color": "#8a5a30"
+    ]
    },
    {
     "box": [
@@ -312,8 +268,8 @@
     "scene": "puppet",
     "at": [
      -1.0,
-     0.14,
-     -1.2
+     0.3,
+     -1.18
     ],
     "yaw": 0,
     "pose": "Sitting_Idle",

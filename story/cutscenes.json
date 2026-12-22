@@ -57,7 +57,7 @@
       "pose": "Idle_Lantern"
      },
      {
-      "who": "miner",
+      "who": "miner_woman",
       "at": [
        2.4,
        -1.5,
@@ -70,7 +70,7 @@
       "pose": "Mining"
      },
      {
-      "who": "miner",
+      "who": "miner_old",
       "at": [
        0.6,
        -1.5,
@@ -635,7 +635,7 @@
       "scale": 0.6
      },
      {
-      "who": "child",
+      "who": "child_girl",
       "at": [
        -0.5,
        0,
@@ -1072,7 +1072,7 @@
       "scale": 0.6
      },
      {
-      "who": "child",
+      "who": "child_girl",
       "at": [
        7.6,
        0.35,
@@ -1134,16 +1134,17 @@
      {
       "who": "jax",
       "at": [
-       51.7,
-       0.5,
+       51.95,
+       0.11,
        -12.6
       ],
       "look": [
        53,
        -12.6
       ],
-      "pose": "GroundSit_Idle",
-      "scale": 0.75
+      "pose": "Sitting_Idle",
+      "scale": 0.75,
+      "chair": false
      }
     ],
     "props": [
@@ -5907,7 +5908,7 @@
        2.2,
        -10.8
       ],
-      "pose": "GroundSit_Idle"
+      "pose": "Sitting_Idle"
      },
      {
       "who": "jax",
@@ -7592,7 +7593,7 @@
       "scale": 0.6
      },
      {
-      "who": "child",
+      "who": "child_girl",
       "at": [
        1.6,
        0,
@@ -7606,7 +7607,7 @@
       "scale": 0.6
      },
      {
-      "who": "child",
+      "who": "child_boy",
       "at": [
        2.7,
        0,
@@ -7620,7 +7621,7 @@
       "scale": 0.6
      },
      {
-      "who": "child",
+      "who": "child_tall",
       "at": [
        3.8,
        0,
@@ -8290,14 +8291,14 @@
     "video": true,
     "camera": [
      [
-      6.2,
+      5.0,
       1.8,
-      -8.7
+      -8.6
      ],
      [
-      7.1,
-      1.15,
-      -9.7
+      6.8,
+      1.1,
+      -10.0
      ]
     ],
     "lights": "lamp",
@@ -8307,18 +8308,28 @@
      {
       "who": "jax",
       "at": [
-       6.3,
-       0.3,
-       -10.5
+       6.46,
+       0.5,
+       -10.1
       ],
       "look": [
        7.1,
        -9.6
       ],
-      "pose": "Interact"
+      "pose": "Sitting_Talking",
+      "chair": false
      }
     ],
     "props": [
+     {
+      "kind": "stool",
+      "at": [
+       6.2,
+       0.3,
+       -10.3
+      ],
+      "height": 0.65
+     },
      {
       "kind": "light",
       "at": [
@@ -8327,7 +8338,7 @@
        -9.3
       ],
       "color": "#ffb040",
-      "energy": 1.5,
+      "energy": 1.0,
       "range": 2.0
      }
     ]
@@ -8360,14 +8371,14 @@
     "video": true,
     "camera": [
      [
-      6.5,
-      1.5,
-      -9.0
+      5.6,
+      1.7,
+      -8.6
      ],
      [
-      7.1,
-      1.15,
-      -9.7
+      7.0,
+      1.1,
+      -9.9
      ]
     ],
     "lights": "lamp",
@@ -8377,18 +8388,28 @@
      {
       "who": "jax",
       "at": [
-       6.3,
-       0.3,
-       -10.5
+       6.46,
+       0.5,
+       -10.1
       ],
       "look": [
        7.1,
        -9.6
       ],
-      "pose": "Interact"
+      "pose": "Sitting_Idle",
+      "chair": false
      }
     ],
     "props": [
+     {
+      "kind": "stool",
+      "at": [
+       6.2,
+       0.3,
+       -10.3
+      ],
+      "height": 0.65
+     },
      {
       "kind": "light",
       "at": [
@@ -8397,7 +8418,7 @@
        -9.3
       ],
       "color": "#ffb040",
-      "energy": 3.0,
+      "energy": 2.0,
       "range": 2.5
      },
      {

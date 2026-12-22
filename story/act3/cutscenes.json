@@ -310,7 +310,7 @@
       "pose": "Idle"
      },
      {
-      "who": "child",
+      "who": "child_girl",
       "at": [
        -6.6,
        0,
@@ -1264,7 +1264,7 @@
       "pose": "Walk_Carry"
      },
      {
-      "who": "guild",
+      "who": "guild_elder",
       "at": [
        0.9,
        0,
@@ -1277,7 +1277,7 @@
       "pose": "Interact"
      },
      {
-      "who": "guild",
+      "who": "guild_woman",
       "at": [
        3.0,
        0,
@@ -1488,7 +1488,7 @@
       "pose": "Idle_Tired"
      },
      {
-      "who": "guild",
+      "who": "guild_elder",
       "at": [
        -2.2,
        0,
@@ -1540,7 +1540,7 @@
       "pose": "Idle_No"
      },
      {
-      "who": "miner",
+      "who": "miner_woman",
       "at": [
        0.4,
        0,
@@ -1553,7 +1553,7 @@
       "pose": "Idle_Lantern"
      },
      {
-      "who": "father",
+      "who": "neighbor_man",
       "at": [
        -5.4,
        0,
@@ -2154,15 +2154,27 @@
      {
       "who": "jax",
       "at": [
-       6.1,
-       0.3,
-       -11.9
+       6.47,
+       0.5,
+       -11.42
       ],
       "look": [
        7.1,
        -11
       ],
-      "pose": "Sitting_Idle"
+      "pose": "Sitting_Idle",
+      "chair": false
+     }
+    ],
+    "props": [
+     {
+      "kind": "stool",
+      "at": [
+       6.2,
+       0.3,
+       -11.6
+      ],
+      "height": 0.65
      }
     ]
    },
@@ -3775,9 +3787,9 @@
     "set": "place:noodle_stall",
     "camera": [
      [
-      0.6,
-      1.6,
-      1.4
+      0.2,
+      1.9,
+      1.3
      ],
      [
       0,
@@ -3786,57 +3798,79 @@
      ]
     ],
     "auto": 3.0,
-    "exposure": 0.75,
     "cast": [
      {
-      "who": "father",
+      "who": "diner_docker",
       "at": [
-       -0.6,
-       0,
-       -0.9
+       -0.94,
+       0.3,
+       -0.52
       ],
       "look": [
        -0.6,
-       -3
+       1.5
       ],
-      "pose": "Idle"
+      "pose": "Sitting_Idle",
+      "chair": false,
+      "implant": [
+       "hand",
+       "#ff1a8c"
+      ]
      },
      {
-      "who": "mother",
+      "who": "diner_eye",
       "at": [
-       0.6,
-       0,
-       -0.9
+       0.94,
+       0.3,
+       -0.52
       ],
       "look": [
        0.6,
-       -3
+       1.5
       ],
-      "pose": "Idle"
+      "pose": "Sitting_Idle",
+      "chair": false,
+      "implant": [
+       "eye",
+       "#ff1a8c"
+      ]
+     },
+     {
+      "who": "auntie_shu",
+      "at": [
+       0,
+       0,
+       -2.9
+      ],
+      "look": [
+       0,
+       2
+      ],
+      "pose": "Surprise"
      }
     ],
     "props": [
      {
       "kind": "light",
       "at": [
-       -0.6,
-       1.6,
-       -1.2
+       -1.3,
+       1.1,
+       -0.1
       ],
       "color": "#ff1a8c",
-      "energy": 1.5,
-      "range": 1.6
+      "energy": 0.6,
+      "range": 1.2
      },
      {
       "kind": "light",
       "at": [
-       0.6,
-       1.6,
-       -1.2
+       1.0,
+       1.7,
+       -0.3
       ],
       "color": "#ff1a8c",
-      "energy": 1.5,
-      "range": 1.6
+      "energy": 0.5,
+      "range": 1.0
      }
     ]
    },
