@@ -231,7 +231,7 @@ NEON_HARBOR = [
 ]
 FIRST_LIGHT = [
   dict(camera=[[-1.5, 4.2, -3.8], [2, 1.2, -14]], lights="lamp", core="dark", cameras="white", cast=[at("jax", 6.4, -11, CORE, "Counter_Idle")]),
-  dict(camera=[[6.0, 2.6, -12.3], [7.6, 2.5, -10.8]], lights="lamp", core="dark", cameras="white", cast=[at("jax", 6.4, -10.4, (7.6, -11), "Idle_Talking")],
+  dict(camera=[[6.0, 2.6, -12.3], [7.6, 2.5, -10.8]], lights="lamp", core="dark", cameras="white", exposure=0.7, cast=[at("jax", 6.4, -10.4, (7.6, -11), "Idle_Talking")],
        props=[light(7.4, 2.5, -10.9, MAGENTA, 1.5, 2)]),
   dict(camera=[[5.0, 1.8, -8.6], [6.8, 1.1, -10.0]], lights="lamp", core="dark", cameras="white", exposure=0.8, cast=[sit("jax", 6.2, -10.3, (7.1, -9.6), seat=0.65, floor=F, pose="Sitting_Talking")],
        props=[stool(6.2, -10.3), light(7.2, 1.3, -9.3, AMBER, 1.0, 2.0)]),
@@ -410,7 +410,7 @@ STAGING = {
   dict(camera=None, cast=[]),
   # Next time.
   dict(camera=[[1, 3, 18], [1, 3.5, 3]], lights="blackout", auto=3.0, cast=[], props=[{"kind": "signals", "at": [-20, 0.15, 3], "count": 8, "spacing": 5}]),
-  dict(camera=[[-15.8, 1.7, 13.8], [-14, 1.3, 17]], auto=3.0,
+  dict(exposure=0.6, camera=[[-15.8, 1.7, 13.8], [-14, 1.3, 17]], auto=3.0,
        cast=[at("rook", -14, 16.4, (-14, 18), "Idle_LookAround", 0.15), at("kade", -14, 18.2, (-14, 16.4), "Idle", 0.15)],
        props=[{"kind": "market_stall", "at": [-14, 0.15, 17.4], "yaw": 180}, {"kind": "box", "at": [-14, 1.05, 16.85], "size": [0.3, 0.15, 0.2], "color": "#8a7a5a"}]),
   dict(camera=[[7.6, 0.5, 6.8], [6, 0.8, 5]], lights="blackout", cast=[at("hex", 6, 5, (9, 9), "Crouch_Idle", 0.15)], props=[light(6.3, 1.2, 5.6, MAGENTA, 1.5, 2)]),
@@ -420,7 +420,7 @@ STAGING = {
  "a2_static": [
   dict(camera=[[3, 4.5, 9], [0.5, 1.4, -4]], hide=["Garage/ShutterRolled"], cast=[],
        props=[{"kind": "shutter", "at": [0, F, -4.05], "open": 0.0}, light(2.2, 1.3, -3.6, CYAN, 2, 2)]),
-  dict(camera=[[6.0, 2.6, -12.3], [7.6, 2.5, -10.8]], lights="lamp", cast=[at("jax", 6.4, -10.4, (7.6, -11), "Idle_Talking")]),
+  dict(camera=[[6.0, 2.6, -12.3], [7.6, 2.5, -10.8]], lights="lamp", exposure=0.7, cast=[at("jax", 6.4, -10.4, (7.6, -11), "Idle_Talking")]),
   dict(camera=[[-5.0, 1.7, -12.0], [-8.6, 1.5, -15]], lights="lamp", door="open",
        cast=[at("rook", -8.7, -15, (-5, -12), "Idle_Talking"), at("jax", -5.4, -14.6, (-8.7, -15), "Idle")], props=[light(-8.2, 2.2, -14.4, AMBER, 2.5, 4)]),
   dict(camera=[[-7.7, 1.72, -14.4], [-8.7, 1.62, -15]], lights="lamp", door="open", cast=[at("rook", -8.7, -15, (-5.4, -14.6), "Idle")]),

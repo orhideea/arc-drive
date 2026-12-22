@@ -2941,6 +2941,7 @@
      }
     ],
     "map_labels": [],
+    "exposure": 0.65,
     "camera": [
      [
       -4.6,
@@ -5510,6 +5511,7 @@
     "tags": [],
     "lines": [],
     "map_labels": [],
+    "exposure": 0.55,
     "camera": [
      [
       6.5,

@@ -7024,6 +7024,7 @@
     "tags": [],
     "lines": [],
     "map_labels": [],
+    "exposure": 0.6,
     "camera": [
      [
       -15.8,
@@ -7673,6 +7674,7 @@
      ]
     ],
     "lights": "lamp",
+    "exposure": 0.7,
     "cast": [
      {
       "who": "jax",
@@ -10968,6 +10970,7 @@
     "lights": "lamp",
     "core": "dark",
     "cameras": "white",
+    "exposure": 0.7,
     "cast": [
      {
       "who": "jax",

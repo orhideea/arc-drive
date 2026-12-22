@@ -85,7 +85,7 @@ STAGING.update({
   dict(set="street", camera=[[-14, 2.2, 10], [10, 4, 8]], mood="day", cameras="white",
        cast=[at(who, x, z, (40, z), "Walk", STREET) for who, x, z in (("father", -6, 9), ("mother", -2, 11), ("child", 1, 9.5), ("guild", 5, 12))],
        props=GREEN_LIGHTS),
-  dict(camera=[[-4.6, 1.9, -13.4], [-5.5, 1.35, -17.1]], screen_text="HELIX", cast=[at("jax", -5.5, -15.2, (-5.5, -17), "Interact")],
+  dict(exposure=0.65, camera=[[-4.6, 1.9, -13.4], [-5.5, 1.35, -17.1]], screen_text="HELIX", cast=[at("jax", -5.5, -15.2, (-5.5, -17), "Interact")],
        props=[light(-4.2, 1.9, -16.6, CYAN, 2.0, 2)]),
   dict(camera=[[-5.5, 1.5, -13.4], [-5.5, 1.2, -15.2]], lights="lamp", screen_text="HELIX", cast=[at("jax", -5.5, -15.2, (-5.5, -17), "Interact")],
        props=[light(-5.5, 1.2, -14.9, CYAN, 2.0, 1.5)]),
@@ -177,7 +177,7 @@ STAGING.update({
  ],
  "a5_secret": [
   dict(camera=[[5.0, 1.7, -9.2], [7.1, 1.1, -11]], lights="lamp", cast=[], props=[snowglobe(7.0, 1.0, z, 0.08) for z in (-11.8, -11.5, -11.2, -10.9, -10.6)]),
-  dict(camera=[[6.5, 1.22, -11.2], [7.0, 1.12, -11.2]], lights="lamp", cast=[], props=[snowglobe(7.0, 1.0, -11.2, 0.08), light(6.8, 1.3, -11.2, "#ffffff", 1.0, 1.5)]),
+  dict(exposure=0.55, camera=[[6.5, 1.22, -11.2], [7.0, 1.12, -11.2]], lights="lamp", cast=[], props=[snowglobe(7.0, 1.0, -11.2, 0.08), light(6.8, 1.3, -11.2, "#ffffff", 1.0, 1.5)]),
   dict(camera=[[-5.5, 1.5, -15.4], [-5.5, 1.3, -17.15]], lights="off", screen_text="Hello again.", cast=[]),
  ],
 })
