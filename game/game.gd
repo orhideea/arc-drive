@@ -37,9 +37,9 @@ const ACTS_1_AND_2 := [
 	{"kind": "cutscene", "id": "invitation", "gives": "stable_core"},
 	{"kind": "fight", "id": "suit_test", "scene": SUIT_TEST, "title": "SUIT TEST"},
 	{
-		"kind": "race", "id": "grand_prix", "laps": 3, "rival_skill": 1.05, "rigged": true,
+		"kind": "race", "id": "grand_prix", "laps": 2, "rival_skill": 1.05, "rigged": true,
 		"title": "NEON HARBOR GRAND PRIX",
-		"subtitle": "Kettle Circuit, full layout  ·  3 laps  ·  Rain",
+		"subtitle": "Kettle Circuit, full layout  ·  2 laps  ·  Rain",
 		"body": "The biggest night of the season, on the Helix feed. Overclock promised it would be there. Expect the track to lie to you. Fit plating, firewall and the stable core to keep your car yours.",
 		"tip": "Red-magenta means Overclock. Cyan means you're safe.",
 		"objective": "Finish the race. Survive Overclock's interference.",

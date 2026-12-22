@@ -87,6 +87,8 @@ func surge_rival() -> void:
 	var standings: Array = race.get_standings()
 	var player_place: int = standings.find(race.player_racer)
 	var target_place := player_place - 1 if player_place > 0 else player_place + 1
+	if standings[target_place].finish_time >= 0.0:
+		return
 	var car: Car = standings[target_place].car
 	say("OVERCLOCK: %s deserves a little help." % car.name)
 	explain("surge", car.name)

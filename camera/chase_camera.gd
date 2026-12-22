@@ -21,9 +21,7 @@ extends Node3D
 ## centre it sits, and whether the target is hidden (for first person).
 const DRIVING_VIEWS := [
 	{"name": "CHASE", "distance": 7.0, "height": 1.6, "forward": 0.0, "left": 0.0, "hide_target": false},
-	{"name": "CLOSE CHASE", "distance": 4.2, "height": 1.2, "forward": 0.0, "left": 0.0, "hide_target": false},
 	{"name": "COCKPIT (FIRST PERSON)", "distance": 0.0, "height": 1.08, "forward": 0.05, "left": 0.38, "hide_target": false},
-	{"name": "HOOD", "distance": 0.0, "height": 1.05, "forward": 0.6, "left": 0.0, "hide_target": false},
 ]
 const WALKING_VIEWS := [
 	{"name": "THIRD PERSON", "distance": 4.5, "height": 1.6, "forward": 0.0, "left": 0.0, "hide_target": false},
