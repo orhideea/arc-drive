@@ -139,8 +139,7 @@ static func get_body_color(person: PersonScript, arrays: Array, i: int) -> Color
 			return person.shoe_color
 	var accent: bool = person.top_pattern == "split" and at.x > 0.0 \
 			or person.top_pattern in ["stripe", "chevron"] and at.y > 1.25 and at.y < 1.37
-	var open_front := absf(at.x) < 0.05 and at.z > 0.0
-	if ("jacket" in person.gear or "long_coat" in person.gear) and not open_front:
+	if "jacket" in person.gear or "long_coat" in person.gear:
 		return person.jacket_color
 	return person.accent_color if accent else person.top_color
 
