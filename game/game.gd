@@ -413,6 +413,9 @@ func new_game() -> void:
 func start_act(act: int) -> void:
 	reset_progress()
 	unlock_story_codex("Start")
+	# Walking, driving and fighting are taught in Act 1, so later acts don't open with them.
+	if act > 1:
+		flags.append_array(["controls_on_foot", "controls_driving", "controls_fight", "tip_hub_move"])
 	for skipped: Dictionary in SKIPPED_ACTS.slice(0, act - 1):
 		while current_step().kind != "credits":
 			apply_skipped_step(current_step())
