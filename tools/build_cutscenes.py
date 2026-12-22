@@ -207,9 +207,9 @@ NEON_HARBOR = [
               car(3.5, 0.6, 4, yaw=180, paint="#3b3b3f", neon="#ff1020"), red_light(3.5, 0.9, 4.5), red_light(2.62, 1.7, -0.75)],
        cast=[at("mother", -1.8, 2, (-3, 2), "Interact", 0), at("warden_white", 2.5, -1, (0, 4), "Idle", 0)]),
   # Kettle Circuit, nine years ago.
-  dict(set="circuit", camera=[[54.2, 2.0, -10.8], [52.4, 1.0, -12.8]], mood="night",
-       cast=[at("sol", 53.0, -12.6, (54.6, -10.4), "Idle_Talking", 0), sit("jax", 51.7, -12.6, (53, -12.6), seat=0.45, scale=0.75)],
-       props=[{"kind": "pit_desk", "at": [53, 0, -13.6], "yaw": 180}, {"kind": "box", "at": [51.7, 0.25, -12.6], "size": [0.6, 0.5, 0.6], "color": "#5a4a30"},
+  dict(set="circuit", camera=[[53.6, 2.5, -10.9], [52.2, 1.1, -12.7]], mood="night",
+       cast=[at("sol", 53.0, -12.6, (54.6, -10.4), "Idle_Talking", 0), sit("jax", 51.7, -12.6, (53, -12.6), seat=0.9, scale=0.75)],
+       props=[{"kind": "pit_desk", "at": [53, 0, -13.6], "yaw": 180}, {"kind": "box", "at": [51.7, 0.45, -12.6], "size": [0.6, 0.9, 0.6], "color": "#5a4a30"},
               car(54, 0.6, -5, paint=GOLD), PIT_ROW | {"at": [44, 0, -16]},
               light(54.2, 2.2, -11.0, "#ffd8a8", 2.0, 4)] + CIRCUIT_NIGHT),
   dict(set="circuit", camera=[[56.4, 1.55, -1.6], [54.3, 1.35, -3.4]], mood="night",
