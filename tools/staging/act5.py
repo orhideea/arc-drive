@@ -186,6 +186,23 @@ STAGING.update({
 HEART_ALLY_LINES = {"ROOK": "flag:rook_awake", "NOVA": "flag:nova_awake", "MARR": "flag:marr_awake", "KESTREL": "flag:route_signal"}
 
 
+# Lead-ins: a short build-up before the race and the final boss.
+STAGING.update({
+ "a5_lead_race": [
+  dict(camera=[[2.6, 2.0, 8], [0, 1.3, 1]], mood="day",
+       cast=[at("rook", -1, 2, (2, 8), "Celebration", 0.15), at("child", -1, 2, (2, 8), "Celebration", 1.55, 0.55),
+             at("mother", 1.6, 1.4, (2, 8), "Yes", 0.15), at("father", -3, 1, (2, 8), "Celebration", 0.15), at("jax", 0.8, 3.4, (0, 0), "Idle", 0.15)],
+       props=[{"kind": "box", "at": [x * 0.7, 3.4 - (x % 2) * 0.15, 0], "size": [0.35, 0.3, 0.03], "color": c, "energy": 0.6}
+              for x, c in zip(range(-7, 8), ["#ff1a8c", "#00e5ff", "#ffb040"] * 5)]),
+ ],
+ "a5_lead_boss": [
+  dict(set="studio", camera=[[0, 1.8, 5], [0, 1.5, -3]], mood="flux", cast=[at("jax_suit", 0, 0, (0, -5), "Idle", 0)],
+       props=[{"kind": "box", "at": [x, 2, -4], "size": [0.04, 4, 0.04], "color": CYAN, "energy": 3.0} for x in (-4, -2, 0, 2, 4)] +
+             [{"kind": "box", "at": [0, y, -4], "size": [8, 0.04, 0.04], "color": CYAN, "energy": 3.0} for y in (0.5, 2, 3.5)] + [light(0, 3, -2, MAGENTA, 3, 8)]),
+ ],
+})
+
+
 def assemble(cutscenes, videos):
     cutscenes["a5_morning"]["panels"] = videos["Previously on ARC//DRIVE"] + [EPISODE_TITLE(5, "The Globe")] + cutscenes["a5_morning"]["panels"]
     cutscenes["a5_outside"] = {"title": "Outside", "panels": videos["Outside"]}

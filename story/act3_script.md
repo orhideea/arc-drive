@@ -597,6 +597,42 @@ As in Episode 1, every fight and race gets a short build-up before any controls 
 - **Wings (drone battle).** On the garage roof, Kestrel’s combat drone unfolds for the first time while a red cloud of Helix drones pours along the tunnel towards Kettle Street. KESTREL: “Thirty of them, one of me. I like those odds, if you’re helping.”
 - **The Kettle 500.** The full grid lines up under the floodlights, the crowd sings, and the camera rigs on the light towers turn red-magenta one by one. ROOK (on the radio): “Spark, they’re all looking at you. Every camera on the track.”
 
+### Cutscene `a3_lead_red_light` — “Forty Seconds” (1 panels)
+
+**Panel 1** · EXT. KETTLE & 9TH CROSSING
+
+- CAPTION: The truck’s engine roars. Nobody is in the cab.
+- KESTREL: It’s heading for the bus stop. Forty seconds. Volt’s charged. Go!
+
+### Cutscene `a3_lead_pit` — “New Blood” (1 panels)
+
+**Panel 1** · INT. THE PIT
+
+- CAPTION: The crowd bangs the iron benches while Jax wheels the robot out onto the sand.
+- MOXIE: New blood from Kettle Street, folks! Let’s see if it lasts longer than the last one!
+- KESTREL: Drive it like you drive the suit: strike, block, and wait for the other machine to overreach.
+
+### Cutscene `a3_lead_forge` — “It Followed You” (1 panels)
+
+**Panel 1** · INT. THE SEALED FORGE
+
+- CAPTION: The sigil door closes behind Jax. Dust falls from the gallery ring above.
+- AUREL: It followed you down here. Remember the sigil I showed you. Trace it on its chest and the Helix will burn out of it.
+
+### Cutscene `a3_lead_wings` — “Thirty of Them” (1 panels)
+
+**Panel 1** · EXT. THE GARAGE ROOF
+
+- CAPTION: Kestrel’s combat drone unfolds for the first time as a red cloud of Helix drones pours along the tunnel.
+- KESTREL: Thirty of them, one of me. I like those odds, if you’re helping.
+
+### Cutscene `a3_lead_500` — “Every Camera” (1 panels)
+
+**Panel 1** · EXT. KETTLE CIRCUIT, THE GRID
+
+- CAPTION: The crowd sings under the floodlights. One by one, the cameras on the light towers turn red-magenta.
+- ROOK: Spark, they’re all looking at you. Every camera on the track.
+
 ## Quest guide: next steps, Episode 3
 
 Same rules as Episode 1. Each line is: **NEXT line** · marker · why.

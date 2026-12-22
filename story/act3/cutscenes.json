@@ -4424,5 +4424,530 @@
     ]
    }
   ]
+ },
+ "a3_lead_red_light": {
+  "title": "Forty Seconds",
+  "panels": [
+   {
+    "place": "KETTLE & 9TH CROSSING",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "The truck’s engine roars. Nobody is in the cab."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "It’s heading for the bus stop. Forty seconds. Volt’s charged. Go!"
+     }
+    ],
+    "map_labels": [],
+    "set": "place:kettle_crossing",
+    "camera": [
+     [
+      2,
+      1.8,
+      2
+     ],
+     [
+      -6,
+      1.2,
+      -2
+     ]
+    ],
+    "mood": "day",
+    "cast": [
+     {
+      "who": "jax_suit",
+      "at": [
+       -0.5,
+       0,
+       0
+      ],
+      "look": [
+       -7,
+       -2.2
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -6,
+       4.3,
+       -6
+      ],
+      "size": [
+       0.45,
+       0.95,
+       0.45
+      ],
+      "color": "#ff2020",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -6,
+       4.3,
+       6
+      ],
+      "size": [
+       0.45,
+       0.95,
+       0.45
+      ],
+      "color": "#ff2020",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       6,
+       4.3,
+       -6
+      ],
+      "size": [
+       0.45,
+       0.95,
+       0.45
+      ],
+      "color": "#ff2020",
+      "energy": 4.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       6,
+       4.3,
+       6
+      ],
+      "size": [
+       0.45,
+       0.95,
+       0.45
+      ],
+      "color": "#ff2020",
+      "energy": 4.0
+     },
+     {
+      "kind": "car",
+      "at": [
+       -7,
+       -0.04,
+       -2.2
+      ],
+      "yaw": 90,
+      "paint": "#e8e8ec",
+      "neon": "#ff1a8c"
+     }
+    ]
+   }
+  ]
+ },
+ "a3_lead_pit": {
+  "title": "New Blood",
+  "panels": [
+   {
+    "place": "THE PIT",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "The crowd bangs the iron benches while Jax wheels the robot out onto the sand."
+     },
+     {
+      "speaker": "MOXIE",
+      "text": "New blood from Kettle Street, folks! Let’s see if it lasts longer than the last one!"
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Drive it like you drive the suit: strike, block, and wait for the other machine to overreach."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:the_pit",
+    "camera": [
+     [
+      3,
+      2.4,
+      8
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ],
+    "mood": "",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -1,
+       0,
+       2
+      ],
+      "look": [
+       0,
+       -6
+      ],
+      "pose": "Push"
+     },
+     {
+      "who": "moxie",
+      "at": [
+       2,
+       0,
+       -3
+      ],
+      "look": [
+       0,
+       6
+      ],
+      "pose": "Idle_Talking"
+     }
+    ]
+   }
+  ]
+ },
+ "a3_lead_forge": {
+  "title": "It Followed You",
+  "panels": [
+   {
+    "place": "THE SEALED FORGE",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "The sigil door closes behind Jax. Dust falls from the gallery ring above."
+     },
+     {
+      "speaker": "AUREL",
+      "text": "It followed you down here. Remember the sigil I showed you. Trace it on its chest and the Helix will burn out of it."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:sealed_forge",
+    "camera": [
+     [
+      2.8,
+      1.8,
+      6
+     ],
+     [
+      0,
+      2,
+      -2
+     ]
+    ],
+    "cast": [
+     {
+      "who": "aurel",
+      "at": [
+       -1.4,
+       0,
+       3.6
+      ],
+      "look": [
+       0.8,
+       2.6
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "jax_suit",
+      "at": [
+       0.8,
+       0,
+       2.6
+      ],
+      "look": [
+       0,
+       -8
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "hex",
+      "at": [
+       0,
+       5.7,
+       -8.2
+      ],
+      "look": [
+       0,
+       2
+      ],
+      "pose": "Crouch_Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       0.8,
+       1.5,
+       2.0
+      ],
+      "color": "#00e5ff",
+      "energy": 2.5,
+      "range": 3
+     },
+     {
+      "kind": "light",
+      "at": [
+       0,
+       6.4,
+       -7.6
+      ],
+      "color": "#ff1a8c",
+      "energy": 2,
+      "range": 3
+     }
+    ]
+   }
+  ]
+ },
+ "a3_lead_wings": {
+  "title": "Thirty of Them",
+  "panels": [
+   {
+    "place": "THE GARAGE ROOF",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "Kestrel’s combat drone unfolds for the first time as a red cloud of Helix drones pours along the tunnel."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Thirty of them, one of me. I like those odds, if you’re helping."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      -2.6,
+      12.0,
+      -7.4
+     ],
+     [
+      3,
+      11.8,
+      4
+     ]
+    ],
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -0.5,
+       10.5,
+       -4.6
+      ],
+      "look": [
+       8,
+       30
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       0.6,
+       12.2,
+       -3.4
+      ],
+      "size": [
+       0.5,
+       0.18,
+       0.5
+      ],
+      "color": "#00e5ff",
+      "energy": 2.0
+     },
+     {
+      "kind": "drone",
+      "at": [
+       -6,
+       14,
+       8
+      ],
+      "color": "#ff2020",
+      "move": [
+       0,
+       0,
+       -2
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       -3,
+       15,
+       11
+      ],
+      "color": "#ff2020",
+      "move": [
+       0,
+       0,
+       -2
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       0,
+       14,
+       14
+      ],
+      "color": "#ff2020",
+      "move": [
+       0,
+       0,
+       -2
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       3,
+       15,
+       17
+      ],
+      "color": "#ff2020",
+      "move": [
+       0,
+       0,
+       -2
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       6,
+       14,
+       20
+      ],
+      "color": "#ff2020",
+      "move": [
+       0,
+       0,
+       -2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "a3_lead_500": {
+  "title": "Every Camera",
+  "panels": [
+   {
+    "place": "KETTLE CIRCUIT, THE GRID",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "The crowd sings under the floodlights. One by one, the cameras on the light towers turn red-magenta."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "Spark, they’re all looking at you. Every camera on the track."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:pit_lane",
+    "camera": [
+     [
+      -6,
+      3,
+      6
+     ],
+     [
+      6,
+      1,
+      -3
+     ]
+    ],
+    "mood": "",
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -2,
+       0,
+       2
+      ],
+      "look": [
+       6,
+       -3
+      ],
+      "pose": "Idle_TalkingPhone"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       0,
+       -0.04,
+       -3
+      ],
+      "yaw": 90,
+      "paint": "#4d525e",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "car",
+      "at": [
+       7,
+       -0.04,
+       -3
+      ],
+      "yaw": 90,
+      "paint": "#9a2b2b",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "car",
+      "at": [
+       14,
+       -0.04,
+       -3
+      ],
+      "yaw": 90,
+      "paint": "#2b4f9a",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "light",
+      "at": [
+       4,
+       6,
+       -6
+      ],
+      "color": "#ff2020",
+      "energy": 4,
+      "range": 12
+     }
+    ]
+   }
+  ]
  }
 }

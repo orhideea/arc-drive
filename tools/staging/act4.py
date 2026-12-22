@@ -184,6 +184,25 @@ VIDEO_STAGING.update({
 CHOICES.update({"Hex was purged in the fight": "flag:hex_purged", "not": "!flag:hex_purged"})
 
 
+# Lead-ins: a short build-up before each fight.
+STAGING.update({
+ "a4_lead_mercy": [
+  dict(set="place:mercy_entrance", camera=[[0, 1.8, 4], [0, 1.3, -8]], mood="",
+       cast=[at(who, x, z, (x, -20), "Idle", 0) for who, x, z in (("mother", -2, -6), ("scientist", 0, -6), ("father", 2, -6), ("child", -1, -8))],
+       props=[light(0, 2.6, -6, MAGENTA, 2.5, 6)]),
+ ],
+ "a4_lead_lights": [
+  dict(camera=[[0, 3.0, 10], [0, 3, -4]], mood="night", cast=[at("jax_suit", -0.6, 3, (0, 10), "Idle", 0.15)],
+       props=[{"kind": "drone", "at": [x, 3.2, 1], "color": CYAN} for x in (-2, 0, 2)]),
+ ],
+ "a4_lead_siege": [
+  dict(set="place:helix_tower", camera=[[2, 1.8, 6], [0, 2, -8]], mood="",
+       cast=[at("jax_suit", 0, 1, (0, -10), "Idle", 0)],
+       props=[{"kind": "drone", "at": [x, 2.5 + x % 2, -9], "color": "#ff1020", "move": [0, 0, 0.6]} for x in (-4, -2, 0, 2, 4)]),
+ ],
+})
+
+
 def assemble(cutscenes, videos):
     # The recap and the title open the act, before the noodle stall.
     cutscenes["a4_previously"] = {"title": "Previously on ARC//DRIVE", "panels": videos["Previously on ARC//DRIVE"] + [EPISODE_TITLE(4, "Contagion")]}

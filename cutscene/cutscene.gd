@@ -120,7 +120,7 @@ func _ready() -> void:
 	%Skip.pressed.connect(finish)
 	%Pause.pressed.connect(toggle_pause)
 	add_child(voice)
-	panels = load_panels(Game.current_step().id)
+	panels = load_panels(Game.lead_in if Game.lead_in != "" else Game.current_step().id)
 	# Build every set this cutscene needs now, so changing panels never stalls.
 	for panel: Dictionary in panels:
 		var set_name: String = panel.get("set", "street")
@@ -656,7 +656,10 @@ func finish() -> void:
 	# Stops autoplay from finishing a second time while the next scene loads.
 	set_process(false)
 	set_process_unhandled_input(false)
-	Game.complete_step()
+	if Game.lead_in != "":
+		Game.finish_lead_in()
+	else:
+		Game.complete_step()
 
 
 func _unhandled_input(event: InputEvent) -> void:

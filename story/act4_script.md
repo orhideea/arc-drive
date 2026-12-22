@@ -605,6 +605,29 @@ As in Episode 1, every fight gets a short build-up before any controls card appe
 - **Lights Out.** Back on Kettle Street, the lamps die in a wave that rolls down the tunnel. Kestrel’s squad of bots unfolds from the garage roof. KESTREL: “Every district that goes dark gets harder to win back. I’ll mark the closest one. Squad, with me.”
 - **Siege.** After the climb and a4\_tower, the floor shakes. Through the office glass, a swarm of drones rises from the Crown’s streets towards the Tower like smoke. KESTREL: “Everything it has left is coming here. Hold the floor for three minutes, then we go up.” ROOK (radio, from below): “We’ll keep them busy down here. Go!”
 
+### Cutscene `a4_lead_mercy` — “Perfectly Still” (1 panels)
+
+**Panel 1** · EXT. HELIX MERCY, THE FRONT DOORS
+
+- CAPTION: The doors slide open on their own. Patients and nurses stand in rows facing the wall, perfectly still. One turns its head.
+- KESTREL: They’re not attacking yet. When they do, purge them with E. Don’t hurt them. They’re still people.
+- ROOK: Pip’s on nine. I’m not leaving without her.
+
+### Cutscene `a4_lead_lights` — “Lights Out” (1 panels)
+
+**Panel 1** · EXT. KETTLE STREET
+
+- CAPTION: The lamps die in a wave that rolls down the tunnel. Kestrel’s squad of bots unfolds from the garage roof.
+- KESTREL: Every district that goes dark gets harder to win back. I’ll mark the closest one. Squad, with me.
+
+### Cutscene `a4_lead_siege` — “Like Smoke” (1 panels)
+
+**Panel 1** · INT. HELIX TOWER, THE TOP OFFICE
+
+- CAPTION: The floor shakes. Through the glass, drones rise from the Crown’s streets towards the Tower like smoke.
+- KESTREL: Everything it has left is coming here. Hold the floor for three minutes, then we go up.
+- ROOK: We’ll keep them busy down here. Go!
+
 ## Quest guide: next steps, Episode 4
 
 Same rules as Episode 1. Each line is: **NEXT line** · marker · why.

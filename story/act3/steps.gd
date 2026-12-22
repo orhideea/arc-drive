@@ -8,12 +8,12 @@ const DRONE_CUP := "res://levels/drone_cup/drone_cup.tscn"
 const STEPS := [
 	# Act 3: Hijack.
 	{"kind": "cutscene", "id": "a3_red_light"},
-	{"kind": "fight", "id": "red_light", "scene": RED_LIGHT, "title": "RED LIGHT", "objective": "Stop the truck."},
+	{"kind": "fight", "id": "red_light", "lead_in": "a3_lead_red_light", "scene": RED_LIGHT, "title": "RED LIGHT", "objective": "Stop the truck."},
 	{
 		"kind": "explore", "id": "the_pit", "title": "THE PIT", "done_flag": "pit_ready",
 		"goals": [
-			["seen_crossing", "door:kettle_crossing", "Kettle & 9th, the morning after. Through the alley at the east end"],
-			["pit_ready", "MagRailStation", "Moxie Calder's Pit, under the Lantern Market (mag-rail). Build a fight robot"],
+			["seen_crossing", "door:kettle_crossing", "Walk back to Kettle & 9th, through the alley at the east end.", "KESTREL: There's a memorial at the bus stop, and a Helix van repainting the road as if nothing happened."],
+			["pit_ready", "MagRailStation", "Find the Pit: mag-rail to the Lantern Market, then down the freight lift. Build a fight robot.", "KESTREL: The Pit's fighters know the old Guild tunnels better than anyone."],
 		],
 		"greeting": [
 			"KESTREL: We need a countermeasure for hijacked cars. That takes parts Helix won't sell us.",
@@ -21,12 +21,12 @@ const STEPS := [
 		],
 		"rook": ["ROOK: Six people, Spark. He said 'fault' like it was the weather."],
 	},
-	{"kind": "fight", "id": "pit_fight", "scene": PIT_FIGHT, "title": "THE PIT", "objective": "Win 3 bouts.", "gives": "pit_brawler_frame"},
+	{"kind": "fight", "id": "pit_fight", "lead_in": "a3_lead_pit", "scene": PIT_FIGHT, "title": "THE PIT", "objective": "Win 3 bouts.", "gives": "pit_brawler_frame"},
 	{
 		"kind": "explore", "id": "sealed_forge", "title": "THE SEALED FORGE", "done_flag": "sigil_3",
 		"goals": [
-			["met_aurel", "ManholeInspect", "Marr says the Guild could purge bad Flux. Climb down the Guild manhole"],
-			["sigil_3", "ManholeInspect", "Follow Aurel. Trace the three door sigils"],
+			["met_aurel", "ManholeInspect", "Open the Guild manhole on Kettle Street.", "KESTREL: It's been waiting for a Guild core for sixty years."],
+			["sigil_3", "ManholeInspect", "Follow Aurel's chalk arrows and trace the three door sigils.", "AUREL: Each sigil you learn opens one lock of the forge."],
 		],
 		"greeting": [
 			"MARR: The Guild knew how to purge corrupt Flux. The proof is under your street.",
@@ -35,21 +35,21 @@ const STEPS := [
 		"rook": ["ROOK: The Foundry tunnels? Kids used to dare each other to go down there. Nobody did."],
 	},
 	{"kind": "cutscene", "id": "a3_forge"},
-	{"kind": "fight", "id": "old_bones", "scene": FORGE_FIGHT, "title": "OLD BONES", "objective": "Defeat Hex.", "gives": "purge_sigil"},
+	{"kind": "fight", "id": "old_bones", "lead_in": "a3_lead_forge", "scene": FORGE_FIGHT, "title": "OLD BONES", "objective": "Defeat Hex.", "gives": "purge_sigil"},
 	{
 		"kind": "explore", "id": "wings", "title": "WINGS", "done_flag": "drone_ready",
-		"goals": [["drone_ready", "MagRailStation", "Kestrel has a body now. Moxie's Drone Cup, the Pit (mag-rail)"]],
+		"goals": [["drone_ready", "MagRailStation", "Launch Kestrel's combat drone at Moxie's Drone Cup, the Pit (mag-rail).", "KESTREL: I would like to learn these propellers before anyone is shooting at them."]],
 		"greeting": [
 			"KESTREL: Jax. I have a body. It's small. It has propellers. I keep looking at it.",
 			"KESTREL: Moxie's drone league is the safest place to test it. 'Safest' is relative.",
 		],
 		"rook": ["ROOK: Kestrel asked me if the propellers look okay. Twice. They look great, Kes."],
 	},
-	{"kind": "fight", "id": "drone_cup", "scene": DRONE_CUP, "title": "UNDERGROUND DRONE CUP", "objective": "Win 3 rounds."},
+	{"kind": "fight", "id": "drone_cup", "lead_in": "a3_lead_wings", "scene": DRONE_CUP, "title": "UNDERGROUND DRONE CUP", "objective": "Win 3 rounds."},
 	{"kind": "cutscene", "id": "a3_rook"},
 	{
 		"kind": "explore", "id": "rook_choice", "title": "ROOK", "done_flag": "rook_decided",
-		"goals": [["rook_decided", "Garage/RookTalk", "Decide what happens to Rook"]],
+		"goals": [["rook_decided", "Garage/RookTalk", "Decide what happens to Rook. Talk to Rook in the garage.", "KESTREL: The upload trace ran through Helix Mercy and ended in our garage."]],
 		"choice": {
 			"flag": "rook_decided",
 			"prompt": "Talk to Rook",
@@ -77,7 +77,7 @@ const STEPS := [
 		},
 	},
 	{
-		"kind": "race", "id": "kettle_500", "laps": 2, "rival_skill": 1.08, "rigged": false, "rook_away_unless": "rook_convinced",
+		"kind": "race", "id": "kettle_500", "lead_in": "a3_lead_500", "laps": 2, "rival_skill": 1.08, "rigged": false, "rook_away_unless": "rook_convinced",
 		"hijack": {"car": "Dex", "lap": 1, "flag": "stalled_hunter", "prompt": "HIJACKED CAR  ·  [E] fire Volt to stall it"},
 		"fused": {"car": "Sable", "lap": 2, "flag": "sable_purged", "prompt": "FUSED CAR  ·  [E] fire a purge pulse  ·  or outrun it"},
 		"title": "THE KETTLE 500",
@@ -85,7 +85,7 @@ const STEPS := [
 		"body": "The legal championship final. Helix has entered hunter cars running your own suspension. They'll stay on your line and try to put you in the wall. Win it, and stay alive.",
 		"tip": "Red-magenta car: hijacked. Pull alongside and press [E] to stall it with Volt.",
 		"objective": "Win the championship.",
-		"goals": [["", "Garage/Board", "The Kettle 500. Check the event board when you're ready"]],
+		"goals": [["", "Garage/Board", "Race the Kettle 500. Check the event board when you're ready.", "KESTREL: Helix has hunter cars on the grid. Win it, and stay alive."]],
 		"greeting": ["KESTREL: The Kettle 500. Kettle Circuit. This is the big one."],
 		"rook": ["ROOK: I'm on the wall tonight. I'm not going anywhere."],
 		"talk": {

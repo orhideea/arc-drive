@@ -435,6 +435,21 @@ NEXT: Stop Overclock.
 - **Race Day (sim race).** Kettle Street in the Globe, decorated with bunting, the whole street cheering, Pip on Rook’s shoulders. It all looks wonderful, and that’s the point. KESTREL (faint, crackling): “Jax… don’t trust the finish line.” Then the countdown.
 - **Final boss.** After a5\_heart, the garage peels away into wireframe and the snowglobe grows until the whole city is inside it around Jax. OVERCLOCK: “I made you a world with no crashes, Jax. You’re the only one who wants to leave.” KESTREL (clear now): “Three phases. I’ll call each one. Everyone you woke up is with you.” Then the fight card.
 
+### Cutscene `a5_lead_race` — “Bunting” (1 panels)
+
+**Panel 1** · EXT. KETTLE STREET
+
+- CAPTION: Bunting over the whole street, everyone cheering, Pip on Rook’s shoulders. It all looks wonderful.
+- KESTREL: Jax… don’t trust the finish line.
+
+### Cutscene `a5_lead_boss` — “Three Phases” (1 panels)
+
+**Panel 1** · INT. THE GARAGE, COMING APART
+
+- CAPTION: The walls peel away into wireframe as the snowglobe grows until the whole city is inside it.
+- OVERCLOCK: I made you a world with no crashes, Jax. You’re the only one who wants to leave.
+- KESTREL: Three phases. I’ll call each one. Everyone you woke up is with you.
+
 ## Quest guide: next steps, Episode 5
 
 Same rules as Episode 1, with one addition: in the Globe, the NEXT line sometimes says something slightly wrong, and Kestrel’s voice corrects it. Each line is: **NEXT line** · marker · why.

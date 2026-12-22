@@ -107,7 +107,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var next := next_step()
 	waypoint.target = next[0]
-	$Hud/Info.show_objective(Game.current_step().get("title", data.name), next[1])
+	var goal := Game.current_goal()
+	Game.why = "" if goal.is_empty() else goal[3]
+	$Hud/Info.show_objective(Game.current_step().get("title", data.name), next[1], Game.why)
 	if scenes_waiting.is_empty() or Messages.is_busy() or not player.can_move:
 		return
 	for scene: Dictionary in scenes_waiting:

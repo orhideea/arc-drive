@@ -620,6 +620,36 @@ As in Episode 1, every fight and race gets a short build-up the player can see a
 - **Sky Lanes Classic.** After the practice rail, the bikes are clamped onto the rail and the start platform swings out over the tunnel, 300 metres above the rooftops. DEX: “Don’t look down. I mean it, I looked down once and I’ve regretted it for three years.” Then the countdown.
 - **Hunted.** The walk home from the Circuit, on Kettle Street, with the player in control. The street lights go out one by one behind Jax. A lamp post creaks. KESTREL: “Jax. Something’s walking on the roofs, and it’s keeping pace with us.” Hex drops onto the road in front of them. HEX: “You’re the one it keeps talking about.” KESTREL: “I can’t find a way to win this. I’ve called Holloway. Ninety seconds. Stay alive.” Only then does the fight card appear, titled SURVIVE.
 
+### Cutscene `a2_lead_undertow` — “Slot Seven” (2 panels)
+
+**Panel 1** · EXT. FLOODED STORM DRAIN, UNDER THE LANTERN MARKET
+
+- CAPTION: Racers rev their engines in the black water while flares spit along the walls.
+- KADE: Slot seven, sweetheart. The boy with the torch will wave you in.
+
+**Panel 2** · EXT. THE STARTING LINE
+
+- KESTREL: Underground rules. They’re allowed to hit you, and you’re allowed to hit back. Try to enjoy that more than Rook will.
+
+### Cutscene `a2_lead_sky` — “Don’t Look Down” (1 panels)
+
+**Panel 1** · EXT. SKY LANES START PLATFORM, 300 METRES UP
+
+- CAPTION: The bikes clamp onto the rail and the platform swings out over the tunnel.
+- DEX: Don’t look down. I mean it. I looked down once and I’ve regretted it for three years.
+
+### Cutscene `a2_lead_hunted` — “Something on the Roofs” (2 panels)
+
+**Panel 1** · EXT. KETTLE STREET, THE WALK HOME
+
+- CAPTION: Behind Jax, the street lights go out one by one. A lamp post creaks.
+- KESTREL: Jax. Something’s walking on the roofs, and it’s keeping pace with us.
+
+**Panel 2** · EXT. KETTLE STREET
+
+- HEX: You’re the one it keeps talking about.
+- KESTREL: I can’t find a way to win this. I’ve called Holloway. Ninety seconds. Stay alive.
+
 ## Quest guide: next steps, Episode 2
 
 Same rules as the Episode 1 quest guide: one NEXT line at a time, a cyan marker with the distance, the why line under it in the pause menu, and Kestrel saying it aloud if the player stands still for 40 seconds. Each line below is: **NEXT line** · marker · why.

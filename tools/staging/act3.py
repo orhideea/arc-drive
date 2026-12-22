@@ -161,6 +161,31 @@ VIDEO_STAGING.update({
 })
 
 
+# Lead-ins: a short build-up before each fight or race.
+STAGING.update({
+ "a3_lead_red_light": [
+  dict(set="place:kettle_crossing", camera=[[2, 1.8, 2], [-6, 1.2, -2]], mood="day", cast=[at("jax_suit", -0.5, 0, (-7, -2.2), "Idle", 0)],
+       props=RED_LIGHTS + [TRUCK]),
+ ],
+ "a3_lead_pit": [
+  dict(set="place:the_pit", camera=[[3, 2.4, 8], [0, 1, 0]], mood="", cast=[at("jax", -1, 2, (0, -6), "Push", 0), at("moxie", 2, -3, (0, 6), "Idle_Talking", 0)]),
+ ],
+ "a3_lead_forge": [
+  dict(set="place:sealed_forge", camera=[[2.8, 1.8, 6], [0, 2, -2]],
+       cast=[at("aurel", -1.4, 3.6, (0.8, 2.6), "Idle_Talking", 0), at("jax_suit", 0.8, 2.6, (0, -8), "Idle", 0), at("hex", 0, -8.2, (0, 2), "Crouch_Idle", 5.7)],
+       props=[light(0.8, 1.5, 2.0, CYAN, 2.5, 3), light(0, 6.4, -7.6, MAGENTA, 2, 3)]),
+ ],
+ "a3_lead_wings": [
+  dict(camera=[[-2.6, 12.0, -7.4], [3, 11.8, 4]], cast=[at("jax", -0.5, -4.6, (8, 30), "Idle", ROOF)],
+       props=[KESTREL_DRONE | {"at": [0.6, 12.2, -3.4]}] + [{"kind": "drone", "at": [x, 14 + x % 2, 14 + x], "color": RED, "move": [0, 0, -2]} for x in (-6, -3, 0, 3, 6)]),
+ ],
+ "a3_lead_500": [
+  dict(set="place:pit_lane", camera=[[-6, 3, 6], [6, 1, -3]], mood="", cast=[at("rook", -2, 2, (6, -3), "Idle_TalkingPhone", 0)],
+       props=[car(x, 0.6, -3, paint=p) for x, p in ((0, "#4d525e"), (7, "#9a2b2b"), (14, "#2b4f9a"))] + [light(4, 6, -6, RED, 4, 12)]),
+ ],
+})
+
+
 def assemble(cutscenes, videos):
     script = dict(sections(read_script(sys.argv[1])))
     forge = cutscenes["a3_forge"]["panels"]

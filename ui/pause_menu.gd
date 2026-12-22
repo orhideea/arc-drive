@@ -89,6 +89,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func pause() -> void:
 	var in_event := get_tree().current_scene.scene_file_path not in [Game.HUB, Game.PLACE]
 	%Next.text = "NEXT:  " + Game.objective if Game.objective != "" else ""
+	if Game.objective != "" and Game.why != "":
+		%Next.text += "\n" + Game.why
 	%Restart.visible = in_event
 	%QuitToGarage.visible = in_event
 	%SkipTraining.visible = get_tree().current_scene.scene_file_path == Game.SUIT_TEST

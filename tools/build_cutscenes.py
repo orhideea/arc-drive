@@ -641,6 +641,29 @@ def label_actors(panel):
                 break
 
 
+# Lead-ins: a short build-up before each race or fight.
+STAGING.update({
+ "a2_lead_undertow": [
+  dict(set="place:lantern_market", camera=[[3, 2.2, -4], [0, 1, -12]], mood="kettle",
+       cast=[at("child", -2, -10, (0, -4), "Idle_Torch", 0, 0.6), at("kade", 2, -10, (0, -4), "Idle_Talking", 0)],
+       props=[car(-4, 0.6, -12, yaw=0, paint="#9a2b2b"), car(4, 0.6, -12, yaw=0, paint="#2b4f9a"), {"kind": "fire", "at": [-6, 0, -9]}, {"kind": "fire", "at": [6, 0, -9]}]),
+  dict(set="place:lantern_market", camera=[[0, 1.6, -5], [0, 1, -12]], mood="kettle", cast=[at("jax", 0.6, -9, (0, -4), "Idle", 0)],
+       props=[car(-1.6, 0.6, -10, yaw=0), {"kind": "fire", "at": [5, 0, -10]}]),
+ ],
+ "a2_lead_sky": [
+  dict(set="place:sky_lanes", camera=[[2.6, 1.9, 4], [0, 1.0, 0]], mood="",
+       cast=[at("jax", -0.8, 0.5, (2, 4), "Idle_LookAround", 0), at("dex", 0.9, 0.2, (-0.8, 0.5), "Idle_Talking", 0)]),
+ ],
+ "a2_lead_hunted": [
+  dict(camera=[[0, 2.0, 9], [0, 2.2, -2]], mood="night", cast=[at("jax", 0, 3, (0, 10), "Idle_LookAround", 0.15)],
+       props=[{"kind": "traffic_camera", "at": [3, 0, -1]}]),
+  dict(camera=[[1.6, 1.6, 6], [0, 1.3, 0]], mood="night",
+       cast=[at("hex", 0, -0.5, (0, 6), "Crouch_Idle", 0.15), at("jax", 0.6, 3.6, (0, -0.5), "Idle", 0.15)],
+       props=[light(0, 2.5, 0.6, MAGENTA, 3, 5)]),
+ ],
+})
+
+
 # Acts 3 to 5 each keep their staging in tools/staging/actN.py, which adds to STAGING and
 # VIDEO_STAGING using the helpers above, and defines assemble(cutscenes, videos) to put the
 # videos in place. Their cutscenes go to story/actN/cutscenes.json.

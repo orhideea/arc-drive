@@ -50,23 +50,6 @@ const STEP_GREETINGS := {
 ## Places with their own door on Kettle Street, built from story/places.json.
 const DOOR_SIZE := Vector2(1.2, 2.3)
 
-## What to do next in the garage, in order, for each race. Each goal is done once its flag
-## is set: [flag, the thing to go to, what the HUD says].
-const GOALS := {
-	"qualifier": [
-		["talked_rook_qualifier", "Garage/RookTalk", "Talk to Rook, by the car in the garage"],
-		["opened_garage_qualifier", "Garage/CarOnLift", "Look over the car on the lift"],
-		["", "Garage/Board", "Use the NEXT EVENT board by the garage door to race"],
-	],
-	"grand_prix": [
-		["talked_rook_grand_prix", "Garage/RookTalk", "Talk to Rook, by the car in the garage"],
-		["seen_pip", "MagRailStation", "Take the mag-rail at the station to Helix Mercy and visit Pip"],
-		["seen_marr_cemetery", "MagRailStation", "Take the mag-rail at the station to Kettle Cemetery and meet Marr"],
-		["terminal_hacked", "Garage/Terminal", "Trace Overclock on the garage terminal"],
-		["opened_garage_grand_prix", "Garage/CarOnLift", "Fit the stable core and shielding at the car on the lift"],
-		["", "Garage/Board", "Use the NEXT EVENT board by the garage door to race"],
-	],
-}
 ## Kestrel's first words when the player arrives, so someone new knows where they are.
 const FIRST_VISIT_LINES := [
 	"KESTREL: Hello, Jax. This is your garage on Kettle Street, under the old overpass.",
@@ -159,24 +142,24 @@ func put_back_on_street() -> void:
 
 
 ## Points the marker and the HUD at the first goal not done yet.
-## Act 1's goals are listed here; later acts keep theirs in the story step itself.
 func update_goal() -> void:
 	var step: Dictionary = Game.current_step()
-	goal_target = null
-	for goal in step.get("goals", GOALS.get(step.get("id", ""), [])):
-		if goal[0] == "" or not Game.has_flag(goal[0]):
-			var target: String = goal[1]
-			goal_target = doors[target.trim_prefix("door:")] if target.begins_with("door:") else get_node(target)
-			var text: String = goal[2]
-			if step.has("clues"):
-				text += "\nClues found: %d / %d" % [Game.clues_found(), step.clues.size()]
-			if step.has("routes"):
-				var routes_done: int = step.routes.filter(Game.has_flag).size()
-				text += "\nEscape routes done: %d / %d" % [routes_done, step.routes.size()]
-			$HubHud/Info.show_objective(step.get("title", ""), text)
-			Game.objective = goal[2]
-			return
-	$HubHud/Info.show_objective(step.get("title", ""), step.get("objective", "Look around Kettle Street."))
+	var goal := Game.current_goal()
+	if goal.is_empty():
+		goal_target = null
+		$HubHud/Info.show_objective(step.get("title", ""), step.get("objective", "Look around Kettle Street."), step.get("why", ""))
+		return
+	var target: String = goal[1]
+	goal_target = doors[target.trim_prefix("door:")] if target.begins_with("door:") else get_node(target)
+	var text: String = goal[2]
+	if step.has("clues"):
+		text += "\nClues found: %d / %d" % [Game.clues_found(), step.clues.size()]
+	if step.has("routes"):
+		var routes_done: int = step.routes.filter(Game.has_flag).size()
+		text += "\nEscape routes done: %d / %d" % [routes_done, step.routes.size()]
+	$HubHud/Info.show_objective(step.get("title", ""), text, goal[3])
+	Game.objective = goal[2]
+	Game.why = goal[3]
 
 
 func greet(step: Dictionary) -> void:
