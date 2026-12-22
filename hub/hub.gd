@@ -192,7 +192,10 @@ func add_doors() -> void:
 		door.position = Place.to_vector(info.at)
 		add_child(door)
 		var swinging: Door = null
-		if info.get("seat", false):
+		if info.get("ladder", false):
+			# Nothing to build: the street already has its sealed ladders.
+			pass
+		elif info.get("seat", false):
 			door.add_child(Furniture.make("stoolBar", 0.75, Color(0.6, 0.45, 0.35)))
 		else:
 			swinging = add_door(door, Color.html(info.color))

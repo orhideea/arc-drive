@@ -276,6 +276,7 @@ static func find_option(choice: Dictionary, id: String) -> Dictionary:
 
 ## The room, its props, signs and lights, and the set dressing that fits it.
 func build() -> void:
+	var size := to_vector(data.size)
 	build_room()
 	for prop: Dictionary in data.get("props", []):
 		add_prop(prop)
@@ -284,6 +285,10 @@ func build() -> void:
 	for light: Dictionary in data.get("lights", []):
 		add_light(light)
 	DRESSING.new(self, data).dress()
+	if data.get("rain", false):
+		var rain := Node3D.new()
+		PROPS.add_rain(rain, Vector3(size.x, 12, size.z))
+		add_child(rain)
 
 
 ## The floor, and walls with a ceiling indoors. Open-air places get invisible walls instead.
@@ -498,11 +503,20 @@ func _on_race() -> void:
 		Messages.say(data.race_at.get("not_now", "ROOK: No race tonight, Spark."))
 
 
+## Goes back to Kettle Street, or on to the place the exit leads to, once any flag it
+## needs is set.
 func leave() -> void:
+	if data.exit.has("needs") and not Game.has_flag(data.exit.needs):
+		Messages.say(data.exit.needs_note)
+		return
 	if exit_door:
 		player.can_move = false
 		exit_door.open()
 		await exit_door.tween.finished
+	if data.exit.has("place"):
+		var next: Dictionary = load_places()[data.exit.place]
+		Game.go_to_place(data.exit.place, next.name, next.subtitle)
+		return
 	Game.arrive_at = data.exit.spot
 	Loading.go_to(Game.HUB)
 

@@ -106,8 +106,8 @@ const ACTS_1_AND_2 := [
 		"kind": "race", "id": "sky_lanes", "lead_in": "a2_lead_sky", "laps": 2, "rival_skill": 1.0, "rigged": false,
 		"venue": "sky_lanes", "win_place": 3, "look": "sky", "crash": {"car": "Dex", "lap": 2, "flag": "helped_dex"},
 		"title": "SKY LANES CLASSIC",
-		"subtitle": "Mag-rails between the towers  ·  2 laps",
-		"body": "The first sanctioned race of the season, 300 metres up between the towers. Dex Varga is back and bet you a dinner he beats you.",
+		"subtitle": "Mag-rails across the top of the tunnel  ·  2 laps",
+		"body": "The first sanctioned race of the season, 300 metres above the Kettle's rooftops. Dex Varga is back and bet you a dinner he beats you.",
 		"tip": "Lean into the corners. Boost on the straights.",
 		"objective": "Finish in the top 3.",
 		"goals": [["", "MagRailStation", "Ride to the Sky Lanes stop and race the Sky Lanes Classic.", "KESTREL: Dex will be on the start platform. It's the first sanctioned race of the season."]],
@@ -448,6 +448,10 @@ func continue_story() -> void:
 			start_event()
 		"race" when current_step().get("start_now", false):
 			start_event()
+		"explore" when current_step().has("start_place"):
+			# A step that carries on where the last one ended, such as inside the Crown.
+			var place: Dictionary = StoryData.load_file("places.json")[current_step().start_place]
+			go_to_place(current_step().start_place, place.name, place.subtitle)
 		_:
 			Loading.go_to(HUB)
 

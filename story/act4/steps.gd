@@ -48,6 +48,12 @@ const STEPS := [
 	{"kind": "cutscene", "id": "a4_marr"},
 	{"kind": "fight", "id": "marr_choice", "scene": MARR_CHOICE, "title": "ILSE"},
 	{
+		"kind": "explore", "id": "the_climb", "title": "THE CLIMB", "done_flag": "reached_crown",
+		"goals": [["reached_crown", "door:crown_climb", "Climb the ladder shaft in the back court of Kettle Street.", "KESTREL: The Tower's in the Crown. This is the only way up."]],
+		"greeting": ["KESTREL: The Tower is in the Crown, and nothing runs between the cities. There is one way up: the sealed ladder."],
+		"rook": ["ROOK: Up the ladder? Spark, nobody's been up there in sixty years. Bring me back some sky."],
+	},
+	{
 		"kind": "fight", "id": "tower_atrium", "only_if": "tower_by_force", "scene": PUPPET_FIGHT,
 		"title": "HELIX TOWER\nNo codes. The atrium, the hard way.",
 		"stage": "helix_tower", "start": [0, 0.3, 19], "facing": 0,
@@ -66,8 +72,8 @@ const STEPS := [
 		],
 	},
 	{
-		"kind": "explore", "id": "tower", "title": "HELIX TOWER", "done_flag": "found_solenne",
-		"goals": [["found_solenne", "MagRailStation", "Helix Tower. Find Solenne, floor 120 (mag-rail)"]],
+		"kind": "explore", "id": "tower", "start_place": "helix_tower", "title": "HELIX TOWER", "done_flag": "found_solenne",
+		"goals": [["found_solenne", "door:crown_climb", "Get into Helix Tower and find Solenne on floor 120.", "KESTREL: Solenne has stopped answering anyone. Overclock's core is in the spire."]],
 		"greeting": ["KESTREL: Helix Tower. A hundred and twenty floors. Overclock's core is in the spire. Solenne has stopped answering anyone."],
 		"rook": ["ROOK: Pip's watching the Tower from her hospital bed. She says the lights are wrong. Go."],
 	},

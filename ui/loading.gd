@@ -26,7 +26,7 @@ const PLACES := {
 	"res://levels/pit_fight/pit_fight.tscn": ["THE PIT", "Under the Lantern Market. Moxie Calder's robot fights.", "circuit", ""],
 	"res://levels/forge_fight/forge_fight.tscn": ["THE SEALED FORGE", "Under Kettle Street. Something on the rim.", "circuit", ""],
 	"res://levels/drone_cup/drone_cup.tscn": ["THE PIT", "The Underground Drone Cup.", "circuit", ""],
-	"res://levels/mercy/mercy.tscn": ["HELIX MERCY", "A hospital up in the Crown, at the top of the Spine lift. The care is excellent, if your plan covers it.", "mercy", "Press Tab to open the codex whenever a name or place is new to you."],
+	"res://levels/mercy/mercy.tscn": ["HELIX MERCY", "Helix's clinic in the Kettle, at the far end of the tunnel. The care is excellent, if your plan covers it.", "mercy", "Press Tab to open the codex whenever a name or place is new to you."],
 	"res://levels/lights_out/lights_out.tscn": ["LIGHTS OUT", "Kestrel's infection map", "mercy", ""],
 	"res://levels/inside/inside.tscn": ["JAX'S GARAGE", "The workbench. Hold still.", "garage", ""],
 	"res://levels/marr_choice/marr_choice.tscn": ["OLD HELIX LAB", "Pier Four", "mercy", ""],

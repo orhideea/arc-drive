@@ -2257,7 +2257,7 @@
  },
  "hospital_act3": {
   "name": "HELIX MERCY",
-  "dressing": ["clinical", "crown"],
+  "dressing": ["clinical"],
   "subtitle": "Floor 9, the new Helix heart program",
   "reach": "train",
   "stop": "Helix Mercy hospital",
@@ -2319,6 +2319,9 @@
   ],
   "facing": 0,
   "props": [
+   {"box": [2.4, 1.5, 0.05], "at": [1.0, 1.8, -12.95], "color": "#8ac8ff", "glow": true, "solid": false},
+   {"box": [2.4, 0.55, 0.06], "at": [1.0, 1.32, -12.93], "color": "#4a9a50", "glow": true, "solid": false},
+   {"box": [2.6, 0.08, 0.1], "at": [1.0, 0.99, -12.92], "color": "#d8dde4", "glow": false, "solid": false},
    {
     "box": [
      3.2,
@@ -2672,7 +2675,7 @@
     ],
     "prompt": "Look out of the window",
     "lines": [
-     "From up here, the Kettle is just steam and lights. You can't see the people at all."
+     "It isn't a window. It's a screen showing the Crown's gardens in sunshine, on a loop. The same bird lands on the same branch every forty seconds. Pip says it's the best view in the Kettle."
     ]
    },
    {
