@@ -3223,7 +3223,8 @@
   0.8
  ],
  "dressing": [
-  "crown"
+  "crown",
+  "helix"
  ],
  "outdoor": true,
  "spawn": [
@@ -3291,7 +3292,7 @@
     15,
     -23.5
    ],
-   "color": "#eef2f8"
+   "color": "#7f9cc0"
   },
   {
    "box": [
@@ -3312,8 +3313,8 @@
    "text": "HELIX TOWER",
    "at": [
     0,
-    4.6,
-    -21.9
+    5.3,
+    -21.7
    ],
    "size": 0.02,
    "color": "#2a3a50"

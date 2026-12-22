@@ -16,6 +16,7 @@ const CrownCity := preload("res://places/crown_city.gd")
 ##   "street"      outdoors: kerbs, puddles, street lamps and lit buildings past the edges
 ##   "cemetery"    outdoors: a stone wall with iron railings, trees and the city beyond
 ##   "sky"         outdoors, high up: railings, and towers rising out of the drop all round
+##   "helix"       the entrance of Helix Tower at the far end of its boulevard
 ##   "crown"       up in the Crown: daylight through tall windows indoors; outdoors, the
 ##                 white and glass city of places/crown_city.gd in every direction
 ## Outdoor places with no list get "street".
@@ -81,6 +82,8 @@ func dress() -> void:
 				add_sky()
 			"crown":
 				add_crown()
+			"helix":
+				add_helix_entrance()
 
 
 ## Notes where the props stand and where people and spots are, so nothing is put there.
@@ -422,6 +425,60 @@ func add_crown() -> void:
 		place.add_child(CrownCity.new(half, data.dressing.has("sky")))
 	else:
 		add_daylight_windows()
+
+
+## The front of Helix Tower at the far end, built over the tower's block and the doors in
+## it: a glass wall between white pylons, a portal with a canopy and Helix's double helix,
+## wings to either side and the tower stepping up to a spire.
+func add_helix_entrance() -> void:
+	var white := paint(Color(0.93, 0.94, 0.96))
+	var glass := Surfaces.tinted(Surfaces.WHITE_PANEL, Color(0.34, 0.5, 0.68)).duplicate() as StandardMaterial3D
+	glass.metallic = 0.7
+	glass.roughness = 0.08
+	var light := glow(Color(0.45, 0.85, 1), 2.0)
+	var face := -half.z
+	# Mullions and floor bands over the glass of the block.
+	for i in range(-4, 5):
+		box(Vector3(0.12, 24.0, 0.12), Vector3(i * 1.2, 18.0, face + 0.05), white)
+	for floor_number in range(2, 9):
+		box(Vector3(10.2, 0.25, 0.2), Vector3(0, floor_number * 3.6, face + 0.05), white)
+	for side: float in [-1.0, 1.0]:
+		# The pylons, with a line of light up each.
+		box(Vector3(1.4, 36.0, 1.6), Vector3(side * 5.7, 18.0, face - 0.4), white)
+		box(Vector3(0.14, 34.0, 0.1), Vector3(side * 5.7, 18.0, face + 0.45), light)
+		cylinder(0.12, 6.0, Vector3(side * 5.7, 39.0, face - 0.4), white)
+		# The wings, set back from the front.
+		box(Vector3(8.0, 11.0, 3.0), Vector3(side * 10.5, 5.5, face - 2.0), glass)
+		for y: float in [3.8, 7.4, 11.0]:
+			box(Vector3(8.4, 0.35, 3.4), Vector3(side * 10.5, y, face - 2.0), white)
+		for x: float in [7.6, 10.5, 13.4]:
+			box(Vector3(0.3, 11.0, 0.3), Vector3(side * x, 5.5, face - 0.4), white)
+		# The portal: two round columns, the glass doors and their tall handles.
+		cylinder(0.28, 3.7, Vector3(side * 2.2, 1.85, face + 0.35), white)
+		box(Vector3(1.35, 3.2, 0.06), Vector3(side * 0.72, 1.62, face + 0.22), glass)
+		box(Vector3(0.06, 1.2, 0.08), Vector3(side * 0.16, 1.5, face + 0.3), white)
+		box(Vector3(0.1, 3.4, 0.14), Vector3(side * 1.48, 1.7, face + 0.22), white)
+	box(Vector3(0.06, 3.2, 0.1), Vector3(0, 1.62, face + 0.24), white)
+	box(Vector3(6.4, 0.35, 1.7), Vector3(0, 3.85, face + 0.85), white)
+	box(Vector3(5.8, 0.05, 1.3), Vector3(0, 3.65, face + 0.85), light)
+	box(Vector3(6.4, 0.08, 0.08), Vector3(0, 4.05, face + 1.72), light)
+	# A pale step before the doors.
+	box(Vector3(5.6, 0.04, 2.6), Vector3(0, 0.02, face + 1.4), white)
+	# The double helix above the name.
+	for i in 40:
+		var turn := i * 0.32
+		var y := 6.6 + i * 0.16
+		for strand: float in [0.0, PI]:
+			sphere(0.14, Vector3(sin(turn + strand) * 0.9, y, face + 0.35 + cos(turn + strand) * 0.2), light)
+		if i % 4 == 0:
+			box(Vector3(absf(sin(turn)) * 1.8 + 0.1, 0.06, 0.06), Vector3(0, y, face + 0.35), white)
+	# The tower above, stepping in to a spire.
+	var base := 30.0
+	for tier: Array in [[8.0, 18.0], [6.0, 16.0], [4.0, 14.0]]:
+		box(Vector3(tier[0], tier[1], 3.0), Vector3(0, base + tier[1] / 2.0, face - 1.6), glass)
+		box(Vector3(tier[0] + 0.8, 0.6, 3.6), Vector3(0, base + tier[1], face - 1.6), white)
+		base += tier[1]
+	cylinder(0.3, 22.0, Vector3(0, base + 11.0, face - 1.6), white)
 
 
 ## A row of tall windows down one long wall, bright with the daylight outside.

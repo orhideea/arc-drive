@@ -10,7 +10,7 @@ var batches := {}
 
 func _init() -> void:
 	meshes["box"] = BoxMesh.new()
-	meshes["drum"] = cylinder_mesh(1.0, 14)
+	meshes["drum"] = cylinder_mesh(1.0, 10)
 	var ball := SphereMesh.new()
 	ball.radius = 1.0
 	ball.height = 2.0

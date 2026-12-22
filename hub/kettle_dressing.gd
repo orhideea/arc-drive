@@ -1,6 +1,7 @@
 extends Node3D
 const Surfaces := preload("res://materials/surfaces.gd")
 const City := preload("res://hub/kettle_city.gd")
+const Streetfront := preload("res://hub/kettle_streetfront.gd")
 ## Dresses Kettle Street and Jax's garage on top of hub.tscn.
 ##
 ## The Kettle is a whole city underground, built in one giant tunnel: its roof is the
@@ -114,6 +115,16 @@ func _ready() -> void:
 	add_loft()
 	add_posters()
 	add_grime()
+	skip_small_things()
+
+
+## Tools, clutter and other small things cast no shadow worth drawing and can't be made out
+## from far down the street, which keeps the frame rate up.
+func skip_small_things() -> void:
+	for part: MeshInstance3D in hub.find_children("*", "MeshInstance3D", true, false):
+		if part.mesh and (part.global_basis * part.get_aabb().size).length() < 0.8:
+			shadowless(part)
+			part.visibility_range_end = 40.0
 
 
 func _process(delta: float) -> void:
@@ -163,6 +174,7 @@ func build_tunnel() -> void:
 		shadowless(run)
 
 	add_child(City.new())
+	add_child(Streetfront.new())
 	add_street_ends()
 	for mouth: Array in [[Vector3(-TUNNEL_END, 0, 20), 90.0, 40.0], [Vector3(TUNNEL_END, 0, -60), -90.0, 40.0],
 			[Vector3(-260, 0, TUNNEL_NORTH), 0.0, 30.0], [Vector3(150, 0, TUNNEL_NORTH), 0.0, 30.0],
@@ -197,8 +209,8 @@ func add_street_ends() -> void:
 			var chunk := box(self, Vector3(dice.randf_range(0.6, 2.2), dice.randf_range(0.4, 1.4), dice.randf_range(0.6, 2.2)),
 					Vector3(side * dice.randf_range(65, 75), 0.3, dice.randf_range(-1, 17)), rubble)
 			chunk.rotation = Vector3(dice.randf_range(-0.3, 0.3), dice.randf() * TAU, dice.randf_range(-0.3, 0.3))
-		var fence := paint(Color(0.55, 0.57, 0.6, 0.5), 0.0, 0.6)
-		shadowless(box(self, Vector3(0.05, 3.0, 26), Vector3(side * 62.1, 7.5, 8), fence))
+		for y: float in [6.1, 7.5, 8.9]:
+			shadowless(box(self, Vector3(0.05, 0.08, 26), Vector3(side * 62.1, y, 8), paint(STEEL, 0.0, 0.6)))
 		for z in range(-5, 22, 3):
 			box(self, Vector3(0.1, 3.0, 0.1), Vector3(side * 62.1, 7.5, z), paint(STEEL, 0.0, 0.6))
 		# The invisible wall: from the north buildings to the south ones, far above a jump.

@@ -8,7 +8,7 @@
 resource_name = "wet_asphalt"
 albedo_color = Color(0.8, 0.8, 0.85, 1)
 albedo_texture = ExtResource("1")
-roughness = 0.3
+roughness = 0.16
 roughness_texture = ExtResource("3")
 normal_enabled = true
 normal_scale = 0.7
