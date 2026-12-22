@@ -549,7 +549,10 @@ def parse_rows(panel, rows):
             panel["lines"].append({"speaker": "CAPTION", "text": row.strip("()")})
             continue
         speaker, _, words = row.partition(": ")
-        if speaker in ("SET", "LIGHT", "IN FRAME", "PICTURE"):
+        # Speakers are written in capitals, so any other line is a note on the picture.
+        name = re.sub(r"\(.*?\)", "", speaker).strip()
+        is_note = not words or (name != name.upper() and speaker != "Under it, smaller")
+        if is_note or speaker in ("SET", "LIGHT", "IN FRAME", "PICTURE"):
             panel["notes"].append(row)
         elif speaker == "CHAPTER":
             # Shown small in the corner of a video, like a documentary's chapter title.

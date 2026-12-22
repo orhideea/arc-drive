@@ -535,16 +535,12 @@
    {
     "place": "KETTLE & 9TH CROSSING, 8:05 A.M.",
     "notes": [
-     "A wide, busy crossing in morning sun. Kids in school uniforms, commuters with coffee, a mag-rail overhead. Every traffic light glows red. Hundreds of cars wait."
+     "A wide, busy crossing in morning sun. Kids in school uniforms, commuters with coffee, a mag-rail overhead. Every traffic light glows red. Hundreds of cars wait.",
+     "No caption. The morning commute and the open noodle stalls show that it’s early morning in the Kettle."
     ],
     "sfx": "",
     "tags": [],
-    "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "No caption. The morning commute and the open noodle stalls show that it’s early morning in the Kettle."
-     }
-    ],
+    "lines": [],
     "map_labels": [],
     "set": "place:kettle_crossing",
     "camera": [
@@ -4151,7 +4147,12 @@
    {
     "place": "BEHIND THE GARAGE",
     "notes": [
-     "Marr alone in the alley, still in bloody gloves, holding an old Helix phone. Its screen glows red-magenta."
+     "Marr alone in the alley, still in bloody gloves, holding an old Helix phone. Its screen glows red-magenta.",
+     "Title card: END OF ACT 3 — HIJACK · ACT 4 — CONTAGION",
+     "Next time on ARC//DRIVE (silent, quick cuts)",
+     "A noodle stall where two customers freeze mid-bite, their implants glowing.",
+     "Pip’s empty hospital bed, the drip line swinging.",
+     "Marr’s gloved hand closing on an old Helix phone. CAPTION: Episode 4 — Contagion."
     ],
     "sfx": "",
     "tags": [],

@@ -743,15 +743,12 @@
    {
     "place": "JAX’S GARAGE (THE GLOBE), MORNING",
     "notes": [
-     "The garage, but better: fresh paint, new tools in perfect outlines, no burn marks, a big window full of sunlight. The car on the lift is gleaming. Jax sitting up on a cot, confused, in clean clothes."
+     "The garage, but better: fresh paint, new tools in perfect outlines, no burn marks, a big window full of sunlight. The car on the lift is gleaming. Jax sitting up on a cot, confused, in clean clothes.",
+     "No caption. The too-perfect garage tells the player something is wrong."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "No caption. The too-perfect garage tells the player something is wrong."
-     },
      {
       "speaker": "JAX",
       "text": "Kes? Are you there?"
@@ -1927,16 +1924,12 @@
    {
     "place": "THE GARAGE, STRIPPED BARE",
     "notes": [
-     "The Globe’s garage with the rendering peeled away: wireframe walls, cyan and red-magenta lines, the floor a grid of light. On the workbench, the only solid object: a snowglobe the size of a head, with all of Neon Harbor inside it."
+     "The Globe’s garage with the rendering peeled away: wireframe walls, cyan and red-magenta lines, the floor a grid of light. On the workbench, the only solid object: a snowglobe the size of a head, with all of Neon Harbor inside it.",
+     "No caption. The snowglobe and the falling-upward snow show where Jax is."
     ],
     "sfx": "",
     "tags": [],
-    "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "No caption. The snowglobe and the falling-upward snow show where Jax is."
-     }
-    ],
+    "lines": [],
     "map_labels": [],
     "set": "place:globe_heart",
     "camera": [
@@ -3830,16 +3823,12 @@
    {
     "place": "KETTLE STREET, ONE MONTH LATER",
     "notes": [
-     "A street party under the overpass. Lanterns from Kade’s market strung across the road. Moxie at a grill. Aurel asleep in a deckchair. Holloway pretending not to see the illegal fireworks."
+     "A street party under the overpass. Lanterns from Kade’s market strung across the road. Moxie at a grill. Aurel asleep in a deckchair. Holloway pretending not to see the illegal fireworks.",
+     "No caption. The healed faces and the rebuilt street show that time has passed."
     ],
     "sfx": "",
     "tags": [],
-    "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "No caption. The healed faces and the rebuilt street show that time has passed."
-     }
-    ],
+    "lines": [],
     "map_labels": [],
     "set": "street",
     "camera": [
@@ -4015,14 +4004,12 @@
    },
    {
     "place": "KETTLE STREET, ONE MONTH LATER",
-    "notes": [],
+    "notes": [
+     "Pip, thin but healthy on a stable-Flux heart regulator Jax built, wearing the “KETTLE STREET PROBLEM” shirt for real this time. Rook with the cyan arm around her."
+    ],
     "sfx": "",
     "tags": [],
     "lines": [
-     {
-      "speaker": "Pip, thin but healthy on a stable-Flux heart regulator Jax built, wearing the “KETTLE STREET PROBLEM” shirt for real this time. Rook with the cyan arm around her.",
-      "text": ""
-     },
      {
       "speaker": "PIP",
       "text": "I’m racing next year. I’ve decided."

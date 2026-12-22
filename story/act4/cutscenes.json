@@ -129,15 +129,12 @@
    },
    {
     "place": "NOODLE STALL, 11:11 P.M.",
-    "notes": [],
+    "notes": [
+     "Both augmented customers stop mid-motion: chopsticks frozen, a mouth half open. Their implants glow red-magenta. Their heads turn, together, up toward the Kettle’s ceiling and the Crown above it."
+    ],
     "sfx": "one tiny click, from every implant at once.",
     "tags": [],
-    "lines": [
-     {
-      "speaker": "Both augmented customers stop mid-motion",
-      "text": "chopsticks frozen, a mouth half open. Their implants glow red-magenta. Their heads turn, together, up toward the Kettle’s ceiling and the Crown above it."
-     }
-    ],
+    "lines": [],
     "map_labels": [],
     "set": "place:noodle_stall",
     "camera": [

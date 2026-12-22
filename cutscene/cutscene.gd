@@ -574,6 +574,10 @@ func show_line() -> void:
 			var spoken := speaker not in CAPTION_SPEAKERS and speaker not in ["TITLE", "SUBTITLE", ""]
 			words.append("%s: %s" % [speaker, line.text] if spoken else line.text)
 		%CardText.text = "\n".join(words)
+		# Long words on a card are set smaller, and the line under the title is left out.
+		var is_long: bool = %CardText.text.length() > 60
+		%CardText.add_theme_font_size_override("font_size", 28 if is_long else 40)
+		%CardLine.visible = not is_long
 		return
 	if lines.is_empty():
 		return
