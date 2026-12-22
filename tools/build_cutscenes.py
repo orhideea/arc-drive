@@ -60,6 +60,7 @@ STAND_INS = {
     "mother": ["neighbor_woman", "diner_eye", "diner_courier"],
     "child": ["child_girl", "child_boy", "child_tall"],
     "guild": ["guild_elder", "guild_woman", "miner_old", "neighbor_woman", "neighbor_man", "miner_woman"],
+    "marshal": ["marshal_woman"],
     "miner": ["miner_woman", "miner_old", "guild_woman", "guild_elder"],
     "scientist": ["scientist_woman", "scientist_old", "diner_eye"],
     "puppet": ["diner_docker", "neighbor_woman", "diner_old", "diner_courier", "neighbor_man", "diner_eye",

@@ -56,6 +56,7 @@ const ACTORS := {
 	"scientist": "res://characters/scientist.tscn",
 	"miner": "res://characters/miner.tscn",
 	"marshal": "res://characters/marshal.tscn",
+	"marshal_woman": "res://characters/marshal_woman.tscn",
 	"diner_docker": "res://characters/diner_docker.tscn",
 	"diner_courier": "res://characters/diner_courier.tscn",
 	"diner_eye": "res://characters/diner_eye.tscn",
