@@ -36,7 +36,7 @@ const STEP_GREETINGS := {
 	"lantern_market": ["KESTREL: Kade's market is under the old pumping station. Mag-rail, Lantern Market stop."],
 	"marr_lockup": ["KESTREL: Marr wants us at her lock-up. Green door, two down from the garage."],
 	"undertow": [
-		"KESTREL: Marr's Crucible is by the lift. Try it on the Frost frame before the race.",
+		"KESTREL: Marr's Crucible is in the back room, by the Mark One. Try it on the Frost frame before the race.",
 		"KESTREL: Undertow Run starts at midnight. Back to the Lantern Market.",
 	],
 	"sky_lanes": ["KESTREL: Sky Lanes Classic. Mag-rail, Sky Lanes stop. Three hundred metres up. I'm only mentioning it."],
@@ -79,8 +79,10 @@ const FIRST_VISIT_LINES := [
 
 ## Where Jax appears when coming back from another place.
 const ARRIVAL_SPOTS := {"station": Vector3(53, 0.4, -1.2), "rook_door": Vector3(-27, 0.4, -2.6)}
-## On the garage floor, between the lift and the workbench.
-const CRUCIBLE_SPOT := Vector3(4.2, 0.3, -7.0)
+## In the back room, against the far wall between the suit racks and the Mark One.
+const CRUCIBLE_SPOT := Vector3(1.2, 0.3, -27.0)
+## Below this height Jax has slipped out of the world, and is put back on the street.
+const FALL_LIMIT := -0.5
 const CutsceneProps := preload("res://cutscene/cutscene_props.gd")
 
 var rook_talks := 0
@@ -144,6 +146,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if player.global_position.y < FALL_LIMIT:
+		put_back_on_street()
 	# The marker floats over the next goal and shows how far away it is.
 	var marker := $ObjectiveMarker as Node3D
 	marker.visible = goal_target != null and player.can_move
@@ -151,6 +155,12 @@ func _process(_delta: float) -> void:
 		marker.global_position = goal_target.global_position + Vector3(0, 1.6 + sin(Time.get_ticks_msec() * 0.004) * 0.08, 0)
 		var distance := player.global_position.distance_to(goal_target.global_position)
 		$ObjectiveMarker/Distance.text = "%d m" % distance if distance > 3.0 else ""
+
+
+## Puts Jax back on the road in front of where they fell, if they ever slip out of the world.
+func put_back_on_street() -> void:
+	player.global_position = Vector3(clampf(player.global_position.x, -55.0, 55.0), 0.5, 3.0)
+	player.velocity = Vector3.ZERO
 
 
 ## Points the marker and the HUD at the first goal not done yet.
