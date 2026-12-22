@@ -10,6 +10,8 @@ extends CharacterBody3D
 @export var dodge_speed := 16.0
 @export var dodge_duration := 0.25
 @export var dodge_cooldown := 0.5
+## The tallest step, kerb or stair Jax walks straight up without jumping.
+@export var max_step_height := 0.4
 
 ## Set to false to freeze Jax, for example while a menu is open.
 var can_move := true
@@ -55,7 +57,11 @@ func _physics_process(delta: float) -> void:
 	if not busy and Input.is_action_just_pressed("dodge") and dodge_cooldown_left <= 0.0:
 		start_dodge(direction)
 
+	var stepped := step_up(delta)
 	move_and_slide()
+	if stepped:
+		# Put Jax back down on top of the step.
+		move_and_collide(Vector3.DOWN * max_step_height)
 	# If Jax ever slips through the world, put them back where they started.
 	if global_position.y < -10.0:
 		global_position = start_position
@@ -68,6 +74,23 @@ func _physics_process(delta: float) -> void:
 	model.animate(flat_speed, is_on_floor(), delta)
 
 	update_interaction(busy)
+
+
+## Lifts Jax onto a step or stair in the way, if it is low enough and there is room on top.
+## Returns true if Jax was lifted.
+func step_up(delta: float) -> bool:
+	var motion := Vector3(velocity.x, 0.0, velocity.z) * delta
+	if not is_on_floor() or motion.length() < 0.001:
+		return false
+	if not test_move(global_transform, motion):
+		return false
+	var lift := Vector3.UP * max_step_height
+	if test_move(global_transform, lift):
+		return false
+	if test_move(global_transform.translated(lift), motion):
+		return false
+	global_position += lift
+	return true
 
 
 func get_move_direction() -> Vector3:

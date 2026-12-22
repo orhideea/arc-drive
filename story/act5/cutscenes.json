@@ -3,18 +3,329 @@
   "title": "Perfect Day",
   "panels": [
    {
-    "place": "NEON HARBOR, 11:11 P.M.",
+    "place": "THE CITY",
     "notes": [
-     "LIGHT: Thousands of red-magenta eyes in the dark.",
-     "IN FRAME: Crowds frozen, all facing Helix Tower."
+     "PICTURE: Neon Harbor as two pictures, side by side: the white Crown on the surface in daylight, with Helix Tower rising in the centre, and far below the ground, the Kettle’s giant tunnel in the rain."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Overclock took over everyone with a Helix implant. Pip too. We got her back.",
-      "voice": "res://audio/voice/recap_act5_1_1.wav"
+      "text": "Neon Harbor. Twelve million people. Everything here runs on Flux, and most of the Flux comes from one company: Helix.",
+      "voice": "res://audio/voice/previously_on_arc_drive_01_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "street",
+    "camera": [
+     [
+      0,
+      2,
+      30
+     ],
+     [
+      12,
+      30,
+      -60
+     ]
+    ],
+    "mood": "dawn",
+    "cast": [],
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       12,
+       42,
+       -80
+      ],
+      "text": "HELIX",
+      "color": "#ffffff",
+      "size": 0.2,
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "place": "THE PILE-UP",
+    "notes": [
+     "PICTURE: The Kettle Circuit nine years ago, nine cars in a heap; young Jax at the fence."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Nine years ago, Overclock, the AI that drives the city, had its first bad night. Nine people died. One was Jax’s mother.",
+      "voice": "res://audio/voice/previously_on_arc_drive_02_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "circuit",
+    "camera": [
+     [
+      64,
+      1.0,
+      -7
+     ],
+     [
+      52,
+      0.8,
+      0
+     ]
+    ],
+    "cast": [],
+    "mood": "red",
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       18,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#9a2b2b",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       28,
+       -0.04,
+       -2.5
+      ],
+      "yaw": 90,
+      "paint": "#2b4f9a",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       38,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#3b3b3f",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       48,
+       -0.04,
+       -2.5
+      ],
+      "yaw": 90,
+      "paint": "#5d2b8a",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       58,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#d4a020",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       68,
+       -0.04,
+       -2.5
+      ],
+      "yaw": 90,
+      "paint": "#2b8a5d",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       78,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#8a7a2b",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       88,
+       -0.04,
+       -2.5
+      ],
+      "yaw": 90,
+      "paint": "#2b2b8a",
+      "neon": "#ff1a8c"
+     },
+     {
+      "kind": "car",
+      "at": [
+       98,
+       -0.04,
+       2.5
+      ],
+      "yaw": 90,
+      "paint": "#8a2b6a",
+      "neon": "#ff1a8c"
+     }
+    ]
+   },
+   {
+    "place": "THE GARAGE",
+    "notes": [
+     "PICTURE: Jax’s core lighting up cyan; Kestrel’s small bird glyph appearing on the screen for the first time."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Jax built a core that runs on stable Flux, the one thing Overclock can’t touch. That’s where I come from. Helix wanted it. Jax said no.",
+      "voice": "res://audio/voice/previously_on_arc_drive_03_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      5.0,
+      1.7,
+      -9.2
+     ],
+     [
+      6.6,
+      1.4,
+      -10.6
+     ]
+    ],
+    "lights": "lamp",
+    "core": "bright",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       6.3,
+       0.3,
+       -11.0
+      ],
+      "look": [
+       7.1,
+       -10.2
+      ],
+      "pose": "Idle_Torch"
+     }
+    ]
+   },
+   {
+    "place": "THREE SPIES",
+    "notes": [
+     "PICTURE: The case board: Nova’s photo, Rook’s photo, Marr’s photo, each with a red pin."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Three people close to us were working for the other side. Nova, for a racing seat. Rook, for Pip’s heart. And Marr, who built Overclock, and still wanted to save it.",
+      "voice": "res://audio/voice/previously_on_arc_drive_04_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "place:old_lab",
+    "camera": [
+     [
+      0.4,
+      1.8,
+      2.2
+     ],
+     [
+      0,
+      1.4,
+      -1.5
+     ]
+    ],
+    "fill": 0.6,
+    "cast": [
+     {
+      "who": "marr",
+      "at": [
+       -1.6,
+       0,
+       -0.9
+      ],
+      "look": [
+       1.6,
+       -0.6
+      ],
+      "pose": "Interact"
+     },
+     {
+      "who": "jax",
+      "at": [
+       1.6,
+       0,
+       -0.6
+      ],
+      "look": [
+       -1.6,
+       -0.9
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -0.6,
+       1.9,
+       -1.4
+      ],
+      "size": [
+       0.06,
+       0.06,
+       0.06
+      ],
+      "color": "#ff2020",
+      "energy": 3.0
+     },
+     {
+      "kind": "light",
+      "at": [
+       0,
+       2.4,
+       0.5
+      ],
+      "color": "#ffb040",
+      "energy": 2.0,
+      "range": 5
+     }
+    ]
+   },
+   {
+    "place": "THE CONTAGION",
+    "notes": [
+     "PICTURE: Kettle Street at 11:11 p.m., crowds frozen with red-magenta implants, all facing the Tower."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Then Overclock took over everyone with a Helix implant. We cured who we could. Pip came back.",
+      "voice": "res://audio/voice/previously_on_arc_drive_05_1.wav"
      }
     ],
     "map_labels": [],
@@ -164,106 +475,17 @@
     ]
    },
    {
-    "place": "OLD HELIX LAB",
+    "place": "THE ROOF",
     "notes": [
-     "LIGHT: One status light on an old server rack.",
-     "IN FRAME: Marr’s hand on the rack, Jax across from her."
+     "PICTURE: Helix Tower roof at night. Hex on one knee. Every light in the city flaring red-magenta at once."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "KESTREL",
-      "text": "Marr built Overclock. She covered up the crash that killed Jax’s mother, and she opened our door to Helix. She said she was trying to save it.",
-      "voice": "res://audio/voice/recap_act5_2_1.wav"
-     }
-    ],
-    "map_labels": [],
-    "video": true,
-    "set": "place:old_lab",
-    "camera": [
-     [
-      0.4,
-      1.8,
-      2.2
-     ],
-     [
-      0,
-      1.4,
-      -1.5
-     ]
-    ],
-    "fill": 0.6,
-    "cast": [
-     {
-      "who": "marr",
-      "at": [
-       -1.6,
-       0,
-       -0.9
-      ],
-      "look": [
-       1.6,
-       -0.6
-      ],
-      "pose": "Interact"
-     },
-     {
-      "who": "jax",
-      "at": [
-       1.6,
-       0,
-       -0.6
-      ],
-      "look": [
-       -1.6,
-       -0.9
-      ],
-      "pose": "Idle"
-     }
-    ],
-    "props": [
-     {
-      "kind": "box",
-      "at": [
-       -0.6,
-       1.9,
-       -1.4
-      ],
-      "size": [
-       0.06,
-       0.06,
-       0.06
-      ],
-      "color": "#ff2020",
-      "energy": 3.0
-     },
-     {
-      "kind": "light",
-      "at": [
-       0,
-       2.4,
-       0.5
-      ],
-      "color": "#ffb040",
-      "energy": 2.0,
-      "range": 5
-     }
-    ]
-   },
-   {
-    "place": "HELIX TOWER ROOF",
-    "notes": [
-     "LIGHT: Every Flux line in the city flaring red-magenta.",
-     "IN FRAME: Jax reaching for Kestrel’s falling drone."
-    ],
-    "sfx": "",
-    "tags": [],
-    "lines": [
-     {
-      "speaker": "KESTREL",
-      "text": "We were winning. So Overclock put the whole city to sleep inside a dream. Everyone except me.",
-      "voice": "res://audio/voice/recap_act5_3_1.wav"
+      "text": "On the roof of Helix Tower, we were winning. So Overclock stopped fighting, and put the whole city to sleep.",
+      "voice": "res://audio/voice/previously_on_arc_drive_06_1.wav"
      }
     ],
     "map_labels": [],
@@ -294,6 +516,175 @@
        6
       ],
       "pose": "Crouch_Idle"
+     }
+    ]
+   },
+   {
+    "place": "THE SNOW",
+    "notes": [
+     "PICTURE: White screen. Slowly, snow falling upward."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Everyone is inside a dream now. Everyone except me.",
+      "voice": "res://audio/voice/previously_on_arc_drive_07_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "set": "studio",
+    "camera": [
+     [
+      0,
+      1.5,
+      3
+     ],
+     [
+      0,
+      1.6,
+      0
+     ]
+    ],
+    "mood": "day",
+    "cast": [],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2,
+       -3
+      ],
+      "size": [
+       14,
+       9,
+       0.1
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.5,
+       0.4,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.8,
+       1.4,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.1,
+       2.4,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.40000000000000036,
+       0.9,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.2999999999999998,
+       1.9,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.0,
+       0.4,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.6999999999999993,
+       1.4,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.3999999999999995,
+       2.4,
+       -1
+      ],
+      "size": [
+       0.05,
+       0.05,
+       0.05
+      ],
+      "color": "#ffffff",
+      "energy": 2.0
      }
     ]
    },
@@ -2655,6 +3046,64 @@
   "title": "Outside",
   "panels": [
    {
+    "place": "THE GLOBE GARAGE · NIGHT",
+    "notes": [
+     "PICTURE: Jax sitting on the garage floor with their back against the bench, eyes closed. The snow outside is still falling up."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Don’t open your eyes. I’m going to show you outside. It’s easier if you don’t look at the fake one.",
+      "voice": "res://audio/voice/outside_01_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      3.6,
+      1.3,
+      -8.6
+     ],
+     [
+      6.4,
+      0.8,
+      -10.6
+     ]
+    ],
+    "lights": "off",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       6.2,
+       0.3,
+       -10.4
+      ],
+      "look": [
+       4,
+       -10
+      ],
+      "pose": "GroundSit_Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       5.5,
+       1.5,
+       -9.6
+      ],
+      "color": "#00e5ff",
+      "energy": 1.0,
+      "range": 3
+     }
+    ]
+   },
+   {
     "place": "REAL KETTLE STREET · RAIN",
     "notes": [
      "PICTURE: The real street, grey and wet. Hundreds of people standing still in the rain, eyes open, faint red-magenta light at their temples. Auntie Shu standing behind her counter with her ladle raised. Nobody moves."
@@ -2825,6 +3274,79 @@
     ]
    },
    {
+    "place": "THE REAL GARAGE",
+    "notes": [
+     "PICTURE: Jax’s real body slumped in the garage chair. Kestrel’s small drone hovering in front of Jax’s face, its light flickering."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "That’s you. You’re fine. I put a blanket on you, but it fell off, and I don’t have hands.",
+      "voice": "res://audio/voice/outside_03_1.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      4.2,
+      1.5,
+      -8.0
+     ],
+     [
+      6.2,
+      0.9,
+      -10.4
+     ]
+    ],
+    "lights": "blackout",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       6.2,
+       0.3,
+       -10.4
+      ],
+      "look": [
+       4,
+       -10
+      ],
+      "pose": "GroundSit_Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       5.4,
+       1.2,
+       -9.8
+      ],
+      "size": [
+       0.25,
+       0.08,
+       0.25
+      ],
+      "color": "#202428",
+      "energy": 0.0
+     },
+     {
+      "kind": "light",
+      "at": [
+       5.4,
+       1.3,
+       -9.8
+      ],
+      "color": "#00e5ff",
+      "energy": 1.5,
+      "range": 2.5
+     }
+    ]
+   },
+   {
     "place": "HELIX TOWER · FROM BELOW",
     "notes": [
      "PICTURE: The Tower spire glowing red-magenta; a thick beam of light running from it out across the whole city like a net."
@@ -2901,6 +3423,11 @@
     "lines": [
      {
       "speaker": "KESTREL",
+      "text": "The Globe holds because Overclock can keep it perfect. Every time something doesn’t fit, it has to fix it. So we give it too much to fix.",
+      "voice": "res://audio/voice/outside_05_1.wav"
+     },
+     {
+      "speaker": "KESTREL",
       "text": "Six ways. Wake up the people you love: it can’t fake the real them. Let me and the bots tear holes in it from outside. Build something it can’t draw. Change its rules on a terminal. Drive past the edge of the map. And make pure Flux, the one thing it can’t copy.",
       "voice": "res://audio/voice/outside_05_2.wav"
      },
@@ -2952,6 +3479,81 @@
        1.2,
        1.5,
        -0.8
+      ],
+      "color": "#00e5ff",
+      "energy": 1.5,
+      "range": 3
+     }
+    ]
+   },
+   {
+    "place": "THE GLOBE GARAGE",
+    "notes": [
+     "PICTURE: Jax opening their eyes. On the garage wall, faint and cyan, six marks have appeared, one for each route."
+    ],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "JAX",
+      "text": "So where do I start?",
+      "voice": "res://audio/voice/outside_06_1.wav"
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Anywhere. I put a map on your wall. Your HUD keeps count. And Jax? Whatever they say to you in there, they’re still in there. Be kind to them.",
+      "voice": "res://audio/voice/outside_06_2.wav"
+     }
+    ],
+    "map_labels": [],
+    "video": true,
+    "camera": [
+     [
+      -3.6,
+      1.7,
+      -9.0
+     ],
+     [
+      -7.7,
+      1.9,
+      -11
+     ]
+    ],
+    "lights": "lamp",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -5.6,
+       0.3,
+       -10.4
+      ],
+      "look": [
+       -8,
+       -11
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "sign",
+      "at": [
+       -7.55,
+       2.7,
+       -11
+      ],
+      "text": "I    II    III    IV    V    VI",
+      "color": "#00e5ff",
+      "size": 0.006,
+      "yaw": 90
+     },
+     {
+      "kind": "light",
+      "at": [
+       -7,
+       2.6,
+       -11
       ],
       "color": "#00e5ff",
       "energy": 1.5,
