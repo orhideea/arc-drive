@@ -20,6 +20,9 @@ const WINDOWS := ["smoke", "dark", "cyan", "amber", "mirror"]
 const LIGHT_COLOURS := ["white", "ice", "amber", "violet"]
 const MATERIALS := ["steel", "carbon", "titanium"]
 const FINISHES := ["gloss", "matte", "metallic"]
+const CONTROLS_WIDTH := 520.0
+const TEXT_SIZE := 20
+const SMALL_TEXT_SIZE := 16
 const MATERIAL_NOTES := {
 	"steel": "Steel: cheap, heavy, forgiving.",
 	"carbon": "Carbon: 180 kg lighter. Faster off the line.",
@@ -29,7 +32,7 @@ const MATERIAL_NOTES := {
 var preview_car: Car
 var turntable: Node3D
 var preview_camera: Camera3D
-var camera_distance := 6.5
+var camera_distance := 5.6
 var stats_label: Label
 ## Seconds since the player last dragged the car; it starts turning by itself again after a while.
 var time_since_drag := 10.0
@@ -37,7 +40,7 @@ var time_since_drag := 10.0
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 16)
-	add_child(make_preview())
+	add_child(make_stage())
 	add_child(make_controls())
 	update_preview()
 
@@ -65,14 +68,25 @@ func place_camera() -> void:
 	preview_camera.look_at_from_position(direction * camera_distance + Vector3(0, 0.3, 0), Vector3(0, 0.6, 0))
 
 
+## The turning car, with a line under it saying how to move it.
+func make_stage() -> Control:
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_child(make_preview())
+	var hint := make_label("Drag the car to turn it.\nScroll over it to zoom.", SMALL_TEXT_SIZE)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.modulate = Color(1, 1, 1, 0.65)
+	column.add_child(hint)
+	return column
+
+
 ## A small 3D stage with its own world, lights and camera, showing the car on a turntable.
 func make_preview() -> Control:
 	var container := SubViewportContainer.new()
 	container.stretch = true
-	container.custom_minimum_size = Vector2(300, 240)
-	container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	container.custom_minimum_size = Vector2(260, 240)
+	container.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	container.gui_input.connect(_on_preview_input)
-	container.tooltip_text = "Drag to turn the car. Scroll to zoom."
 
 	var viewport := SubViewport.new()
 	viewport.own_world_3d = true
@@ -129,87 +143,100 @@ func make_preview() -> Control:
 	return container
 
 
-## The sliders and pickers, in a scroll box so they always fit the window.
+## The sliders and pickers, in a scroll box in case the window is very short.
 func make_controls() -> Control:
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(360, 0)
+	scroll.custom_minimum_size = Vector2(CONTROLS_WIDTH, 0)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	column.add_theme_constant_override("separation", 4)
+	column.add_theme_constant_override("separation", 8)
 	scroll.add_child(column)
-	var hint := Label.new()
-	hint.text = "Drag the car to turn it. Scroll over it to zoom."
-	hint.add_theme_font_size_override("font_size", 14)
-	hint.modulate = Color(1, 1, 1, 0.65)
-	column.add_child(hint)
 
+	var sliders := make_grid(2, 2)
 	for info in SLIDERS:
 		var key: String = info[0]
-		var title := Label.new()
-		title.text = "%s   (%s / %s)" % [info[1], info[2], info[3]]
-		title.add_theme_font_size_override("font_size", 16)
-		column.add_child(title)
+		var title := VBoxContainer.new()
+		title.custom_minimum_size = Vector2(220, 0)
+		title.add_theme_constant_override("separation", -4)
+		title.add_child(make_label(info[1], TEXT_SIZE))
+		var ends := make_label("%s / %s" % [info[2], info[3]], SMALL_TEXT_SIZE)
+		ends.modulate = Color(1, 1, 1, 0.65)
+		title.add_child(ends)
+		sliders.add_child(title)
 		var slider := HSlider.new()
 		slider.min_value = 0.0
 		slider.max_value = 1.0
 		slider.step = 0.05
 		slider.value = Game.car_design[key]
 		slider.custom_minimum_size = Vector2(0, 24)
+		slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		slider.value_changed.connect(set_value.bind(key))
-		column.add_child(slider)
+		sliders.add_child(slider)
+	column.add_child(sliders)
 
-	column.add_child(make_choice("MATERIAL", MATERIALS, "material"))
-	column.add_child(make_choice("FINISH", FINISHES, "finish"))
-	column.add_child(make_choice("TOP", TOPS, "top"))
-	column.add_child(make_choice("WINDOWS", WINDOWS, "windows"))
-	column.add_child(make_choice("LIGHTS", LIGHT_COLOURS, "light_colour"))
-	column.add_child(make_colour("PAINT", "paint"))
-	column.add_child(make_colour("NEON", "neon"))
+	var pickers := make_grid(4, 6)
+	add_choice(pickers, "MATERIAL", MATERIALS, "material")
+	add_choice(pickers, "FINISH", FINISHES, "finish")
+	add_choice(pickers, "TOP", TOPS, "top")
+	add_choice(pickers, "WINDOWS", WINDOWS, "windows")
+	add_choice(pickers, "LIGHTS", LIGHT_COLOURS, "light_colour")
+	add_colour(pickers, "PAINT", "paint")
+	add_colour(pickers, "NEON", "neon")
+	column.add_child(pickers)
 
-	stats_label = Label.new()
+	var bottom := HBoxContainer.new()
+	stats_label = make_label("", SMALL_TEXT_SIZE)
 	stats_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	stats_label.add_theme_font_size_override("font_size", 16)
+	stats_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stats_label.add_theme_color_override("font_color", Color(0.6, 0.9, 1))
-	column.add_child(stats_label)
-
+	bottom.add_child(stats_label)
 	var reset := Button.new()
 	reset.text = "RESET DESIGN"
+	reset.add_theme_font_size_override("font_size", TEXT_SIZE)
 	reset.pressed.connect(reset_design)
-	column.add_child(reset)
+	bottom.add_child(reset)
+	column.add_child(bottom)
 	return scroll
 
 
-func make_choice(title: String, options: Array, key: String) -> Control:
-	var row := HBoxContainer.new()
+func make_grid(columns: int, row_gap: int) -> GridContainer:
+	var grid := GridContainer.new()
+	grid.columns = columns
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", row_gap)
+	return grid
+
+
+func make_label(text: String, font_size: int) -> Label:
 	var label := Label.new()
-	label.text = title
-	label.custom_minimum_size = Vector2(100, 0)
-	row.add_child(label)
+	label.text = text
+	label.add_theme_font_size_override("font_size", font_size)
+	return label
+
+
+func add_choice(grid: GridContainer, title: String, options: Array, key: String) -> void:
+	grid.add_child(make_label(title, SMALL_TEXT_SIZE))
 	var picker := OptionButton.new()
 	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	picker.add_theme_font_size_override("font_size", TEXT_SIZE)
 	for option in options:
 		picker.add_item(option.to_upper())
 	picker.selected = options.find(Game.car_design[key])
 	picker.item_selected.connect(func(index: int) -> void: set_value(options[index], key))
-	row.add_child(picker)
-	return row
+	grid.add_child(picker)
 
 
-func make_colour(title: String, key: String) -> Control:
-	var row := HBoxContainer.new()
-	var label := Label.new()
-	label.text = title
-	label.custom_minimum_size = Vector2(100, 0)
-	row.add_child(label)
+func add_colour(grid: GridContainer, title: String, key: String) -> void:
+	grid.add_child(make_label(title, SMALL_TEXT_SIZE))
 	var picker := ColorPickerButton.new()
 	picker.color = Game.car_design[key]
 	picker.edit_alpha = false
 	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	picker.custom_minimum_size = Vector2(0, 36)
 	picker.color_changed.connect(set_value.bind(key))
-	row.add_child(picker)
-	return row
+	grid.add_child(picker)
 
 
 func set_value(value: Variant, key: String) -> void:
@@ -221,7 +248,7 @@ func reset_design() -> void:
 	Game.car_design = Game.DEFAULT_DESIGN.duplicate()
 	for child in get_children():
 		child.queue_free()
-	add_child(make_preview())
+	add_child(make_stage())
 	add_child(make_controls())
 	update_preview()
 

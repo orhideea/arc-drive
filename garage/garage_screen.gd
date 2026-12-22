@@ -26,6 +26,9 @@ const STORY_PARTS := [
 	"pit_brawler_frame", "purge_sigil",
 	"mark3_shell", "mercy_pulse", "squad_uplink", "aether_shard",
 ]
+## Small enough that all six and the footer fit the window without scrolling.
+const SLOT_BUTTON_SIZE := Vector2(300, 64)
+const SLOT_TEXT_SIZE := 20
 const PURCHASE_QUIPS := [
 	"KESTREL: Installed. I gave it a name. I will not tell you the name.",
 	"KESTREL: Rook will ask how much that cost. I will say I do not know.",
@@ -67,13 +70,15 @@ func _ready() -> void:
 		var button := Button.new()
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.toggle_mode = true
-		button.custom_minimum_size = Vector2(320, 64)
+		button.custom_minimum_size = SLOT_BUTTON_SIZE
+		button.add_theme_font_size_override("font_size", SLOT_TEXT_SIZE)
 		button.pressed.connect(select_slot.bind(slot))
 		slot_buttons.add_child(button)
 	design_button.text = "DESIGN\nShape, armour, material, paint"
 	design_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	design_button.toggle_mode = true
-	design_button.custom_minimum_size = Vector2(320, 64)
+	design_button.custom_minimum_size = SLOT_BUTTON_SIZE
+	design_button.add_theme_font_size_override("font_size", SLOT_TEXT_SIZE)
 	design_button.pressed.connect(select_design)
 	slot_buttons.add_child(design_button)
 	design_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL

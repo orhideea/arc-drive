@@ -22,6 +22,8 @@ var shield_material := StandardMaterial3D.new()
 
 var flames: Array[MeshInstance3D] = []
 var shield: MeshInstance3D
+## Where the headlamps were last put, for the beams to shine from.
+var lamp_position := Vector3.ZERO
 
 @onready var car: Car = get_parent()
 
@@ -39,36 +41,46 @@ func _init() -> void:
 	shield_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 
 
-## The headlamps sit low in the bumper or high on the wings, from the design's lights slider.
-static func lamp_height(design: Dictionary) -> float:
-	return lerpf(0.5, 0.72, design.lights)
-
-
-## `front` and `rear` are the z of the nose and tail, `width` the half width of the body.
-func build(front: float, rear: float, width: float, design: Dictionary) -> void:
+## Fits everything to the body as it's shaped now. The headlamps run from low on the nose
+## to high on the wings with the design's lights slider.
+func build(body: Node3D, design: Dictionary) -> void:
 	for child in get_children():
 		child.free()
 	flames.clear()
 	var light_colour: Color = LIGHT_COLOURS[design.light_colour]
 	headlamp_material.albedo_color = light_colour
 	headlamp_material.emission = light_colour
-	var lamp_y := lamp_height(design)
-	# Higher lamps sit further back, up on the wings.
-	var lamp_z := front - lerpf(0.14, 0.4, design.lights)
+	var nose: Array = body.shape[0]
+	var tail: Array = body.shape[-1]
+	var rear: float = tail[0]
+	var lamp_z: float = nose[0] + 0.01
+	var lamp_y := lerpf(nose[2] + 0.13, nose[3] - 0.02, minf(design.lights * 2.0, 1.0))
+	var lamp_yaw := 0.0
+	var lamp_x: float = nose[1] * 0.55
+	if design.lights > 0.5:
+		# Past halfway they leave the nose and lie back along the top of the wings.
+		lamp_z = nose[0] - lerpf(0.05, 0.5, design.lights * 2.0 - 1.0)
+		var wing: Array = body.section_at(lamp_z)
+		lamp_y = wing[3] + 0.015
+		lamp_x = wing[1] * 0.5
+		lamp_yaw = 0.35
+	lamp_position = Vector3(lamp_x, lamp_y, lamp_z)
 
+	var tail_y: float = tail[3] - 0.12
 	for side: float in [-1.0, 1.0]:
-		# Headlamps: a slim bar on each side of the nose, angled back along the wing.
-		add_box(Vector3(0.38, 0.05, 0.08), Vector3(side * 0.5, lamp_y, lamp_z), headlamp_material, side * 0.35)
+		# Headlamps: a slim bar on each side.
+		add_box(Vector3(0.3, 0.05, 0.08), Vector3(side * lamp_x, lamp_y, lamp_z), headlamp_material, side * lamp_yaw)
 		# Tail lights across the back.
-		add_box(Vector3(0.55, 0.07, 0.04), Vector3(side * 0.48, 0.74, rear + 0.01), tail_material)
+		add_box(Vector3(0.55, 0.07, 0.04), Vector3(side * 0.48, tail_y, rear - 0.01), tail_material)
 		# Door lines: a front and back edge, a line along the bottom and a handle.
-		var door_x := side * (width + 0.006)
-		add_box(Vector3(0.012, 0.34, 0.012), Vector3(door_x, 0.64, 0.95), trim_material)
-		add_box(Vector3(0.012, 0.3, 0.012), Vector3(door_x, 0.66, -0.55), trim_material)
+		for edge: Array in [[0.95, 0.64, 0.34], [-0.55, 0.66, 0.3]]:
+			var x: float = side * (body.section_at(edge[0])[1] + 0.006)
+			add_box(Vector3(0.012, edge[2], 0.012), Vector3(x, edge[1], edge[0]), trim_material)
+		var door_x: float = side * (body.section_at(0.2)[1] + 0.012)
 		add_box(Vector3(0.012, 0.012, 1.5), Vector3(door_x, 0.47, 0.2), trim_material)
-		add_box(Vector3(0.02, 0.03, 0.16), Vector3(door_x, 0.74, -0.3), trim_material)
+		add_box(Vector3(0.02, 0.03, 0.16), Vector3(side * (body.section_at(-0.3)[1] + 0.01), 0.74, -0.3), trim_material)
 		# Mirrors on short arms.
-		add_box(Vector3(0.16, 0.08, 0.1), Vector3(side * (width + 0.1), 0.9, 0.85), trim_material)
+		add_box(Vector3(0.16, 0.08, 0.1), Vector3(side * (body.section_at(0.85)[1] + 0.1), 0.9, 0.85), trim_material)
 		# Exhaust flames, shown only while boosting.
 		var flame := MeshInstance3D.new()
 		var cone := CylinderMesh.new()
@@ -83,8 +95,8 @@ func build(front: float, rear: float, width: float, design: Dictionary) -> void:
 		add_child(flame)
 		flames.append(flame)
 	# A lit strip joining the tail lights.
-	add_box(Vector3(0.4, 0.025, 0.03), Vector3(0, 0.74, rear + 0.01), tail_material)
-	build_cockpit(width, design.top == "open")
+	add_box(Vector3(0.4, 0.025, 0.03), Vector3(0, tail_y, rear - 0.01), tail_material)
+	build_cockpit(body.section_at(0.2)[1], design.top == "open")
 
 	shield = MeshInstance3D.new()
 	var bubble := SphereMesh.new()

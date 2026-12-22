@@ -84,17 +84,24 @@ func _ready() -> void:
 	set_neon_color(neon_color)
 
 
-## Fits the lamps, door lines and mirrors to the body's current shape.
+## Fits the lamps, neon strips and trim to the body's current shape.
 func place_details(design: Dictionary) -> void:
-	var sections: Array = $Body.BODY_SECTIONS
-	var nose_stretch := lerpf(0.92, 1.12, design.nose)
-	var width := 0.93 * lerpf(0.92, 1.08, design.width) + lerpf(0.0, 0.07, design.armour)
-	$Details.build(sections[0][0] * nose_stretch, sections[-1][0], width, design)
+	$Details.build($Body, design)
 	# The headlight beams follow the lamps.
-	var lamp_height: float = $Details.lamp_height(design)
-	for lamp in [$HeadlightLeft, $HeadlightRight]:
-		lamp.position.y = lamp_height
-		lamp.light_color = $Details.LIGHT_COLOURS[design.light_colour]
+	var lamp: Vector3 = $Details.lamp_position
+	for side: float in [1.0, -1.0]:
+		var beam: SpotLight3D = $HeadlightLeft if side > 0.0 else $HeadlightRight
+		beam.position = Vector3(side * lamp.x, lamp.y + 0.05, lamp.z + 0.05)
+		beam.light_color = $Details.LIGHT_COLOURS[design.light_colour]
+	var nose: Array = $Body.shape[0]
+	var tail: Array = $Body.shape[-1]
+	# The side strips run along the widest part of the body they cover.
+	var width: float = maxf($Body.section_at(1.1)[1], $Body.section_at(-1.1)[1]) + 0.015
+	$Neon/LeftStrip.position = Vector3(width, $Body.section_at(0.0)[2] + 0.08, -0.1)
+	$Neon/RightStrip.position = Vector3(-width, $Neon/LeftStrip.position.y, -0.1)
+	$Neon/FrontStrip.position = Vector3(0, nose[2] + 0.04, nose[0] + 0.015)
+	$Neon/RearStrip.position = Vector3(0, tail[2] + 0.07, tail[0] - 0.015)
+	$Splitter.position = Vector3(0, nose[2] - 0.03, nose[0] - 0.08)
 
 
 func _physics_process(delta: float) -> void:
