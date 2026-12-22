@@ -2754,14 +2754,14 @@
     "set": "circuit",
     "camera": [
      [
-      54.6,
-      1.65,
-      -10.4
+      54.2,
+      2.0,
+      -10.8
      ],
      [
-      52.8,
-      1.45,
-      -12.6
+      52.4,
+      1.0,
+      -12.8
      ]
     ],
     "mood": "night",
@@ -11058,6 +11058,7 @@
     "lights": "lamp",
     "core": "dark",
     "cameras": "white",
+    "exposure": 0.8,
     "cast": [
      {
       "who": "jax",
@@ -11138,6 +11139,7 @@
     "lights": "lamp",
     "core": "dark",
     "cameras": "white",
+    "exposure": 0.6,
     "cast": [
      {
       "who": "jax",
