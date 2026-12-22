@@ -1,7 +1,9 @@
 {
  "noodle_stall": {
   "name": "AUNTIE SHU'S",
-  "dressing": ["street"],
+  "dressing": [
+   "street"
+  ],
   "subtitle": "Under the overpass, 11:02 p.m.",
   "reach": "door",
   "door": {
@@ -249,19 +251,22 @@
     "id": "rook",
     "scene": "rook",
     "at": [
-     2.9,
-     0,
-     -0.2
+     1.0,
+     0.3,
+     -1.18
     ],
-    "yaw": 200,
-    "pose": "Idle_Talking",
+    "yaw": 0,
+    "pose": "Sitting_Talking",
     "steps": [
      "noodle_stall"
     ],
     "talk": [
      "ROOK: I'm seeing Pip tomorrow. The new heart program's working. Her colour's back.",
      "ROOK: Helix finally did one thing right."
-    ]
+    ],
+    "set": {
+     "bring_chair": false
+    }
    },
    {
     "id": "customer",
@@ -287,6 +292,46 @@
     "talk": [
      "CUSTOMER: ...and I said, that's not a fault, that's a truck."
     ]
+   },
+   {
+    "id": "diner_left",
+    "scene": "guild_worker",
+    "at": [
+     -2.0,
+     0.3,
+     -1.18
+    ],
+    "yaw": 0,
+    "pose": "Sitting_Idle",
+    "steps": [
+     "noodle_stall"
+    ],
+    "talk": [
+     "DINER: Shift starts at six. Shu's broth is the only thing keeping me awake."
+    ],
+    "set": {
+     "bring_chair": false
+    }
+   },
+   {
+    "id": "diner_right",
+    "scene": "miner",
+    "at": [
+     2.0,
+     0.3,
+     -1.18
+    ],
+    "yaw": 0,
+    "pose": "Sitting_Idle",
+    "steps": [
+     "noodle_stall"
+    ],
+    "talk": [
+     "DINER: Don't take the last stool by the pot. It's mine. It's been mine for twenty years."
+    ],
+    "set": {
+     "bring_chair": false
+    }
    }
   ],
   "looks": [
@@ -380,7 +425,9 @@
  },
  "mercy_entrance": {
   "name": "HELIX MERCY",
-  "dressing": ["street"],
+  "dressing": [
+   "street"
+  ],
   "rain": true,
   "subtitle": "The entrance, 11:20 p.m.",
   "reach": "train",
@@ -702,7 +749,9 @@
  },
  "mercy_infected": {
   "name": "HELIX MERCY",
-  "dressing": ["clinical"],
+  "dressing": [
+   "clinical"
+  ],
   "subtitle": "Floor 9",
   "reach": "none",
   "size": [
@@ -981,7 +1030,9 @@
  },
  "circuit_streets": {
   "name": "THE CIRCUIT",
-  "dressing": ["street"],
+  "dressing": [
+   "street"
+  ],
   "rain": true,
   "subtitle": "The widest avenues in the Kettle",
   "reach": "none",
@@ -1180,7 +1231,9 @@
  },
  "pit_underground": {
   "name": "THE UNDERGROUND",
-  "dressing": ["industrial"],
+  "dressing": [
+   "industrial"
+  ],
   "subtitle": "The Pit",
   "reach": "none",
   "size": [
@@ -1344,7 +1397,9 @@
  },
  "sky_bridge": {
   "name": "SKY LANES",
-  "dressing": ["sky"],
+  "dressing": [
+   "sky"
+  ],
   "rain": true,
   "subtitle": "The bridges, 300 m up",
   "reach": "none",
@@ -1475,7 +1530,9 @@
  },
  "cemetery_act4": {
   "name": "KETTLE CEMETERY",
-  "dressing": ["cemetery"],
+  "dressing": [
+   "cemetery"
+  ],
   "subtitle": "Rain, and candles someone keeps lighting",
   "reach": "train",
   "stop": "Kettle Cemetery",
@@ -1877,7 +1934,9 @@
  },
  "old_lab": {
   "name": "OLD HELIX LAB",
-  "dressing": ["industrial"],
+  "dressing": [
+   "industrial"
+  ],
   "subtitle": "Pier Four, the docks",
   "reach": "train",
   "stop": "Pier Four (old Helix lab)",
@@ -2184,7 +2243,10 @@
  },
  "helix_tower": {
   "name": "HELIX TOWER",
-  "dressing": ["tower", "crown"],
+  "dressing": [
+   "tower",
+   "crown"
+  ],
   "subtitle": "120 floors. The atrium.",
   "reach": "train",
   "stop": "Helix Tower",
@@ -2501,7 +2563,11 @@
  },
  "tower_office": {
   "name": "HELIX TOWER",
-  "dressing": ["tower", "office", "crown"],
+  "dressing": [
+   "tower",
+   "office",
+   "crown"
+  ],
   "subtitle": "Floor 120",
   "reach": "none",
   "size": [
@@ -2636,7 +2702,10 @@
  },
  "tower_roof": {
   "name": "HELIX TOWER",
-  "dressing": ["sky", "crown"],
+  "dressing": [
+   "sky",
+   "crown"
+  ],
   "subtitle": "The roof, 600 m up",
   "reach": "none",
   "size": [
@@ -2805,544 +2874,544 @@
    }
   ]
  },
-"crown_climb": {
- "name": "THE LADDER SHAFT",
- "subtitle": "Up into the Crown's sewers",
- "reach": "door",
- "open": {
-  "steps": [
-   "the_climb",
-   "tower"
-  ]
- },
- "closed_note": "Helix's cage is welded round the ladder and padlocked. No way up.",
- "door": {
-  "at": [
-   -7,
-   0.15,
-   43.8
+ "crown_climb": {
+  "name": "THE LADDER SHAFT",
+  "subtitle": "Up into the Crown's sewers",
+  "reach": "door",
+  "open": {
+   "steps": [
+    "the_climb",
+    "tower"
+   ]
+  },
+  "closed_note": "Helix's cage is welded round the ladder and padlocked. No way up.",
+  "door": {
+   "at": [
+    -7,
+    0.15,
+    43.8
+   ],
+   "color": "#000000",
+   "sign": "",
+   "prompt": "Climb the sealed ladder",
+   "ladder": true
+  },
+  "size": [
+   5,
+   3.6,
+   36
   ],
-  "color": "#000000",
-  "sign": "",
-  "prompt": "Climb the sealed ladder",
-  "ladder": true
- },
- "size": [
-  5,
-  3.6,
-  36
- ],
- "floor": "#c9cfd6",
- "walls": "#e4e9ee",
- "ambient": [
-  "#cfe0f0",
-  0.45
- ],
- "dressing": [
-  "industrial"
- ],
- "spawn": [
-  0,
-  0,
-  16
- ],
- "facing": 180,
- "props": [
-  {
-   "box": [
-    0.08,
-    3.6,
-    0.08
-   ],
-   "at": [
-    -0.35,
-    1.8,
-    13
-   ],
-   "color": "#4a4038"
-  },
-  {
-   "box": [
-    0.08,
-    3.6,
-    0.08
-   ],
-   "at": [
-    0.35,
-    1.8,
-    13
-   ],
-   "color": "#4a4038"
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    0.3,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    0.6499999999999999,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    1.0,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    1.3499999999999999,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    1.7,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    2.05,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    2.3999999999999995,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    2.7499999999999996,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    3.0999999999999996,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    3.4499999999999997,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    3.4,
-    0.2,
-    0.4
-   ],
-   "at": [
-    0,
-    3.3,
-    5
-   ],
-   "color": "#e8b020",
-   "solid": false
-  },
-  {
-   "box": [
-    0.5,
-    0.02,
-    9
-   ],
-   "at": [
-    0,
-    0.01,
-    -10
-   ],
-   "color": "#60c8ff",
-   "glow": true,
-   "solid": false
-  }
- ],
- "signs": [
-  {
-   "text": "HELIX CONSTRUCTION\nCLOSED FOR YOUR SAFETY",
-   "at": [
-    0,
-    2.6,
-    5.3
-   ],
-   "size": 0.005,
-   "color": "#ffd020"
-  },
-  {
-   "text": "HELIX MUNICIPAL DRAINAGE\nSTORM DRAIN 3  →",
-   "at": [
-    -2.4,
-    2.2,
-    -8
-   ],
-   "size": 0.004,
-   "color": "#2a6ab0",
-   "yaw": 90
-  }
- ],
- "lights": [
-  {
-   "at": [
-    0,
-    3,
-    12
-   ],
-   "color": "#ffb060",
-   "energy": 0.8,
-   "range": 7
-  },
-  {
-   "at": [
-    0,
-    3,
-    -2
-   ],
-   "color": "#ffffff",
-   "energy": 1.0,
-   "range": 9
-  },
-  {
-   "at": [
-    0,
-    3,
-    -13
-   ],
-   "color": "#ffffff",
-   "energy": 1.2,
-   "range": 9
-  }
- ],
- "looks": [
-  {
+  "floor": "#c9cfd6",
+  "walls": "#e4e9ee",
+  "ambient": [
+   "#cfe0f0",
+   0.45
+  ],
+  "dressing": [
+   "industrial"
+  ],
+  "spawn": [
+   0,
+   0,
+   16
+  ],
+  "facing": 180,
+  "props": [
+   {
+    "box": [
+     0.08,
+     3.6,
+     0.08
+    ],
+    "at": [
+     -0.35,
+     1.8,
+     13
+    ],
+    "color": "#4a4038"
+   },
+   {
+    "box": [
+     0.08,
+     3.6,
+     0.08
+    ],
+    "at": [
+     0.35,
+     1.8,
+     13
+    ],
+    "color": "#4a4038"
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     0.3,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     0.6499999999999999,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     1.0,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     1.3499999999999999,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     1.7,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     2.05,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     2.3999999999999995,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     2.7499999999999996,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     3.0999999999999996,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     3.4499999999999997,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     3.4,
+     0.2,
+     0.4
+    ],
+    "at": [
+     0,
+     3.3,
+     5
+    ],
+    "color": "#e8b020",
+    "solid": false
+   },
+   {
+    "box": [
+     0.5,
+     0.02,
+     9
+    ],
+    "at": [
+     0,
+     0.01,
+     -10
+    ],
+    "color": "#60c8ff",
+    "glow": true,
+    "solid": false
+   }
+  ],
+  "signs": [
+   {
+    "text": "HELIX CONSTRUCTION\nCLOSED FOR YOUR SAFETY",
+    "at": [
+     0,
+     2.6,
+     5.3
+    ],
+    "size": 0.005,
+    "color": "#ffd020"
+   },
+   {
+    "text": "HELIX MUNICIPAL DRAINAGE\nSTORM DRAIN 3  →",
+    "at": [
+     -2.4,
+     2.2,
+     -8
+    ],
+    "size": 0.004,
+    "color": "#2a6ab0",
+    "yaw": 90
+   }
+  ],
+  "lights": [
+   {
+    "at": [
+     0,
+     3,
+     12
+    ],
+    "color": "#ffb060",
+    "energy": 0.8,
+    "range": 7
+   },
+   {
+    "at": [
+     0,
+     3,
+     -2
+    ],
+    "color": "#ffffff",
+    "energy": 1.0,
+    "range": 9
+   },
+   {
+    "at": [
+     0,
+     3,
+     -13
+    ],
+    "color": "#ffffff",
+    "energy": 1.2,
+    "range": 9
+   }
+  ],
+  "looks": [
+   {
+    "at": [
+     0,
+     1,
+     13.4
+    ],
+    "prompt": "Climb the ladder",
+    "flag": "climbed_shaft",
+    "lines": [
+     "CAPTION: A long climb in the dark, with water running down the rungs.",
+     "KESTREL: Two hundred metres. Don't look down. Actually, don't look up either. Look at the rungs."
+    ]
+   },
+   {
+    "at": [
+     0,
+     1.4,
+     5.4
+    ],
+    "prompt": "Open the Helix seal",
+    "flag": "opened_seal",
+    "after_flag": "climbed_shaft",
+    "lines": [
+     "CAPTION: The steel cap across the shaft gives way with a long hiss of stale air.",
+     "JAX: Sixty years they've kept this shut. It took four minutes."
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "flag": "passed_sewers",
+    "at": [
+     0,
+     0,
+     -6
+    ],
+    "radius": 3.0,
+    "after_flag": "opened_seal",
+    "lines": [
+     "CAPTION: White tiles, Helix logos on every grate, and two security drones sweeping red beams across the water.",
+     "KESTREL: Clean enough to be funny. Wait for the beam... now. Follow the blue line."
+    ]
+   }
+  ],
+  "exit": {
    "at": [
     0,
     1,
-    13.4
+    -16.5
    ],
-   "prompt": "Climb the ladder",
-   "flag": "climbed_shaft",
-   "lines": [
-    "CAPTION: A long climb in the dark, with water running down the rungs.",
-    "KESTREL: Two hundred metres. Don't look down. Actually, don't look up either. Look at the rungs."
+   "prompt": "Push up the storm drain grate",
+   "spot": "manhole",
+   "place": "crown_boulevard",
+   "needs": "opened_seal",
+   "needs_note": "KESTREL: The seal first, Jax. It's still welded across the shaft."
+  },
+  "next": "Climb the ladder, open the seal and follow the sewers to the storm drain."
+ },
+ "crown_boulevard": {
+  "name": "THE CROWN",
+  "subtitle": "Daylight",
+  "reach": "door",
+  "open": {
+   "steps": [
+    "the_climb",
+    "tower"
    ]
   },
-  {
-   "at": [
-    0,
-    1.4,
-    5.4
-   ],
-   "prompt": "Open the Helix seal",
-   "flag": "opened_seal",
-   "after_flag": "climbed_shaft",
-   "lines": [
-    "CAPTION: The steel cap across the shaft gives way with a long hiss of stale air.",
-    "JAX: Sixty years they've kept this shut. It took four minutes."
-   ]
-  }
- ],
- "scenes": [
-  {
-   "flag": "passed_sewers",
-   "at": [
-    0,
-    0,
-    -6
-   ],
-   "radius": 3.0,
-   "after_flag": "opened_seal",
-   "lines": [
-    "CAPTION: White tiles, Helix logos on every grate, and two security drones sweeping red beams across the water.",
-    "KESTREL: Clean enough to be funny. Wait for the beam... now. Follow the blue line."
-   ]
-  }
- ],
- "exit": {
-  "at": [
+  "size": [
+   30,
    0,
-   1,
-   -16.5
+   44
   ],
-  "prompt": "Push up the storm drain grate",
-  "spot": "manhole",
-  "place": "crown_boulevard",
-  "needs": "opened_seal",
-  "needs_note": "KESTREL: The seal first, Jax. It's still welded across the shaft."
- },
- "next": "Climb the ladder, open the seal and follow the sewers to the storm drain."
-},
-"crown_boulevard": {
- "name": "THE CROWN",
- "subtitle": "Daylight",
- "reach": "door",
- "open": {
-  "steps": [
-   "the_climb",
-   "tower"
-  ]
- },
- "size": [
-  30,
-  0,
-  44
- ],
- "floor": "#d8dde4",
- "ambient": [
-  "#ffffff",
-  0.8
- ],
- "dressing": [
-  "crown",
-  "helix"
- ],
- "outdoor": true,
- "spawn": [
-  0,
-  0,
-  18
- ],
- "facing": 180,
- "props": [
-  {
-   "car": true,
-   "at": [
-    -6,
-    0,
-    6
-   ],
-   "yaw": 0,
-   "paint": "#e8e8ec",
-   "neon": "#ffffff"
-  },
-  {
-   "car": true,
-   "at": [
-    6,
-    0,
-    -2
-   ],
-   "yaw": 0,
-   "paint": "#e8e8ec",
-   "neon": "#ffffff"
-  },
-  {
-   "car": true,
-   "at": [
-    -6,
-    0,
-    -10
-   ],
-   "yaw": 0,
-   "paint": "#e8e8ec",
-   "neon": "#ffffff"
-  },
-  {
-   "box": [
-    2.4,
-    0.05,
-    2.4
-   ],
-   "at": [
-    0,
-    0.03,
-    18
-   ],
-   "color": "#60666e",
-   "solid": false
-  },
-  {
-   "box": [
-    10,
-    30,
-    3
-   ],
-   "at": [
-    0,
-    15,
-    -23.5
-   ],
-   "color": "#7f9cc0"
-  },
-  {
-   "box": [
-    3,
-    3.4,
-    0.2
-   ],
-   "at": [
-    0,
-    1.7,
-    -21.9
-   ],
-   "color": "#203040"
-  }
- ],
- "signs": [
-  {
-   "text": "HELIX TOWER",
-   "at": [
-    0,
-    5.3,
-    -21.7
-   ],
-   "size": 0.02,
-   "color": "#2a3a50"
-  }
- ],
- "people": [
-  {
-   "id": "stranger",
-   "scene": "ad_father",
-   "at": [
-    -3,
-    0,
-    0
-   ],
-   "yaw": 0,
-   "talk": [
-    "CAPTION: They don't move. Their eyes are fixed on the Tower."
-   ]
-  },
-  {
-   "id": "walker",
-   "scene": "ad_mother",
-   "at": [
-    3,
-    0,
-    -6
-   ],
-   "yaw": 0,
-   "talk": [
-    "CAPTION: They don't move. Their eyes are fixed on the Tower."
-   ]
-  },
-  {
-   "id": "clerk",
-   "scene": "scientist",
-   "at": [
-    -2,
-    0,
-    -12
-   ],
-   "yaw": 0,
-   "talk": [
-    "CAPTION: They don't move. Their eyes are fixed on the Tower."
-   ]
-  }
- ],
- "scenes": [
-  {
-   "flag": "reached_crown",
-   "at": [
-    0,
-    0,
-    12
-   ],
-   "radius": 3.5,
-   "lines": [
-    "CAPTION: The sky is huge and blue. No rain. White towers run all the way to the horizon, with smoke rising from the fires.",
-    "JAX: It's so quiet. Mum used to say the sky was the only thing up here worth stealing.",
-    "KESTREL: It's real, Jax. It's been up here the whole time."
-   ]
-  }
- ],
- "exit": {
-  "at": [
+  "floor": "#d8dde4",
+  "ambient": [
+   "#ffffff",
+   0.8
+  ],
+  "dressing": [
+   "crown",
+   "helix"
+  ],
+  "outdoor": true,
+  "spawn": [
    0,
-   1,
-   -21
+   0,
+   18
   ],
-  "prompt": "Get into Helix Tower",
-  "spot": "door:crown_climb",
-  "place": "helix_tower"
- },
- "next": "Get into Helix Tower. It fills the end of the boulevard."
-}
+  "facing": 180,
+  "props": [
+   {
+    "car": true,
+    "at": [
+     -6,
+     0,
+     6
+    ],
+    "yaw": 0,
+    "paint": "#e8e8ec",
+    "neon": "#ffffff"
+   },
+   {
+    "car": true,
+    "at": [
+     6,
+     0,
+     -2
+    ],
+    "yaw": 0,
+    "paint": "#e8e8ec",
+    "neon": "#ffffff"
+   },
+   {
+    "car": true,
+    "at": [
+     -6,
+     0,
+     -10
+    ],
+    "yaw": 0,
+    "paint": "#e8e8ec",
+    "neon": "#ffffff"
+   },
+   {
+    "box": [
+     2.4,
+     0.05,
+     2.4
+    ],
+    "at": [
+     0,
+     0.03,
+     18
+    ],
+    "color": "#60666e",
+    "solid": false
+   },
+   {
+    "box": [
+     10,
+     30,
+     3
+    ],
+    "at": [
+     0,
+     15,
+     -23.5
+    ],
+    "color": "#7f9cc0"
+   },
+   {
+    "box": [
+     3,
+     3.4,
+     0.2
+    ],
+    "at": [
+     0,
+     1.7,
+     -21.9
+    ],
+    "color": "#203040"
+   }
+  ],
+  "signs": [
+   {
+    "text": "HELIX TOWER",
+    "at": [
+     0,
+     5.3,
+     -21.7
+    ],
+    "size": 0.02,
+    "color": "#2a3a50"
+   }
+  ],
+  "people": [
+   {
+    "id": "stranger",
+    "scene": "ad_father",
+    "at": [
+     -3,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "talk": [
+     "CAPTION: They don't move. Their eyes are fixed on the Tower."
+    ]
+   },
+   {
+    "id": "walker",
+    "scene": "ad_mother",
+    "at": [
+     3,
+     0,
+     -6
+    ],
+    "yaw": 0,
+    "talk": [
+     "CAPTION: They don't move. Their eyes are fixed on the Tower."
+    ]
+   },
+   {
+    "id": "clerk",
+    "scene": "scientist",
+    "at": [
+     -2,
+     0,
+     -12
+    ],
+    "yaw": 0,
+    "talk": [
+     "CAPTION: They don't move. Their eyes are fixed on the Tower."
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "flag": "reached_crown",
+    "at": [
+     0,
+     0,
+     12
+    ],
+    "radius": 3.5,
+    "lines": [
+     "CAPTION: The sky is huge and blue. No rain. White towers run all the way to the horizon, with smoke rising from the fires.",
+     "JAX: It's so quiet. Mum used to say the sky was the only thing up here worth stealing.",
+     "KESTREL: It's real, Jax. It's been up here the whole time."
+    ]
+   }
+  ],
+  "exit": {
+   "at": [
+    0,
+    1,
+    -21
+   ],
+   "prompt": "Get into Helix Tower",
+   "spot": "door:crown_climb",
+   "place": "helix_tower"
+  },
+  "next": "Get into Helix Tower. It fills the end of the boulevard."
+ }
 }
