@@ -126,8 +126,30 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 theme_override_colors/font_color = Color(1, 0.8, 0.3, 1)
 theme_override_font_sizes/font_size = 30
-text = "STUCK?  Press [R] to reset to the track."
+text = "STUCK?  Press [R] to reset now."
 horizontal_alignment = 1
+
+[node name="WrongWay" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = 100.0
+offset_right = 400.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 72
+text = "WRONG WAY"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Warning" type="ColorRect" parent="."]
 visible = false
@@ -153,6 +175,15 @@ theme_override_colors/font_color = Color(1, 0.2, 0.6, 1)
 theme_override_font_sizes/font_size = 40
 text = "OVERCLOCK"
 horizontal_alignment = 1
+
+[node name="Dim" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.02, 0.05, 0.75)
 
 [node name="Results" type="PanelContainer" parent="."]
 anchors_preset = 8

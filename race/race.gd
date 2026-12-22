@@ -30,10 +30,10 @@ var race_time := 0.0
 var racers: Array[Racer] = []
 var player_racer: Racer
 var track_length := 0.0
-## How long the player's car has been flipped, stopped or off the track.
+## How long the player's car has been flipped, stopped or off the road.
 var stuck_time := 0.0
-## Beyond this distance from the track's centre line, the car counts as off the track.
-const OFF_TRACK_DISTANCE := 14.0
+## How long the player has been driving against the track's direction.
+var wrong_way_time := 0.0
 ## How long the player has to decide whether to stop for a crashed rival.
 const CRASH_DECISION_TIME := 10.0
 
@@ -101,6 +101,7 @@ func _physics_process(delta: float) -> void:
 	race_time += delta
 	if state == State.RACING:
 		update_stuck(delta)
+		update_wrong_way(delta)
 		update_crash(delta)
 		update_hijacks()
 		warn_of_rams()
@@ -145,33 +146,40 @@ func update_racer(racer: Racer) -> void:
 		if racer == player_racer:
 			finish_race()
 		else:
-			racer.car.get_node("RivalDriver").finish()
+			# The first to finish parks furthest on, so the next ones don't run into it.
+			var parked := racers.filter(func(other: Racer) -> bool: return other != racer and other != player_racer and other.finish_time >= 0.0).size()
+			racer.car.get_node("RivalDriver").finish(170.0 - parked * 20.0)
 
 
-## Offers a reset when the player's car is upside down, stopped against something
-## or off the track for 3 seconds, and does it for them after 20.
+## Puts the player's car back on the road once it has been stopped, upside down
+## or off the road for 3 seconds. R does it straight away.
 func update_stuck(delta: float) -> void:
 	var car := player_racer.car
-	var upside_down := car.global_basis.y.y < 0.3
-	var stopped := car.get_speed() < 2.0 and absf(car.throttle) > 0.1
-	var point := race_line.curve.get_closest_point(race_line.to_local(car.global_position))
-	var off_track := race_line.to_global(point).distance_to(car.global_position) > OFF_TRACK_DISTANCE
-	if upside_down or stopped or off_track:
+	if car.can_drive and (car.get_speed() * 3.6 < 3.0 or not car.is_on_road()):
 		stuck_time += delta
 	else:
 		stuck_time = 0.0
-	hud.show_stuck(stuck_time > 3.0)
-	if stuck_time > 3.0 and not Game.has_flag("tip_race_stuck"):
+	hud.show_stuck(stuck_time > 1.0)
+	if stuck_time > 1.0 and not Game.has_flag("tip_race_stuck"):
 		Game.set_flag("tip_race_stuck")
-		Messages.say("KESTREL: Press R and I'll put you back on the road. You lose a few seconds, not the race.")
+		Messages.say("KESTREL: Hold on, I'll put you back on the road. R does it any time.")
 	if Input.is_action_just_pressed("reset_car"):
 		stuck_time = 0.0
 		said_reset_line()
-	elif stuck_time > 20.0:
+	elif stuck_time > 3.0:
 		stuck_time = 0.0
-		Messages.say("KESTREL: Okay, I'm doing it. Hold on.")
 		car.reset()
 		said_reset_line()
+
+
+func update_wrong_way(delta: float) -> void:
+	var point := race_line.curve.sample_baked_with_rotation(player_racer.offset)
+	var forward := race_line.global_basis * -point.basis.z
+	if player_racer.car.linear_velocity.dot(forward) < -2.0:
+		wrong_way_time += delta
+	else:
+		wrong_way_time = 0.0
+	hud.show_wrong_way(wrong_way_time > 1.0)
 
 
 func said_reset_line() -> void:
@@ -244,7 +252,7 @@ func stop_and_help(crash: Dictionary) -> void:
 	say_lines(talk.get("helped", []))
 	# Stopping costs the race: everyone still driving finishes ahead.
 	for racer in racers:
-		if racer != player_racer and racer.car.can_drive:
+		if racer != player_racer and racer.car.can_drive and racer.finish_time < 0.0:
 			racer.finish_time = race_time
 	player_racer.finish_time = race_time + 1.0
 	finish_race()
@@ -384,6 +392,8 @@ func finish_race() -> void:
 	car.throttle = 0.0
 	car.steer_input = 0.0
 	car.wants_boost = false
+	hud.show_stuck(false)
+	hud.show_wrong_way(false)
 
 	var standings := get_standings()
 	var place := standings.find(player_racer) + 1

@@ -14,7 +14,7 @@ const LIGHT_COLOURS := {
 
 var headlamp_material := glow_material(Color(1, 0.95, 0.85), 5.0)
 var seat_material := StandardMaterial3D.new()
-var dash_material := glow_material(Color(0, 0.8, 1), 1.5)
+var dash_material := glow_material(Color(0, 0.8, 1), 0.3)
 var tail_material := glow_material(Color(1, 0.05, 0.1), 2.0)
 var flame_material := glow_material(Color(0.3, 0.8, 1), 6.0)
 var trim_material := StandardMaterial3D.new()
@@ -116,7 +116,7 @@ func build_cockpit(width: float, open_top: bool) -> void:
 		add_box(Vector3(0.48, 0.12, 0.5), Vector3(x, 0.5, -0.35), seat_material)
 		add_box(Vector3(0.48, 0.55, 0.12), Vector3(x, 0.78, -0.62), seat_material, 0.0, -0.2)
 	add_box(Vector3(1.5, 0.16, 0.35), Vector3(0, 0.84, 0.72), trim_material)
-	add_box(Vector3(0.5, 0.12, 0.02), Vector3(0.36, 0.88, 0.54), dash_material, 0.0, -0.5)
+	add_box(Vector3(0.24, 0.06, 0.02), Vector3(0.36, 0.86, 0.54), dash_material, 0.0, -0.5)
 	var wheel := MeshInstance3D.new()
 	var ring := TorusMesh.new()
 	ring.inner_radius = 0.15

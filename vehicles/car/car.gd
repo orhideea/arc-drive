@@ -47,10 +47,14 @@ var is_boosting := false
 var can_drive := true
 ## The track's centre line. When set, resetting puts the car back on the track.
 var race_line: Path3D
+## Where along the race line the car was last on the road, or -1 if it hasn't been yet.
+var road_offset := -1.0
+## The road's rails start this far from the centre line.
+const ROAD_HALF_WIDTH := 10.0
 ## How well the car's parts resist Overclock, from 0 to 1.
 var shielding := 0.0
-## The pickup the car is carrying: "", "NITRO", "SHIELD" or "EMP".
-var held_item := ""
+## The pickups the car is carrying ("NITRO", "SHIELD" or "EMP"), used in the order collected.
+var held_items: Array[String] = []
 var nitro_time := 0.0
 ## While above zero, Overclock's hacks and EMPs can't touch the car.
 var shield_time := 0.0
@@ -96,10 +100,13 @@ func place_details(design: Dictionary) -> void:
 func _physics_process(delta: float) -> void:
 	if player_controlled:
 		read_player_input()
-		if Input.is_action_just_pressed("reset_car"):
+		if can_drive and Input.is_action_just_pressed("reset_car"):
 			reset()
 		if Input.is_action_just_pressed("use_item"):
 			use_item()
+
+	if race_line and is_on_road():
+		road_offset = race_line.curve.get_closest_offset(race_line.to_local(global_position))
 
 	nitro_time = maxf(nitro_time - delta, 0.0)
 	shield_time = maxf(shield_time - delta, 0.0)
@@ -178,15 +185,29 @@ func get_speed() -> float:
 	return linear_velocity.length()
 
 
+## True while the car is upright with at least two wheels down on the road,
+## not up on the rails or beyond them.
+func is_on_road() -> bool:
+	var wheels_down := 0
+	for wheel: VehicleWheel3D in [$FrontLeft, $FrontRight, $RearLeft, $RearRight]:
+		if wheel.is_in_contact():
+			wheels_down += 1
+	var spot := race_line.to_local(global_position)
+	var road := race_line.curve.get_closest_point(spot)
+	var from_centre := Vector2(spot.x - road.x, spot.z - road.z).length()
+	return global_basis.y.y > 0.3 and wheels_down >= 2 and from_centre < ROAD_HALF_WIDTH and absf(spot.y - road.y) < 0.6
+
+
 ## Puts the car back on its wheels. On a race track it goes back to
-## the nearest point of the track, facing the way the race goes, rolling slowly,
+## where it was last on the road, facing the way the race goes, rolling slowly,
 ## and other cars pass through it for two seconds so it isn't hit while recovering.
 func reset() -> void:
 	var spot := global_position
 	var forward := global_basis.z
 	if race_line:
 		var curve := race_line.curve
-		var point := curve.sample_baked_with_rotation(curve.get_closest_offset(race_line.to_local(spot)))
+		var offset := road_offset if road_offset >= 0.0 else curve.get_closest_offset(race_line.to_local(spot))
+		var point := curve.sample_baked_with_rotation(offset)
 		spot = race_line.to_global(point.origin)
 		forward = race_line.global_basis * -point.basis.z
 	forward.y = 0.0
@@ -202,16 +223,17 @@ func reset() -> void:
 	collision_mask = 3
 
 
-## Fires the held pickup.
+## Fires the oldest held pickup.
 func use_item() -> void:
-	match held_item:
+	if held_items.is_empty():
+		return
+	var item: String = held_items.pop_front()
+	match item:
 		"NITRO":
 			nitro_time = 2.5
 		"SHIELD":
 			shield_time = 8.0
-	if held_item != "":
-		item_used.emit(self, held_item)
-	held_item = ""
+	item_used.emit(self, item)
 
 
 ## A kick forward from a boost pad on the road.

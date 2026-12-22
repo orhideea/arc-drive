@@ -10,6 +10,8 @@
 [ext_resource type="Shader" path="res://props/building.gdshader" id="8_building"]
 [ext_resource type="PackedScene" path="res://props/street_light.tscn" id="9_light"]
 [ext_resource type="Script" path="res://race/overclock.gd" id="10_overclock"]
+[ext_resource type="Script" path="res://race/spectators.gd" id="16_crowd"]
+[ext_resource type="Script" path="res://race/track_glow.gd" id="17_glow"]
 [ext_resource type="PackedScene" path="res://race/boost_pad.tscn" id="14_pad"]
 [ext_resource type="PackedScene" path="res://race/pickup.tscn" id="15_pickup"]
 [ext_resource type="PackedScene" path="res://assets/city/Building_Small_1.gltf" id="11_small"]
@@ -1516,6 +1518,14 @@ text = "ARCANETICS"
 font_size = 64
 outline_size = 0
 double_sided = false
+
+[node name="Spectators" type="Node3D" parent="." node_paths=PackedStringArray("race_line")]
+script = ExtResource("16_crowd")
+race_line = NodePath("../RaceLine")
+
+[node name="TrackGlow" type="Node3D" parent="." node_paths=PackedStringArray("race_line")]
+script = ExtResource("17_glow")
+race_line = NodePath("../RaceLine")
 
 [node name="BoostPads" type="Node3D" parent="."]
 

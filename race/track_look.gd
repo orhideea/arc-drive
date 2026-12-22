@@ -138,7 +138,7 @@ static func make_sim(circuit: Node3D, dressing: Node3D) -> void:
 
 
 static func hide_city(circuit: Node3D) -> void:
-	for node_name in ["City", "StreetLights", "Pillars", "Ground/Mesh"]:
+	for node_name in ["City", "StreetLights", "Pillars", "Spectators", "Ground/Mesh"]:
 		if circuit.has_node(node_name):
 			circuit.get_node(node_name).hide()
 	for child in circuit.get_children():

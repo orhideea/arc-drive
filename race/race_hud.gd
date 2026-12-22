@@ -58,6 +58,10 @@ func show_stuck(stuck: bool) -> void:
 	$Stuck.visible = stuck
 
 
+func show_wrong_way(wrong: bool) -> void:
+	$WrongWay.visible = wrong
+
+
 ## The warning before every Overclock hack: a red-magenta flash at the edges,
 ## a crackle of static, and its name for a second.
 func warn_overclock() -> void:
@@ -82,8 +86,8 @@ func show_speed(kmh: float, boost: float) -> void:
 ## Shows what the car is carrying and what it has running.
 func show_item(car: Car) -> void:
 	var parts := []
-	if car.held_item != "":
-		parts.append("[F] %s" % car.held_item)
+	if not car.held_items.is_empty():
+		parts.append("[F] %s" % car.held_items[0])
 	if car.shield_time > 0.0:
 		parts.append("SHIELD UP")
 	if car.stun_time > 0.0:
@@ -91,6 +95,12 @@ func show_item(car: Car) -> void:
 	if car.in_slipstream:
 		parts.append("SLIPSTREAM")
 	item_label.text = "   ".join(parts)
+	if car.held_items.size() > 1:
+		var counts := []
+		for item: String in Car.ITEMS:
+			if car.held_items.has(item):
+				counts.append("%s x%d" % [item, car.held_items.count(item)])
+		item_label.text = "HELD:  %s\n%s" % ["   ".join(counts), item_label.text]
 
 
 ## Shows a big message in the middle of the screen. With no duration it stays until replaced.
@@ -103,6 +113,7 @@ func show_message(text: String, duration := 0.0, color := Color(0.85, 0.97, 1)) 
 func show_results(standings: String, reward: String) -> void:
 	results_label.text = standings
 	reward_label.text = reward
+	$Dim.show()
 	results_panel.show()
 	# The results have buttons, so the player needs the pointer back.
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
