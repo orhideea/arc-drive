@@ -901,6 +901,7 @@
      ]
     ],
     "mood": "lab",
+    "exposure": 0.6,
     "props": [
      {
       "kind": "lab",

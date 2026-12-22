@@ -77,7 +77,7 @@ const ACTORS := {
 ## How much to brighten or dim a panel on sets and in moods that would otherwise be too
 ## dark to read or burn out to white. A panel's own "exposure" comes first, then its set's.
 const SET_EXPOSURE := {
-	"place:hospital_act2": 0.65,
+	"place:hospital_act2": 0.55,
 	"place:helix_tower": 0.7,
 	"place:tower_office": 0.7,
 	"place:tower_roof": 0.75,

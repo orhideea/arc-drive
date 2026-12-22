@@ -164,7 +164,7 @@ NEON_HARBOR = [
   dict(set="studio", camera=[[3, 2.2, 7], [0, 2, -5]], mood="cold", props=[{"kind": "sealed_forge", "at": [0, 0, 0]}],
        cast=[at("miner", -4.8, -5.2, (-3, -5.8), "Interact", 0), at("miner", -1.4, -5.0, (-3, -5.8), "Push", 0), at("trooper", 1, -2, (-3, -5), "Idle_FoldArms", 0)]),
   # Helix: the lab, then the vault and the bonfire of sigils.
-  dict(set="studio", camera=[[-7, 2.3, 4.5], [2, 1.3, -8]], mood="lab", props=[{"kind": "lab", "at": [0, 0, 0]}],
+  dict(set="studio", camera=[[-7, 2.3, 4.5], [2, 1.3, -8]], mood="lab", exposure=0.6, props=[{"kind": "lab", "at": [0, 0, 0]}],
        cast=[at("scientist", -4.8, -2.2, (-5.3, -3), "Interact", 0), at("scientist", 3.5, -2.2, (3.5, -3), "Counter_Idle", 0),
              at("scientist", -4.2, -7.2, (-4.5, -8), "Interact", 0), at("scientist", 6.5, -6, (3.5, -8), "Idle_Talking", 0), at("exec", 0, -5.5, (-4, -3), "Idle_FoldArms", 0)]),
   dict(set="studio", camera=[[-1.5, 1.8, 5], [-1, 1.5, -8]], mood="night", props=[{"kind": "vault_yard", "at": [0, 0, 0]}],
