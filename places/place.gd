@@ -18,6 +18,7 @@ var people := {}
 ## The door Jax leaves by, in rooms that are left through a door.
 var exit_door: Door
 var scenes_waiting: Array = []
+var waypoint: Waypoint
 
 @onready var player: Player = $Player
 
@@ -97,10 +98,13 @@ func _ready() -> void:
 	$ChaseCamera.look_yaw = player.rotation.y
 	Game.objective = data.get("next", "")
 	$Hud/Name.text = data.name
-	$Hud/Next.text = "NEXT:  " + Game.objective
+	waypoint = Waypoint.add_to(self, player)
 
 
 func _process(_delta: float) -> void:
+	var next := next_step()
+	waypoint.target = next[0]
+	$Hud/Info.show_objective(Game.current_step().get("title", data.name), next[1])
 	if scenes_waiting.is_empty() or Messages.is_busy() or not player.can_move:
 		return
 	for scene: Dictionary in scenes_waiting:
@@ -111,6 +115,24 @@ func _process(_delta: float) -> void:
 			scenes_waiting.erase(scene)
 			play_scene(scene)
 			return
+
+
+## Where to go next in this place, and what to say about it: [position, instruction].
+## With nothing left to do here, it's the way out.
+func next_step() -> Array:
+	for scene: Dictionary in scenes_waiting:
+		if not scene.has("after_flag") or Game.has_flag(scene.after_flag):
+			return [to_vector(scene.at), data.get("next", "Follow the marker.")]
+	var clues: Array = data.get("looks", []).filter(func(look: Dictionary) -> bool: return look.has("flag"))
+	for thing: Dictionary in clues + data.get("sigils", []) + data.get("choices", []):
+		if not Game.has_flag(thing.flag) and is_for_now(thing):
+			return [to_vector(thing.at), thing.prompt + " (follow the marker)"]
+	if data.has("buy") and is_for_now(data.buy) and not Game.has_flag(data.buy.flag):
+		return [to_vector(data.buy.at), data.buy.prompt + " (follow the marker)"]
+	var step: Dictionary = Game.current_step()
+	if data.has("race_at") and step.kind == "race" and step.get("venue", "pit_lane") == Game.place_id:
+		return [to_vector(data.race_at.at), data.race_at.prompt + " to start the race"]
+	return [to_vector(data.exit.at), "%s\nWay out: %s" % [data.get("next", ""), data.exit.prompt]]
 
 
 ## Shows anyone new on a character card, then plays the scene's lines.
@@ -345,6 +367,7 @@ func add_box(size: Vector3, at: Vector3, color: Color, glow := false, solid := t
 
 func add_sign(info: Dictionary) -> void:
 	var label := Label3D.new()
+	label.add_to_group("framed")
 	label.text = info.text
 	label.position = to_vector(info.at)
 	label.rotation.y = deg_to_rad(info.get("yaw", 0.0))

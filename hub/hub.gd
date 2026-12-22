@@ -54,17 +54,17 @@ const DOOR_SIZE := Vector2(1.2, 2.3)
 ## is set: [flag, the thing to go to, what the HUD says].
 const GOALS := {
 	"qualifier": [
-		["talked_rook_qualifier", "Garage/RookTalk", "Talk to Rook"],
+		["talked_rook_qualifier", "Garage/RookTalk", "Talk to Rook, by the car in the garage"],
 		["opened_garage_qualifier", "Garage/CarOnLift", "Look over the car on the lift"],
-		["", "Garage/Board", "Check the event board to start the Helix Qualifier"],
+		["", "Garage/Board", "Use the NEXT EVENT board by the garage door to race"],
 	],
 	"grand_prix": [
-		["talked_rook_grand_prix", "Garage/RookTalk", "Talk to Rook"],
-		["seen_pip", "MagRailStation", "Visit Pip at Helix Mercy (mag-rail, east end of the street)"],
-		["seen_marr_cemetery", "MagRailStation", "Meet Marr at Kettle Cemetery (mag-rail)"],
-		["terminal_hacked", "Garage/Terminal", "Trace Overclock from the terminal"],
-		["opened_garage_grand_prix", "Garage/CarOnLift", "Fit the stable core and shielding on the car"],
-		["", "Garage/Board", "Check the event board to start the Grand Prix"],
+		["talked_rook_grand_prix", "Garage/RookTalk", "Talk to Rook, by the car in the garage"],
+		["seen_pip", "MagRailStation", "Take the mag-rail at the station to Helix Mercy and visit Pip"],
+		["seen_marr_cemetery", "MagRailStation", "Take the mag-rail at the station to Kettle Cemetery and meet Marr"],
+		["terminal_hacked", "Garage/Terminal", "Trace Overclock on the garage terminal"],
+		["opened_garage_grand_prix", "Garage/CarOnLift", "Fit the stable core and shielding at the car on the lift"],
+		["", "Garage/Board", "Use the NEXT EVENT board by the garage door to race"],
 	],
 }
 ## Kestrel's first words when the player arrives, so someone new knows where they are.
@@ -73,7 +73,7 @@ const FIRST_VISIT_LINES := [
 	"KESTREL: Everything in Neon Harbor runs on Flux: liquid light. Helix sells it, and Overclock runs the roads with it.",
 	"KESTREL: Our core is different. It is stable. That is why the cameras are watching.",
 	"KESTREL: Tonight is your first Helix race, the Qualifier. Finish in the top three and the Grand Prix wants you.",
-	"KESTREL: Rook is by the car. The yellow marker shows what to do next. Anything that glows when you get close can be looked at with E.",
+	"KESTREL: Rook is by the car. Follow the yellow marker: it shows what to do next. Anything that glows when you get close can be looked at with E.",
 	"KESTREL: When you want to race, use the glowing NEXT EVENT board by the door, or NEXT EVENT on the car's parts screen.",
 ]
 
@@ -87,6 +87,7 @@ const CutsceneProps := preload("res://cutscene/cutscene_props.gd")
 
 var rook_talks := 0
 var goal_target: Node3D
+var waypoint: Waypoint
 ## The doors built from places.json, by place id.
 var doors := {}
 
@@ -133,7 +134,7 @@ func _ready() -> void:
 		$Garage/Terminal.interacted.connect(open_screen.bind(terminal))
 	set_up_act_3(step)
 
-	update_credits()
+	waypoint = Waypoint.add_to(self, player)
 	update_goal()
 	if Game.arrive_at != "":
 		# Back from another place: no greeting, just put Jax where they came in.
@@ -148,13 +149,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if player.global_position.y < FALL_LIMIT:
 		put_back_on_street()
-	# The marker floats over the next goal and shows how far away it is.
-	var marker := $ObjectiveMarker as Node3D
-	marker.visible = goal_target != null and player.can_move
-	if goal_target:
-		marker.global_position = goal_target.global_position + Vector3(0, 1.6 + sin(Time.get_ticks_msec() * 0.004) * 0.08, 0)
-		var distance := player.global_position.distance_to(goal_target.global_position)
-		$ObjectiveMarker/Distance.text = "%d m" % distance if distance > 3.0 else ""
+	waypoint.target = goal_target.global_position if goal_target else Vector3.INF
 
 
 ## Puts Jax back on the road in front of where they fell, if they ever slip out of the world.
@@ -178,9 +173,10 @@ func update_goal() -> void:
 			if step.has("routes"):
 				var routes_done: int = step.routes.filter(Game.has_flag).size()
 				text += "\nEscape routes done: %d / %d" % [routes_done, step.routes.size()]
-			$HubHud/Info/Objective.text = "%s\n%s" % [step.get("title", ""), text]
+			$HubHud/Info.show_objective(step.get("title", ""), text)
 			Game.objective = goal[2]
 			return
+	$HubHud/Info.show_objective(step.get("title", ""), step.get("objective", "Look around Kettle Street."))
 
 
 func greet(step: Dictionary) -> void:
@@ -218,6 +214,7 @@ func add_doors() -> void:
 		else:
 			swinging = add_door(door, Color.html(info.color))
 		var sign_label := Label3D.new()
+		sign_label.add_to_group("framed")
 		sign_label.text = info.sign
 		sign_label.pixel_size = 0.006
 		sign_label.font_size = 64
@@ -376,13 +373,8 @@ func _on_screen_closed() -> void:
 		return
 	player.can_move = true
 	$HubHud/Info.show()
-	update_credits()
 	update_goal()
 	$Garage/ProjectCar.apply_design(Game.car_design)
-
-
-func update_credits() -> void:
-	$HubHud/Info/Credits.text = "%d CREDITS" % Game.credits
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -403,7 +395,6 @@ func _on_credit_chip() -> void:
 	Game.credits += 200
 	Game.set_flag("found_credit_chip")
 	$BackCourt/CreditChip.hide()
-	update_credits()
 	Messages.play_conversation(Array(chip.first_look))
 
 

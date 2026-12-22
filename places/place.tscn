@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://camera/chase_camera.tscn" id="3_camera"]
 [ext_resource type="Theme" path="res://ui/theme.tres" id="4_theme"]
+[ext_resource type="PackedScene" path="res://ui/objective_hud.tscn" id="5_objective"]
 
 [node name="Place" type="Node3D"]
 script = ExtResource("1_script")
@@ -26,12 +27,4 @@ theme = ExtResource("4_theme")
 theme_override_colors/font_color = Color(0.2, 0.9, 1, 1)
 theme_override_font_sizes/font_size = 30
 
-[node name="Next" type="Label" parent="Hud"]
-offset_left = 32.0
-offset_top = 72.0
-offset_right = 760.0
-offset_bottom = 130.0
-theme = ExtResource("4_theme")
-theme_override_colors/font_color = Color(1, 0.8, 0.35, 1)
-theme_override_font_sizes/font_size = 20
-autowrap_mode = 3
+[node name="Info" parent="Hud" instance=ExtResource("5_objective")]
