@@ -891,8 +891,8 @@
   "floor": "#e9edf2",
   "walls": "#f6f8fb",
   "ambient": [
-   "#ffffff",
-   1.1
+   "#dfe6ee",
+   0.55
   ],
   "lights": [
    {
@@ -3694,8 +3694,8 @@
   "floor": "#e9edf2",
   "walls": "#f6f8fb",
   "ambient": [
-   "#ffffff",
-   1.1
+   "#dfe6ee",
+   0.55
   ],
   "lights": [
    {

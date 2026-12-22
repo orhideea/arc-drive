@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Esc pauses the game in the garage, in races and in fights.
+## Esc pauses the game on Kettle Street, in places, in races and in fights.
 ## Added to the project as the "PauseMenu" autoload.
 
 var mouse_mode_before_pause := Input.MOUSE_MODE_VISIBLE
@@ -8,6 +8,8 @@ var confirm_action := Callable()
 var pause_button: Button
 ## Next to it, a button that changes the camera view, for players who don't know about V.
 var view_button: Button
+## On foot, a button that opens the map of Kettle Street.
+var map_button: Button
 
 
 func _ready() -> void:
@@ -53,6 +55,19 @@ func add_pause_button() -> void:
 	view_button.offset_bottom = 76.0
 	view_button.pressed.connect(change_view)
 	layer.add_child(view_button)
+	map_button = Button.new()
+	map_button.text = "MAP"
+	map_button.tooltip_text = "Map of Kettle Street (N)"
+	map_button.theme = pause_button.theme
+	map_button.add_theme_font_size_override("font_size", 22)
+	map_button.focus_mode = Control.FOCUS_NONE
+	map_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	map_button.offset_left = -300.0
+	map_button.offset_top = 20.0
+	map_button.offset_right = -202.0
+	map_button.offset_bottom = 76.0
+	map_button.pressed.connect(open_map)
+	layer.add_child(map_button)
 	get_tree().root.add_child.call_deferred(layer)
 
 
@@ -61,11 +76,28 @@ func _process(_delta: float) -> void:
 	var screen_open := get_tree().get_nodes_in_group("menu_screens").any(func(screen: Control) -> bool: return screen.visible)
 	pause_button.visible = can_pause() and not get_tree().paused and not screen_open
 	view_button.visible = pause_button.visible
+	map_button.visible = pause_button.visible and can_show_map()
 
 
 func can_pause() -> bool:
 	var scene := get_tree().current_scene
-	return scene != null and scene.scene_file_path in [Game.HUB, Game.RACE, Game.FIGHT, Game.SUIT_TEST, Game.PLACE]
+	if scene == null:
+		return false
+	# Every race and fight is a level.
+	return scene.scene_file_path in [Game.HUB, Game.PLACE] or scene.scene_file_path.begins_with("res://levels/")
+
+
+## The map is for walking about, when nobody is talking or using a screen.
+func can_show_map() -> bool:
+	var scene := get_tree().current_scene
+	if scene == null or scene.scene_file_path not in [Game.HUB, Game.PLACE] or not scene.player.can_move:
+		return false
+	# The Crown isn't on the map of Kettle Street.
+	return scene.scene_file_path == Game.HUB or not scene.data.get("dressing", []).has("crown")
+
+
+func open_map() -> void:
+	KettleMap.open_over(get_tree().current_scene)
 
 
 func change_view() -> void:
@@ -73,6 +105,10 @@ func change_view() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("map") and not get_tree().paused and can_show_map():
+		get_viewport().set_input_as_handled()
+		open_map()
+		return
 	if not event.is_action_pressed("pause"):
 		return
 	if visible:
