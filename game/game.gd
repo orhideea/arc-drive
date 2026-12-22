@@ -6,6 +6,7 @@ extends Node
 signal settings_changed
 
 const SIGN_STYLE := preload("res://ui/sign_style.gd")
+const RigStats := preload("res://garage/rig_stats.gd")
 const SAVE_PATH := "user://save.cfg"
 const SETTINGS_PATH := "user://settings.cfg"
 const MAIN_MENU := "res://ui/main_menu.tscn"
@@ -234,6 +235,10 @@ var codex: Array = []
 var flags: Array = []
 var settings := DEFAULT_SETTINGS.duplicate()
 var car_design := DEFAULT_DESIGN.duplicate()
+## The suit and drone parts fitted, as slot -> id. A slot not listed has its standard part.
+var rig := {}
+var suit_design := RigStats.DEFAULT_SUIT.duplicate()
+var drone_design := RigStats.DEFAULT_DRONE.duplicate()
 ## The place from story/places.json that the place scene builds next.
 var place_id := ""
 ## Where on Kettle Street to put Jax when they come back from a place: "station" or "rook_door".
@@ -266,6 +271,9 @@ func reset_progress() -> void:
 	flags = []
 	resume_place = ""
 	car_design = DEFAULT_DESIGN.duplicate()
+	rig = {}
+	suit_design = RigStats.DEFAULT_SUIT.duplicate()
+	drone_design = RigStats.DEFAULT_DRONE.duplicate()
 	equipped = {}
 	for id in STARTING_PARTS:
 		var part := get_part(id)
@@ -287,6 +295,9 @@ func save_game() -> void:
 	file.set_value("progress", "codex", codex)
 	file.set_value("progress", "flags", flags)
 	file.set_value("progress", "car_design", car_design)
+	file.set_value("progress", "rig", rig)
+	file.set_value("progress", "suit_design", suit_design)
+	file.set_value("progress", "drone_design", drone_design)
 	file.set_value("progress", "resume_place", resume_place)
 	file.save(SAVE_PATH)
 
@@ -312,6 +323,9 @@ func load_game() -> void:
 	flags = file.get_value("progress", "flags", flags)
 	resume_place = file.get_value("progress", "resume_place", "")
 	car_design.merge(file.get_value("progress", "car_design", {}), true)
+	rig = file.get_value("progress", "rig", {})
+	suit_design.merge(file.get_value("progress", "suit_design", {}), true)
+	drone_design.merge(file.get_value("progress", "drone_design", {}), true)
 
 
 ## M mutes and unmutes, F11 switches full screen on and off. Text fields get their keys first.
@@ -645,4 +659,25 @@ func buy_part(part: Part) -> bool:
 
 func equip_part(part: Part) -> void:
 	equipped[part.slot] = part.id
+	save_game()
+
+
+## Whether a suit or drone part is Jax's. The standard parts always are.
+func owns_rig_part(id: String) -> bool:
+	return RigStats.PARTS[id].price == 0 or owned_parts.has(id)
+
+
+## Buys a suit or drone part. Returns false if it can't be bought.
+func buy_rig_part(id: String) -> bool:
+	var price: int = RigStats.PARTS[id].price
+	if credits < price or owns_rig_part(id):
+		return false
+	credits -= price
+	owned_parts.append(id)
+	save_game()
+	return true
+
+
+func fit_rig_part(id: String) -> void:
+	rig[RigStats.PARTS[id].slot] = id
 	save_game()

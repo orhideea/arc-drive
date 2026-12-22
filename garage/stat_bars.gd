@@ -1,5 +1,5 @@
 extends VBoxContainer
-## The car's figures from CarStats as labelled bars, with the change in green (better)
+## A machine's figures (the car's by default) as labelled bars, with the change in green (better)
 ## or red (worse) beside each one.
 
 ## Each row: label, stat, the value that fills the bar, whether lower is better,
@@ -22,11 +22,11 @@ const TEXT_SIZE := 16
 
 
 ## Shows the figures in `stats`, compared with those in `before`.
-func show_stats(stats: Dictionary, before: Dictionary, row_count := ROWS.size()) -> void:
+func show_stats(stats: Dictionary, before: Dictionary, rows := ROWS) -> void:
 	add_theme_constant_override("separation", 0)
 	for child in get_children():
 		child.queue_free()
-	for info: Array in ROWS.slice(0, row_count):
+	for info: Array in rows:
 		var stat: String = info[1]
 		var row := HBoxContainer.new()
 		var bar := ProgressBar.new()
@@ -42,7 +42,7 @@ func show_stats(stats: Dictionary, before: Dictionary, row_count := ROWS.size())
 		var difference: float = value - before[stat] * info[5]
 		var change := make_label("", 62)
 		# A change too small to show in the figure isn't worth colouring.
-		if absf(difference) >= (0.05 if info[4] == "%.1f s" else 0.5):
+		if absf(difference) >= {"%.1f": 0.05, "%.2f": 0.005}.get(info[4].left(4), 0.5):
 			var better: bool = (difference > 0.0) != info[3]
 			change.text = ("+" if difference > 0.0 else "-") + (info[4] % absf(difference)).get_slice(" ", 0)
 			change.modulate = Color(0.4, 1, 0.5) if better else Color(1, 0.4, 0.4)

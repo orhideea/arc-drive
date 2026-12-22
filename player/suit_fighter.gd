@@ -11,10 +11,7 @@ signal finisher_done
 signal dodged_hit
 signal parried_hit
 
-const MAX_HEALTH := 100.0
-const MAX_HEAT := 100.0
-const LIGHT_DAMAGE := 9.0
-const HEAVY_DAMAGE := 22.0
+const RigStats := preload("res://garage/rig_stats.gd")
 const LIGHT_HEAT := 4.0
 const HEAVY_HEAT := 18.0
 const GRAB_DAMAGE := 60.0
@@ -27,7 +24,10 @@ const REGEN_PER_SECOND := 4.0
 ## How far away the suit looks for an enemy to turn towards.
 const LOCK_ON_RANGE := 9.0
 
-var health := MAX_HEALTH
+## The figures for the suit as built in the garage (see rig_stats.gd).
+var stats := RigStats.of("suit", Game.rig)
+var max_health: float = stats.health
+var health := max_health
 var heat := 0.0
 var overheated_time := 0.0
 var attack_cooldown := 0.0
@@ -58,6 +58,10 @@ func _ready() -> void:
 	lock_on_marker.top_level = true
 	lock_on_marker.hide()
 	add_child(lock_on_marker)
+	player.run_speed = stats.speed
+	player.dodge_speed = stats.dodge / player.dodge_duration
+	player.dodge_cooldown = stats.dodge_wait
+	RigStats.paint_suit(player.get_node("Model"), Game.suit_design, Game.rig)
 
 
 func _physics_process(delta: float) -> void:
@@ -65,7 +69,7 @@ func _physics_process(delta: float) -> void:
 	parry_time -= delta
 	time_since_attack += delta
 	time_since_hit += delta
-	if alive and time_since_hit > REGEN_DELAY and health < MAX_HEALTH:
+	if alive and time_since_hit > REGEN_DELAY and health < max_health:
 		heal(REGEN_PER_SECOND * delta)
 	update_lock_on(delta)
 	if overheated_time > 0.0:
@@ -73,8 +77,8 @@ func _physics_process(delta: float) -> void:
 		player.can_move = overheated_time <= 0.0
 	# The heat sinks cool the suit once Jax stops attacking for a moment.
 	if time_since_attack > 0.8 and heat > 0.0:
-		heat = maxf(0.0, heat - 20.0 * delta)
-		heat_changed.emit(heat, overheated_time > 0.0)
+		heat = maxf(0.0, heat - stats.cooling * delta)
+		heat_changed.emit(heat_percent(), overheated_time > 0.0)
 
 	if not alive or overheated_time > 0.0 or Messages.is_busy() or get_tree().paused:
 		return
@@ -115,14 +119,14 @@ func attack(heavy: bool) -> void:
 		add_heat(HEAVY_HEAT)
 		# The heavy blow lands partway through the swing.
 		await get_tree().create_timer(0.3).timeout
-		if hit_in_front(HEAVY_DAMAGE, true, 2.4):
+		if hit_in_front(stats.heavy, true, 2.4):
 			Sound.play_at("heavy_hit", player.global_position, 0.0, randf_range(0.9, 1.1))
 	else:
 		attack_cooldown = 0.32
 		light_combo += 1
 		player.model.play_action("Punch_Jab" if light_combo % 2 else "Punch_Cross", 0.05, 1.6)
 		add_heat(LIGHT_HEAT)
-		if hit_in_front(LIGHT_DAMAGE, false, 2.0):
+		if hit_in_front(stats.light, false, 2.0):
 			Sound.play_at("punch", player.global_position, -2.0, randf_range(0.9, 1.2))
 			light_hits += 1
 			if light_hits == 3:
@@ -170,22 +174,27 @@ func nearest_enemy(within: float) -> Enemy:
 
 ## Kestrel patches the suit between waves.
 func heal(amount: float) -> void:
-	health = minf(MAX_HEALTH, health + amount)
-	health_changed.emit(health, MAX_HEALTH)
+	health = minf(max_health, health + amount)
+	health_changed.emit(health, max_health)
 
 
 func add_heat(amount: float) -> void:
-	heat = minf(MAX_HEAT, heat + amount)
-	if heat >= 75.0:
+	heat = minf(stats.heat_limit, heat + amount)
+	if heat_percent() >= 75.0:
 		Messages.show_tip("fight_heat", "Heavy moves build heat. Overheat and the suit stalls. Back off to cool.")
-	if heat >= MAX_HEAT:
+	if heat >= stats.heat_limit:
 		overheated_time = OVERHEAT_STALL
-		heat = MAX_HEAT * 0.6
+		heat = stats.heat_limit * 0.6
 		player.can_move = false
 		player.model.play_action("Idle_Tired", 0.1)
 		Sound.play("overheat", -4.0)
 		Messages.say("KESTREL: Heat's critical. Back off. Let the sinks breathe.")
-	heat_changed.emit(heat, overheated_time > 0.0)
+	heat_changed.emit(heat_percent(), overheated_time > 0.0)
+
+
+## How full the heat bar is, from 0 to 100. A bigger heat limit fills more slowly.
+func heat_percent() -> float:
+	return heat / stats.heat_limit * 100.0
 
 
 ## Called by an enemy whose attack reaches Jax.
@@ -204,14 +213,14 @@ func take_hit(amount: float, attacker: Node3D) -> void:
 		parried_hit.emit()
 		return
 	time_since_hit = 0.0
-	health = maxf(0.0, health - amount * damage_taken_scale)
+	health = maxf(0.0, health - amount * damage_taken_scale * (1.0 - stats.armour))
 	Sound.play_at("punch", player.global_position, 0.0, 0.7)
 	player.model.play_action("Hit_Chest", 0.05, 1.4)
-	health_changed.emit(health, MAX_HEALTH)
+	health_changed.emit(health, max_health)
 	if health <= 0.0:
 		alive = false
 		player.can_move = false
 		player.model.play_action("Death01", 0.1)
 		defeated.emit()
-	elif health < 30.0:
+	elif health < max_health * 0.3:
 		Messages.show_tip("fight_low", "KESTREL: Jax, the suit is bleeding. So are you.")

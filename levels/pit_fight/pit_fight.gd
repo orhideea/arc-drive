@@ -81,7 +81,7 @@ func _ready() -> void:
 	for x: float in [-6.0, 6.0]:
 		PROPS.add_light(self, RING + Vector3(x, 5.0, 0), Color(1, 0.9, 0.75), 4.5, 18.0)
 	# Heavier and slower than the suit.
-	player.run_speed = 5.0
+	player.run_speed *= 0.77
 	fighter = player.get_node("Fighter")
 	fighter.damage_taken_scale = 0.8
 	fighter.health_changed.connect(hud.show_health)
@@ -172,7 +172,7 @@ func _on_opponent_died(_enemy: Enemy) -> void:
 		return
 	hud.show_objective("")
 	Messages.say("MOXIE: And it's down! Next!")
-	fighter.heal(100.0)
+	fighter.heal(fighter.max_health)
 	await get_tree().create_timer(4.0).timeout
 	start_bout()
 

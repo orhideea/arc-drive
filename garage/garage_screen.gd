@@ -4,6 +4,10 @@ extends Control
 signal closed
 
 const CarStats := preload("res://vehicles/car/car_stats.gd")
+const RigPanel := preload("res://garage/rig_panel.gd")
+## The header's tabs, and the flag that brings each one: the suit once Jax has seen it,
+## the drone once the Pit's cups are open.
+const TABS := {"car": "", "suit": "seen_mark_one", "drone": "bought_frame"}
 const SLOTS := ["core", "frame", "drive", "armor", "module"]
 const SLOT_LABELS := {
 	"core": "CORE  -  power and Flux type",
@@ -37,6 +41,9 @@ const PURCHASE_QUIPS := [
 ]
 var selected_slot := "core"
 var selected_part: Part
+var selected_tab := "car"
+var tab_buttons := {}
+var rig_panels := {}
 var design_button := Button.new()
 var stat_bars := preload("res://garage/stat_bars.gd").new()
 var design_panel := preload("res://garage/design_panel.gd").new()
@@ -77,7 +84,47 @@ func _ready() -> void:
 	design_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	design_panel.hide()
 	%PartsPanel.get_parent().add_child(design_panel)
+	add_tabs()
 	hide()
+
+
+## CAR, SUIT and DRONE buttons beside the title.
+func add_tabs() -> void:
+	var header := credits_label.get_parent()
+	for tab: String in TABS:
+		var button := Button.new()
+		button.text = tab.to_upper()
+		button.toggle_mode = true
+		button.custom_minimum_size = Vector2(130, 0)
+		button.pressed.connect(select_tab.bind(tab))
+		header.add_child(button)
+		header.move_child(button, header.get_child_count() - 2)
+		tab_buttons[tab] = button
+
+
+func select_tab(tab: String) -> void:
+	selected_tab = tab
+	slot_buttons.visible = tab == "car"
+	for name_of_tab: String in tab_buttons:
+		tab_buttons[name_of_tab].button_pressed = name_of_tab == tab
+	for panel: Control in rig_panels.values():
+		panel.hide()
+	if tab == "car":
+		select_slot(selected_slot)
+		return
+	%PartsPanel.hide()
+	%DetailPanel.hide()
+	design_panel.hide()
+	if not rig_panels.has(tab):
+		var panel := RigPanel.new()
+		panel.kind = tab
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		panel.bought.connect(refresh_slot_buttons)
+		%PartsPanel.get_parent().add_child(panel)
+		rig_panels[tab] = panel
+	rig_panels[tab].show()
+	var title := "SUIT BUILDER" if tab == "suit" else "DRONE BUILDER"
+	ControlsCard.show_once(self, "controls_%s_builder" % tab, title, [tab + "_builder"])
 
 
 func open() -> void:
@@ -86,7 +133,10 @@ func open() -> void:
 	var step: Dictionary = Game.current_step()
 	next_event_button.text = "NEXT EVENT:  %s" % step.get("title", "")
 	next_event_button.visible = step.kind == "race"
-	select_slot(selected_slot)
+	# Only the tabs the story has reached are shown, and none of them while there is just the car.
+	for tab: String in tab_buttons:
+		tab_buttons[tab].visible = Game.has_flag("seen_mark_one") and (TABS[tab] == "" or Game.has_flag(TABS[tab]))
+	select_tab("car")
 	if step.id == "qualifier":
 		Messages.show_tip("garage_open", "Welcome to the garage. Click a slot on the left to see the parts you own.")
 	elif step.id == "grand_prix":
@@ -152,6 +202,8 @@ func part_status(part: Part) -> String:
 
 func refresh_slot_buttons() -> void:
 	credits_label.text = "%d CREDITS" % Game.credits
+	if selected_tab != "car":
+		return
 	for i in SLOTS.size():
 		var slot: String = SLOTS[i]
 		var button: Button = slot_buttons.get_child(i)

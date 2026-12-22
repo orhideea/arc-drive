@@ -51,6 +51,20 @@ const SECTIONS := {
 		["Drag with right mouse", "Aim"],
 		["Left mouse", "Fire"],
 	]],
+	"suit_builder": ["SUIT BUILDER", [
+		["Point at a part", "See what it would change"],
+		["Click a part", "Fit it (buys it first if you don't own it)"],
+		["Paint, plates, neon, visor", "Change the look, free"],
+		["Drag the model", "Turn it"],
+		["Esc  or  BACK", "Leave the garage"],
+	]],
+	"drone_builder": ["DRONE BUILDER", [
+		["Point at a part", "See what it would change"],
+		["Click a part", "Fit it (buys it first if you don't own it)"],
+		["Paint and neon", "Change the look, free"],
+		["Drag the model", "Turn it"],
+		["Esc  or  BACK", "Leave the garage"],
+	]],
 	"general": ["ANY TIME", [
 		["Esc  or  II button", "Pause"],
 		["Mouse wheel", "Zoom the camera"],

@@ -276,4 +276,4 @@ func update_preview() -> void:
 		scene.get_node("Garage/ProjectCar").apply_design(design)
 	material_label.text = MATERIAL_NOTES[design.material]
 	var parts := Game.equipped_parts()
-	stat_bars.show_stats(CarStats.of(design, parts), CarStats.of(opened_design, parts), StatBars.DESIGN_ROWS)
+	stat_bars.show_stats(CarStats.of(design, parts), CarStats.of(opened_design, parts), StatBars.ROWS.slice(0, StatBars.DESIGN_ROWS))
