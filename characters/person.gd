@@ -422,7 +422,7 @@ func get_body_mesh() -> MeshInstance3D:
 
 
 ## Puts on a mesh that bends with the body.
-func wear(mesh: ArrayMesh, material: Material) -> void:
+func wear(mesh: ArrayMesh, material: Material) -> MeshInstance3D:
 	var body_mesh := get_body_mesh()
 	var part := MeshInstance3D.new()
 	part.mesh = mesh
@@ -431,13 +431,14 @@ func wear(mesh: ArrayMesh, material: Material) -> void:
 	part.skin = body_mesh.skin
 	skeleton.add_child(part)
 	part.skeleton = NodePath("..")
+	return part
 
 
 ## A tube hanging from the hips, such as a skirt or the tails of a coat.
-func wear_hanging(rings: Array, gap: float, color: Color) -> void:
+func wear_hanging(rings: Array, gap: float, color: Color) -> MeshInstance3D:
 	var body_mesh := get_body_mesh()
 	var to_mesh := (skeleton.transform * body_mesh.transform).affine_inverse()
-	wear(Clothing.hang_from_hips(Clothing.wrap(rings, gap), body_mesh.skin, to_mesh), cloth(color))
+	return wear(Clothing.hang_from_hips(Clothing.wrap(rings, gap), body_mesh.skin, to_mesh), cloth(color))
 
 
 func cloth(color: Color, glow := false) -> StandardMaterial3D:
@@ -533,7 +534,7 @@ func add_gear(item: String) -> void:
 			set_edges(jacket)
 			wear(Clothing.jacket(get_body_mesh().mesh, female), jacket)
 			if item == "long_coat":
-				wear_hanging([[1.04, 0.19, 0.16], [0.8, 0.25, 0.2], [0.5, 0.29, 0.23]], 0.9, jacket_color)
+				coat_skirt = wear_hanging([[1.04, 0.19, 0.16], [0.8, 0.25, 0.2], [0.5, 0.29, 0.23]], 0.9, jacket_color)
 			# The collar, turned up round the neck.
 			attach("neck_01", Clothing.wrap([[0.05, 0.085, 0.085], [-0.03, 0.11, 0.1]], 1.6), jacket_color,
 					Vector3(0, eye_height - 0.17, -0.02))
