@@ -43,7 +43,7 @@ const ACTORS := {
 	"dex": "res://characters/dex.tscn",
 	"pip": "res://characters/pip.tscn",
 	"holloway": "res://characters/holloway.tscn",
-	"doctor": "res://characters/ad_mother.tscn",
+	"doctor": "res://characters/scientist.tscn",
 	"moxie": "res://characters/moxie.tscn",
 	"aurel": "res://characters/aurel.tscn",
 	"solenne": "res://characters/solenne.tscn",
@@ -57,6 +57,22 @@ const ACTORS := {
 	"miner": "res://characters/miner.tscn",
 	"marshal": "res://characters/marshal.tscn",
 }
+## How much to brighten or dim a panel on sets and in moods that would otherwise be too
+## dark to read or burn out to white. A panel's own "exposure" comes first, then its set's.
+const SET_EXPOSURE := {
+	"place:hospital_act2": 0.65,
+	"place:helix_tower": 0.7,
+	"place:tower_office": 0.7,
+	"place:tower_roof": 0.75,
+	"place:mercy_infected": 0.75,
+	"place:pit_garage": 0.6,
+	"place:sealed_forge": 1.5,
+	"place:foundry_ruins": 1.5,
+	"place:the_pit": 1.7,
+	"place:old_lab": 1.5,
+	"place:marr_lockup": 1.15,
+}
+const MOOD_EXPOSURE := {"crown": 0.75, "day": 0.75, "lab": 0.75}
 const OVERCLOCK_COLOR := Color(1, 0.1, 0.5)
 const KESTREL_COLOR := Color(0, 0.9, 1)
 const SPEAKER_COLORS := {
@@ -107,6 +123,8 @@ var hidden_nodes: Array[Node3D] = []
 var materials := {}
 ## Reads the narrator's lines in the videos aloud.
 var voice := AudioStreamPlayer.new()
+## A soft light beside the camera, so faces still read in dark panels.
+var fill_light := OmniLight3D.new()
 
 @onready var camera: Camera3D = %Camera
 @onready var set_root: Node3D = %Set
@@ -120,6 +138,9 @@ func _ready() -> void:
 	%Skip.pressed.connect(finish)
 	%Pause.pressed.connect(toggle_pause)
 	add_child(voice)
+	fill_light.position = Vector3(0.8, 0.5, 0)
+	fill_light.omni_range = 9.0
+	camera.add_child(fill_light)
 	panels = load_panels(Game.lead_in if Game.lead_in != "" else Game.current_step().id)
 	# Build every set this cutscene needs now, so changing panels never stalls.
 	for panel: Dictionary in panels:
@@ -227,6 +248,11 @@ func open_panel(index: int, first_line: int) -> void:
 	stage_cast(panel.cast)
 	place_props(panel.props)
 	set_mood(panel.get("mood", ""))
+	# A panel can be brightened or dimmed as a whole, and have its faces lit.
+	var usual: float = SET_EXPOSURE.get(panel.set, MOOD_EXPOSURE.get(panel.get("mood", ""), 1.0))
+	# The comic shader prints the picture 1.3 times brighter; this scales that.
+	%View.material.set_shader_parameter("exposure", 1.3 * panel.get("exposure", usual))
+	fill_light.light_energy = panel.get("fill", 0.0)
 	show_tags(panel.tags, is_video)
 	show_map_labels(panel, is_video)
 	%Screen.visible = panel.has("overlay")
@@ -290,7 +316,7 @@ func dress_street(panel: Dictionary) -> void:
 	var core_light := current_set.get_node_or_null("Garage/CoreLight") as OmniLight3D
 	if core_light:
 		core_light.visible = core != "dark"
-		core_light.light_energy = 8.0 if core == "bright" else 2.0
+		core_light.light_energy = 4.0 if core == "bright" else 1.5
 		core_light.omni_range = 12.0 if core == "bright" else 5.0
 	set_glow(materials.core, Color(0.6, 0.62, 0.66) if core == "dark" else KESTREL_COLOR, 0.0 if core == "dark" else 4.0)
 
@@ -368,6 +394,8 @@ func stage_cast(cast: Array) -> void:
 		var person: PersonScript = load(ACTORS[info.who]).instantiate()
 		var pose: String = info.get("pose", "Idle")
 		person.idle_animation = pose
+		# People keep their pose while a character card pauses the game in front of them.
+		person.process_mode = Node.PROCESS_MODE_ALWAYS
 		%Actors.add_child(person)
 		person.position = array_to_vector(info.at)
 		var look := Vector3(info.look[0], person.position.y, info.look[1])
@@ -417,6 +445,8 @@ func set_mood(mood: String) -> void:
 	environment.tonemap_white = 6.0
 	environment.glow_enabled = true
 	environment.glow_hdr_threshold = 1.5
+	# Soft shading where things meet, so people and furniture don't seem to float.
+	environment.ssao_enabled = true
 	environment.fog_enabled = true
 	environment.fog_density = 0.004
 	match mood:
@@ -430,20 +460,21 @@ func set_mood(mood: String) -> void:
 			environment.fog_density = 0.002
 			%Actors.add_child(Props.make({"kind": "sun", "at": [0, 0, 0]}))
 		"red":
-			# Overclock takes over: everything turns red-magenta.
-			sky.sky_top_color = Color(0.1, 0.0, 0.05)
-			sky.sky_horizon_color = Color(0.5, 0.02, 0.2)
-			environment.ambient_light_color = Color(1, 0.1, 0.5)
-			environment.ambient_light_energy = 1.5
-			environment.fog_light_color = Color(0.5, 0.02, 0.2)
-			environment.fog_density = 0.01
-		"fire":
-			sky.sky_top_color = Color(0.05, 0.02, 0.02)
-			sky.sky_horizon_color = Color(0.6, 0.2, 0.05)
-			environment.ambient_light_color = Color(1, 0.5, 0.2)
+			# Overclock takes over: a red-magenta night.
+			sky.sky_top_color = Color(0.03, 0.0, 0.06)
+			sky.sky_horizon_color = Color(0.35, 0.02, 0.18)
+			environment.ambient_light_color = Color(0.75, 0.3, 0.65)
 			environment.ambient_light_energy = 0.6
-			environment.fog_light_color = Color(0.4, 0.15, 0.05)
-			environment.fog_density = 0.012
+			environment.fog_light_color = Color(0.3, 0.02, 0.16)
+			environment.fog_density = 0.006
+		"fire":
+			# A night sky, glowing orange low down where the fires are.
+			sky.sky_top_color = Color(0.015, 0.02, 0.05)
+			sky.sky_horizon_color = Color(0.45, 0.14, 0.04)
+			environment.ambient_light_color = Color(0.7, 0.45, 0.4)
+			environment.ambient_light_energy = 0.55
+			environment.fog_light_color = Color(0.25, 0.09, 0.05)
+			environment.fog_density = 0.006
 		"flux":
 			# Black, so only glowing things show: the Flux veins, the plaque.
 			environment.background_mode = Environment.BG_COLOR

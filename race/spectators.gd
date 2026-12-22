@@ -1,21 +1,23 @@
 extends Node3D
 ## Crowds behind fences and in grandstands along the track, and tall light towers with
-## cameras that watch the race. The crowd is drawn with MultiMeshes, so it costs very little.
+## cameras that watch the race. The crowd is drawn with MultiMeshes, so it costs very little:
+## each person is a pair of legs, a top with arms, skin and hair, each in its own colour.
 
 @export var race_line: Path3D
 
-const SHIRT_COLORS := [Color(0.85, 0.2, 0.3), Color(0.15, 0.6, 0.85), Color(0.9, 0.65, 0.15), Color(0.5, 0.25, 0.7), Color(0.2, 0.65, 0.35), Color(0.8, 0.8, 0.85), Color(0.2, 0.2, 0.28)]
+const SHIRT_COLORS := [Color(0.62, 0.14, 0.22), Color(0.1, 0.42, 0.62), Color(0.68, 0.46, 0.1), Color(0.34, 0.16, 0.5), Color(0.12, 0.45, 0.24), Color(0.55, 0.55, 0.6), Color(0.14, 0.14, 0.2)]
 const SKIN_COLORS := [Color(0.95, 0.76, 0.62), Color(0.85, 0.62, 0.45), Color(0.62, 0.42, 0.28), Color(0.4, 0.26, 0.18)]
+const TROUSER_COLORS := [Color(0.1, 0.12, 0.2), Color(0.16, 0.16, 0.18), Color(0.3, 0.24, 0.18), Color(0.12, 0.2, 0.3)]
+const HAIR_COLORS := [Color(0.07, 0.05, 0.04), Color(0.3, 0.17, 0.08), Color(0.7, 0.55, 0.3), Color(0.9, 0.15, 0.55), Color(0.1, 0.7, 0.9)]
 const METAL := Color(0.2, 0.2, 0.24)
 ## How far from the centre line the fences stand. The road's rails are about 10 metres out.
 const FENCE_DISTANCE := 12.5
 const STAND_LENGTH := 24.0
 
 var random := RandomNumberGenerator.new()
-var bodies: Array[Transform3D] = []
-var shirts: Array[Color] = []
-var heads: Array[Transform3D] = []
-var skins: Array[Color] = []
+## Where each person stands. Some cheer with their arms up, so there are two lists.
+var standing: Array[Transform3D] = []
+var cheering: Array[Transform3D] = []
 ## Fence posts, rails, grandstand steps and tower poles, all stretched copies of one box.
 var metalwork: Array[Transform3D] = []
 
@@ -27,29 +29,83 @@ func _ready() -> void:
 	fill_built_stands()
 	add_towers()
 
-	var body := CylinderMesh.new()
-	body.top_radius = 0.16
-	body.bottom_radius = 0.24
-	body.height = 1.25
-	body.radial_segments = 6
-	body.rings = 1
-	add_multimesh(body, bodies, shirts)
-	var head := SphereMesh.new()
-	head.radius = 0.18
-	head.height = 0.36
-	head.radial_segments = 6
-	head.rings = 3
-	add_multimesh(head, heads, skins)
+	add_people(standing, false)
+	add_people(cheering, true)
 	var colors: Array[Color] = []
 	colors.resize(metalwork.size())
 	colors.fill(METAL)
 	add_multimesh(BoxMesh.new(), metalwork, colors)
 
 
-func add_multimesh(mesh: PrimitiveMesh, transforms: Array[Transform3D], colors: Array[Color]) -> void:
+## Draws one person at each spot, with random clothes, skin and hair.
+func add_people(spots: Array[Transform3D], arms_up: bool) -> void:
+	var legs: Array[Array] = []
+	var top: Array[Array] = [[capsule(0.18, 0.66), Vector3(0, 1.14, 0), 0.0, 0.62]]
+	var skin: Array[Array] = [[ball(0.12), Vector3(0, 1.63, 0), 0.0, 1.0], [tube(0.045, 0.05, 0.1), Vector3(0, 1.48, 0), 0.0, 1.0]]
+	var hair: Array[Array] = [[ball(0.13), Vector3(0, 1.67, -0.035), 0.0, 1.0]]
+	for side: float in [-1.0, 1.0]:
+		legs.append([tube(0.085, 0.055, 0.86), Vector3(side * 0.09, 0.43, 0), 0.0, 1.0])
+		legs.append([tube(0.06, 0.07, 0.07), Vector3(side * 0.09, 0.04, 0.05), 0.0, 1.9])
+		var lean := side * (2.6 if arms_up else 0.14)
+		var shoulder := Vector3(side * 0.21, 1.38, 0)
+		var reach := Vector3(0, -0.56, 0).rotated(Vector3.BACK, lean)
+		top.append([tube(0.06, 0.038, 0.56), shoulder + reach / 2.0, lean, 1.0])
+		skin.append([ball(0.045), shoulder + reach * 1.06, 0.0, 1.0])
+	add_multimesh(join(legs), spots, pick(TROUSER_COLORS, spots.size()))
+	add_multimesh(join(top), spots, pick(SHIRT_COLORS, spots.size()))
+	add_multimesh(join(skin), spots, pick(SKIN_COLORS, spots.size()))
+	add_multimesh(join(hair), spots, pick(HAIR_COLORS, spots.size()))
+
+
+## A rounded body.
+func capsule(radius: float, height: float) -> CapsuleMesh:
+	var mesh := CapsuleMesh.new()
+	mesh.radius = radius
+	mesh.height = height
+	mesh.radial_segments = 10
+	mesh.rings = 3
+	return mesh
+
+
+## A tapered limb or body part.
+func tube(top_radius: float, bottom_radius: float, height: float) -> CylinderMesh:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = top_radius
+	mesh.bottom_radius = bottom_radius
+	mesh.height = height
+	mesh.radial_segments = 8
+	mesh.rings = 1
+	return mesh
+
+
+func ball(radius: float) -> SphereMesh:
+	var mesh := SphereMesh.new()
+	mesh.radius = radius
+	mesh.height = radius * 2.0
+	mesh.radial_segments = 10
+	mesh.rings = 6
+	return mesh
+
+
+## One mesh from several shapes, each listed as [shape, position, lean sideways, depth].
+func join(parts: Array[Array]) -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	for part in parts:
+		var turned := Basis(Vector3.BACK, part[2]) * Basis.from_scale(Vector3(1, 1, part[3]))
+		surface.append_from(part[0], 0, Transform3D(turned, part[1]))
+	return surface.commit()
+
+
+func pick(colors: Array, count: int) -> Array[Color]:
+	var result: Array[Color] = []
+	for i in count:
+		result.append(colors[random.randi() % colors.size()])
+	return result
+
+
+func add_multimesh(mesh: Mesh, transforms: Array[Transform3D], colors: Array[Color]) -> void:
 	var material := StandardMaterial3D.new()
 	material.vertex_color_use_as_albedo = true
-	mesh.material = material
 	var multimesh := MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.use_colors = true
@@ -60,6 +116,7 @@ func add_multimesh(mesh: PrimitiveMesh, transforms: Array[Transform3D], colors: 
 		multimesh.set_instance_color(i, colors[i])
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = multimesh
+	instance.material_override = material
 	add_child(instance)
 
 
@@ -85,12 +142,13 @@ func is_clear(point: Vector3, clearance: float) -> bool:
 	return true
 
 
-func add_person(at: Vector3) -> void:
+## A person at `at`, turned towards `watching`.
+func add_person(at: Vector3, watching: Vector3) -> void:
+	var facing := Vector2(watching.x - at.x, watching.z - at.z)
+	var turn := atan2(facing.x, facing.y) + random.randf_range(-0.3, 0.3)
 	var height := random.randf_range(0.9, 1.1)
-	bodies.append(Transform3D(Basis.from_scale(Vector3(1, height, 1)), at + Vector3.UP * 0.62 * height))
-	shirts.append(SHIRT_COLORS[random.randi() % SHIRT_COLORS.size()])
-	heads.append(Transform3D(Basis.IDENTITY, at + Vector3.UP * 1.43 * height))
-	skins.append(SKIN_COLORS[random.randi() % SKIN_COLORS.size()])
+	var spot := Transform3D(Basis(Vector3.UP, turn).scaled_local(Vector3(1, height, 1)), at)
+	(cheering if random.randf() < 0.25 else standing).append(spot)
 
 
 ## Adds a box of the given size, placed relative to `frame`.
@@ -113,7 +171,7 @@ func add_fence_crowds() -> void:
 					for place: float in [-0.9, 0.3, 1.5]:
 						var spot := beside_track(distance + place + random.randf_range(-0.2, 0.2), side * (FENCE_DISTANCE + row))
 						if random.randf() < 0.8 and is_clear(spot.origin, FENCE_DISTANCE):
-							add_person(spot.origin)
+							add_person(spot.origin, beside_track(distance + place, 0.0).origin)
 
 
 ## Up to three stepped grandstands behind the fences, wherever there is room for one.
@@ -146,7 +204,8 @@ func add_grandstand(frame: Transform3D, side: float) -> void:
 		add_metal(frame, Vector3(side * step * 2.5, top / 2.0, 0), Vector3(2.5, top, STAND_LENGTH))
 		for place in 20:
 			if random.randf() < 0.85:
-				add_person(frame * Vector3(side * step * 2.5, top, -11.4 + place * 1.2))
+				var z := -11.4 + place * 1.2
+				add_person(frame * Vector3(side * step * 2.5, top, z), frame * Vector3(-side * 18.0, top, z))
 
 
 ## The circuit's own grandstand by the start line gets its crowd too.
@@ -156,7 +215,10 @@ func fill_built_stands() -> void:
 			var size: Vector3 = child.mesh.size
 			for place in int(size.x / 1.2):
 				if random.randf() < 0.85:
-					add_person(child.transform * Vector3(-size.x / 2 + 0.6 + place * 1.2, size.y / 2, 0))
+					var x := -size.x / 2 + 0.6 + place * 1.2
+					var at: Vector3 = child.transform * Vector3(x, size.y / 2, 0)
+					var road := race_line.to_global(race_line.curve.get_closest_point(race_line.to_local(at)))
+					add_person(at, road)
 
 
 ## Light towers every 130 metres, each with a camera on an arm reaching towards the road.

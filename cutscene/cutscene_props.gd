@@ -64,6 +64,8 @@ static func make(info: Dictionary) -> Node3D:
 			prop = workshop()
 		"burning_city":
 			prop = burning_city()
+		"factory":
+			prop = factory()
 		"ruins":
 			prop = ruins()
 		"torch":
@@ -369,7 +371,11 @@ static func signals(count: int, spacing: float) -> Node3D:
 ## Flux under the harbour: veins of liquid light, cyan and gold, running through dark rock.
 static func flux_veins() -> Node3D:
 	var rock := Node3D.new()
-	add_box(rock, Vector3(14, 6, 1), Vector3(0, 1.5, -2.5), Color(0.06, 0.06, 0.08))
+	add_box(rock, Vector3(24, 10, 1), Vector3(0, 1.5, -3.2), Color(0.1, 0.09, 0.11))
+	for row in 6:
+		add_rock(rock, Vector3(-9, -1.4 + row * 1.05, -2.8), Vector3(9, -1.4 + row * 1.05, -2.8), 1.0, Color(0.2, 0.18, 0.2))
+	add_light(rock, Vector3(-5, 0, 0), Color(0.3, 0.5, 0.9), 2.0, 9.0)
+	add_light(rock, Vector3(5, 3, 0), Color(0.9, 0.5, 0.25), 2.0, 9.0)
 	var veins := [
 		[Vector3(-4, 0.2, -1.9), Vector3(3.5, 0.08, 0.1), 25.0, Color(0, 0.9, 1)],
 		[Vector3(-1, 1.4, -1.9), Vector3(4.5, 0.06, 0.1), -15.0, Color(1, 0.75, 0.2)],
@@ -630,7 +636,7 @@ static func add_puffs(parent: Node3D, position: Vector3, area: Vector3, amount: 
 
 
 static func add_flames(parent: Node3D, position: Vector3, area: Vector3, size: float) -> void:
-	add_puffs(parent, position, area, int(30 * size) + 10, puff(Color(1, 0.45, 0.1), 3.0), 0.9 * size, 2.2 * sqrt(size), 0.9, Color(1, 0.8, 0.4, 0.9))
+	add_puffs(parent, position, area, int(30 * size) + 10, puff(Color(1, 0.36, 0.06), 1.6), 0.7 * size, 2.2 * sqrt(size), 0.9, Color(1, 0.75, 0.35, 0.7))
 
 
 static func add_smoke(parent: Node3D, position: Vector3, area: Vector3, size: float, color: Color) -> void:
@@ -886,6 +892,14 @@ static func burning_city() -> Node3D:
 	water.roughness = 0.08
 	add_shape(city, Vector3(400, 0.2, 50), Vector3(0, -0.5, -4), water)
 	add_box(city, Vector3(400, 1, 160), Vector3(0, 0, -105), Color(0.1, 0.07, 0.05))
+	add_box(city, Vector3(120, 1.2, 20), Vector3(0, -0.6, 31), Color(0.17, 0.15, 0.14))
+	for i in 24:
+		add_box(city, Vector3(0.14, 1.1, 0.14), Vector3(-34.5 + i * 3.0, 0.55, 21.5), IRON)
+	add_box(city, Vector3(120, 0.1, 0.1), Vector3(0, 1.1, 21.5), IRON)
+	for spot in [Vector3(-19, 0, 6), Vector3(9, 0, 1), Vector3(24, 0, 10)]:
+		add_box(city, Vector3(7, 0.9, 2.4), spot + Vector3(0, 0.1, 0), Color(0.05, 0.04, 0.04))
+		add_box(city, Vector3(2.2, 1.2, 1.6), spot + Vector3(-1, 1.1, 0), Color(0.08, 0.06, 0.05))
+		add_box(city, Vector3(0.15, 5, 0.15), spot + Vector3(1.5, 3, 0), Color(0.05, 0.04, 0.04))
 	add_box(city, Vector3(240, 2, 1), Vector3(0, 0.2, -29), Color(0.25, 0.2, 0.16))
 	var burning := facade(Color(0.32, 0.2, 0.12), [Color(1, 0.4, 0.08), Color(1, 0.7, 0.25), Color(1, 0.2, 0.05)], 0.7)
 	var burnt := facade(Color(0.08, 0.06, 0.05), [Color(1, 0.3, 0.05)], 0.2)
@@ -928,6 +942,36 @@ static func burning_city() -> Node3D:
 	add_particles(city, Vector3(0, 30, -40), Vector3(200, 40, 80), 900, material(Color(1, 0.5, 0.15), 8.0), Vector3.ONE * 0.25, Vector3(0.5, -1.5, 0.3), 25.0)
 	add_light(city, Vector3(0, 40, -40), Color(1, 0.4, 0.15), 6.0, 200.0)
 	return city
+
+
+## Ashgrove's foundry across the canal: a long brick works with lit windows and three
+## chimneys glowing red-magenta. Its front wall is at z = -2.5 and the canal runs from z = 0 to 14.
+static func factory() -> Node3D:
+	var works := Node3D.new()
+	var water := StandardMaterial3D.new()
+	water.albedo_color = Color(0.02, 0.03, 0.05)
+	water.metallic = 0.9
+	water.roughness = 0.1
+	add_shape(works, Vector3(80, 0.2, 14), Vector3(0, -0.4, 7), water)
+	add_box(works, Vector3(80, 1, 12), Vector3(0, -0.5, -6), Color(0.14, 0.12, 0.11))
+	add_box(works, Vector3(80, 1, 20), Vector3(0, -0.5, 24), Color(0.14, 0.12, 0.11))
+	var brick := facade(Color(0.3, 0.16, 0.11), [Color(1, 0.7, 0.35), Color(1, 0.45, 0.2)], 0.55)
+	add_shape(works, Vector3(22, 9, 6), Vector3(0, 4.5, -5.5), brick)
+	for side: float in [-1.0, 1.0]:
+		add_shape(works, Vector3(9, 6, 5), Vector3(side * 17, 3, -6), brick)
+		add_box(works, Vector3(9.4, 0.4, 5.4), Vector3(side * 17, 6.2, -6), IRON)
+	add_box(works, Vector3(22.6, 0.5, 6.6), Vector3(0, 9.2, -5.5), IRON)
+	for x: float in [-8.0, 1.0, 9.0]:
+		add_cylinder(works, 0.9, 10, Vector3(x, 13, -7), Color(0.22, 0.13, 0.1))
+		add_cylinder(works, 1.0, 0.5, Vector3(x, 18, -7), MAGENTA, 4.0)
+		add_smoke(works, Vector3(x, 19, -7), Vector3(1, 1, 1), 2.0, Color(0.3, 0.12, 0.18))
+		add_light(works, Vector3(x, 18, -5), MAGENTA, 3.0, 12.0)
+	for i in 14:
+		add_box(works, Vector3(0.14, 1.0, 0.14), Vector3(-26 + i * 4.0, 0.5, 14.2), IRON)
+	add_box(works, Vector3(56, 0.1, 0.1), Vector3(0, 1.0, 14.2), IRON)
+	for x: float in [-12.0, 0.0, 12.0]:
+		add_light(works, Vector3(x, 4, 1), Color(1, 0.75, 0.5), 3.0, 12.0)
+	return works
 
 
 ## The morning after: smoking ruins in front of the Foundry's iron gates at (0, 0, -12),
@@ -1341,7 +1385,7 @@ static func drone(color: Color) -> Node3D:
 ## wall like a fireplace at (0, 0.9, -3.4); a sofa, rug, bookshelf and lamps; snow outside the window.
 static func home() -> Node3D:
 	var room := Node3D.new()
-	var cream := Color(0.92, 0.85, 0.74)
+	var cream := Color(0.68, 0.52, 0.4)
 	var wood := Color(0.55, 0.36, 0.2)
 	add_box(room, Vector3(10, 0.2, 9), Vector3(0, -0.1, 0), wood)
 	for i in 18:
@@ -1386,7 +1430,15 @@ static func home() -> Node3D:
 	add_cylinder(room, 0.03, 1.6, Vector3(-3.6, 0.8, 1.8), Color(0.2, 0.18, 0.15), 0.0, 8)
 	add_cone(room, 0.25, 0.15, 0.3, Vector3(-3.6, 1.7, 1.8), Color(1, 0.85, 0.6), 2.0, 12)
 	add_light(room, Vector3(-3.6, 1.6, 1.6), Color(1, 0.8, 0.55), 2.5, 7.0)
-	add_light(room, Vector3(0, 3.6, 0.5), Color(1, 0.9, 0.75), 1.5, 10.0)
+	add_light(room, Vector3(0, 3.6, 0.5), Color(1, 0.9, 0.75), 1.5, 10.0).shadow_enabled = true
+	# Stripes on the wallpaper, family pictures and a door.
+	for i in 19:
+		add_box(room, Vector3(0.12, 3.7, 0.01), Vector3(-4.5 + i * 0.5, 2.1, -3.49), cream.darkened(0.12))
+	for i in 4:
+		var x: float = [-3.4, -2.3, 2.3, 3.3][i]
+		add_box(room, Vector3(0.75, 0.95, 0.04), Vector3(x, 2.4 + i % 2 * 0.25, -3.46), wood.darkened(0.45))
+		add_box(room, Vector3(0.6, 0.8, 0.02), Vector3(x, 2.4 + i % 2 * 0.25, -3.43), [Color(0.35, 0.55, 0.75), Color(0.85, 0.65, 0.35), Color(0.4, 0.6, 0.45), Color(0.75, 0.4, 0.4)][i])
+	add_box(room, Vector3(0.06, 2.4, 1.1), Vector3(4.47, 1.2, 1.0), wood.darkened(0.3))
 	return room
 
 

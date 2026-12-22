@@ -32,7 +32,7 @@ BENCH_GLOBE = snowglobe(0, 1.0, -3)
 OC = (1.8, -3.4)
 JAX_AT_HEART = (0, 1.5)
 ALLY_LIGHTS = [light(-2.5, 1.6, 3.5, CYAN, 2, 5), light(2.5, 1.6, 3.5, GOLD, 2, 5), light(0, 1.6, 4.5, "#c0a0ff", 2, 5)]
-WIDE_CITY = dict(set="street", camera=[[28, 26, 40], [0, 2, 4]], cast=[])
+WIDE_CITY = dict(set="street", camera=STREET_VIEW, cast=[])
 TITLE = dict(camera=None, cast=[])
 
 
@@ -46,9 +46,9 @@ VIDEO_STAGING.update({
        props=[sign(12, 42, -80, "HELIX", "#ffffff", 0.2)]),
   dict(set="circuit", camera=[[64, 1.0, -7], [52, 0.8, 0]], cast=[], mood="red", props=NINE_CARS),
   dict(camera=[[5.0, 1.7, -9.2], [6.6, 1.4, -10.6]], lights="lamp", core="bright", cast=[at("jax", 6.3, -11.0, CORE, "Idle_Torch")]),
-  dict(set="studio", camera=[[0, 1.5, 2.4], [0, 1.4, 0]], mood="flux", cast=[],
-       props=[sign(x, 1.5, 0, name, "#f0e0c0", 0.006) for x, name in ((-0.9, "NOVA"), (0, "ROOK"), (0.9, "MARR"))] +
-             [box(x, 1.75, 0.02, [0.06, 0.06, 0.06], "#ff2020", 3.0) for x in (-0.9, 0, 0.9)] + [light(0, 2, 1.5, AMBER, 2.0, 4)]),
+  dict(set="place:old_lab", camera=[[0.4, 1.8, 2.2], [0, 1.4, -1.5]], fill=0.6,
+       cast=[at("marr", -1.6, -0.9, (1.6, -0.6), "Interact", 0), at("jax", 1.6, -0.6, (-1.6, -0.9), "Idle", 0)],
+       props=[box(-0.6, 1.9, -1.4, [0.06, 0.06, 0.06], "#ff2020", 3.0), light(0, 2.4, 0.5, AMBER, 2.0, 5)]),
   dict(set="street", camera=[[-12, 2.0, 16], [12, 3, -10]], mood="red", lights="blackout", cast=FROZEN, props=FROZEN_GLOW),
   dict(camera=[[-2.6, 12.0, -7.4], [3, 11.6, 6]], mood="red", cast=[at("hex", 0, -6, (3, 6), "Crouch_Idle", ROOF)]),
   dict(set="studio", camera=[[0, 1.5, 3], [0, 1.6, 0]], mood="day", cast=[],
@@ -62,7 +62,8 @@ VIDEO_STAGING.update({
        props=[box(5.4, 1.2, -9.8, [0.25, 0.08, 0.25], "#202428"), light(5.4, 1.3, -9.8, CYAN, 1.5, 2.5)]),
   dict(set="street", camera=[[0, 2, 30], [12, 30, -60]], mood="red", cast=[],
        props=[sign(12, 42, -80, "HELIX", MAGENTA, 0.2), light(12, 40, -70, MAGENTA, 8, 120)]),
-  dict(set="studio", camera=[[0, 1.2, 2.6], [0, 0.8, 0]], mood="flux", cast=[], props=[snowglobe(0, 0, 0, 0.6, True), light(0, 2, 1.5, CYAN, 2, 5)]),
+  dict(set="studio", camera=[[1.0, 1.45, -0.2], [1.6, 1.1, -1.7]], mood="mine", cast=[],
+       props=[{"kind": "workshop", "at": [0, 0, 0]}, snowglobe(1.75, 0.9, -1.6, 0.22, True), light(1.2, 1.5, -0.8, CYAN, 1.5, 3)]),
   dict(camera=[[-3.6, 1.7, -9.0], [-7.7, 1.9, -11]], lights="lamp", cast=[at("jax", -5.6, -10.4, (-8, -11), "Idle")],
        props=[sign(-7.55, 2.7, -11, "I    II    III    IV    V    VI", CYAN, 0.006, 90), light(-7, 2.6, -11, CYAN, 1.5, 3)]),
  ],
@@ -93,11 +94,11 @@ STAGING.update({
   dict(camera=[[3.6, 1.8, -7.6], [6.6, 1.3, -10.5]], lights="lamp",
        cast=[at("rook", 6.0, -9.0, (4.4, -10.8), "Drink"), at("jax", 4.4, -10.8, (6, -9), "Idle")],
        props=[box(7.1, 1.2, -11.4, [0.2, 0.4, 0.2], GOLD, 1.5), box(0, 5.2, -11, [14, 0.05, 0.05], "#ff40a0", 2.0), box(0, 5.0, -9, [14, 0.05, 0.05], CYAN, 2.0)]),
-  dict(camera=[[-4.2, 1.7, -9.0], [-7.6, 1.6, -11]], lights="lamp", cast=[at("jax", -6.6, -11, (-8, -11), "Idle")]),
+  dict(camera=[[-5.2, 1.75, -12.4], [-7.4, 1.5, -10.6]], lights="lamp", fill=0.8, cast=[at("jax", -6.6, -11, (-8, -11), "Idle")]),
   dict(camera=[[-4.0, 1.7, -12.6], [-6, 1.5, -10.6]], lights="lamp",
        cast=[at("jax", -6.6, -11, (-4.8, -9.6), "Idle_Talking"), at("rook", -4.8, -9.6, (-6.6, -11), "Idle_Talking")]),
   dict(camera=[[-5.6, 1.7, -10.2], [-6.6, 1.6, -11]], lights="lamp", cast=[at("jax", -6.6, -11, (-4.8, -9.6), "Idle")]),
-  dict(camera=[[-3.6, 1.7, -8.8], [-4.8, 1.4, -9.6]], lights="lamp", cast=[at("rook", -4.8, -9.6, (-6.6, -11), "Drink")]),
+  dict(camera=[[-4.2, 1.7, -12.0], [-4.8, 1.4, -9.6]], lights="lamp", fill=0.8, cast=[at("rook", -4.8, -9.6, (-6.6, -11), "Drink")]),
   dict(camera=[[4.6, 1.8, -6.5], [7.8, 2.4, -6.5]], lights="lamp", cast=[at("jax", 6.9, -6.5, (8, -6.5), "Idle")],
        props=[box(8.6 + (i % 3) * 0.4, 1.2 + i * 0.35, -7.4 + (i * 5 % 4) * 0.5, [0.05, 0.05, 0.05], "#ffffff", 2.0) for i in range(9)]),
  ],
@@ -196,7 +197,7 @@ STAGING.update({
               for x, c in zip(range(-7, 8), ["#ff1a8c", "#00e5ff", "#ffb040"] * 5)]),
  ],
  "a5_lead_boss": [
-  dict(set="studio", camera=[[0, 1.8, 5], [0, 1.5, -3]], mood="flux", cast=[at("jax_suit", 0, 0, (0, -5), "Idle", 0)],
+  dict(set=HEART, camera=[[1.4, 1.8, 4.6], [-0.2, 1.4, -3]], fill=0.8, cast=[at("jax_suit", 0, 0.5, (0, -5), "Idle", 0)],
        props=[{"kind": "box", "at": [x, 2, -4], "size": [0.04, 4, 0.04], "color": CYAN, "energy": 3.0} for x in (-4, -2, 0, 2, 4)] +
              [{"kind": "box", "at": [0, y, -4], "size": [8, 0.04, 0.04], "color": CYAN, "energy": 3.0} for y in (0.5, 2, 3.5)] + [light(0, 3, -2, MAGENTA, 3, 8)]),
  ],
