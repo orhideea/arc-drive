@@ -20,6 +20,8 @@ var dodge_cooldown_left := 0.0
 var dodge_direction := Vector3.ZERO
 var nearest_interactable: Interactable
 var start_position := Vector3.ZERO
+## Where the model stands inside the body, to go back to after sitting.
+var model_home := Vector3.ZERO
 
 @onready var model: Person = $Model
 @onready var reach: Area3D = $Reach
@@ -28,6 +30,7 @@ var start_position := Vector3.ZERO
 func _ready() -> void:
 	add_to_group("player")
 	start_position = global_position
+	model_home = model.position
 
 
 func _physics_process(delta: float) -> void:
@@ -131,6 +134,22 @@ func start_dodge(direction: Vector3) -> void:
 
 func is_dodging() -> bool:
 	return dodge_time_left > 0.0
+
+
+## Sits Jax on a stool: `seat` is where the sitting model goes, facing -Z, in the world.
+func sit_down(seat: Vector3) -> void:
+	# The body waits where the hips are, so the camera stays behind the stool.
+	global_position = Vector3(seat.x, global_position.y, seat.z + 0.33)
+	velocity = Vector3.ZERO
+	model.global_position = seat
+	model.global_rotation.y = 0.0
+	model.bring_chair = false
+	model.set_pose("Sitting_Talking")
+
+
+func stand_up() -> void:
+	model.position = model_home
+	model.set_pose("Idle")
 
 
 ## Finds the closest thing in reach, shows its prompt, and uses it on [E].

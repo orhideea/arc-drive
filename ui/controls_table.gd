@@ -25,6 +25,7 @@ const SECTIONS := {
 		["W A S D  or  arrows", "Walk"],
 		["Drag with either mouse button  or  Z X", "Look around (trackpad: two-finger drag)"],
 		["E", "Use, talk, open"],
+		["G", "Show the trail to the goal again"],
 		["Space", "Jump"],
 		["Shift", "Dodge"],
 		["Tab", "Codex (who's who, lore)"],
@@ -42,6 +43,14 @@ const SECTIONS := {
 		["E", "Grab a staggered enemy"],
 		["V  or  middle mouse", "Change the camera (first person too)"],
 	]],
+	"drone": ["DRONE FLYING", [
+		["W A S D", "Fly"],
+		["Space", "Up"],
+		["Ctrl", "Down"],
+		["Shift", "Dash"],
+		["Drag with right mouse", "Aim"],
+		["Left mouse", "Fire"],
+	]],
 	"general": ["ANY TIME", [
 		["Esc  or  II button", "Pause"],
 		["Mouse wheel", "Zoom the camera"],
@@ -51,7 +60,7 @@ const SECTIONS := {
 }
 const KEY_COLOR := Color(0, 0.9, 1)
 
-@export var sections: PackedStringArray = ["driving", "on_foot", "fight", "general"]
+@export var sections: PackedStringArray = ["driving", "on_foot", "fight", "drone", "general"]
 @export var font_size := 20
 
 

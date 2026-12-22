@@ -173,6 +173,8 @@ var is_acting := false
 var current_loop := ""
 var relaxed_legs: SkeletonModifier3D
 var chair: Node3D
+## The long coat's skirt, if this person wears one.
+var coat_skirt: MeshInstance3D
 
 
 func _ready() -> void:
@@ -494,7 +496,7 @@ func add_gear(item: String) -> void:
 			skirt.top_radius = 0.17
 			skirt.bottom_radius = 0.26
 			skirt.height = 0.6
-			attach("pelvis", skirt, top_color, Vector3(0, 0.72, 0.0), Vector3.ZERO, Vector3(1.0, 1.0, 0.75))
+			coat_skirt = attach("pelvis", skirt, top_color, Vector3(0, 0.72, 0.0), Vector3.ZERO, Vector3(1.0, 1.0, 0.75))
 		"shoulder_pads":
 			for side in ["l", "r"]:
 				var x := 0.2 if side == "l" else -0.2
@@ -680,6 +682,13 @@ func update_chair() -> void:
 		add_child(chair)
 	if chair:
 		chair.visible = seated
+	fit_clothes_to_seat()
+
+
+## A long coat's stiff skirt would poke down through the seat, so it's put away while sitting.
+func fit_clothes_to_seat() -> void:
+	if is_instance_valid(coat_skirt):
+		coat_skirt.visible = not current_loop.begins_with("Sitting")
 
 
 ## For cutscenes and NPCs: stands still in a pose such as "Idle_Talking" or "Sitting_Idle".

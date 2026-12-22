@@ -218,6 +218,7 @@ const DEFAULT_SETTINGS := {
 	"subtitles": true,
 	"muted": false,
 	"high_detail": true,
+	"guide_trail": true,
 }
 
 var credits := STARTING_CREDITS
@@ -237,6 +238,8 @@ var car_design := DEFAULT_DESIGN.duplicate()
 var place_id := ""
 ## Where on Kettle Street to put Jax when they come back from a place: "station" or "rook_door".
 var arrive_at := ""
+## The place the player is visiting, saved so Continue puts them back there. "" on the street.
+var resume_place := ""
 ## What to do next, and why. Shown in the pause menu.
 var objective := ""
 var why := ""
@@ -261,6 +264,7 @@ func reset_progress() -> void:
 	last_place = 1
 	codex = []
 	flags = []
+	resume_place = ""
 	car_design = DEFAULT_DESIGN.duplicate()
 	equipped = {}
 	for id in STARTING_PARTS:
@@ -283,6 +287,7 @@ func save_game() -> void:
 	file.set_value("progress", "codex", codex)
 	file.set_value("progress", "flags", flags)
 	file.set_value("progress", "car_design", car_design)
+	file.set_value("progress", "resume_place", resume_place)
 	file.save(SAVE_PATH)
 
 
@@ -305,6 +310,7 @@ func load_game() -> void:
 	last_place = file.get_value("progress", "last_place", last_place)
 	codex = file.get_value("progress", "codex", codex)
 	flags = file.get_value("progress", "flags", flags)
+	resume_place = file.get_value("progress", "resume_place", "")
 	car_design.merge(file.get_value("progress", "car_design", {}), true)
 
 
@@ -412,6 +418,9 @@ func new_game() -> void:
 func start_act(act: int) -> void:
 	reset_progress()
 	unlock_story_codex("Start")
+	# Walking, driving and fighting are taught in Act 1, so later acts don't open with them.
+	if act > 1:
+		flags.append_array(["controls_on_foot", "controls_driving", "controls_fight", "tip_hub_move"])
 	for skipped: Dictionary in SKIPPED_ACTS.slice(0, act - 1):
 		while current_step().kind != "credits":
 			apply_skipped_step(current_step())
@@ -469,6 +478,9 @@ func continue_story() -> void:
 			# A step that carries on where the last one ended, such as inside the Crown.
 			var place: Dictionary = StoryData.load_file("places.json")[current_step().start_place]
 			go_to_place(current_step().start_place, place.name, place.subtitle)
+		"explore" when resume_place != "" and load("res://places/place.gd").is_open(StoryData.load_file("places.json")[resume_place], self):
+			var place: Dictionary = StoryData.load_file("places.json")[resume_place]
+			go_to_place(resume_place, place.name, place.subtitle)
 		_:
 			Loading.go_to(HUB)
 
@@ -481,6 +493,7 @@ func complete_step() -> void:
 		story_step += 1
 	objective = ""
 	why = ""
+	resume_place = ""
 	save_game()
 	continue_story()
 
@@ -526,6 +539,8 @@ func clues_found() -> int:
 
 func go_to_place(id: String, place_name: String, subtitle: String) -> void:
 	place_id = id
+	resume_place = id
+	save_game()
 	Loading.go_to(PLACE, place_name, subtitle)
 
 

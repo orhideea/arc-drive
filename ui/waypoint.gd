@@ -1,22 +1,30 @@
 extends Node3D
-## Shows the way to the next goal: a beam of light and a marker over it, a short dotted
-## trail from the player, and an arrow at the edge of the screen when it's out of view.
+## Shows the way to the next goal: a small marker over it, and an arrow at the edge of the
+## screen when it's out of view. A faint beam and dotted trail join them for a few seconds
+## when the goal is new, or when the player presses G. The trail can be turned off in Settings.
 ## Set "target" to the goal's position, or Vector3.INF for none.
 
 const COLOR := Color(1, 0.8, 0.2)
 const MARKER_HEIGHT := 1.6
 const EDGE_MARGIN := 70.0
-const TRAIL_DOTS := 8
+const TRAIL_DOTS := 6
 const TRAIL_SPACING := 1.2
+## How long the trail shows, and how much of that time it spends fading away.
+const GUIDE_SECONDS := 8.0
+const FADE_SECONDS := 1.5
 
 var target := Vector3.INF
 var player: Node3D
 var marker := Node3D.new()
 var distance_label: Label3D
+var beam_mesh: MeshInstance3D
 var trail: Array[MeshInstance3D] = []
 var overlay := CanvasLayer.new()
 var arrow := Polygon2D.new()
 var arrow_distance := Label.new()
+var guide_time := 0.0
+## The goal the trail was last shown for.
+var guided_target := Vector3.INF
 
 
 static func add_to(scene: Node, follow: Node3D) -> Node3D:
@@ -29,21 +37,22 @@ static func add_to(scene: Node, follow: Node3D) -> Node3D:
 func _ready() -> void:
 	add_child(marker)
 	var beam := CylinderMesh.new()
-	beam.top_radius = 0.06
-	beam.bottom_radius = 0.06
-	beam.height = 5.0
-	beam.material = glow(0.3)
-	add_mesh(marker, beam).position.y = 2.6
-	var diamond := add_label("▼", 48)
+	beam.top_radius = 0.02
+	beam.bottom_radius = 0.02
+	beam.height = 2.0
+	beam.material = glow(0.15)
+	beam_mesh = add_mesh(marker, beam)
+	beam_mesh.position.y = 1.4
+	var diamond := add_label("▼", 36)
 	diamond.position.y = 0.0
-	distance_label = add_label("", 28)
+	distance_label = add_label("", 22)
 	distance_label.position.y = 0.25
 
 	var dot := CylinderMesh.new()
-	dot.top_radius = 0.09
-	dot.bottom_radius = 0.09
+	dot.top_radius = 0.045
+	dot.bottom_radius = 0.045
 	dot.height = 0.01
-	dot.material = glow(0.45)
+	dot.material = glow(0.3)
 	for i in TRAIL_DOTS:
 		trail.append(add_mesh(self, dot))
 
@@ -57,7 +66,7 @@ func _ready() -> void:
 	overlay.add_child(arrow_distance)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	visible = target != Vector3.INF and player.can_move
 	overlay.visible = visible
 	if not visible:
@@ -66,16 +75,35 @@ func _process(_delta: float) -> void:
 	marker.global_position = target + Vector3(0, MARKER_HEIGHT + bob, 0)
 	var distance := player.global_position.distance_to(target)
 	distance_label.text = "%d m" % distance if distance > 3.0 else ""
+	update_guide(delta)
 	update_trail()
 	update_arrow(distance)
 
 
+## Counts down the time the trail has left. A conversation doesn't use any of it up.
+func update_guide(delta: float) -> void:
+	# A goal that only shifts a little, such as a person moving, isn't a new one.
+	if guided_target == Vector3.INF or guided_target.distance_to(target) > 1.0 or Input.is_action_just_pressed("guide"):
+		guided_target = target
+		guide_time = GUIDE_SECONDS
+	elif not Messages.is_busy():
+		guide_time = maxf(guide_time - delta, 0.0)
+
+
+func guide_strength() -> float:
+	return clampf(guide_time / FADE_SECONDS, 0.0, 1.0) if Game.settings.guide_trail else 0.0
+
+
 func update_trail() -> void:
+	var strength := guide_strength()
+	beam_mesh.visible = strength > 0.0
+	beam_mesh.transparency = 1.0 - strength
 	var way := target - player.global_position
 	way.y = 0.0
 	for i in TRAIL_DOTS:
 		var along := (i + 1) * TRAIL_SPACING
-		trail[i].visible = along < way.length() - 1.0
+		trail[i].visible = strength > 0.0 and along < way.length() - 1.0
+		trail[i].transparency = 1.0 - strength
 		trail[i].global_position = player.global_position + way.normalized() * along + Vector3(0, 0.04, 0)
 
 

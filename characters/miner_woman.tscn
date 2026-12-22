@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/person.gd" id="1_person"]
+
+[node name="MinerWoman" type="Node3D"]
+script = ExtResource("1_person")
+female = true
+hair = "helmet"
+gear = PackedStringArray("backpack")
+skin_color = Color(0.72, 0.53, 0.4, 1)
+hand_color = Color(0.72, 0.53, 0.4, 1)
+top_color = Color(0.24, 0.27, 0.22, 1)
+sleeve_color = Color(0.24, 0.27, 0.22, 1)
+bottom_color = Color(0.16, 0.14, 0.12, 1)
+shoe_color = Color(0.1, 0.08, 0.06, 1)
+seam_color = Color(0, 0, 0, 1)
+hair_color = Color(0.6, 0.3, 0.12, 1)

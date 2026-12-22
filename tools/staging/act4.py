@@ -35,6 +35,8 @@ HELIX_SIGN = {"kind": "sign", "at": [12, 42, -80], "text": "HELIX", "color": MAG
 CASE_BOARD = [{"kind": "box", "at": [-7.9, 1.6, -13.2], "size": [0.05, 1.0, 1.4], "color": "#9a6a3a"},
               {"kind": "sign", "at": [-7.85, 1.8, -12.8], "yaw": 90, "text": "NOVA", "color": "#ff60a0", "size": 0.004},
               {"kind": "sign", "at": [-7.85, 1.8, -13.5], "yaw": 90, "text": "ROOK", "color": "#80ff80", "size": 0.004}]
+# The crate Marr waits on in the lab.
+CRATE = {"kind": "box", "at": [0, 0.25, -4.2], "size": [0.6, 0.5, 0.6], "color": "#7a5a34"}
 # Marr and Jax either side of the old rack in the Pier Four lab.
 MARR_AT = (-1.6, -0.9)
 JAX_AT = (1.6, -0.6)
@@ -43,13 +45,16 @@ SNOW = [{"kind": "box", "at": [x * 1.7 - 10, 1 + (x * 7 % 9) * 0.6, 4 + (x * 5 %
 
 STAGING.update({
  "a4_contagion": [
-  dict(set="place:noodle_stall", camera=[[3.6, 1.7, 3.2], [0, 1.2, -2]],
-       cast=[on_place("auntie_shu", 0, -2.9, (0, 0), "Idle_Talking"), on_place("father", -2, -0.9, (-2, -3)), on_place("puppet", -1, -0.9, (-1, -3)),
-             on_place("mother", 0.4, -0.9, (0.4, -3), "Idle_Talking"), on_place("puppet", 1.5, -0.9, (1.5, -3)), on_place("exec", 2.4, -0.6, (1.5, -2))],
-       props=[light(0, 2.4, -1.6, AMBER, 2.0, 6)]),
-  dict(set="place:noodle_stall", camera=[[0.2, 1.5, 0.8], [0.3, 1.4, -0.9]], mood="red",
-       cast=[on_place("puppet", -1, -0.9, (9, 6)), on_place("puppet", 1.5, -0.9, (11, 6))],
-       props=[light(-0.9, 1.5, -0.7, MAGENTA, 1.2, 2), light(1.4, 1.5, -0.7, MAGENTA, 1.2, 2)]),
+  # Five on stools, one with a Helix hand and one with a Helix eye, and others waiting.
+  dict(set="place:noodle_stall", camera=[[2.7, 2.15, 0.9], [-0.5, 1.3, -1.7]],
+       cast=[on_place("auntie_shu", 0.4, -2.9, (1, 0), "Idle_Talking"), diner("diner_old", -2, 0.9, -1.8), diner("diner_docker", -1, -0.9, -1.8, "hand"),
+             diner("diner_student", 0, 0.2), diner("diner_eye", 1, 0.9, -1.8, "eye"), diner("diner_courier", 2, -0.9, -1.8),
+             on_place("neighbor_man", 3.3, -1.3, (2, -1.3), "Idle_Talking"), on_place("neighbor_woman", -3.6, -0.6, (-2, -1.2), "Idle_FoldArms")]),
+  # The two implants switch on, and their owners swing round on their stools.
+  dict(set="place:noodle_stall", camera=[[0.1, 1.95, 1.25], [0, 1.4, -1.3]], mood="red",
+       cast=[diner("diner_docker", -1, 0.4, 1.5, "hand", MAGENTA), diner("diner_eye", 1, -0.4, 1.5, "eye", MAGENTA), diner("diner_student", 0),
+             diner("diner_old", -2), diner("diner_courier", 2), on_place("auntie_shu", 0.2, -2.9, (0, 2), "Surprise")],
+       props=[light(-1.3, 1.1, -0.1, MAGENTA, 0.6, 1.2), light(1.0, 1.7, -0.3, MAGENTA, 0.5, 1.0)]),
   dict(camera=STREET_VIEW, mood="red", props=[HELIX_SIGN],
        cast=[on_street("puppet", x, z, TOWER) for x, z in ((-6, 4), (-2, 6), (3, 5), (8, 7), (12, 4), (16, 8), (-10, 9), (20, 5), (1, 10), (6, 2))]),
   dict(set="place:mercy_infected", camera=[[0.4, 1.4, -14.2], [2.8, 0.9, -17]],
@@ -81,9 +86,9 @@ STAGING.update({
  ],
  "a4_marr": [
   dict(set="place:old_lab", camera=[[1.6, 1.6, -3.2], [-0.2, 1.1, -4.4]],
-       cast=[at("marr", 0, -4.2, (0, 6), "GroundSit_Idle", 0.5)], fill=1.0),
+       cast=[sit("marr", 0, -4.2, (0, 6), seat=0.5)], fill=1.0, props=[CRATE]),
   dict(set="place:old_lab", camera=[[4.5, 2.0, 1.5], [0, 1.2, 0]],
-       cast=[at("marr", 0, -4.2, (0, 5), "GroundSit_Idle", 0.5), on_place("jax", 0, 5, (0, -4), "Idle_Talking")]),
+       cast=[sit("marr", 0, -4.2, (0, 5), seat=0.5), on_place("jax", 0, 5, (0, -4), "Idle_Talking")], props=[CRATE]),
   dict(set="place:old_lab", camera=[[-2.9, 1.65, 1.1], [-0.8, 1.35, -1.2]], fill=0.6,
        cast=[on_place("marr", MARR_AT[0], MARR_AT[1], (0, -2), "Interact")]),
   dict(set="place:old_lab", camera=[[-0.6, 1.65, 0.8], [-1.6, 1.45, -0.9]], fill=0.6,

@@ -65,6 +65,9 @@ func _ready() -> void:
 	hud.show_heat(0.0, false)
 	hud.show_fighter("KESTREL", "FLY  W A S D     UP  Space     DOWN  Ctrl     AIM  drag right mouse     FIRE  Left mouse     DASH  Shift")
 
+	var card := ControlsCard.show_once(self, "controls_drone", "DRONE FLYING", ["drone"])
+	if card:
+		await card.closed
 	hud.show_message("UNDERGROUND DRONE CUP\nThree rounds. Kestrel flies.", 4.0)
 	Messages.show_tip("combat_drone", "[W] [A] [S] [D] to fly, [Space] up, [Ctrl] down, hold the right mouse button and drag to aim, [Left mouse] to fire, [Shift] to dash.")
 	Messages.say("KESTREL: Oh. Oh, Jax. Up is so much bigger than I thought.")

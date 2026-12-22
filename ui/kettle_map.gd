@@ -22,7 +22,7 @@ const SPOTS := {
 	"Garage/Crucible": Vector2(4.2, -7),
 }
 const ROOK_DOOR := Vector2(-27, -3.95)
-const NOODLE_STALL := Vector2(-14, 17.5)
+const NOODLE_STALL := Vector2(-16, 17.5)
 
 const INK := Color(0.85, 0.9, 1)
 const YOU := Color(0.2, 1, 0.5)

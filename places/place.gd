@@ -11,6 +11,7 @@ const Waypoint := preload("res://ui/waypoint.gd")
 const CHARACTER_FOLDER := "res://characters/%s.tscn"
 const PROPS := preload("res://cutscene/cutscene_props.gd")
 const DRESSING := preload("res://places/place_dressing.gd")
+const NoodleCounter := preload("res://props/noodle_counter.gd")
 const NIGHT := preload("res://levels/night_environment.tres")
 ## The Crown is always seen in clear, bright daylight.
 const CROWN_DAY := preload("res://levels/crown_day_environment.tres")
@@ -77,6 +78,8 @@ func _ready() -> void:
 	for person: Dictionary in data.get("people", []):
 		if is_for_now(person):
 			add_person(person)
+	if data.has("counter") and is_for_now(data.counter):
+		add_counter(data.counter)
 	for look: Dictionary in data.get("looks", []):
 		if not is_for_now(look, false):
 			continue
@@ -149,7 +152,6 @@ func next_step() -> Array:
 
 ## Shows anyone new on a character card, then plays the scene's lines.
 func play_scene(scene: Dictionary) -> void:
-	Game.set_flag(scene.flag)
 	player.can_move = false
 	for card_name: String in scene.get("cards", []):
 		var card := CharacterCard.show_once(self, card_name)
@@ -157,6 +159,8 @@ func play_scene(scene: Dictionary) -> void:
 			await card.closed
 	Messages.play_conversation(scene.lines)
 	await Messages.conversation_finished
+	# Only now is it done, so quitting halfway through plays it again.
+	Game.set_flag(scene.flag)
 	for id: String in scene.get("hide_after", []):
 		people[id].hide()
 		people[id].process_mode = Node.PROCESS_MODE_DISABLED
@@ -177,8 +181,12 @@ func is_for_now(thing: Dictionary, check_flag := true) -> bool:
 ## A look that is also a clue: it sets a flag the first time, which may end the step.
 func _on_clue_look(look: Dictionary) -> void:
 	player.can_move = false
+	if look.has("sit"):
+		player.sit_down(to_vector(look.sit))
 	Messages.play_conversation(look.lines)
 	await Messages.conversation_finished
+	if look.has("sit"):
+		player.stand_up()
 	Game.set_flag(look.flag)
 	if Game.check_step_done():
 		return
@@ -259,9 +267,9 @@ func _on_sigil(pad: Dictionary) -> void:
 	var card: Node = SIGIL_CARD.open_over(self, pad.shape, "AUREL")
 	var traced: bool = await card.finished
 	if traced:
-		Game.set_flag(pad.flag)
 		Messages.play_conversation(pad.lines)
 		await Messages.conversation_finished
+		Game.set_flag(pad.flag)
 		if Game.check_step_done():
 			return
 	player.can_move = true
@@ -392,6 +400,9 @@ func add_prop(prop: Dictionary) -> void:
 		add_child(car)
 		car.position = to_vector(prop.at)
 		car.rotation.y = deg_to_rad(prop.get("yaw", 0.0))
+	elif prop.has("kind"):
+		# A piece of furnishing built by the cutscene props, such as a noodle counter.
+		add_child(PROPS.make(prop))
 	elif prop.has("grid"):
 		# A block of the same box repeated: rows of headstones, a row of lights.
 		for column in prop.count[0]:
@@ -487,6 +498,23 @@ func add_person(info: Dictionary) -> void:
 	spot.position.y = 1.0
 	spot.first_look = PackedStringArray(lines)
 	spot.later_look = PackedStringArray(info.get("talk_again", []))
+
+
+## A counter's stools, with bowls on it and people eating. People listed with "eats"
+## are already sitting there and only need their chopsticks.
+func add_counter(info: Dictionary) -> void:
+	var counter := NoodleCounter.new()
+	counter.position = to_vector(info.at)
+	counter.counter_height = info.height
+	add_child(counter)
+	counter.add_stools(info.stools)
+	for scene: String in info.diners:
+		counter.add_diner(scene, info.diners[scene], {"solid": true})
+	for x: float in info.bowls:
+		counter.add_bowl(x)
+	for person: Dictionary in data.people:
+		if person.get("eats", false) and is_for_now(person):
+			counter.add_chopsticks(people[person.id])
 
 
 ## Something to use with [E].
