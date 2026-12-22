@@ -20,7 +20,7 @@ const STEPS := [
 	},
 	{"kind": "cutscene", "id": "a4_contagion"},
 	{
-		"kind": "explore", "id": "to_mercy", "title": "WAVE 3: CONTAGION", "done_flag": "at_mercy",
+		"kind": "explore", "id": "to_mercy", "carry_on": "a4_contagion_rest", "title": "WAVE 3: CONTAGION", "done_flag": "at_mercy",
 		"goals": [["at_mercy", "MagRailStation", "Get to Helix Mercy and find Pip (mag-rail).", "KESTREL: Pip's regulator is a Helix implant. Pip will be one of them."]],
 		"greeting": [
 			"KESTREL: Every Helix implant in the city went quiet at once. One person in three.",

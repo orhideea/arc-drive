@@ -20,7 +20,7 @@
  {
   "title": "Stable Flux",
   "category": "World",
-  "unlocks": "intro",
+  "unlocks": "first_light",
   "text": "Jax's breakthrough: modern core engineering bound with an old Guild sigil. The result glows a steady cyan and cannot be corrupted. To Helix, it's the most valuable object in the city. To Overclock, it's a wall."
  },
  {
@@ -44,7 +44,7 @@
  {
   "title": "Sigils",
   "category": "World",
-  "unlocks": "intro",
+  "unlocks": "first_light",
   "text": "Amber runes etched by the Guild. Helix dismissed them as superstition. They aren't: a sigil changes how Flux flows through metal, like a circuit drawn by hand."
  },
  {
@@ -80,7 +80,7 @@
  {
   "title": "Kestrel",
   "category": "People",
-  "unlocks": "intro",
+  "unlocks": "first_light",
   "text": "Jax's garage AI, the first mind to run on stable Flux. Three weeks old. Curious, literal, and learning jokes from Rook, which worries Jax."
  },
  {

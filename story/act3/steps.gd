@@ -10,7 +10,7 @@ const STEPS := [
 	{"kind": "cutscene", "id": "a3_red_light"},
 	{"kind": "fight", "id": "red_light", "lead_in": "a3_lead_red_light", "scene": RED_LIGHT, "title": "RED LIGHT", "objective": "Stop the truck."},
 	{
-		"kind": "explore", "id": "the_pit", "title": "THE PIT", "done_flag": "pit_ready",
+		"kind": "explore", "id": "the_pit", "carry_on": "a3_red_light_rest", "title": "THE PIT", "done_flag": "pit_ready",
 		"goals": [
 			["seen_crossing", "door:kettle_crossing", "Walk back to Kettle & 9th, through the alley at the east end.", "KESTREL: There's a memorial at the bus stop, and a Helix van repainting the road as if nothing happened."],
 			["pit_ready", "MagRailStation", "Find the Pit: mag-rail to the Lantern Market, then down the freight lift. Build a fight robot.", "KESTREL: The Pit's fighters know the old Guild tunnels better than anyone."],
@@ -104,6 +104,11 @@ const STEPS := [
 		},
 	},
 	{"kind": "cutscene", "id": "a3_pitlane"},
+	{
+		"kind": "explore", "id": "a_week_later", "title": "A WEEK LATER", "done_flag": "arm_built",
+		"rook_away_unless": "arm_built", "use": "Finish the new arm",
+		"goals": [["arm_built", "Garage/Vice", "Finish the new arm at the workbench.", "KESTREL: Mercy offered a Helix arm for free. That is what worries me."]],
+	},
 	{"kind": "cutscene", "id": "a3_end"},
 	{"kind": "credits"},
 ]

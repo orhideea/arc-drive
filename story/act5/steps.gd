@@ -31,7 +31,7 @@ const ROUTE_ROOK := [
 const STEPS := [
 	{"kind": "cutscene", "id": "a5_morning"},
 	{
-		"kind": "race", "id": "race_day", "lead_in": "a5_lead_race", "laps": 2, "rival_skill": 0.6, "rigged": false, "look": "sim",
+		"kind": "race", "id": "race_day", "carry_on": "a5_morning_rest", "lead_in": "a5_lead_race", "laps": 2, "rival_skill": 0.6, "rigged": false, "look": "sim",
 		"title": "NEON HARBOR GRAND PRIX",
 		"subtitle": "Perfect conditions  ·  2 laps  ·  Everyone's rooting for you!",
 		"body": "The Grand Prix again, on a perfect day. Clean tarmac, no rain, a full grandstand. Helix wishes everyone a safe, happy race!",
@@ -57,6 +57,11 @@ const STEPS := [
 		},
 	},
 	{"kind": "cutscene", "id": "a5_seams"},
+	{
+		"kind": "explore", "id": "listen", "title": "SEAMS", "done_flag": "listened_outside",
+		"use": "Close your eyes and listen",
+		"goals": [["listened_outside", "Garage/Vice", "Stop believing it. Sit at the workbench and listen for Kestrel.", "KESTREL: I can hear you better when you don't believe it."]],
+	},
 	{"kind": "cutscene", "id": "a5_outside"},
 	{
 		"kind": "explore", "id": "globe_routes", "title": "THE GLOBE", "done_flag": "left_routes",

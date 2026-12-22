@@ -53,9 +53,6 @@ const DOOR_SIZE := Vector2(1.2, 2.3)
 
 ## Kestrel's first words when the player arrives, so someone new knows where they are.
 const FIRST_VISIT_LINES := [
-	"KESTREL: Hello, Jax. This is your garage on Kettle Street, under the old overpass.",
-	"KESTREL: Everything in Neon Harbor runs on Flux: liquid light. Helix sells it, and Overclock runs the roads with it.",
-	"KESTREL: Our core is different. It is stable. That is why the cameras are watching.",
 	"KESTREL: Tonight is your first Helix race, the Qualifier. Finish in the top three and the Grand Prix wants you.",
 	"KESTREL: Rook is by the car. Follow the yellow marker: it shows what to do next. Anything that glows when you get close can be looked at with E.",
 	"KESTREL: When you want to race, use the glowing NEXT EVENT board by the door, or NEXT EVENT on the car's parts screen.",
@@ -68,6 +65,10 @@ const CRUCIBLE_SPOT := Vector3(1.2, 0.3, -27.0)
 ## Below this height Jax has slipped out of the world, and is put back on the street.
 const FALL_LIMIT := -0.5
 const CutsceneProps := preload("res://cutscene/cutscene_props.gd")
+const CutsceneScript := preload("res://cutscene/cutscene.gd")
+const StoryDataScript := preload("res://story/story_data.gd")
+## In front of the vice, on the corner of the workbench.
+const VICE_SPOT := Vector3(6.4, 1.0, -12.5)
 
 var rook_talks := 0
 var goal_target: Node3D
@@ -116,6 +117,10 @@ func _ready() -> void:
 		terminal.puzzle_id = "kernel"
 		$Garage/Terminal.prompt = "Use terminal (rewrite the Globe's rules)"
 		$Garage/Terminal.interacted.connect(open_screen.bind(terminal))
+	if step.get("id") == "new_core":
+		set_up_new_core()
+	if step.has("use"):
+		set_up_job(step)
 	set_up_act_3(step)
 
 	waypoint = Waypoint.add_to(self, player)
@@ -168,6 +173,7 @@ func greet(step: Dictionary) -> void:
 	if card:
 		await card.closed
 	Messages.show_tip("hub_move", "[W] [A] [S] [D] or arrow keys to walk, hold the right mouse button and drag (or Z and X) to look. [E] to use things. [V] changes the camera. [Tab] opens the codex.")
+	await play_carry_on(step)
 	match step.get("id"):
 		"qualifier":
 			if not Game.has_flag("first_visit"):
@@ -179,6 +185,85 @@ func greet(step: Dictionary) -> void:
 		var step_id:
 			for line: String in STEP_GREETINGS.get(step_id, step.get("greeting", [])):
 				Messages.say(line)
+
+
+## The rest of a cutscene, as talk the player clicks through while free to walk.
+func play_carry_on(step: Dictionary) -> void:
+	var id: String = step.get("carry_on", "")
+	if id == "" or Game.has_flag("heard_" + id):
+		return
+	Game.set_flag("heard_" + id)
+	for panel: Dictionary in cutscene_panels(id):
+		for tag: Dictionary in panel.tags:
+			if CharacterCard.has_card(tag.name):
+				var card := CharacterCard.show_once(self, tag.name)
+				if card:
+					await card.closed
+	Messages.play_conversation(cutscene_lines(id))
+	await Messages.conversation_finished
+
+
+func cutscene_panels(id: String) -> Array:
+	return StoryDataScript.load_file("cutscenes.json").get(id, {}).get("panels", [])
+
+
+## A cutscene's words as conversation lines, without its title cards.
+func cutscene_lines(id: String) -> Array:
+	var lines := []
+	for panel: Dictionary in cutscene_panels(id):
+		for line: Dictionary in panel.lines:
+			if line.speaker in ["TITLE", "SUBTITLE"] or not CutsceneScript.should_show_line(line):
+				continue
+			lines.append(line.text if line.speaker == "CAPTION" else "%s: %s" % [line.speaker, line.text])
+	return lines
+
+
+## Before the first job the new core is still dull, and the burnt ones sit on the shelf.
+func set_up_new_core() -> void:
+	var dull := StandardMaterial3D.new()
+	dull.albedo_color = Color(0.35, 0.37, 0.4)
+	dull.metallic = 0.8
+	$Garage/StableCore.material_override = dull
+	$Garage/CoreLight.hide()
+	var shelf: Interactable = $Garage/CoreInspect
+	shelf.prompt = "Examine the burnt cores"
+	shelf.first_look = PackedStringArray(["JAX: Forty burnt cores. This one makes forty-one, or it makes history."])
+	shelf.later_look = PackedStringArray()
+	shelf.codex_entry = ""
+
+
+## A job done by hand, such as putting the core in the vice. See "use" in Game.STORY.
+func set_up_job(step: Dictionary) -> void:
+	var path: String = step.goals[0][1]
+	if path == "Garage/Vice":
+		add_vice_spot()
+	var spot: Interactable = get_node(path)
+	spot.prompt = step.use
+	spot.interacted.connect(do_job.bind(step))
+
+
+func add_vice_spot() -> void:
+	# The workbench's own examine spot would be in the way.
+	$Garage/WorkbenchInspect.queue_free()
+	var spot := Interactable.new()
+	spot.name = "Vice"
+	spot.collision_layer = 8
+	spot.collision_mask = 0
+	spot.monitoring = false
+	var shape := CollisionShape3D.new()
+	shape.shape = SphereShape3D.new()
+	shape.shape.radius = 0.9
+	spot.add_child(shape)
+	spot.position = VICE_SPOT - $Garage.position
+	$Garage.add_child(spot)
+
+
+func do_job(step: Dictionary) -> void:
+	player.can_move = false
+	Messages.play_conversation(cutscene_lines(step.get("plays", "")))
+	await Messages.conversation_finished
+	Game.set_flag(step.done_flag)
+	Game.check_step_done()
 
 
 ## A door on the street for each place that has one in places.json, such as Marr's lock-up.
