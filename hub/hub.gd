@@ -239,7 +239,6 @@ func set_up_job(step: Dictionary) -> void:
 		add_vice_spot()
 	var spot: Interactable = get_node(path)
 	spot.prompt = step.use
-	spot.codex_entry = ""
 	spot.interacted.connect(do_job.bind(step))
 
 
