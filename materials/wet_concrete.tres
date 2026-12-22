@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/concrete/color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete/normal.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete/roughness.jpg" id="3"]
+
+[resource]
+resource_name = "wet_concrete"
+albedo_color = Color(0.42, 0.42, 0.45, 1)
+albedo_texture = ExtResource("1")
+roughness = 0.45
+roughness_texture = ExtResource("3")
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("2")
+uv1_scale = Vector3(0.33, 0.33, 0.33)
+uv1_triplanar = true
+metadata/shade = 0.72

@@ -1,6 +1,7 @@
 {
  "noodle_stall": {
   "name": "AUNTIE SHU'S",
+  "dressing": ["street"],
   "subtitle": "Under the overpass, 11:02 p.m.",
   "reach": "door",
   "door": {
@@ -423,6 +424,7 @@
  },
  "mercy_entrance": {
   "name": "HELIX MERCY",
+  "dressing": ["crown"],
   "subtitle": "The entrance, 11:20 p.m.",
   "reach": "train",
   "stop": "Helix Mercy",
@@ -743,6 +745,7 @@
  },
  "mercy_infected": {
   "name": "HELIX MERCY",
+  "dressing": ["clinical", "crown"],
   "subtitle": "Floor 9",
   "reach": "none",
   "size": [
@@ -1021,6 +1024,7 @@
  },
  "circuit_streets": {
   "name": "THE CIRCUIT",
+  "dressing": ["crown"],
   "subtitle": "Crown-edge avenues",
   "reach": "none",
   "size": [
@@ -1218,6 +1222,7 @@
  },
  "pit_underground": {
   "name": "THE UNDERGROUND",
+  "dressing": ["industrial"],
   "subtitle": "The Pit",
   "reach": "none",
   "size": [
@@ -1381,6 +1386,7 @@
  },
  "sky_bridge": {
   "name": "SKY LANES",
+  "dressing": ["sky", "crown"],
   "subtitle": "The bridges, 300 m up",
   "reach": "none",
   "size": [
@@ -1510,6 +1516,7 @@
  },
  "cemetery_act4": {
   "name": "KETTLE CEMETERY",
+  "dressing": ["cemetery"],
   "subtitle": "Rain, and candles someone keeps lighting",
   "reach": "train",
   "stop": "Kettle Cemetery",
@@ -1911,6 +1918,7 @@
  },
  "old_lab": {
   "name": "OLD HELIX LAB",
+  "dressing": ["industrial"],
   "subtitle": "Pier Four, the docks",
   "reach": "train",
   "stop": "Pier Four (old Helix lab)",
@@ -2217,6 +2225,7 @@
  },
  "helix_tower": {
   "name": "HELIX TOWER",
+  "dressing": ["tower", "crown"],
   "subtitle": "120 floors. The atrium.",
   "reach": "train",
   "stop": "Helix Tower",
@@ -2533,6 +2542,7 @@
  },
  "tower_office": {
   "name": "HELIX TOWER",
+  "dressing": ["tower", "office", "crown"],
   "subtitle": "Floor 120",
   "reach": "none",
   "size": [
@@ -2667,6 +2677,7 @@
  },
  "tower_roof": {
   "name": "HELIX TOWER",
+  "dressing": ["sky", "crown"],
   "subtitle": "The roof, 600 m up",
   "reach": "none",
   "size": [

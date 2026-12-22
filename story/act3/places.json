@@ -1,6 +1,7 @@
 {
  "kettle_crossing": {
   "name": "KETTLE & 9TH",
+  "dressing": ["street"],
   "subtitle": "The crossing, the morning after",
   "reach": "door",
   "door": {
@@ -733,6 +734,7 @@
  },
  "the_pit": {
   "name": "THE PIT",
+  "dressing": ["industrial"],
   "subtitle": "A Guild casting hall under the Lantern Market",
   "reach": "train",
   "stop": "The Pit (Lantern Market, freight lift)",
@@ -1388,6 +1390,7 @@
  },
  "foundry_ruins": {
   "name": "THE FOUNDRY RUINS",
+  "dressing": ["ruins"],
   "subtitle": "Under Kettle Street: the old city that burned on Cinder Night",
   "reach": "manhole",
   "open": {
@@ -1961,6 +1964,7 @@
  },
  "sealed_forge": {
   "name": "THE SEALED FORGE",
+  "dressing": ["industrial"],
   "subtitle": "Behind the sigil door, under Kettle Street",
   "reach": "none",
   "open": {
@@ -2253,6 +2257,7 @@
  },
  "hospital_act3": {
   "name": "HELIX MERCY",
+  "dressing": ["clinical", "crown"],
   "subtitle": "Floor 9, the new Helix heart program",
   "reach": "train",
   "stop": "Helix Mercy hospital",

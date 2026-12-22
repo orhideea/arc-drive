@@ -131,8 +131,11 @@ static func material(color: Color, glow := 0.0) -> StandardMaterial3D:
 	return result
 
 
+## A box in `color`. Solid colours get a worn surface from Surfaces; glowing or see-through
+## ones stay plain.
 static func add_box(parent: Node3D, size: Vector3, position: Vector3, color: Color, glow := 0.0) -> MeshInstance3D:
-	return add_shape(parent, size, position, material(color, glow))
+	var look: Material = material(color, glow) if glow > 0.0 or color.a < 1.0 else Surfaces.worn(color, size)
+	return add_shape(parent, size, position, look)
 
 
 ## A box with a material made elsewhere, such as a building front shared by a whole street.
@@ -994,9 +997,7 @@ static func sealed_forge() -> Node3D:
 static func lab() -> Node3D:
 	var room := Node3D.new()
 	var white := Color(0.93, 0.94, 0.96)
-	var floor_look := material(Color(0.88, 0.9, 0.92))
-	floor_look.roughness = 0.08
-	add_shape(room, Vector3(20, 0.2, 20), Vector3(0, -0.1, -4), floor_look)
+	add_shape(room, Vector3(20, 0.2, 20), Vector3(0, -0.1, -4), Surfaces.WHITE_PANEL)
 	add_box(room, Vector3(20, 5, 0.2), Vector3(0, 2.5, -14), white)
 	add_box(room, Vector3(0.2, 5, 20), Vector3(10, 2.5, -4), white)
 	add_box(room, Vector3(20, 0.2, 20), Vector3(0, 5, -4), white)
@@ -1086,8 +1087,8 @@ static func pillars() -> Node3D:
 ## at its far end. The deck's top is at y = 0 and its front edge at z = 60.
 static func crown() -> Node3D:
 	var deck := Node3D.new()
-	add_box(deck, Vector3(640, 6, 620), Vector3(0, -3, -250), Color(0.82, 0.83, 0.85))
-	add_box(deck, Vector3(640, 0.3, 620), Vector3(0, 0.1, -250), Color(0.95, 0.95, 0.96))
+	add_shape(deck, Vector3(640, 6, 620), Vector3(0, -3, -250), Surfaces.tinted(Surfaces.WHITE_PANEL, Color(0.82, 0.83, 0.85)))
+	add_shape(deck, Vector3(640, 0.3, 620), Vector3(0, 0.1, -250), Surfaces.WHITE_PANEL)
 	# Pipes and beams under the deck, seen from the Kettle.
 	for i in 12:
 		add_box(deck, Vector3(640, 2, 2), Vector3(0, -7, 50 - i * 50.0), Color(0.4, 0.4, 0.42))
@@ -1125,7 +1126,7 @@ static func crown() -> Node3D:
 			var height := randf_range(70, 240) * (1.0 + row * 0.04)
 			add_shape(deck, Vector3(width, height, width), Vector3(x, height / 2.0, z), looks[(column + row) % 3])
 			for band in int(height / 24.0):
-				add_box(deck, Vector3(width + 0.4, 0.6, width + 0.4), Vector3(x, 24.0 * (band + 1), z), Color(0.97, 0.97, 0.98))
+				add_shape(deck, Vector3(width + 0.4, 0.6, width + 0.4), Vector3(x, 24.0 * (band + 1), z), Surfaces.WHITE_PANEL)
 			var spire := add_cone(deck, width * 0.7, 0.3, height * 0.25, Vector3(x, height + height * 0.125, z), Color(0.9, 0.95, 1), 0.4, 4)
 			spire.rotation.y = PI / 4
 			if randf() < 0.25:
@@ -1145,11 +1146,8 @@ static func crown() -> Node3D:
 ## One giant pillar at (-20, 0, -60) has a ladder up to a hatch sealed by Helix Construction.
 static func kettle() -> Node3D:
 	var under := Node3D.new()
-	var street := material(Color(0.05, 0.05, 0.06))
-	street.roughness = 0.05
-	street.metallic = 0.3
-	add_shape(under, Vector3(16, 0.2, 280), Vector3(0, -0.1, -100), street)
-	add_box(under, Vector3(200, 0.2, 280), Vector3(0, -0.3, -100), Color(0.1, 0.09, 0.08))
+	add_shape(under, Vector3(16, 0.2, 280), Vector3(0, -0.1, -100), Surfaces.WET_ASPHALT)
+	add_shape(under, Vector3(200, 0.2, 280), Vector3(0, -0.3, -100), Surfaces.tinted(Surfaces.WET_CONCRETE, Color(0.1, 0.09, 0.08)))
 	# The ceiling: the underside of the Crown's deck, with ribs, pipes and hanging lamps.
 	add_box(under, Vector3(200, 4, 280), Vector3(0, 57, -100), Color(0.14, 0.14, 0.15))
 	for i in 12:
@@ -1160,6 +1158,7 @@ static func kettle() -> Node3D:
 		var pipe := add_cylinder(under, 0.9, 280, Vector3(x, 52.5, -100), Color(0.35, 0.28, 0.2))
 		pipe.rotation.x = PI / 2
 	# Buildings stacked up both sides of the street, in front of a taller back row.
+	var ledge := Surfaces.tinted(Surfaces.CONCRETE, Color(0.2, 0.19, 0.18))
 	var looks := [
 		facade(Color(0.24, 0.15, 0.11), [NEON[0], NEON[2]], 0.5),
 		facade(Color(0.18, 0.17, 0.16), [NEON[1], NEON[4]], 0.45),
@@ -1177,7 +1176,10 @@ static func kettle() -> Node3D:
 				var height := randf_range(3.5, 7.0)
 				var depth := randf_range(7, 10)
 				var front: float = side * randf_range(8.5, 10.0)
-				add_shape(under, Vector3(depth, height, randf_range(7.5, 9.0)), Vector3(front + side * depth / 2.0, y + height / 2.0, z), looks[(i + level) % looks.size()])
+				var width := randf_range(7.5, 9.0)
+				add_shape(under, Vector3(depth, height, width), Vector3(front + side * depth / 2.0, y + height / 2.0, z), looks[(i + level) % looks.size()])
+				# A concrete ledge along the top of each floor.
+				add_shape(under, Vector3(depth + 0.3, 0.25, width + 0.3), Vector3(front + side * depth / 2.0, y + height, z), ledge)
 				# Balconies and air vents on some levels.
 				if randf() < 0.5:
 					add_box(under, Vector3(1.2, 0.15, 4), Vector3(front - side * 0.4, y + 0.1, z), Color(0.2, 0.2, 0.22))
@@ -1191,6 +1193,7 @@ static func kettle() -> Node3D:
 			# The back row, taller.
 			var back_height := randf_range(18, 40)
 			add_shape(under, Vector3(16, back_height, 9), Vector3(side * 30, back_height / 2.0, z), looks[(i + 2) % looks.size()])
+			add_shape(under, Vector3(16.6, 0.6, 9.6), Vector3(side * 30, back_height, z), ledge)
 			# Cables strung across the street.
 			if i % 3 == 0:
 				add_box(under, Vector3(18, 0.05, 0.05), Vector3(0, randf_range(8, 16), z + 3), Color(0.05, 0.05, 0.05))
@@ -1446,9 +1449,7 @@ static func crash_pile() -> Node3D:
 ## a go-kart frame being welded inside, and blue welding sparks.
 static func backstreet() -> Node3D:
 	var street := Node3D.new()
-	var ground := material(Color(0.06, 0.06, 0.07))
-	ground.roughness = 0.05
-	add_shape(street, Vector3(20, 0.2, 20), Vector3(0, -0.1, 0), ground)
+	add_shape(street, Vector3(20, 0.2, 20), Vector3(0, -0.1, 0), Surfaces.WET_ASPHALT)
 	var brick := facade(Color(0.3, 0.17, 0.12), [NEON[0], NEON[2], NEON[1]], 0.35)
 	add_shape(street, Vector3(5, 10, 1), Vector3(-5, 5, -3.5), brick)
 	add_shape(street, Vector3(5, 10, 1), Vector3(5, 5, -3.5), brick)

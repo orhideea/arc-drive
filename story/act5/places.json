@@ -1,6 +1,7 @@
 {
  "globe_circuit": {
   "name": "KETTLE CIRCUIT (THE GLOBE)",
+  "dressing": ["sim"],
   "subtitle": "A full grandstand. No rain. Perfect tarmac.",
   "reach": "train",
   "stop": "Kettle Circuit (the Globe)",
@@ -673,6 +674,7 @@
  },
  "globe_market": {
   "name": "THE LANTERN MARKET (THE GLOBE)",
+  "dressing": ["market", "sim"],
   "subtitle": "Everything is free today.",
   "reach": "train",
   "stop": "Lantern Market (the Globe)",
@@ -1025,6 +1027,7 @@
  },
  "globe_pit": {
   "name": "THE PIT (THE GLOBE)",
+  "dressing": ["sim"],
   "subtitle": "Clean sand. No blood. Nobody gets hurt.",
   "reach": "train",
   "stop": "The Pit (the Globe)",
@@ -1303,6 +1306,7 @@
  },
  "globe_aegis": {
   "name": "AEGIS PRECINCT (THE GLOBE)",
+  "dressing": ["office", "sim"],
   "subtitle": "Every crime solved. Every desk empty.",
   "reach": "train",
   "stop": "Aegis precinct (the Globe)",
@@ -1531,6 +1535,7 @@
  },
  "globe_lab": {
   "name": "THE OLD HELIX LAB (THE GLOBE)",
+  "dressing": ["clinical", "sim"],
   "subtitle": "Pristine. One status light, green.",
   "reach": "train",
   "stop": "The old Helix lab (the Globe)",
@@ -1787,6 +1792,7 @@
  },
  "globe_foundry": {
   "name": "THE FOUNDRY (THE GLOBE)",
+  "dressing": ["sim"],
   "subtitle": "Rebuilt. Clean. Nobody has ever worked here.",
   "reach": "train",
   "stop": "The Foundry (the Globe)",
@@ -2021,6 +2027,7 @@
  },
  "globe_edge": {
   "name": "THE SKY LANES EDGE (THE GLOBE)",
+  "dressing": ["sim"],
   "subtitle": "The road goes on past the city, and stops in white.",
   "reach": "train",
   "stop": "Sky Lanes edge (the Globe)",
@@ -2221,6 +2228,7 @@
  },
  "globe_heart": {
   "name": "THE HEART OF THE GLOBE",
+  "dressing": ["sim"],
   "subtitle": "The garage, with the rendering peeled away",
   "reach": "door",
   "door": {

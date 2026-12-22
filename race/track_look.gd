@@ -51,6 +51,8 @@ static func make_sky(circuit: Node3D, dressing: Node3D) -> void:
 			var height := 60.0 + (number % 3) * 35.0
 			var tower := add_box(dressing, Vector3(14, height + 300, 14), spot.origin + away + Vector3(0, (height - 300) / 2.0, 0), TOWER_COLORS[number % 3])
 			add_box(tower, Vector3(14.2, 0.6, 14.2), Vector3(0, (height + 300) / 2.0 - 4.0, 0), WINDOW_COLORS[number % 3], 4.0)
+			# A cornice around the roof.
+			add_box(tower, Vector3(15, 1.2, 15), Vector3(0, (height + 300) / 2.0, 0), TOWER_COLORS[number % 3].lightened(0.15))
 			add_box(tower, Vector3(0.4, height + 300, 14.2), Vector3(-7, 0, 0), WINDOW_COLORS[(number + 1) % 3], 2.0)
 		distance += 24.0
 		number += 1
@@ -150,13 +152,15 @@ static func add_box(parent: Node3D, size: Vector3, at: Vector3, color: Color, gl
 	var box := MeshInstance3D.new()
 	var mesh := BoxMesh.new()
 	mesh.size = size
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
 	if glow > 0.0:
+		var material := StandardMaterial3D.new()
+		material.albedo_color = color
 		material.emission_enabled = true
 		material.emission = color
 		material.emission_energy_multiplier = glow
-	mesh.material = material
+		mesh.material = material
+	else:
+		mesh.material = Surfaces.worn(color, size)
 	box.mesh = mesh
 	box.position = at
 	parent.add_child(box)
