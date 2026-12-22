@@ -5,7 +5,7 @@
    {
     "place": "THE CITY",
     "notes": [
-     "PICTURE: Neon Harbor in cross-section: the Crown on its deck, the Kettle underneath, and Helix Tower rising through the middle of both."
+     "PICTURE: Neon Harbor as two pictures, side by side: the white Crown on the surface in daylight, with Helix Tower rising in the centre, and far below the ground, the Kettle’s giant tunnel in the rain."
     ],
     "sfx": "",
     "tags": [],
@@ -2547,6 +2547,524 @@
       "color": "#ff1a8c",
       "energy": 3,
       "range": 4
+     }
+    ]
+   }
+  ]
+ },
+ "a5_lead_race": {
+  "title": "Bunting",
+  "panels": [
+   {
+    "place": "KETTLE STREET",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "Bunting over the whole street, everyone cheering, Pip on Rook’s shoulders. It all looks wonderful."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Jax… don’t trust the finish line."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      2.6,
+      2.0,
+      8
+     ],
+     [
+      0,
+      1.3,
+      1
+     ]
+    ],
+    "mood": "day",
+    "cast": [
+     {
+      "who": "rook",
+      "at": [
+       -1,
+       0.15,
+       2
+      ],
+      "look": [
+       2,
+       8
+      ],
+      "pose": "Celebration"
+     },
+     {
+      "who": "child",
+      "at": [
+       -1,
+       1.55,
+       2
+      ],
+      "look": [
+       2,
+       8
+      ],
+      "pose": "Celebration",
+      "scale": 0.55
+     },
+     {
+      "who": "mother",
+      "at": [
+       1.6,
+       0.15,
+       1.4
+      ],
+      "look": [
+       2,
+       8
+      ],
+      "pose": "Yes"
+     },
+     {
+      "who": "father",
+      "at": [
+       -3,
+       0.15,
+       1
+      ],
+      "look": [
+       2,
+       8
+      ],
+      "pose": "Celebration"
+     },
+     {
+      "who": "jax",
+      "at": [
+       0.8,
+       0.15,
+       3.4
+      ],
+      "look": [
+       0,
+       0
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -4.8999999999999995,
+       3.25,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#ff1a8c",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       -4.199999999999999,
+       3.4,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#00e5ff",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       -3.5,
+       3.25,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#ffb040",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.8,
+       3.4,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#ff1a8c",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.0999999999999996,
+       3.25,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#00e5ff",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.4,
+       3.4,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#ffb040",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.7,
+       3.25,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#ff1a8c",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.0,
+       3.4,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#00e5ff",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.7,
+       3.25,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#ffb040",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.4,
+       3.4,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#ff1a8c",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.0999999999999996,
+       3.25,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#00e5ff",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.8,
+       3.4,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#ffb040",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       3.5,
+       3.25,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#ff1a8c",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.199999999999999,
+       3.4,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#00e5ff",
+      "energy": 0.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.8999999999999995,
+       3.25,
+       0
+      ],
+      "size": [
+       0.35,
+       0.3,
+       0.03
+      ],
+      "color": "#ffb040",
+      "energy": 0.6
+     }
+    ]
+   }
+  ]
+ },
+ "a5_lead_boss": {
+  "title": "Three Phases",
+  "panels": [
+   {
+    "place": "THE GARAGE, COMING APART",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "The walls peel away into wireframe as the snowglobe grows until the whole city is inside it."
+     },
+     {
+      "speaker": "OVERCLOCK",
+      "text": "I made you a world with no crashes, Jax. You’re the only one who wants to leave."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Three phases. I’ll call each one. Everyone you woke up is with you."
+     }
+    ],
+    "map_labels": [],
+    "set": "studio",
+    "camera": [
+     [
+      0,
+      1.8,
+      5
+     ],
+     [
+      0,
+      1.5,
+      -3
+     ]
+    ],
+    "mood": "flux",
+    "cast": [
+     {
+      "who": "jax_suit",
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "look": [
+       0,
+       -5
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -4,
+       2,
+       -4
+      ],
+      "size": [
+       0.04,
+       4,
+       0.04
+      ],
+      "color": "#00e5ff",
+      "energy": 3.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2,
+       2,
+       -4
+      ],
+      "size": [
+       0.04,
+       4,
+       0.04
+      ],
+      "color": "#00e5ff",
+      "energy": 3.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2,
+       -4
+      ],
+      "size": [
+       0.04,
+       4,
+       0.04
+      ],
+      "color": "#00e5ff",
+      "energy": 3.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       2,
+       2,
+       -4
+      ],
+      "size": [
+       0.04,
+       4,
+       0.04
+      ],
+      "color": "#00e5ff",
+      "energy": 3.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       4,
+       2,
+       -4
+      ],
+      "size": [
+       0.04,
+       4,
+       0.04
+      ],
+      "color": "#00e5ff",
+      "energy": 3.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.5,
+       -4
+      ],
+      "size": [
+       8,
+       0.04,
+       0.04
+      ],
+      "color": "#00e5ff",
+      "energy": 3.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2,
+       -4
+      ],
+      "size": [
+       8,
+       0.04,
+       0.04
+      ],
+      "color": "#00e5ff",
+      "energy": 3.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       3.5,
+       -4
+      ],
+      "size": [
+       8,
+       0.04,
+       0.04
+      ],
+      "color": "#00e5ff",
+      "energy": 3.0
+     },
+     {
+      "kind": "light",
+      "at": [
+       0,
+       3,
+       -2
+      ],
+      "color": "#ff1a8c",
+      "energy": 3,
+      "range": 8
      }
     ]
    }

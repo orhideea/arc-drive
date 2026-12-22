@@ -29,6 +29,7 @@ const SECTIONS := {
 		["Shift", "Dodge"],
 		["Tab", "Codex (who's who, lore)"],
 		["C", "Case board (during an investigation)"],
+		["N  or  MAP button", "Map of Kettle Street"],
 		["V  or  middle mouse", "Change the camera (first person too)"],
 	]],
 	"fight": ["SUIT FIGHT", [

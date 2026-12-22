@@ -8,7 +8,7 @@ This replaces the three recap panels below with a narrated video, in the same st
 
 **Shot 1 · THE CITY AT NIGHT · 0:00–0:08**
 
-PICTURE: Neon Harbor in cross-section: the white towers of the Crown in daylight on top of the deck, and underneath it, the brass and neon Kettle in the rain.
+PICTURE: Neon Harbor as two pictures, side by side: the white towers of the Crown on the surface in bright daylight, and far below the ground, the brass and neon Kettle in its giant rain-soaked tunnel, with solid rock between them.
 
 KESTREL (narrating): This is Neon Harbor. Everything here runs on Flux, a kind of liquid light.
 
@@ -74,7 +74,7 @@ Three panels, cut fast, with a narrator box in Kestrel’s voice. They catch up 
 
 **Recap 3** · INT. GARAGE, WRECKED
 
-- LIGHT: Smoke, cyan suit glow, dawn through the broken shutter.
+- LIGHT: Smoke, cyan suit glow, and the vault lamps coming up for morning through the broken shutter.
 - IN FRAME: Jax in the Mk I suit over the wrecked Warden robots and Corso Vey; Rook bleeding by the tool wall.
 - KESTREL: So Helix sent people to take it. Someone let them in with our own door code. We still don’t know who.
 
@@ -87,8 +87,8 @@ For the artist: use these for every panel set in each place.
 | Jax’s garage (repaired) | Same layout as Episode 1. New brushed-steel shutter with a cyan keypad; cut marks still in the concrete. A case board (cork, string, photos) now hangs by the side door. | Warm work lamp; cyan keypad and core; rain light under the shutter. |
 | The Lantern Market | A drained Foundry reservoir under Kettle Street. Entrance: a spiral iron stair down a disused pumping station. Stalls built into giant brass pipes; Kade’s counter is an old furnace door at the far end, with a curtained back office. | Thousands of paper and neon lanterns, amber and pink; mist at floor level. |
 | Under the Kettle overpass | Concrete pillars plastered with race posters; the garage’s side alley opens here. | Sodium orange; mag-rail trains throw moving light strips. |
-| Sky Lanes | Mag-rails strung between towers 300 m up, with steel start platforms bolted to tower sides. Tron-style glowing rail edges. | Under the Kettle’s ceiling; cyan and white rail light; the Crown’s deck overhead, dripping, and the Kettle’s haze below. |
-| Helix Mercy | White hospital tower in the Crown, a short walk from the top of the Spine lift. Glass entrance; long white corridors; red-magenta logos; Pip’s room on floor 9, a sunny window over the Crown’s gardens. | Flat clinical white; every screen a soft red-magenta. |
+| Sky Lanes | Mag-rails strung between towers 300 m up, with steel start platforms bolted to tower sides. Tron-style glowing rail edges. | High in the vault of the main tunnel; cyan and white rail light; the rock overhead, dripping, and the Kettle’s haze and lights far below. |
+| Helix Mercy | Helix Mercy, the Helix clinic set into the tunnel wall at the far end of the Kettle. Glass entrance; long white corridors lit by daylight panels; red-magenta logos; Pip’s room on floor 9, with a screen “window” showing the Crown’s gardens. | Flat clinical white; every screen a soft red-magenta. |
 | Circuit road | An empty road along the circuit’s chain fence, lined with camera poles and lamp posts. | Single lamp pools; total dark between them once the cameras switch off. |
 | Helix team garage, bay 01 | White, glass-walled pit garage at the end of pit row; a glass door at the back to a parts room. | Cold white strip lights. |
 
@@ -612,6 +612,66 @@ PIP: Rookie didn’t say, which means both.
 
 PIP (looking at her heart monitor, which flickers red-magenta): It does that more now. The doctors say it’s a software update.
 
+## Lead-ins: no fight or race starts cold
+
+As in Episode 1, every fight and race gets a short build-up the player can see and hear before any controls card appears.
+
+- **Undertow Run.** The player walks down Kade’s side tunnel to a flooded storm drain lit by flares. Racers rev their cars in the water; a kid with a torch waves the player into slot seven. KESTREL: “Underground rules. They’re allowed to hit you, and you’re allowed to hit back. Try to enjoy that more than Rook will.” Then the grid lines and the start.
+- **Sky Lanes Classic.** After the practice rail, the bikes are clamped onto the rail and the start platform swings out over the tunnel, 300 metres above the rooftops. DEX: “Don’t look down. I mean it, I looked down once and I’ve regretted it for three years.” Then the countdown.
+- **Hunted.** The walk home from the Circuit, on Kettle Street, with the player in control. The street lights go out one by one behind Jax. A lamp post creaks. KESTREL: “Jax. Something’s walking on the roofs, and it’s keeping pace with us.” Hex drops onto the road in front of them. HEX: “You’re the one it keeps talking about.” KESTREL: “I can’t find a way to win this. I’ve called Holloway. Ninety seconds. Stay alive.” Only then does the fight card appear, titled SURVIVE.
+
+### Cutscene `a2_lead_undertow` — “Slot Seven” (2 panels)
+
+**Panel 1** · EXT. FLOODED STORM DRAIN, UNDER THE LANTERN MARKET
+
+- CAPTION: Racers rev their engines in the black water while flares spit along the walls.
+- KADE: Slot seven, sweetheart. The boy with the torch will wave you in.
+
+**Panel 2** · EXT. THE STARTING LINE
+
+- KESTREL: Underground rules. They’re allowed to hit you, and you’re allowed to hit back. Try to enjoy that more than Rook will.
+
+### Cutscene `a2_lead_sky` — “Don’t Look Down” (1 panels)
+
+**Panel 1** · EXT. SKY LANES START PLATFORM, 300 METRES UP
+
+- CAPTION: The bikes clamp onto the rail and the platform swings out over the tunnel.
+- DEX: Don’t look down. I mean it. I looked down once and I’ve regretted it for three years.
+
+### Cutscene `a2_lead_hunted` — “Something on the Roofs” (2 panels)
+
+**Panel 1** · EXT. KETTLE STREET, THE WALK HOME
+
+- CAPTION: Behind Jax, the street lights go out one by one. A lamp post creaks.
+- KESTREL: Jax. Something’s walking on the roofs, and it’s keeping pace with us.
+
+**Panel 2** · EXT. KETTLE STREET
+
+- HEX: You’re the one it keeps talking about.
+- KESTREL: I can’t find a way to win this. I’ve called Holloway. Ninety seconds. Stay alive.
+
+## Quest guide: next steps, Episode 2
+
+Same rules as the Episode 1 quest guide: one NEXT line at a time, a cyan marker with the distance, the why line under it in the pause menu, and Kestrel saying it aloud if the player stands still for 40 seconds. Each line below is: **NEXT line** · marker · why.
+
+1. **Find out who took the Frost frame. Check the garage terminal.** · the terminal · KESTREL: The door log will tell us who came in. It won’t tell us why.
+2. **Ride the mag-rail to the Lantern Market stop.** · Kettle Street station · KESTREL: If a Guild part is stolen in the Kettle, it ends up at Kade’s market by morning.
+3. **Ask the stallholders about Frost titanium.** · two marked vendors · each points the player to Kade’s counter at the far end.
+4. **Talk to Vesna Kade.** · Kade’s furnace-door counter · Kade explains the price, and offers the drone job for half off.
+5. **Optional: Take Kade’s side job. Steal the crate from the Helix drone at Pier Nine.** · Pier Nine · teaches drone sightlines; KESTREL: Stay out of the red cone and it can’t see you.
+6. **Buy the frame back.** · Kade · Kade hints she knows who sold it, and names her price: win the Undertow Run.
+7. **Go to Marr’s lock-up. Green door, two down from the garage.** · Marr’s door · Marr teaches the Crucible, so the frame can be infused before the race.
+8. **Win the Undertow Run. Back to the Lantern Market at midnight.** · the market’s side tunnel · KADE: Win, and I tell you who’s buying your designs.
+9. **Ride to the Sky Lanes stop and meet Dex on the practice rail.** · start platform · Dex teaches the hover bike before the race.
+10. **Race the Sky Lanes Classic.** · the bike · the crash choice happens here.
+11. **Visit Dex at Helix Mercy, trauma ward, floor 7.** · the clinic · plays a2\_dex; Pip is two floors up if the player wants to see her.
+12. **Find the leak. Look at the case board in the garage.** · the case board · KESTREL: Someone’s sending our car’s data to Helix. Three clues, and they have to be real.
+13. **Clue 1: Check the door log on the garage terminal.** · terminal · it points at Rook, too neatly.
+14. **Clue 2: Search your pit bay at Kettle Circuit.** · the workbench in bay nineteen · the coin-sized Helix scanner.
+15. **Clue 3: Trace the scanner on the terminal.** · terminal · the trace ends at bay 01: Nova’s bay.
+16. **Survive Hex until Holloway arrives.** · none (the fight starts on the walk home) · KESTREL: You can’t beat it. Just stay alive for ninety seconds.
+17. **Confront Nova in bay 01. Kettle Circuit, 2 a.m.** · bay 01 · the Convince, Stop or Expose choice; Kestrel explains each before the card appears.
+
 ## Missions
 
 Six missions, in story order. Glitch effects (lights blinking, an ad showing Jax’s face, a traffic light stuck red-magenta) should appear at random in the hub between missions; they never hurt the player in Act 2.
@@ -673,7 +733,7 @@ Six missions, in story order. Glitch effects (lights blinking, an ad showing Jax
 
 ### Mission 3: Sky Lanes
 
-- Briefing: The Sky Lanes Classic. Hover bikes on mag-rails threaded between towers, 300 metres up. First bike race of the season. Dex Varga’s back.
+- Briefing: The Sky Lanes Classic. Hover bikes on mag-rails strung across the top of the main tunnel, 300 metres above the Kettle’s rooftops. First bike race of the season. Dex Varga’s back.
 - HUD objective: Finish in the top 3.
 - Prize: 1,800 / 1,000 / 600 / 200 credits.
 
@@ -937,7 +997,7 @@ On the choice card, each option shows what it needs in small text: “CONVINCE (
 | --- | --- | --- |
 | The Lantern Market | Places | A bazaar in a drained Foundry reservoir under Kettle Street. Three thousand lanterns, four hundred stalls, no receipts. Helix knows it’s here and pretends not to. |
 | Vesna Kade | People | Runs the Lantern Market. Was a Helix procurement officer for twenty years. Left with a list of everyone who ever took a bribe. Nobody touches her. |
-| The Sky Lanes | Places | Mag-rails strung between towers 300 metres up, built for maintenance drones and taken over by bike racers. Legal on Sundays. |
+| The Sky Lanes | Places | Maintenance mag-rails strung across the top of the main tunnel, 300 metres up, just under the rock. Built for drones and taken over by bike racers. Legal on Sundays. |
 | Helix Mercy | Places | Neon Harbor’s biggest hospital. Free for anyone who signs a Helix implant contract. Very expensive for anyone who doesn’t. |
 | Wave 1: Glitch | Overclock | Lights flicker in patterns. Ads glitch. Track systems “malfunction”. Each incident is small enough to deny. Together they look like a test. |
 | Dex Varga | People | Racer, #33, loud and broke. After the Sky Lanes crash, either an ally who owes Jax a life, or a Helix-augmented rival who doesn’t forgive. |

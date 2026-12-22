@@ -114,9 +114,12 @@ NEON_HARBOR = [
   dict(set="studio", camera=[[-1.5, 1.8, 5], [-1, 1.5, -8]], mood="night", props=[{"kind": "vault_yard", "at": [0, 0, 0]}],
        cast=[at("scientist", 3.0, -4.2, (1.5, -3), "OverhandThrow", 0), at("exec", -0.4, -4.6, (1.5, -3), "Idle_FoldArms", 0),
              at("scientist", -4, -12.8, (-4, -14.4), "Walk_Carry", 0)]),
-  # Helix seals the old city under a concrete roof. The Crown and the Kettle are never seen
-  # in one shot: there is no opening between them, only sealed ladders into the Crown's sewers.
-  dict(set="studio", camera=[[6, 2.5, 45], [0, 45, -120]], mood="dawn", cast=[], props=[{"kind": "sealing", "at": [0, 0, 0]}]),
+  # Everyone who can't pay is sent down into the Guild's old mine tunnels. The Crown and the
+  # Kettle are never seen in one shot: there is no opening between them, only sealed ladders.
+  dict(set="studio", camera=[[1.6, 2.0, 5.5], [-0.2, 1.2, -6]], mood="mine", props=[{"kind": "mine", "at": [0, 0, 0]}],
+       cast=[at(who, x, z, (x, -20), pose, 0, scale) | {"walk": 2.5} for who, x, z, pose, scale in
+             (("father", -0.9, -0.5, "Walk_Carry", 1.0), ("mother", 0.2, -1.6, "Walk", 1.0), ("child", 0.9, -1.2, "Walk", 0.6),
+              ("miner", -0.3, -4.0, "Walk_Carry", 1.0), ("guild", 1.0, -6.0, "Walk", 1.0))]),
   dict(set="studio", camera=[[5, 1.7, 40], [0, 60, -150]], mood="crown", props=[{"kind": "crown", "at": [0, 0, 0]}] +
        [{"kind": "drone", "at": [x, 22, z], "color": "#ffffff", "move": [0, 0, -2]} for x, z in ((-8, 0), (6, -20), (-2, -45))],
        cast=[at("exec", 2, 30, (2, 0), "Walk", 0.35), at("mother", -3.5, 26, (-3.5, 40), "Walk", 0.35), at("father", -2.6, 25.6, (-2.6, 40), "Walk", 0.35),
@@ -639,6 +642,29 @@ def label_actors(panel):
             if TAG_ACTORS.get(tag["name"]) == actor["who"].replace("_suit", ""):
                 actor["label"] = tag["name"]
                 break
+
+
+# Lead-ins: a short build-up before each race or fight.
+STAGING.update({
+ "a2_lead_undertow": [
+  dict(set="place:lantern_market", camera=[[3, 2.2, -4], [0, 1, -12]], mood="kettle",
+       cast=[at("child", -2, -10, (0, -4), "Idle_Torch", 0, 0.6), at("kade", 2, -10, (0, -4), "Idle_Talking", 0)],
+       props=[car(-4, 0.6, -12, yaw=0, paint="#9a2b2b"), car(4, 0.6, -12, yaw=0, paint="#2b4f9a"), {"kind": "fire", "at": [-6, 0, -9]}, {"kind": "fire", "at": [6, 0, -9]}]),
+  dict(set="place:lantern_market", camera=[[0, 1.6, -5], [0, 1, -12]], mood="kettle", cast=[at("jax", 0.6, -9, (0, -4), "Idle", 0)],
+       props=[car(-1.6, 0.6, -10, yaw=0), {"kind": "fire", "at": [5, 0, -10]}]),
+ ],
+ "a2_lead_sky": [
+  dict(set="place:sky_lanes", camera=[[2.6, 1.9, 4], [0, 1.0, 0]], mood="",
+       cast=[at("jax", -0.8, 0.5, (2, 4), "Idle_LookAround", 0), at("dex", 0.9, 0.2, (-0.8, 0.5), "Idle_Talking", 0)]),
+ ],
+ "a2_lead_hunted": [
+  dict(camera=[[0, 2.0, 9], [0, 2.2, -2]], mood="night", cast=[at("jax", 0, 3, (0, 10), "Idle_LookAround", 0.15)],
+       props=[{"kind": "traffic_camera", "at": [3, 0, -1]}]),
+  dict(camera=[[1.6, 1.6, 6], [0, 1.3, 0]], mood="night",
+       cast=[at("hex", 0, -0.5, (0, 6), "Crouch_Idle", 0.15), at("jax", 0.6, 3.6, (0, -0.5), "Idle", 0.15)],
+       props=[light(0, 2.5, 0.6, MAGENTA, 3, 5)]),
+ ],
+})
 
 
 # Acts 3 to 5 each keep their staging in tools/staging/actN.py, which adds to STAGING and

@@ -935,14 +935,14 @@
    {
     "place": "Sealing the old city",
     "notes": [
-     "PICTURE: From the burned streets, looking up. Giant concrete ribs arch a hundred metres overhead, and the roof poured between them closes off the last strip of sky. Construction lamps glow along the ribs. Nothing of the new city can be seen from down here."
+     "PICTURE: A time-lapse over the ashes. Helix bulldozers clear the burned city. A long line of soot-stained families, carrying everything they own, walks down a ramp into the mouth of the Guild’s old mine tunnels. Behind them, concrete is poured over the tunnel mouth, a boulevard is paved across it, and white towers rise on the surface where the old city stood."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "Helix didn’t rebuild the old city. They sealed it under a concrete roof, built a gleaming new city up above, and sold places in it to anyone who could pay.",
+      "text": "Helix didn’t rebuild the old city. They paved over it, built a brand-new one on the surface, and sold homes there to anyone who could pay. Everyone else was sent down into the Guild’s old mine tunnels underneath.",
       "voice": "res://audio/voice/neon_harbor_12_1.wav"
      }
     ],
@@ -951,40 +951,112 @@
     "set": "studio",
     "camera": [
      [
-      6,
-      2.5,
-      45
+      1.6,
+      2.0,
+      5.5
      ],
      [
-      0,
-      45,
-      -120
+      -0.2,
+      1.2,
+      -6
      ]
     ],
-    "mood": "dawn",
-    "cast": [],
+    "mood": "mine",
     "props": [
      {
-      "kind": "sealing",
+      "kind": "mine",
       "at": [
        0,
        0,
        0
       ]
      }
+    ],
+    "cast": [
+     {
+      "who": "father",
+      "at": [
+       -0.9,
+       0,
+       -0.5
+      ],
+      "look": [
+       -0.9,
+       -20
+      ],
+      "pose": "Walk_Carry",
+      "walk": 2.5
+     },
+     {
+      "who": "mother",
+      "at": [
+       0.2,
+       0,
+       -1.6
+      ],
+      "look": [
+       0.2,
+       -20
+      ],
+      "pose": "Walk",
+      "walk": 2.5
+     },
+     {
+      "who": "child",
+      "at": [
+       0.9,
+       0,
+       -1.2
+      ],
+      "look": [
+       0.9,
+       -20
+      ],
+      "pose": "Walk",
+      "scale": 0.6,
+      "walk": 2.5
+     },
+     {
+      "who": "miner",
+      "at": [
+       -0.3,
+       0,
+       -4.0
+      ],
+      "look": [
+       -0.3,
+       -20
+      ],
+      "pose": "Walk_Carry",
+      "walk": 2.5
+     },
+     {
+      "who": "guild",
+      "at": [
+       1.0,
+       0,
+       -6.0
+      ],
+      "look": [
+       1.0,
+       -20
+      ],
+      "pose": "Walk",
+      "walk": 2.5
+     }
     ]
    },
    {
     "place": "The Crown",
     "notes": [
-     "PICTURE: A separate world in bright daylight, at the scale of a real city. Crystalline white and glass skyscrapers out to the horizon, clean wide boulevards, gardens on every terrace, people in pale, expensive clothes. Not a drop of rain, not a speck of dirt. White Helix drones drift overhead. No sign of the Kettle anywhere."
+     "PICTURE: On the surface, in bright daylight under a clear blue sky: crystalline white and glass skyscrapers running all the way to the horizon, wide clean boulevards full of white cars, gardens on every terrace, crowds in pale, expensive clothes. Not a cloud, not a drop of rain, not a speck of dirt. White Helix drones drift overhead, and Helix Tower rises in the centre, taller than everything."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "Up top is the Crown. It never rains there, and the lights never go down. That’s where Helix lives, along with everyone who can afford to.",
+      "text": "That’s the Crown. It never rains there, and it’s always a beautiful day. That’s where Helix lives, along with everyone who can afford to.",
       "voice": "res://audio/voice/neon_harbor_13_1.wav"
      }
     ],
@@ -1114,14 +1186,14 @@
    {
     "place": "The Kettle",
     "notes": [
-     "PICTURE: Underground, in a tunnel the size of a city. Its concrete roof is the only sky: a vault far overhead, crossed with pipes and hanging work lamps, sloping down to walls a hundred metres out on each side. Water leaks through and falls as constant rain. Below it, crooked brass and brick buildings stacked on the old ruins, covered in graffiti and pink, cyan and amber neon. Helix drones with red lights patrol under the ceiling, and a camera sits on top of every lamp post."
+     "PICTURE: Far below the ground, the Kettle: a single tunnel so big it holds a whole city, kilometres long, its curved rock vault two hundred metres overhead, crossed with pipes, mag-rail lines and hanging work lamps. Water seeps through the rock and falls as constant rain. Crooked brass and brick buildings climb both tunnel walls in terraces, side tunnels branch off into whole districts, and everything is covered in graffiti and pink, cyan and amber neon. Helix drones with red lights patrol under the vault, and a camera sits on top of every lamp post. Thousands of people in the streets."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "Underneath is the Kettle, where everybody else lives. The water from up top leaks through, so down here it never stops raining, and nobody ever sees the sky.",
+      "text": "Underneath, in the tunnels, is the Kettle, where everybody else lives. The water seeps down through the rock, so it never stops raining, and nobody down here has seen the sky in sixty years.",
       "voice": "res://audio/voice/neon_harbor_14_1.wav"
      }
     ],
@@ -1220,14 +1292,14 @@
    {
     "place": "The way up",
     "notes": [
-     "PICTURE: A rusted ladder bolted to one of the tunnel’s giant pillars, climbing to a round sewer hatch in the roof, the old way up into the Crown’s sewers. The hatch is sealed with yellow Helix Construction barriers and a sign: “Crown sewer access 14. Closed for your safety.” A Helix camera on the pillar turns to watch."
+     "PICTURE: A rusted maintenance ladder bolted inside a narrow concrete shaft in the tunnel wall, climbing up into the dark. The camera follows it all the way to the top: a steel cap welded across the shaft, yellow Helix Construction barriers and a sign, “Closed for your safety.” Water from the Crown’s sewers drips through a crack in the cap. A Helix camera on the shaft wall turns to watch."
     ],
     "sfx": "",
     "tags": [],
     "lines": [
      {
       "speaker": "NARRATOR",
-      "text": "There used to be ways up, through the Crown’s sewers. Helix sealed them one by one, for everybody’s safety, they said.",
+      "text": "The only ways up were the old ladders into the Crown’s sewers. Helix Construction welded them shut, one by one, for everybody’s safety, they said.",
       "voice": "res://audio/voice/neon_harbor_15_1.wav"
      }
     ],
@@ -2599,7 +2671,7 @@
    {
     "place": "Kettle Circuit, nine years ago: Sol",
     "notes": [
-     "PICTURE: The Kettle Circuit at night, under the dark concrete ceiling, lit by hard white floodlights, not coloured fog. Close on Sol Varela at the pit wall, rain on her headset, talking into the mic. Young Jax, 13, sits on a crate beside her in an oversized pit jacket."
+     "PICTURE: The Kettle Circuit at night, deep in the tunnel under the rock vault, lit by hard white floodlights, with packed grandstands, not coloured fog. Close on Sol Varela at the pit wall, rain on her headset, talking into the mic. Young Jax, 13, sits on a crate beside her in an oversized pit jacket."
     ],
     "sfx": "",
     "tags": [],
@@ -3318,9 +3390,9 @@
    {
     "place": "GARAGE ROOFTOP, KETTLE STREET",
     "notes": [
-     "SET: The flat tar roof of Jax’s garage, under a mag-rail line that runs along the Kettle’s ceiling. Water tanks, a bent satellite dish, the roof hatch. Below: Kettle Street’s brass steam pipes, noodle stalls, graffiti and lanterns. Above: the concrete underside of the Crown’s deck, and a ladder up a pillar to a hole sealed with yellow Helix Construction barriers.",
-     "LIGHT: Rain leaking from the ceiling. Pink and cyan neon from below; the red lights of two Helix drones drifting under the ceiling. A mag-rail train passing overhead throws a moving strip of light across the roof.",
-     "IN FRAME: Jax, 22, older and tired, sitting on the edge of the roof eating noodles, looking up at the sealed hatch in the ceiling."
+     "SET: The flat tar roof of Jax’s garage, under a mag-rail line that runs high along the tunnel. Water tanks, a bent satellite dish, the roof hatch. Below: Kettle Street’s brass steam pipes, noodle stalls, graffiti and lanterns, and beyond it the tunnel city going on for kilometres, terraces of lit windows climbing both walls. Above: the rock vault. On the tunnel wall nearby, a rusted ladder climbs into a shaft capped with yellow Helix Construction barriers.",
+     "LIGHT: Rain seeping from the rock vault. Pink and cyan neon from below; the red lights of two Helix drones drifting under the vault. A mag-rail train passing overhead throws a moving strip of light across the roof.",
+     "IN FRAME: Jax, 22, older and tired, sitting on the edge of the roof eating noodles, looking up at the sealed ladder shaft in the tunnel wall."
     ],
     "sfx": "",
     "tags": [],
@@ -4325,7 +4397,7 @@
     "place": "PIT LANE, HELIX BAY 01",
     "notes": [
      "LIGHT: Clinical white from the Helix bay.",
-     "IN FRAME: Nova walking back. A Helix executive holds out a tablet. Nova doesn’t take it."
+     "IN FRAME: Nova walking back. The Helix team manager, a Kettle local in a white Helix jacket, holds out a tablet with Overclock’s logo on it. Nova doesn’t take it."
     ],
     "sfx": "",
     "tags": [],
@@ -7498,7 +7570,7 @@
    {
     "place": "GARAGE",
     "notes": [
-     "LIGHT: The first daylight through the hole where the shutter was.",
+     "LIGHT: The vault lamps brightening for morning, through the hole where the shutter was.",
      "IN FRAME: Jax alone, peeling off the cracked suit, holding the cyan core in both hands."
     ],
     "sfx": "",
@@ -7574,9 +7646,9 @@
     ]
    },
    {
-    "place": "HELIX TRANSMITTER TOWER, UNDER THE TUNNEL ROOF, HIGH ABOVE THE KETTLE",
+    "place": "A HELIX MAST ON THE TUNNEL WALL, HIGH ABOVE KETTLE STREET",
     "notes": [
-     "LIGHT: Dawn behind; the figure is a silhouette with one red-magenta eye.",
+     "LIGHT: The vault lamps coming up for morning behind; the figure is a silhouette with one red-magenta eye.",
      "IN FRAME: A thin, tall figure crouched on the tower top, long blade-like fingers. On its shoulder, a faded racing number: 9. Far below, the garage is a speck of cyan."
     ],
     "sfx": "",
@@ -7846,7 +7918,7 @@
    {
     "place": "THE CITY AT NIGHT",
     "notes": [
-     "PICTURE: Neon Harbor in cross-section: the white towers of the Crown in daylight on top of the deck, and underneath it, the brass and neon Kettle in the rain."
+     "PICTURE: Neon Harbor as two pictures, side by side: the white towers of the Crown on the surface in bright daylight, and far below the ground, the brass and neon Kettle in its giant rain-soaked tunnel, with solid rock between them."
     ],
     "sfx": "",
     "tags": [],
@@ -11021,6 +11093,369 @@
       "color": "#ffb040",
       "energy": 2,
       "range": 4
+     }
+    ]
+   }
+  ]
+ },
+ "a2_lead_undertow": {
+  "title": "Slot Seven",
+  "panels": [
+   {
+    "place": "FLOODED STORM DRAIN, UNDER THE LANTERN MARKET",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "Racers rev their engines in the black water while flares spit along the walls."
+     },
+     {
+      "speaker": "KADE",
+      "text": "Slot seven, sweetheart. The boy with the torch will wave you in."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:lantern_market",
+    "camera": [
+     [
+      3,
+      2.2,
+      -4
+     ],
+     [
+      0,
+      1,
+      -12
+     ]
+    ],
+    "mood": "kettle",
+    "cast": [
+     {
+      "who": "child",
+      "at": [
+       -2,
+       0,
+       -10
+      ],
+      "look": [
+       0,
+       -4
+      ],
+      "pose": "Idle_Torch",
+      "scale": 0.6
+     },
+     {
+      "who": "kade",
+      "at": [
+       2,
+       0,
+       -10
+      ],
+      "look": [
+       0,
+       -4
+      ],
+      "pose": "Idle_Talking"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       -4,
+       -0.04,
+       -12
+      ],
+      "yaw": 0,
+      "paint": "#9a2b2b",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "car",
+      "at": [
+       4,
+       -0.04,
+       -12
+      ],
+      "yaw": 0,
+      "paint": "#2b4f9a",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "fire",
+      "at": [
+       -6,
+       0,
+       -9
+      ]
+     },
+     {
+      "kind": "fire",
+      "at": [
+       6,
+       0,
+       -9
+      ]
+     }
+    ]
+   },
+   {
+    "place": "THE STARTING LINE",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "KESTREL",
+      "text": "Underground rules. They’re allowed to hit you, and you’re allowed to hit back. Try to enjoy that more than Rook will."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:lantern_market",
+    "camera": [
+     [
+      0,
+      1.6,
+      -5
+     ],
+     [
+      0,
+      1,
+      -12
+     ]
+    ],
+    "mood": "kettle",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       0.6,
+       0,
+       -9
+      ],
+      "look": [
+       0,
+       -4
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "car",
+      "at": [
+       -1.6,
+       -0.04,
+       -10
+      ],
+      "yaw": 0,
+      "paint": "#4d525e",
+      "neon": "#00e5ff"
+     },
+     {
+      "kind": "fire",
+      "at": [
+       5,
+       0,
+       -10
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "a2_lead_sky": {
+  "title": "Don’t Look Down",
+  "panels": [
+   {
+    "place": "SKY LANES START PLATFORM, 300 METRES UP",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "The bikes clamp onto the rail and the platform swings out over the tunnel."
+     },
+     {
+      "speaker": "DEX",
+      "text": "Don’t look down. I mean it. I looked down once and I’ve regretted it for three years."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:sky_lanes",
+    "camera": [
+     [
+      2.6,
+      1.9,
+      4
+     ],
+     [
+      0,
+      1.0,
+      0
+     ]
+    ],
+    "mood": "",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       -0.8,
+       0,
+       0.5
+      ],
+      "look": [
+       2,
+       4
+      ],
+      "pose": "Idle_LookAround"
+     },
+     {
+      "who": "dex",
+      "at": [
+       0.9,
+       0,
+       0.2
+      ],
+      "look": [
+       -0.8,
+       0.5
+      ],
+      "pose": "Idle_Talking"
+     }
+    ]
+   }
+  ]
+ },
+ "a2_lead_hunted": {
+  "title": "Something on the Roofs",
+  "panels": [
+   {
+    "place": "KETTLE STREET, THE WALK HOME",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "Behind Jax, the street lights go out one by one. A lamp post creaks."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Jax. Something’s walking on the roofs, and it’s keeping pace with us."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      0,
+      2.0,
+      9
+     ],
+     [
+      0,
+      2.2,
+      -2
+     ]
+    ],
+    "mood": "night",
+    "cast": [
+     {
+      "who": "jax",
+      "at": [
+       0,
+       0.15,
+       3
+      ],
+      "look": [
+       0,
+       10
+      ],
+      "pose": "Idle_LookAround"
+     }
+    ],
+    "props": [
+     {
+      "kind": "traffic_camera",
+      "at": [
+       3,
+       0,
+       -1
+      ]
+     }
+    ]
+   },
+   {
+    "place": "KETTLE STREET",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "HEX",
+      "text": "You’re the one it keeps talking about."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "I can’t find a way to win this. I’ve called Holloway. Ninety seconds. Stay alive."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      1.6,
+      1.6,
+      6
+     ],
+     [
+      0,
+      1.3,
+      0
+     ]
+    ],
+    "mood": "night",
+    "cast": [
+     {
+      "who": "hex",
+      "at": [
+       0,
+       0.15,
+       -0.5
+      ],
+      "look": [
+       0,
+       6
+      ],
+      "pose": "Crouch_Idle"
+     },
+     {
+      "who": "jax",
+      "at": [
+       0.6,
+       0.15,
+       3.6
+      ],
+      "look": [
+       0,
+       -0.5
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       0,
+       2.5,
+       0.6
+      ],
+      "color": "#ff1a8c",
+      "energy": 3,
+      "range": 5
      }
     ]
    }

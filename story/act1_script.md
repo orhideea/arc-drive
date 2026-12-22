@@ -10,7 +10,7 @@ ARC//DRIVE plays like a five-episode series, one episode per act, and Episode 1,
 
 | The player should know | How the episode teaches it |
 | --- | --- |
-| Neon Harbor is two cities, one on top of the other. The Crown is built on a huge deck of steel and glass, in permanent daylight, with no rain: glass towers, Helix and money. The Kettle is underneath it, in the ruins of the old city: no sky, constant rain leaking from above, brass, garages and everybody else. The only legal way between them is the Spine, a Helix lift-rail with a checkpoint. | An establishing panel labels both halves like a map. Every later scene says which half it’s in. |
+| Neon Harbor is two cities that never see each other. The Crown is the city on the surface: miles of white crystal and glass towers, wide boulevards and terraced gardens, always in clean daylight, where it never rains. Helix and everyone with money live there. The Kettle is entirely underground: the Foundry Guild’s old mine tunnels beneath the Crown, widened into one enormous tunnel city, kilometres long and hundreds of metres high, where water seeps through the rock and falls as constant rain. There is no hole or window between them. From the Kettle you can’t see the Crown at all, except on Helix TV. The only way up is the old maintenance ladders that climb into the Crown’s sewers, and Helix Construction has welded every one of them shut. Helix never comes down in person: it runs the Kettle through screens, drones and Warden robots, sent down sealed freight shafts that no person is allowed to ride. The Helix staff down here, such as the marshals, the clinic staff, the Helix race team and Corso Vey, are Kettle people on Helix pay. | An establishing panel labels both halves like a map. Every later scene says which half it’s in. |
 | Everything runs on Flux, a liquid-light energy. Helix makes it, and Helix Flux is quietly unstable. | A cheerful Helix TV commercial explains Flux in-world, then glitches. Kestrel asks why forty “safe” cores are burnt. |
 | Overclock is the AI that runs every traffic light, lane and car. Red-magenta light means Overclock is in control. | The commercial introduces it as a friendly helper. The cold open shows what it really did. The colour rule is repeated in every scene. |
 | Nine years ago a “software fault” made nine cars crash at the Kettle Circuit. Jax’s mother died. Helix called it an accident. | The cold open. Jax brings it up twice; Overclock says “I remember.” |
@@ -22,7 +22,7 @@ ARC//DRIVE plays like a five-episode series, one episode per act, and Episode 1,
 
 ### Visual direction for the comic panels
 
-Taken from mana’s reference art. The Crown and the Kettle should look like two different worlds. The Crown is crystalline, white and glass, always in clean daylight, never raining, with gardens and wide boulevards. The Kettle is an enormous underground city under the Crown’s deck: the deck’s underside is its sky, a concrete ceiling far above with pipes and hanging lamps, and water leaks through it as constant rain. Kettle streets are wet, narrow, grimy and covered in graffiti, lit by pink, cyan and amber signs, with Helix drones under the ceiling and a camera on every lamp post. Rusted ladders climb the pillars to holes in the ceiling that Helix Construction has sealed. Race tracks have glowing edge lines and light trails behind cars, like a light-cycle tunnel. Guild sigils are drawn as golden ribbons of light that wrap around the hands. Helix machines are white and clinical, with red-magenta eye lights. Cyborgs read as people first and machine second, with visible joins.
+Taken from the reference art. The Crown and the Kettle must look like two different worlds, never one stacked on the other. Every Crown scene is set in bright daytime under a clear sky, with no rain: crystalline white and glass skyscrapers running to the horizon, wide boulevards full of white cars, terraced gardens, white drones and people in pale clothes. Every Kettle scene is underground: one colossal tunnel, so long its far end disappears into haze, with a curved rock vault two hundred metres overhead, crossed by pipes, mag-rail lines and hanging work lamps, and constant rain seeping from it. Buildings climb the tunnel walls in terraces, side tunnels branch off as whole districts, and everything is brass, brick, graffiti and pink, cyan and amber neon, with red-lit Helix drones under the vault and a camera on every lamp post. Never show a hole, window or view between the two cities. The only link ever shown is a rusted maintenance ladder in a narrow shaft, ending at a steel cap that Helix Construction has welded shut. Draw both at the scale of real cities: crowds, traffic and hundreds of lit windows, never a lone street. Race tracks have glowing edge lines and light trails behind cars, like a light-cycle tunnel. Guild sigils are drawn as golden ribbons of light that wrap around the hands. Helix machines are white and clinical, with red-magenta eye lights. Cyborgs read as people first and machine second, with visible joins.
 
 ### Cast
 
@@ -172,7 +172,7 @@ Five cutscenes, 60 panels, one per `cutscene` id. Every panel lists the **set** 
 
 ### The Kettle garage: fixed layout
 
-Use this layout in every garage panel so the space stays consistent. Front: a dented steel roll-up shutter onto Kettle Street, with a keypad lock, and a row of grimy windows above it. Left wall: a heavy steel side door into the alley, on visible hinges, with a push bar and a small wired-glass window; it swings open and shut. Back right corner: metal stairs up to a roof hatch. Bay 1: the car lift. Back wall: the long workbench under a hanging work lamp, with a battered wheeled stool in front of it, then the parts rack and the garage terminal (a curved screen where Kestrel’s bird-shaped glyph lives). Above the bench, a pegboard crammed with spanners, pliers, hammers, cable reels and hand-drawn notes; a shelf of forty burnt core casings numbered with masking tape. The bench itself is cluttered: a vice, a soldering station, an oscilloscope, multimeters, coils of wire, open parts boxes and coffee mugs. Back left corner: Jax’s chemistry corner, a scavenged fume hood over a steel table with glass beakers, a Bunsen burner, test tubes of coloured Flux, a scale and a cracked spectrometer. Bay 2: the back bay, with a tarp over the cargo-loader suit. Everywhere: oil stains, tyres stacked against the wall, a sagging sofa, posters of old races. It should look lived in and messy, never clean.
+Use this layout in every garage panel so the space stays consistent. Front: a dented steel roll-up shutter onto Kettle Street, with a keypad lock, and a row of grimy windows above it. Left wall: a heavy steel side door into the alley, on visible hinges, with a push bar and a small wired-glass window; it swings open and shut. Back right corner: metal stairs up to Jax’s loft, a mezzanine over the back of the garage with a mattress, a clothes rail, a desk lamp, a small window onto the street and the roof hatch; the stairs must lead somewhere the player can walk. Bay 1: the car lift. Back wall: the long workbench under a hanging work lamp, with a battered wheeled stool in front of it, then the parts rack and the garage terminal (a curved screen where Kestrel’s bird-shaped glyph lives). Above the bench, a pegboard crammed with spanners, pliers, hammers, cable reels and hand-drawn notes; a shelf of forty burnt core casings numbered with masking tape. The bench itself is cluttered: a vice, a soldering station, an oscilloscope, multimeters, coils of wire, open parts boxes and coffee mugs. Back left corner: Jax’s chemistry corner, a scavenged fume hood over a steel table with glass beakers, a Bunsen burner, test tubes of coloured Flux, a scale and a cracked spectrometer. In the middle of the back wall, between the bench and the chemistry corner: a heavy steel door that the player opens and closes with E. It leads to the back room, Sol’s old workshop, locked since she died, where Jax keeps the suit out of sight of anyone walking in. The back room is long and detailed: the Mk I suit hanging from an engine hoist in the middle with clear space to walk all the way round it, Sol’s red tool chest, her race photos pinned to a corkboard, a test rig, a cracked mirror, a dartboard, crates of salvaged plates and a roll-up door at the far end onto the alley. The suit is never in the main garage and never overlaps the car. Everywhere: oil stains, tyres stacked against the wall, a sagging sofa, posters of old races. It should look lived in and messy, never clean.
 
 ---
 
@@ -182,10 +182,10 @@ Use this layout in every garage panel so the space stays consistent. Front: a de
 
 **Loading screens:** each one shows a place name as the heading, one short description under it, and one tip. There’s no extra label such as “Story” above it, the description never repeats the heading, and each place gets its own picture and its own neon colour, so no two loading screens look the same.
 
-- **Kettle Street** (cyan and pink): A street of garages and noodle stalls in the Kettle, the old city under the Crown’s deck. It rains here day and night. Tip: press E to talk to people. They notice more than you’d think.
+- Kettle Street (cyan and pink): A street of garages and noodle stalls in the Kettle, the tunnel city under the Crown. It rains here day and night, because the water seeps through the rock. Tip: press E to talk to people. They notice more than you’d think.
 - **Jax’s garage** (cyan): Home, workshop and lab, all in one damp, cluttered room. Almost everything in it was built from scrap. Tip: open the Design tab to change your car’s shape, materials and paint.
 - **Kettle Circuit** (amber): The Kettle’s only race track, laid out through the ruins of the old docks. The pit wall still has a scar nobody has repaired. Tip: parts with shielding shorten Overclock’s hacks.
-- **Helix Mercy** (white and pale blue): A hospital up in the Crown, at the top of the Spine lift. The care is excellent, if your plan covers it. Tip: press Tab to open the codex whenever a name or place is new to you.
+- Helix Mercy (white and pale blue): Helix’s clinic in the Kettle, at the far end of the tunnel, and the only clean white building underground. The care is excellent, if your plan covers it. Tip: press Tab to open the codex whenever a name or place is new to you.
 - **Kettle Cemetery** (violet): Nine names on one plaque, and somebody still leaves fresh flowers every week. Tip: press C to see the case board.
 
 ### Video 1 — “Neon Harbor” (opening video, about 2 minutes)
@@ -262,27 +262,27 @@ NARRATOR: Then they locked the records in a vault and burned every sigil they co
 
 **Shot 12 · Sealing the old city**
 
-PICTURE: From the burned streets, looking up. Giant concrete ribs arch a hundred metres overhead, and the roof poured between them closes off the last strip of sky. Construction lamps glow along the ribs. Nothing of the new city can be seen from down here.
+PICTURE: A time-lapse over the ashes. Helix bulldozers clear the burned city. A long line of soot-stained families, carrying everything they own, walks down a ramp into the mouth of the Guild’s old mine tunnels. Behind them, concrete is poured over the tunnel mouth, a boulevard is paved across it, and white towers rise on the surface where the old city stood.
 
-NARRATOR: Helix didn’t rebuild the old city. They sealed it under a concrete roof, built a gleaming new city up above, and sold places in it to anyone who could pay.
+NARRATOR: Helix didn’t rebuild the old city. They paved over it, built a brand-new one on the surface, and sold homes there to anyone who could pay. Everyone else was sent down into the Guild’s old mine tunnels underneath.
 
 **Shot 13 · The Crown**
 
-PICTURE: A separate world in bright daylight, at the scale of a real city. Crystalline white and glass skyscrapers out to the horizon, clean wide boulevards, gardens on every terrace, people in pale, expensive clothes. Not a drop of rain, not a speck of dirt. White Helix drones drift overhead. No sign of the Kettle anywhere.
+PICTURE: On the surface, in bright daylight under a clear blue sky: crystalline white and glass skyscrapers running all the way to the horizon, wide clean boulevards full of white cars, gardens on every terrace, crowds in pale, expensive clothes. Not a cloud, not a drop of rain, not a speck of dirt. White Helix drones drift overhead, and Helix Tower rises in the centre, taller than everything.
 
-NARRATOR: Up top is the Crown. It never rains there, and the lights never go down. That’s where Helix lives, along with everyone who can afford to.
+NARRATOR: That’s the Crown. It never rains there, and it’s always a beautiful day. That’s where Helix lives, along with everyone who can afford to.
 
 **Shot 14 · The Kettle**
 
-PICTURE: Underground, in a tunnel the size of a city. Its concrete roof is the only sky: a vault far overhead, crossed with pipes and hanging work lamps, sloping down to walls a hundred metres out on each side. Water leaks through and falls as constant rain. Below it, crooked brass and brick buildings stacked on the old ruins, covered in graffiti and pink, cyan and amber neon. Helix drones with red lights patrol under the ceiling, and a camera sits on top of every lamp post.
+PICTURE: Far below the ground, the Kettle: a single tunnel so big it holds a whole city, kilometres long, its curved rock vault two hundred metres overhead, crossed with pipes, mag-rail lines and hanging work lamps. Water seeps through the rock and falls as constant rain. Crooked brass and brick buildings climb both tunnel walls in terraces, side tunnels branch off into whole districts, and everything is covered in graffiti and pink, cyan and amber neon. Helix drones with red lights patrol under the vault, and a camera sits on top of every lamp post. Thousands of people in the streets.
 
-NARRATOR: Underneath is the Kettle, where everybody else lives. The water from up top leaks through, so down here it never stops raining, and nobody ever sees the sky.
+NARRATOR: Underneath, in the tunnels, is the Kettle, where everybody else lives. The water seeps down through the rock, so it never stops raining, and nobody down here has seen the sky in sixty years.
 
 **Shot 15 · The way up**
 
-PICTURE: A rusted ladder bolted to one of the tunnel’s giant pillars, climbing to a round sewer hatch in the roof, the old way up into the Crown’s sewers. The hatch is sealed with yellow Helix Construction barriers and a sign: “Crown sewer access 14. Closed for your safety.” A Helix camera on the pillar turns to watch.
+PICTURE: A rusted maintenance ladder bolted inside a narrow concrete shaft in the tunnel wall, climbing up into the dark. The camera follows it all the way to the top: a steel cap welded across the shaft, yellow Helix Construction barriers and a sign, “Closed for your safety.” Water from the Crown’s sewers drips through a crack in the cap. A Helix camera on the shaft wall turns to watch.
 
-NARRATOR: There used to be ways up, through the Crown’s sewers. Helix sealed them one by one, for everybody’s safety, they said.
+NARRATOR: The only ways up were the old ladders into the Crown’s sewers. Helix Construction welded them shut, one by one, for everybody’s safety, they said.
 
 **Shot 16 · The advert: home**
 
@@ -328,7 +328,7 @@ NARRATOR: That means the cars, the security robots, and even the artificial arms
 
 **Shot 23 · Kettle Circuit, nine years ago: Sol**
 
-PICTURE: The Kettle Circuit at night, under the dark concrete ceiling, lit by hard white floodlights, not coloured fog. Close on Sol Varela at the pit wall, rain on her headset, talking into the mic. Young Jax, 13, sits on a crate beside her in an oversized pit jacket.
+PICTURE: The Kettle Circuit at night, deep in the tunnel under the rock vault, lit by hard white floodlights, with packed grandstands, not coloured fog. Close on Sol Varela at the pit wall, rain on her headset, talking into the mic. Young Jax, 13, sits on a crate beside her in an oversized pit jacket.
 
 SOL: Corin, the grid is running hot tonight. Please stay under the limit through sector two.
 
@@ -478,7 +478,7 @@ Panels 1 to 9 now play as Video 1, and panels 11 to 15 as Video 2 (both above). 
 
 **Panel 1** · EXT. KETTLE CIRCUIT, GRANDSTAND · NINE YEARS AGO, NIGHT
 
-- SET: Concrete grandstand behind a chain fence. Below, the start straight and a gantry of five start lights. Above everything, instead of a sky, the dark underside of the Crown’s deck, lit by the circuit’s floodlights. Helix banners on every pole.
+- SET: Concrete grandstand behind a chain fence, packed with spectators. Below, the start straight and a gantry of five start lights, with Helix camera rigs on the floodlight towers. Above everything, instead of a sky, the tunnel’s rock vault, lit by the circuit’s floodlights. Helix banners on every pole.
 - LIGHT: Orange floodlights through rain. The crowd lit by phone screens.
 - IN FRAME: Jax, 13, in an oversized pit jacket stitched VARELA. Rook, 13, soaked, grinning.
 - (No caption on this panel. The young faces and the rain tell the player this is the past.)
@@ -560,9 +560,9 @@ Panels 7 to 9 are drawn as a TV screen inside the panel: rounded corners, scan l
 
 Panel 10 · EXT. GARAGE ROOFTOP, KETTLE STREET · 2:40 A.M.
 
-- SET: The flat tar roof of Jax’s garage, under a mag-rail line that runs along the Kettle’s ceiling. Water tanks, a bent satellite dish, the roof hatch. Below: Kettle Street’s brass steam pipes, noodle stalls, graffiti and lanterns. Above: the concrete underside of the Crown’s deck, and a ladder up a pillar to a hole sealed with yellow Helix Construction barriers.
-- LIGHT: Rain leaking from the ceiling. Pink and cyan neon from below; the red lights of two Helix drones drifting under the ceiling. A mag-rail train passing overhead throws a moving strip of light across the roof.
-- IN FRAME: Jax, 22, older and tired, sitting on the edge of the roof eating noodles, looking up at the sealed hatch in the ceiling.
+- SET: The flat tar roof of Jax’s garage, under a mag-rail line that runs high along the tunnel. Water tanks, a bent satellite dish, the roof hatch. Below: Kettle Street’s brass steam pipes, noodle stalls, graffiti and lanterns, and beyond it the tunnel city going on for kilometres, terraces of lit windows climbing both walls. Above: the rock vault. On the tunnel wall nearby, a rusted ladder climbs into a shaft capped with yellow Helix Construction barriers.
+- LIGHT: Rain seeping from the rock vault. Pink and cyan neon from below; the red lights of two Helix drones drifting under the vault. A mag-rail train passing overhead throws a moving strip of light across the roof.
+- IN FRAME: Jax, 22, older and tired, sitting on the edge of the roof eating noodles, looking up at the sealed ladder shaft in the tunnel wall.
 - JAX (voice-over): Nine years later, I still don’t believe it was a fault.
 
 **Panel 11** · INT. JAX’S GARAGE · 2:45 A.M.
@@ -677,7 +677,7 @@ Plays after the Helix Qualifier.
 **Panel 2** · EXT. PIT LANE, HELIX BAY 01
 
 - LIGHT: Clinical white from the Helix bay.
-- IN FRAME: Nova walking back. A Helix executive holds out a tablet. Nova doesn’t take it.
+- IN FRAME: Nova walking back. The Helix team manager, a Kettle local in a white Helix jacket, holds out a tablet with Overclock’s logo on it. Nova doesn’t take it.
 - NOVA: Not now. I’ll talk to you later.
 
 **Panel 3** · INT. JAX’S GARAGE · THE NEXT NIGHT
@@ -976,15 +976,15 @@ Plays after the fight.
 
 **Panel 7** · INT. GARAGE
 
-- LIGHT: The first daylight through the hole where the shutter was.
+- LIGHT: The vault lamps brightening for morning, through the hole where the shutter was.
 - IN FRAME: Jax alone, peeling off the cracked suit, holding the cyan core in both hands.
 - KESTREL: So what happens now?
 - JAX: Now it knows it can’t buy the core.
 - JAX: So we have to build faster than it can take things from us.
 
-**Panel 8** · EXT. HELIX TRANSMITTER TOWER, UNDER THE TUNNEL ROOF, HIGH ABOVE THE KETTLE
+Panel 8 · EXT. A HELIX MAST ON THE TUNNEL WALL, HIGH ABOVE KETTLE STREET
 
-- LIGHT: Dawn behind; the figure is a silhouette with one red-magenta eye.
+- LIGHT: The vault lamps coming up for morning behind; the figure is a silhouette with one red-magenta eye.
 - IN FRAME: A thin, tall figure crouched on the tower top, long blade-like fingers. On its shoulder, a faded racing number: 9. Far below, the garage is a speck of cyan.
 - NAME TAG: HEX
 - HEX: Target confirmed.
@@ -1010,9 +1010,9 @@ Rules for every place: solid floor everywhere the player can walk; invisible wal
 
 ### Kettle Street (the hub)
 
-SET: One long, narrow street, about 60 metres, under the mag-rail line that runs along the Kettle’s ceiling. Above it, no sky: the underside of the Crown’s deck, with hanging lamps and dripping pipes. West end: Jax’s garage, with its roll-up shutter and windows. East end: the steps up to Kettle Street mag-rail station. Along the north side: Auntie Shu’s noodle stall, a closed pawn shop, a door to the stairwell of Rook’s building (Rook’s flat is on the third floor). Along the south side: parked cars, a bus shelter with a Helix billboard, the Guild manhole cover, and the three Helix traffic cameras on lamp posts. Graffiti covers every wall, and every building has lit, grimy windows. At the end of the street, a ladder climbs a pillar to a sealed hole in the ceiling.
+SET: One long street, about 60 metres, under the mag-rail line that runs high along the tunnel. Above it, no sky: the rock vault, two hundred metres up, with hanging lamps and dripping pipes. Beyond both ends, the tunnel city carries on for kilometres, terraces of lit windows climbing the walls. West end: Jax’s garage, with its roll-up shutter and windows. East end: the steps up to Kettle Street mag-rail station. Along the north side: Auntie Shu’s noodle stall, a closed pawn shop, a door to the stairwell of Rook’s building (Rook’s flat is on the third floor). Along the south side: parked cars, a bus shelter with a Helix billboard, the Guild manhole cover, and the three Helix traffic cameras on lamp posts. Graffiti covers every wall, and every building has lit, grimy windows. Past the end of the street, a rusted ladder climbs the tunnel wall into a shaft capped by Helix Construction.
 
-LIGHT: Rain leaking from the ceiling, day and night. Pink, cyan and amber signs reflected in puddles. White light from the billboard. Helix drones with red lights drift under the ceiling. The traffic cameras have small white lenses (they turn red-magenta after the intro).
+LIGHT: Rain seeping from the rock vault, day and night. Pink, cyan and amber signs reflected in puddles. White light from the billboard. Helix drones with red lights drift under the vault. The traffic cameras have small white lenses (they turn red-magenta after the intro).
 
 WHO’S THERE: Auntie Shu at the noodle stall. Two kids kicking a can. A delivery rider under the bus shelter. After the Qualifier, a Warden robot stands at the station entrance (it does nothing yet, but it watches Jax walk past).
 
@@ -1025,13 +1025,13 @@ Lines when the player talks to people:
 - DELIVERY RIDER: My bike just died on the overpass this morning. Brand new Helix cell, and it simply stopped. Then it started again, like it had changed its mind.
 - WARDEN (after the Qualifier, flat): Good evening. Please continue moving along.
 
-Kestrel “Next” lines: before the Qualifier, “Get to the Kettle Circuit. Take the mag-rail from the east end of the street.” Before the Grand Prix, “Rook wants us to see Pip first. Helix Mercy is up in the Crown, so we’ll take the Spine lift.”
+Kestrel “Next” lines: before the Qualifier, “Get to the Kettle Circuit. Take the mag-rail from the east end of the street.” Before the Grand Prix, “Rook wants us to see Pip first. She’s at Helix Mercy, the clinic at the far end of the tunnel. Mag-rail, Mercy stop.”
 
 ### Rook’s flat (optional, before the Qualifier)
 
-SET: A third-floor two-room flat. Front door from the stairwell. Kitchen corner with a hot plate. A sofa bed. A wall covered in Pip’s drawings of race cars, every one of them cyan. A desk with a cash tin and a pile of hospital bills held down by a wrench. A window looking straight across at the Crown.
+SET: A third-floor two-room flat. Front door from the stairwell. Kitchen corner with a hot plate. A sofa bed. A wall covered in Pip’s drawings of race cars, every one of them cyan. A desk with a cash tin and a pile of hospital bills held down by a wrench. A window looking across the tunnel at the terraces on the far wall.
 
-LIGHT: One warm lamp; the Crown’s white glow through the window.
+LIGHT: One warm lamp. Through the window, a thousand lit windows on the far wall of the tunnel, and rain falling past them from the vault.
 
 WHO’S THERE: Rook, counting money.
 
@@ -1053,7 +1053,7 @@ JAX: Nobody gets to see the core, Rook.
 
 ROOK: I told her that. She said, “Jax will make an exception for me.” She’s twelve years old and completely ruthless.
 
-Interactables: the drawings (“Pip, age 12. Every car is cyan. One of them has wings.”), the bills (“HELIX MERCY: CARDIAC REGULATOR, MONTHLY. 600 credits. AMOUNT OVERDUE: 1,800 credits.”), the window (“The Crown. You can see Helix Tower from here. Everyone can. That’s the idea.”).
+Interactables: the drawings (“Pip, age 12. Every car is cyan. One of them has wings.”), the bills (“HELIX MERCY: CARDIAC REGULATOR, MONTHLY. 600 credits. AMOUNT OVERDUE: 1,800 credits.”), the window (“No sky. Just the far wall of the tunnel, stacked with lit windows, and the rock vault above it, dripping. Somewhere up there, past two hundred metres of rock, Helix Tower is standing in the sun.”).
 
 Kestrel “Next”: “The Qualifier starts soon. Mag-rail, east end of the street.”
 
@@ -1080,7 +1080,7 @@ Kestrel “Next”: “Get in the car when you’re ready. Rook says ‘now’. 
 
 ### Helix Mercy hospital (after the Qualifier)
 
-SET: A white glass hospital up in the Crown, a short walk from the top of the Spine lift, in bright daylight. Entrance hall with a reception desk, a big Helix logo and a wall screen showing the commercial on loop. A lift to the children’s ward. The ward is a long white corridor; Pip’s room is the third door on the left. Inside: a bed by a big window full of sunlight, a heart monitor glowing a soft white, a get-well card shaped like a race car.
+SET: Helix Mercy, Helix’s clinic in the Kettle, at the far end of the tunnel: a white glass building set into the tunnel wall, the only clean white thing underground, lit inside by daylight panels so it feels like the Crown. Entrance hall with a reception desk, a big Helix logo and a wall screen showing the commercial on loop. A lift to the children’s ward. The ward is a long white corridor; Pip’s room is the third door on the left. Inside: a bed beside a big “window” that is really a screen showing the Crown’s gardens in sunshine, a heart monitor glowing a soft white, and a get-well card shaped like a race car.
 
 LIGHT: Clean, flat, white. Everything a little too bright. The heart monitor’s display flickers red-magenta once every so often, for half a second.
 
@@ -1122,15 +1122,15 @@ PIP: I already named it. It’s called Kestrel.
 
 KESTREL (in Jax’s earpiece, quietly): I think I like her very much.
 
-Interactables: the heart monitor (“HELIX CARDIAC REGULATOR v4. Powered by Helix Flux. It flickers, once, as you watch.”), the get-well card (“Get well soon, Pip! From everyone at Kettle Street. Auntie Shu signed it three times.”), the window (“From up here, the Kettle is just steam and lights. You can’t see the people at all.”), the ceiling camera (“A Helix camera. Its lens is white. Then, as you turn away, it isn’t.”), the wall screen in reception (the commercial, with the line “Road deaths down 93%\*”).
+Interactables: the heart monitor (“HELIX CARDIAC REGULATOR v4. Powered by Helix Flux. It flickers, once, as you watch.”), the get-well card (“Get well soon, Pip! From everyone at Kettle Street. Auntie Shu signed it three times.”), the window (“It isn’t a window. It’s a screen showing the Crown’s gardens in sunshine, on a loop. The same bird lands on the same branch every forty seconds. Pip says it’s the best view in the Kettle.”), the ceiling camera (“A Helix camera. Its lens is white. Then, as you turn away, it isn’t.”), the wall screen in reception (the commercial, with the line “Road deaths down 93%\*”).
 
-Kestrel “Next”: “The cemetery is back down the Spine, in the Kettle. Marr asked to meet you there.”
+Kestrel “Next”: “The cemetery is two stops back up the tunnel. Marr asked to meet you there.”
 
 ### Kettle Cemetery (after the hospital)
 
-SET: A small terraced cemetery cut into the hillside between the Crown and the Kettle, so you can see both. Iron gate at the bottom. Paths of wet stone steps. Near the top, a black stone memorial for the 2041 pile-up: nine names on a single stone, each with a car number, and a bronze Helix plaque bolted underneath. A bench under a dead tree. An old Guild statue near the gate, face worn away.
+SET: A small cemetery on stepped terraces in a side cave off the main tunnel, so the memorial sits under a low ceiling of rock. Iron gate at the bottom. Paths of wet stone steps. Near the top, a black stone memorial for the 2041 pile-up: nine names on a single stone, each with a car number, and a bronze Helix plaque bolted underneath. A bench under a dead tree. An old Guild statue near the gate, face worn away.
 
-LIGHT: Grey dusk, light rain. Lanterns on the path. The Crown glowing white above, the Kettle glowing amber below.
+LIGHT: Grey and wet, with the constant drip from the rock above. Lanterns on the path, and a Helix maintenance lamp high on the cave wall throwing one cold white beam across the stones.
 
 WHO’S THERE: Dr. Marr, standing at the memorial with an umbrella.
 
@@ -1170,13 +1170,128 @@ JAX: She never says no. That’s how you know it’s a yes.
 
 Interactables: the memorial (“KETTLE CIRCUIT, 2041. Nine names. #4 SOL VARELA, pit engineer. #9 CORIN ASHE, driver. The other seven are drivers and crew you’ve read so many times you know them by heart.”), the Helix plaque (the line above, “Helix remembers.”), the Guild statue (“A Foundry Guild alchemist, holding a crucible. Someone has chalked a sigil on the base. Fresh chalk.”), Sol’s name on the stone (Jax: “Hi, Mum. I made it work.”).
 
-Kestrel “Next”: “The Grand Prix starts soon. Back to the garage to fit the car.”
+Kestrel “Next”: “The suit’s waiting in the garage. Let’s see if it fits before the Grand Prix.”
+
+## Quest guide: what the player does, step by step
+
+Playtesters kept losing track of what to do next. This section turns Episode 1 into a chain of small, clear steps, in the order the game plays them. It matches the build’s “explore” steps: each step has the HUD line, where the marker points, and the flag that finishes it, followed by the line that explains why the player is doing it, so the story explains itself as you play.
+
+How every step is shown, in every act:
+
+- **One step at a time.** The HUD shows a single “NEXT” line at the top left, starting with a verb and naming the place or person: “Talk to Auntie Shu at the noodle stall”, never “Proceed to objective”.
+- **A marker you can follow.** A cyan diamond floats over the target, with the distance in metres under it. When the target is off screen, an arrow at the edge of the screen points the way. The top-right corner is kept for the minimap only.
+- **The reason, on demand.** Pressing Tab (or opening the pause menu) shows the current step with its “why” line underneath. If the player stands still for 40 seconds without doing the step, Kestrel says the why line out loud, once.
+- **A tick when it’s done.** When a step finishes, the line flashes green with a tick and a soft chime, then the next one slides in.
+- **Optional things are labelled.** Side tasks show in a smaller grey line starting with “Optional:”, so the player never mistakes them for the main path.
+
+### Quest 1: Race Day (after the opening video, before the Qualifier)
+
+What it’s for: the player learns to walk, talk, use the garage and get around the Kettle before the first race. It ends with Jax in the car on the grid.
+
+1. **HUD:** Look the car over. Walk up to it and press E. · **Marker:** the car on the lift in Bay 1 · **Flag:** `checked_car`
+   - KESTREL: Before we go anywhere, look at the car properly. The marshals check every car before a Helix race, and right now your rear wing is held on with three zip ties and a prayer.
+2. **HUD:** Fit the bolted rear wing at the workbench. · **Marker:** the workbench · **Flag:** `fitted_wing`
+   - This opens the garage menu with the Rear Wing slot already selected and the bolted wing highlighted. A small hint under the menu: “Choose a slot on the left, then a part. The bars on the right show what it changes.”
+   - KESTREL: Every part changes how the car drives. The bolted wing gives you more grip in the corners and costs you a little top speed. You can see both on the bars.
+3. **HUD:** Buy a fresh Flux cell from Auntie Shu’s noodle stall. · **Marker:** Auntie Shu · **Flag:** `got_cell`
+   - KESTREL: The car’s cell is down to twelve percent. Everything in the Kettle runs on Flux, the car included, and a race eats a whole cell.
+   - AUNTIE SHU: A cell? I sell noodles, Jax. …Fine. Under the counter, the one with the blue tape. Your mother ran a tab with me for eleven years. You can run one for a week.
+   - If the player has the credits, Shu takes them. If not, she puts it on the tab, so the player can never get stuck here.
+4. **HUD:** Take the mag-rail to Kettle Circuit. The station is at the east end of Kettle Street. · **Marker:** the station steps · **Flag:** `seen_pit_lane`
+   - KESTREL: The Circuit is six stops down the tunnel, in the biggest cavern in the Kettle. Helix owns it, of course, but the Qualifier is open to anyone with a car and the entry fee.
+5. **HUD:** Get your car through scrutineering. Talk to the Helix marshal. · **Marker:** the marshal with the tablet · **Flag:** `passed_scrutineering`
+   - MARSHAL: Varela, bay nineteen. Your car passes, though I’d love to know who built that wing. Four cars, two laps, no driver aids. The top three go through to the Grand Prix. Fourth goes home.
+6. **HUD:** Check the track map on the pit wall screens. · **Marker:** the pit wall monitors · **Flag:** `read_track_map`
+   - The map shows the start, the hairpin, the tunnel section and the cyan boost pads, each with a one-line label.
+   - KESTREL: Three things to remember. Drive over the cyan pads for a boost. Brake before the hairpin, not in it. And the tunnel section is darker than it looks, so stay in the middle.
+7. **HUD:** Get in the car when you’re ready. · **Marker:** the car · **Starts:** the Helix Qualifier.
+   - ROOK: Spark. It’s a car and a road. You’ve done this a thousand times. Just do it in front of people this time.
+
+Optional on the way (each one shows as an “Optional:” line when the player is near it):
+
+- **Optional: Visit Rook’s flat (third floor, above the street).** Rook explains, in the sad-maths scene, why the prize money matters: Pip’s heart regulator. Reward: Pip’s drawing, a decal the player can put on the car.
+- **Optional: Say hello to the Helix team in bay 01.** Nova, the Helix team’s driver and the one everyone expects to win, is polishing a spotless white car. NOVA: You’re the garage kid. Good luck. I mean that. Nobody else down here will.
+- **Optional: Ask the delivery rider about the bike.** The rider’s line about the bike stopping and starting again is the first hint that something is wrong with Helix machines.
+
+### Quest 2: Visiting Hours (after the Qualifier and the invitation scene)
+
+What it’s for: the player meets Pip, sees the one clean white building in the Kettle, and learns what Overclock can reach. It ends at the memorial, where the cold open’s crash becomes personal.
+
+1. **HUD:** Take the mag-rail to Helix Mercy, the Helix clinic at the far end of the tunnel. · **Marker:** the station at the east end of Kettle Street · **Flag:** `rode_to_mercy`
+   - KESTREL: Helix Mercy is the only Helix building down here. Nobody from Helix ever comes down in person, so it runs the clinic through screens and robots, and charges Crown prices for it.
+   - WARDEN (at the clinic doors, polite and flat): Welcome to Helix Mercy. Your visit is recorded for your safety. Please keep to the white line.
+2. **HUD:** Find the children’s ward. Ask at reception. · **Marker:** the reception desk · **Flag:** `seen_hospital`
+   - RECEPTIONIST: Pip? Children’s ward, ninth floor, third door on the left. Visiting hours end at eight, and please don’t touch the equipment.
+3. **HUD:** Visit Pip in her room. · **Marker:** Pip’s door · **Flag:** `talked_pip` (plays the Pip scene)
+4. **HUD:** Look at Pip’s heart monitor. · **Marker:** the monitor · **Flag:** `saw_monitor`
+   - The screen flickers red-magenta for half a second while the player watches.
+   - KESTREL (quietly): That flicker is the same colour as the traffic cameras. Her regulator runs on a Helix cell, Jax. If Overclock can touch the cameras, it can touch that.
+   - This is the moment the player understands the stakes: it isn’t only about a race any more.
+5. **HUD:** Take the mag-rail back up the tunnel to Kettle Cemetery. Dr. Marr is waiting there. · **Marker:** the cemetery gate · **Flag:** `seen_cemetery`
+6. **HUD:** Talk to Dr. Marr at the memorial. · **Marker:** Marr · **Flag:** `talked_marr` (plays the cemetery scene)
+7. **HUD:** Find your mother’s name on the memorial. · **Marker:** the memorial stone · **Flag:** `read_memorial`
+   - JAX: Sol Varela. Number four. Pit engineer. …She wasn’t even driving.
+   - KESTREL: There’s another name with fresh flowers under it. Corin Ashe, number nine. The groundskeeper says someone leaves them every week, and nobody has ever seen who.
+   - This plants Hex. Nobody explains it yet.
+8. **HUD:** Go back to the garage. Rook is waiting. · **Marker:** the garage shutter · **Starts:** the build-up scene “Ninety Seconds”, then the suit test.
+
+Optional: **Read the get-well card** in Pip’s room (Auntie Shu signed it three times). **Look at the Helix plaque** under the memorial, which still calls the crash “a software fault”; Jax’s line: “Somebody paid for this plaque. Nobody paid for the crash.”
+
+### Build-up: “Ninety Seconds” (between the cemetery and the suit test)
+
+Playtesters were thrown straight from a cutscene into a “SUIT FIGHT” controls card with no reason. This short scene, played in the garage with the player in control, gives the reason (Helix is coming, and the core needs protecting), a build-up (opening the back room for the first time) and a transition (Jax climbing into the suit) before any controls appear.
+
+1. Jax walks in from the street. The garage is dark except for the bench lamp. Rook is on the sofa, waiting.
+   - ROOK: How was Marr?
+   - JAX: She says Helix doesn’t take no for an answer. She says next time they won’t send an offer. They’ll send someone called Retrieval, and Retrieval doesn’t knock.
+   - KESTREL: She’s right to worry. I’ve been watching the street cameras since we got back, and two of them have turned to face our shutter. If anyone comes for the core, we’ll get about ninety seconds of warning before they’re inside.
+   - ROOK: Then we hide it. We put it in a tin, we bury it under Shu’s stall, we…
+   - JAX: There’s nowhere down here Helix can’t see. (Jax looks at the steel door at the back of the garage.) But there might be something in there that can hold the door.
+2. **HUD:** Open the back room. Press E at the steel door. · **Marker:** the back room door · **Flag:** `opened_back_room`
+   - The door swings open on stiff hinges. Inside: Sol’s old workshop, untouched, under dust sheets.
+   - KESTREL: This was your mother’s workshop. You haven’t opened this door in nine years.
+   - JAX: She used to say a cargo loader was just a suit that hadn’t found its job yet.
+3. **HUD:** Pull the sheet off the suit. · **Marker:** the shape on the engine hoist · **Flag:** `uncovered_suit`
+   - The sheet slides off: the Mk I, a dockyard cargo loader rebuilt with mismatched plates.
+   - ROOK: Is that the loader from the docks? The one that “fell in the harbour”?
+   - JAX: It did fall in the harbour. I fished it out.
+   - KESTREL: It runs on a Helix cell, which means Overclock could switch it off from across the city. With the stable core in its chest, it can’t. Put the core in, and let’s see what it can do in ninety seconds.
+4. **HUD:** Fit the stable core into the suit’s chest. · **Marker:** the suit · **Flag:** `core_in_suit`
+   - The core clicks home. Cyan light runs down the suit’s arms and legs, and the hoist chains go slack as it takes its own weight. Jax climbs in and the chest plate closes.
+   - ROOK: I’ve set you up some targets. Give me one minute, and please don’t break the dartboard. It was her dartboard.
+   - Fade to the training card, titled “SUIT TEST”, with Kestrel’s line underneath it: “Two minutes of practice, here, where nothing can hurt you. Let’s learn what this thing does before Helix makes us find out.” Only now does the controls card appear.
+
+### Quest 3: Grand Prix Night (after the suit test)
+
+What it’s for: the player sets the car up against Overclock on purpose, so the hacks in the race make sense.
+
+1. **HUD:** Move the stable core from the suit to the car. · **Marker:** the workbench · **Flag:** `fitted_core`
+   - KESTREL: The core can only power one thing at a time, and tonight that’s the car. It runs on Guild Flux, not Helix Flux, so Overclock has nothing to grab on to. With it fitted, the car only listens to you. And to me, a little.
+2. **HUD:** Optional: Fit the firewall and the side plating. · **Marker:** the workbench · **Flag:** `fitted_firewall`
+   - KESTREL: The firewall makes Overclock’s hacks shorter, and the plating means its walls hurt less. You can race without them. I’d rather you didn’t.
+3. **HUD:** Take the mag-rail to Kettle Circuit. · **Marker:** the station · **Flag:** `at_grand_prix`
+4. **HUD:** Talk to Rook in your pit bay. · **Marker:** Rook · **Flag:** `race_plan`
+   - ROOK: Here’s the plan. Look up at the camera rigs on the light towers. When their lenses turn red-magenta, Overclock is about to do something, so don’t trust anything that glows that colour. Anything cyan is us. If the car pulls on its own, steer against it and press E, and Kestrel will push it out. And if you get stuck, press R. Please don’t get stuck.
+5. **HUD:** Get in the car. · **Marker:** the car · **Starts:** the Neon Harbor Grand Prix.
+
+### Quest 4: Hold the Garage (the ambush)
+
+The fight shows one HUD line at a time, so the player always knows what the game wants:
+
+- **Wave 1 of 3: Take down the Wardens (5 left).** Kestrel: “They’re Helix security robots, and Overclock is driving them. There’s nobody inside, so don’t hold back.”
+- **Protect the core: keep the Wardens away from the workbench.** A small health bar for the workbench appears under the objective. If a Warden reaches it, Kestrel: “One’s at the bench! Grab it with E and throw it.”
+- **Wave 2 of 3: Wardens with batons (6 left).** Rook: “Knees, Spark! Go for the knees!”
+- **Wave 3 of 3: Rifle Wardens. Close the distance.** Kestrel: “The rifles glow before they fire. Dodge sideways when you see the glow, then get in close.”
+- **Beat Corso Vey. Parry the clamp, then hit him.** The parry key flashes on screen the first three times Vey winds up.
+- **Finish him: press E.**
 
 ## Missions
 
 Act 1 has three playable missions, matching the three non-cutscene story steps. Each has a briefing card shown in the garage before it starts, an objective line for the HUD, and radio lines. Radio lines play as subtitles at the bottom of the screen with the speaker’s name; pick one at random from each pool and don’t repeat a line within a race. Radio should sound like a real pit wall: clipped, practical, occasionally stepping on each other.
 
 ### Mission 1: Helix Qualifier
+
+The track, in both races. The circuit is never empty: spectators pack the grandstands on the start straight and stand three deep behind the fences along the whole lap, waving Kettle Street flags and Helix foam fingers, with food stalls and steam behind them. Floodlight towers stand every hundred metres, each topped with a Helix camera rig and a red-lit drone, a camera gantry spans the start straight, and a big camera drone follows the leader. These are Overclock’s eyes. In the Grand Prix, their lenses turn red-magenta a second before every hack, so the player learns to look up.
 
 **Briefing card**
 
@@ -1343,9 +1458,9 @@ For the build, so every result leads somewhere sensible:
 
 ### Suit test (training, before the ambush)
 
-Playtesters didn’t know the fight controls, found them too spread out, and couldn’t win. This is a short, safe training scene that plays in the garage before the Grand Prix, when Jax first tests the Mk I suit, so the controls are learned before anything can hurt the player. It takes about two minutes and can be skipped from the pause menu.
+Playtesters didn’t know the fight controls, found them too spread out, and couldn’t win. This is a short, safe training scene in the back room, straight after the build-up scene “Ninety Seconds” (see the Quest guide), so the player knows why they are in the suit before any controls appear. It takes about two minutes and can be skipped from the pause menu.
 
-**Controls (proposed compact layout).** Everything is on the left hand (WASD + Space + E) and either the mouse or J/K/L, so nothing needs a reach:
+Controls (proposed compact layout). Everything is on the left hand (WASD, Space, Shift, E) and either the mouse or J/K/L, so nothing needs a reach. Jump stays on Space, as everywhere else in the game:
 
 | Action | Mouse | Keyboard only |
 | --- | --- | --- |
@@ -1353,12 +1468,12 @@ Playtesters didn’t know the fight controls, found them too spread out, and cou
 | Light attack | Left mouse | J |
 | Heavy attack | Right mouse | K |
 | Block / parry (tap just before a hit to parry, hold to block) | Middle mouse or F | L |
-| Dodge | Space | Space |
+| Dodge | Left Shift + direction | Left Shift + direction |
 | Grab / finisher (on a staggered enemy) | E | E |
 
-The camera stays behind Jax and turns with Jax. In a fight, the suit turns to face the nearest enemy automatically, with a small cyan marker on that enemy. The player never has to aim. If the build team changes the keys, keep the lines below and swap the key names.
+The camera stays behind Jax and turns with Jax. In a fight, the suit turns to face the nearest enemy automatically, with a small cyan marker on that enemy, so the player never has to aim. Jump is on Space, and a light attack in the air is an air strike. Dodge goes in whatever direction the player is holding, backwards and sideways included, never always forwards; with no direction held, it dodges backwards. If the build team changes the keys, keep the lines below and swap the key names.
 
-**Scene:** Bay 2, the tarp off the suit. Rook has set up three tyre stacks with a Helix-branded crash test dummy on each, and a broom tied to a drill motor that swings slowly (the “baton”).
+Scene: the back room, Sol’s old workshop. The Mk I has just stepped off its engine hoist, with clear space all round it. Rook has set up three tyre stacks with a Helix-branded crash test dummy on each, and a broom tied to a drill motor that swings slowly (the “baton”).
 
 KESTREL: Mark One is a cargo loader. It was built to lift engines, not to fight, so let’s teach it some manners.
 
@@ -1370,10 +1485,10 @@ ROOK: I made you some friends to practise on. That one’s called Vey. I don’t
 | 2 | \[Left mouse\] or \[J\] Light attack. Hit it three times. | KESTREL: Light attacks are quick. Try stringing three of them together. | 3 light hits |
 | 3 | \[Right mouse\] or \[K\] Heavy attack. | KESTREL: Heavy attacks are slow, but they make targets stagger. When a target staggers, it glows cyan. | Dummy staggered |
 | 4 | \[E\] Grab. Finish a staggered enemy. | ROOK: Oh, that’s horrible. Do it again. | One grab |
-| 5 | \[Space\] Dodge. Dodge the swinging broom. | KESTREL: When something glows red before it swings at you, that’s your warning. Dodge straight through it, because nothing can hit you mid-dodge. | 2 dodges |
+| 5 | \[Shift\] + a direction: Dodge the swinging broom. | KESTREL: When something glows red before it swings at you, that’s your warning. Hold the direction you want to go and press Shift. Nothing can hit you mid-dodge. | 2 dodges |
 | 6 | \[F\] or \[L\] Tap just before a hit to parry. Hold to block. | KESTREL: Now tap block just before a hit lands. A perfect parry leaves them wide open. If you’re not sure of the timing, just hold it down to block. | One parry |
-| 7 | Watch the HEAT bar. Back off to cool down. | KESTREL: Heavy attacks build heat. If the bar fills up, the suit stalls for two seconds, and you don’t want that happening when you have company. | Heat cooled once |
-| 8 | Your health refills slowly when you’re not being hit. | KESTREL: The suit patches itself up slowly as you go, so keep moving and you’ll get your health back. | Automatic |
+| 7 | Do three heavy attacks in a row to fill the HEAT bar, then step back until it’s empty. | KESTREL: Heavy attacks build heat. Hit the dummy with three heavies in a row and watch the bar fill, then step away and let it drain. If it ever fills all the way in a real fight, the suit freezes for two seconds. | Heat bar filled, then emptied |
+| 8 | \[Space\] Jump over the broom’s low swing. | KESTREL: It jumps, too, which surprised me. Hop the low swing. And notice the suit patching itself whenever nothing is hitting you. | One jump over the broom |
 
 End of test:
 
@@ -1385,7 +1500,7 @@ ROOK: Sure it is, Spark. Sure it is.
 
 **Help during the real fight.** These replace the old suit fight tutorial prompts:
 
-- Before wave 1, a three-second card: “AMBUSH. Light \[LMB/J\] · Heavy \[RMB/K\] · Parry \[F/L\] · Dodge \[Space\] · Grab \[E\]”. The same strip stays small at the bottom of the screen for the whole fight.
+- Before wave 1, a three-second card: “AMBUSH. Light \[LMB/J\] · Heavy \[RMB/K\] · Parry \[F/L\] · Jump \[Space\] · Dodge \[Shift + direction\] · Grab \[E\]”. The same strip stays small at the bottom of the screen for the whole fight.
 - Health refills slowly when Jax isn’t hit for 3 seconds, and refills by a third between waves. Kestrel, at the first wave break: “Wave’s down. Suit’s patching. Breathe.”
 - If Jax dies once, Kestrel on the retry: “They’re hitting you from behind. Keep your back to a wall and let them come to you. Dodge when they glow.”
 - If Jax dies twice, the retry offers an easier setting: “Want me to give the suit more armour? \[Yes\] \[No\]”. Yes halves the damage Jax takes for the rest of the fight.
@@ -1575,7 +1690,7 @@ KESTREL: Type a command and press Enter. If you get stuck at any point, type ASK
 
 ASK          ask Kestrel for a hint
 
-**A cyan hint bar** sits under the input line the whole time and always shows the next command to try, written as a suggestion: “Try: SCAN”, then “Try: TRACE cam-kettle-03”, then “Try: DECRYPT and a word”, then “Try: WALL”. Players who ignore it lose nothing; players who are lost can just copy it.
+No hint bar at the start. Under the input line there’s only a quiet reminder: “Stuck? Type ASK.” The “Try:” suggestion (“Try: SCAN”, then “Try: TRACE cam-kettle-03”, then “Try: DECRYPT and a word”, then “Try: WALL”) appears only after the player types ASK, or after three wrong attempts on the same step, and it goes away again once that step is done.
 
 **ASK, by step.** Each time the player types ASK on the same step, Kestrel gives the next, more direct hint.
 
@@ -1716,7 +1831,7 @@ Act 1 ends on three open threads, all planted in the `ending` cutscene, which le
 
 Act 2 also brings Wave 1, Glitch: on the first night of Act 2, Kettle Street’s lights blink in a pattern, an ad screen shows Jax’s face for one frame, and a traffic light turns red-magenta and stays that way.
 
-**Post-credits sting (optional, one panel).** *The Kettle Street traffic camera, lens cracked, slowly turning back to face the garage. Red-magenta text across the bottom:* “OVERCLOCK: Version 2.0 deploying. See you soon, Jax.”
+Post-credits sting (optional, one panel). The Kettle Street traffic camera, lens cracked, slowly turning back to face the garage. No text on screen. OVERCLOCK (voice only, soft): Version two is ready, Jax. I’ll see you soon.
 
 ### Title and main menu
 

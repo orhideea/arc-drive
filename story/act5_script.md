@@ -8,7 +8,7 @@ This is the last recap, so it is a little longer than the others. It reminds the
 
 **Shot 1 · THE CITY · 0:00–0:10**
 
-PICTURE: Neon Harbor in cross-section: the Crown on its deck, the Kettle underneath, and Helix Tower rising through the middle of both.
+PICTURE: Neon Harbor as two pictures, side by side: the white Crown on the surface in daylight, with Helix Tower rising in the centre, and far below the ground, the Kettle’s giant tunnel in the rain.
 
 KESTREL (narrating): Neon Harbor. Twelve million people. Everything here runs on Flux, and most of the Flux comes from one company: Helix.
 
@@ -86,7 +86,7 @@ Act 5 takes place inside the Globe, a perfect Neon Harbor built from Jax’s mem
 
 ### How the Globe looks and sounds
 
-- Too perfect: clean streets, no rain, sunlight that never moves, everyone smiling.
+- Too perfect: clean streets, no rain, everyone smiling, and, worst of all, over Kettle Street an open blue sky where the rock vault should be, with sunlight that never moves. Anyone from the Kettle should feel that this is the first and biggest seam.
 - Glitches get worse over time: lines repeat, a track loops, a building renders as wireframe for a second, and snow always falls upward.
 - Sim versions of people say what Jax expects them to say. Real, awake people say surprising things.
 - Overclock speaks as a calm voice from radios and screens, and later as a figure drawn in traffic-light lines.
@@ -429,6 +429,45 @@ Seam: the sea. Throw anything off the bridge and it lands on the water like it�
 Reached through the garage once at least one route is done: the garage peels away to wireframe. See `a5_heart`.
 
 NEXT: Stop Overclock.
+
+## Lead-ins: no fight or race starts cold
+
+- **Race Day (sim race).** Kettle Street in the Globe, decorated with bunting, the whole street cheering, Pip on Rook’s shoulders. It all looks wonderful, and that’s the point. KESTREL (faint, crackling): “Jax… don’t trust the finish line.” Then the countdown.
+- **Final boss.** After a5\_heart, the garage peels away into wireframe and the snowglobe grows until the whole city is inside it around Jax. OVERCLOCK: “I made you a world with no crashes, Jax. You’re the only one who wants to leave.” KESTREL (clear now): “Three phases. I’ll call each one. Everyone you woke up is with you.” Then the fight card.
+
+### Cutscene `a5_lead_race` — “Bunting” (1 panels)
+
+**Panel 1** · EXT. KETTLE STREET
+
+- CAPTION: Bunting over the whole street, everyone cheering, Pip on Rook’s shoulders. It all looks wonderful.
+- KESTREL: Jax… don’t trust the finish line.
+
+### Cutscene `a5_lead_boss` — “Three Phases” (1 panels)
+
+**Panel 1** · INT. THE GARAGE, COMING APART
+
+- CAPTION: The walls peel away into wireframe as the snowglobe grows until the whole city is inside it.
+- OVERCLOCK: I made you a world with no crashes, Jax. You’re the only one who wants to leave.
+- KESTREL: Three phases. I’ll call each one. Everyone you woke up is with you.
+
+## Quest guide: next steps, Episode 5
+
+Same rules as Episode 1, with one addition: in the Globe, the NEXT line sometimes says something slightly wrong, and Kestrel’s voice corrects it. Each line is: **NEXT line** · marker · why.
+
+1. **Get ready for race day.** · the car · KESTREL (faint): Jax… something’s wrong… look up.
+2. **Look at the sky over Kettle Street.** · straight up · the first seam: there should be rock up there, not sky.
+3. **Race the perfect race.** · the car · the race is too easy; the seams start showing.
+4. **Find the seams. Press Q near anything your spine glows at.** · the nearest seam · KESTREL: Everything it got wrong is a way out.
+5. **Listen to Kestrel at the garage terminal.** · the terminal · plays the “Outside” video, which explains the Globe and the six ways out.
+6. **Choose a way out. Any order.** · six markers on the map · each route shows its own NEXT line:
+   - **Wake someone you love.** Find them, show them a seam, say the true thing.
+   - **Open a hole for Kestrel.** Five cyan weak spots in the city.
+   - **Build something it can’t draw.** The Crucible in Marr’s lock-up.
+   - **Change its rules.** The terminal at the Aegis precinct.
+   - **Drive off the edge of the map.** The Sky Lanes on a hover bike, and keep your speed up.
+   - **Make pure Flux.** The forge under the Guild manhole.
+7. **Go to the heart: the snowglobe on your workbench.** · the bench · plays a5\_heart.
+8. **Beat Overclock.** · the boss · three phases; allies you woke join in.
 
 ## Missions
 

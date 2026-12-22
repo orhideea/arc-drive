@@ -2413,7 +2413,7 @@
    {
     "place": "HELIX TOWER, CEO OFFICE, 120TH FLOOR",
     "notes": [
-     "A glass office above the clouds, city burning red-magenta below. Adrian Solenne behind his desk, tie gone, shirt soaked through, hands shaking around a glass."
+     "A glass office high above the Crown in hard morning sunlight; smoke from fires across the white city rises past the windows. Adrian Solenne behind his desk, tie gone, shirt soaked through, hands shaking around a glass."
     ],
     "sfx": "",
     "tags": [
@@ -3689,13 +3689,326 @@
    }
   ]
  },
+ "a4_lead_mercy": {
+  "title": "Perfectly Still",
+  "panels": [
+   {
+    "place": "HELIX MERCY, THE FRONT DOORS",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "The doors slide open on their own. Patients and nurses stand in rows facing the wall, perfectly still. One turns its head."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "They’re not attacking yet. When they do, purge them with E. Don’t hurt them. They’re still people."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "Pip’s on nine. I’m not leaving without her."
+     }
+    ],
+    "map_labels": [],
+    "set": "place:mercy_entrance",
+    "camera": [
+     [
+      0,
+      1.8,
+      4
+     ],
+     [
+      0,
+      1.3,
+      -8
+     ]
+    ],
+    "mood": "",
+    "cast": [
+     {
+      "who": "mother",
+      "at": [
+       -2,
+       0,
+       -6
+      ],
+      "look": [
+       -2,
+       -20
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "scientist",
+      "at": [
+       0,
+       0,
+       -6
+      ],
+      "look": [
+       0,
+       -20
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "father",
+      "at": [
+       2,
+       0,
+       -6
+      ],
+      "look": [
+       2,
+       -20
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "child",
+      "at": [
+       -1,
+       0,
+       -8
+      ],
+      "look": [
+       -1,
+       -20
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "light",
+      "at": [
+       0,
+       2.6,
+       -6
+      ],
+      "color": "#ff1a8c",
+      "energy": 2.5,
+      "range": 6
+     }
+    ]
+   }
+  ]
+ },
+ "a4_lead_lights": {
+  "title": "Lights Out",
+  "panels": [
+   {
+    "place": "KETTLE STREET",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "The lamps die in a wave that rolls down the tunnel. Kestrel’s squad of bots unfolds from the garage roof."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Every district that goes dark gets harder to win back. I’ll mark the closest one. Squad, with me."
+     }
+    ],
+    "map_labels": [],
+    "camera": [
+     [
+      0,
+      3.0,
+      10
+     ],
+     [
+      0,
+      3,
+      -4
+     ]
+    ],
+    "mood": "night",
+    "cast": [
+     {
+      "who": "jax_suit",
+      "at": [
+       -0.6,
+       0.15,
+       3
+      ],
+      "look": [
+       0,
+       10
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "drone",
+      "at": [
+       -2,
+       3.2,
+       1
+      ],
+      "color": "#00e5ff"
+     },
+     {
+      "kind": "drone",
+      "at": [
+       0,
+       3.2,
+       1
+      ],
+      "color": "#00e5ff"
+     },
+     {
+      "kind": "drone",
+      "at": [
+       2,
+       3.2,
+       1
+      ],
+      "color": "#00e5ff"
+     }
+    ]
+   }
+  ]
+ },
+ "a4_lead_siege": {
+  "title": "Like Smoke",
+  "panels": [
+   {
+    "place": "HELIX TOWER, THE TOP OFFICE",
+    "notes": [],
+    "sfx": "",
+    "tags": [],
+    "lines": [
+     {
+      "speaker": "CAPTION",
+      "text": "The floor shakes. Through the glass, drones rise from the Crown’s streets towards the Tower like smoke."
+     },
+     {
+      "speaker": "KESTREL",
+      "text": "Everything it has left is coming here. Hold the floor for three minutes, then we go up."
+     },
+     {
+      "speaker": "ROOK",
+      "text": "We’ll keep them busy down here. Go!"
+     }
+    ],
+    "map_labels": [],
+    "set": "place:helix_tower",
+    "camera": [
+     [
+      2,
+      1.8,
+      6
+     ],
+     [
+      0,
+      2,
+      -8
+     ]
+    ],
+    "mood": "",
+    "cast": [
+     {
+      "who": "jax_suit",
+      "at": [
+       0,
+       0,
+       1
+      ],
+      "look": [
+       0,
+       -10
+      ],
+      "pose": "Idle"
+     }
+    ],
+    "props": [
+     {
+      "kind": "drone",
+      "at": [
+       -4,
+       2.5,
+       -9
+      ],
+      "color": "#ff1020",
+      "move": [
+       0,
+       0,
+       0.6
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       -2,
+       2.5,
+       -9
+      ],
+      "color": "#ff1020",
+      "move": [
+       0,
+       0,
+       0.6
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       0,
+       2.5,
+       -9
+      ],
+      "color": "#ff1020",
+      "move": [
+       0,
+       0,
+       0.6
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       2,
+       2.5,
+       -9
+      ],
+      "color": "#ff1020",
+      "move": [
+       0,
+       0,
+       0.6
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       4,
+       2.5,
+       -9
+      ],
+      "color": "#ff1020",
+      "move": [
+       0,
+       0,
+       0.6
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "a4_previously": {
   "title": "Previously on ARC//DRIVE",
   "panels": [
    {
     "place": "THE CITY",
     "notes": [
-     "PICTURE: Neon Harbor in cross-section at night: the Crown on its deck, the Kettle underneath, and the Helix Tower spire rising through the middle of both."
+     "PICTURE: Neon Harbor as two pictures, side by side: the white Crown on the surface in daylight, with Helix Tower rising in the centre, and far below the ground, the Kettle’s giant tunnel in the rain."
     ],
     "sfx": "",
     "tags": [],

@@ -5,8 +5,7 @@
   "subtitle": "Third floor, above Kettle Street",
   "reach": "door",
   "open": {
-   "from_step": 1,
-   "before_step": 5
+   "steps": ["qualifier", "suit_test", "grand_prix"]
   },
   "closed_note": "Rook's out. The door's locked.",
   "size": [
@@ -308,7 +307,7 @@
     ],
     "prompt": "Look out of the window",
     "lines": [
-     "The Crown. You can see Helix Tower from here. Everyone can. That's the idea."
+     "No sky. Just the far wall of the tunnel, stacked with lit windows, and the rock vault above it, dripping. Somewhere up there, past two hundred metres of rock, Helix Tower is standing in the sun."
     ]
    }
   ],
@@ -876,13 +875,12 @@
  },
  "hospital": {
   "name": "HELIX MERCY",
-  "dressing": ["clinical", "crown"],
-  "subtitle": "Children's ward, up in the Crown",
+  "dressing": ["clinical"],
+  "subtitle": "Helix's clinic in the Kettle, at the far end of the tunnel",
   "reach": "train",
   "stop": "Helix Mercy hospital",
   "open": {
-   "from_step": 4,
-   "before_step": 5
+   "steps": ["grand_prix"]
   },
   "closed_note": "Visiting hours are after the Qualifier.",
   "size": [
@@ -893,8 +891,8 @@
   "floor": "#e9edf2",
   "walls": "#f6f8fb",
   "ambient": [
-   "#ffffff",
-   1.1
+   "#dfe6ee",
+   0.55
   ],
   "lights": [
    {
@@ -935,6 +933,9 @@
   ],
   "facing": 0,
   "props": [
+   {"box": [2.4, 1.5, 0.05], "at": [1.0, 1.8, -12.95], "color": "#8ac8ff", "glow": true, "solid": false},
+   {"box": [2.4, 0.55, 0.06], "at": [1.0, 1.32, -12.93], "color": "#4a9a50", "glow": true, "solid": false},
+   {"box": [2.6, 0.08, 0.1], "at": [1.0, 0.99, -12.92], "color": "#d8dde4", "glow": false, "solid": false},
    {
     "box": [
      3.2,
@@ -1302,7 +1303,7 @@
     ],
     "prompt": "Look out of the window",
     "lines": [
-     "From up here, the Kettle is just steam and lights. You can't see the people at all."
+     "It isn't a window. It's a screen showing the Crown's gardens in sunshine, on a loop. The same bird lands on the same branch every forty seconds. Pip says it's the best view in the Kettle."
     ]
    },
    {
@@ -1372,17 +1373,16 @@
    "to": "street",
    "spot": "station"
   },
-  "next": "The cemetery is one stop back down the hill. Marr asked to meet you there."
+  "next": "The cemetery is two stops back up the tunnel. Marr asked to meet you there."
  },
  "cemetery": {
   "name": "KETTLE CEMETERY",
   "dressing": ["cemetery"],
-  "subtitle": "On the hill between the Crown and the Kettle",
+  "subtitle": "A side cave off the main tunnel",
   "reach": "train",
   "stop": "Kettle Cemetery",
   "open": {
-   "from_step": 4,
-   "before_step": 5,
+   "steps": ["grand_prix"],
    "after_flag": "seen_pip"
   },
   "closed_note": "Marr wants to meet you there after you've seen Pip.",
@@ -3178,7 +3178,8 @@
  },
  "sky_lanes": {
   "name": "SKY LANES",
-  "dressing": ["sky", "crown"],
+  "dressing": ["sky"],
+  "rain": true,
   "subtitle": "Start platform, 300 metres up",
   "reach": "train",
   "stop": "Sky Lanes",
@@ -3670,7 +3671,7 @@
  },
  "hospital_act2": {
   "name": "HELIX MERCY",
-  "dressing": ["clinical", "crown"],
+  "dressing": ["clinical"],
   "subtitle": "Floor 9, two weeks after the ambush",
   "reach": "train",
   "stop": "Helix Mercy hospital",
@@ -3693,8 +3694,8 @@
   "floor": "#e9edf2",
   "walls": "#f6f8fb",
   "ambient": [
-   "#ffffff",
-   1.1
+   "#dfe6ee",
+   0.55
   ],
   "lights": [
    {
@@ -3735,6 +3736,9 @@
   ],
   "facing": 0,
   "props": [
+   {"box": [2.4, 1.5, 0.05], "at": [1.0, 1.8, -12.95], "color": "#8ac8ff", "glow": true, "solid": false},
+   {"box": [2.4, 0.55, 0.06], "at": [1.0, 1.32, -12.93], "color": "#4a9a50", "glow": true, "solid": false},
+   {"box": [2.6, 0.08, 0.1], "at": [1.0, 0.99, -12.92], "color": "#d8dde4", "glow": false, "solid": false},
    {
     "box": [
      3.2,
@@ -4088,7 +4092,7 @@
     ],
     "prompt": "Look out of the window",
     "lines": [
-     "From up here, the Kettle is just steam and lights. You can't see the people at all."
+     "It isn't a window. It's a screen showing the Crown's gardens in sunshine, on a loop. The same bird lands on the same branch every forty seconds. Pip says it's the best view in the Kettle."
     ]
    },
    {

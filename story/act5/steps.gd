@@ -14,8 +14,8 @@ const ROUTES := ["route_awakening", "route_signal", "route_build", "kernel_step_
 const ALLIES := ["rook_awake", "pip_awake", "nova_awake", "marr_awake", "corin_awake", "dex_awake",
 		"moxie_awake", "kade_awake", "holloway_awake", "route_pure_light"]
 const ROUTE_GOALS := [
-	["any_route", "MagRailStation", "Crack the Globe. Pick any escape route: the mag-rail, or the garage terminal"],
-	["", "door:globe_heart", "The heart is open, at the back of the garage. Every extra route makes the end kinder"],
+	["any_route", "MagRailStation", "Choose a way out, any order: the mag-rail, or the garage terminal.", "KESTREL: Everything it got wrong is a way out."],
+	["", "door:globe_heart", "Go to the heart, at the back of the garage.", "KESTREL: Every extra way out makes the end kinder."],
 ]
 const ROUTE_GREETING := [
 	"KESTREL: Six ways out. Wake the people you love. Follow my voice. Build what it can't draw.",
@@ -31,7 +31,7 @@ const ROUTE_ROOK := [
 const STEPS := [
 	{"kind": "cutscene", "id": "a5_morning"},
 	{
-		"kind": "race", "id": "race_day", "laps": 2, "rival_skill": 0.6, "rigged": false, "look": "sim",
+		"kind": "race", "id": "race_day", "lead_in": "a5_lead_race", "laps": 2, "rival_skill": 0.6, "rigged": false, "look": "sim",
 		"title": "NEON HARBOR GRAND PRIX",
 		"subtitle": "Perfect conditions  ·  2 laps  ·  Everyone's rooting for you!",
 		"body": "The Grand Prix again, on a perfect day. Clean tarmac, no rain, a full grandstand. Helix wishes everyone a safe, happy race!",
@@ -43,7 +43,7 @@ const STEPS := [
 			"KESTREL: ...the race... drive it... watch for what's wrong...",
 		],
 		"rook": ["ROOK: Big race today, Spark! You always win!", "ROOK: Big race today, Spark! You always win!"],
-		"goals": [["", "Garage/Board", "Race Day. The event board, or the pit lane (mag-rail)"]],
+		"goals": [["", "Garage/Board", "Get ready for race day. Use the event board, or the pit lane by mag-rail.", "KESTREL (faint): Jax... something's wrong... look up."]],
 		"talk": {
 			"start": ["ANNOUNCER: What a beautiful day for racing! Helix wishes everyone a safe, happy race!",
 					"ROOK: You're doing great, Spark! You're doing so great!"],
@@ -84,7 +84,7 @@ const STEPS := [
 		"greeting": ["KESTREL: You drove off the edge of the world. It's still patching the sky. Want to do another, or go to the heart?"],
 	},
 	{"kind": "cutscene", "id": "a5_heart"},
-	{"kind": "fight", "id": "boss_constructs", "scene": BOSS_FIGHT, "title": "OVERCLOCK: THE GARAGE"},
+	{"kind": "fight", "id": "boss_constructs", "lead_in": "a5_lead_boss", "scene": BOSS_FIGHT, "title": "OVERCLOCK: THE GARAGE"},
 	{
 		"kind": "race", "id": "boss_track", "laps": 2, "rival_skill": 1.05, "rigged": true, "look": "sim", "start_now": true,
 		"title": "OVERCLOCK: THE TRACK",

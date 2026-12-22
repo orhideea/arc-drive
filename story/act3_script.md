@@ -8,7 +8,7 @@ Replaces the three recap panels below, which stay as the art reference. Same sty
 
 **Shot 1 · THE CITY · 0:00–0:08**
 
-PICTURE: Neon Harbor in cross-section: the white Crown in daylight on the deck, the brass Kettle in the rain underneath, every traffic light glowing.
+PICTURE: Neon Harbor as two pictures, side by side: the white towers of the Crown on the surface in bright daylight, and far below the ground, the brass and neon Kettle in its giant rain-soaked tunnel, with solid rock between them. Every traffic light glows.
 
 KESTREL (narrating): Neon Harbor runs on Flux. Helix makes it. Overclock, Helix’s city AI, runs everything that uses it.
 
@@ -75,7 +75,7 @@ KESTREL: This is the morning it stopped pretending.
 
 | Location | Set and doors | Light |
 | --- | --- | --- |
-| Kettle & 9th crossing | A wide six-way crossing under the mag-rail; a school on one corner, a bus stop with a glass shelter on another. | Bright morning sun; every traffic light red. |
+| Kettle & 9th crossing | A wide six-way crossing under the mag-rail; a school on one corner, a bus stop with a glass shelter on another. | The vault lamps at full morning brightness; every traffic light red. |
 | Helix Tower press room | A white stage, glass lectern, giant Helix logo; seen only on screens. | Studio white. |
 | The Pit | A Foundry casting hall in the Underground. A sunken round arena behind a steel crowd barrier; tiered iron benches; Moxie’s commentary box on chains above. Entrance through a freight lift. | Hanging industrial lamps; sparks; red and amber. |
 | Foundry ruins | A vast hall of black brass and collapsed pipes under the Kettle; a bell half-buried; scorched handprints on the walls. Entrance via the brass manhole on Kettle Street, then a ladder shaft. | Aurel’s oil lamp and Jax’s cyan suit only; amber sigils glow when touched. |
@@ -157,7 +157,7 @@ Five cutscenes, 36 panels. Same format as Acts 1 and 2.
 
 **Panel 1** · EXT. KETTLE & 9TH CROSSING, 8:05 A.M. · In frame: crowd, traffic
 
-*A wide, busy crossing in morning sun. Kids in school uniforms, commuters with coffee, a mag-rail overhead. Every traffic light glows red. Hundreds of cars wait.*
+A wide, busy crossing under the bright morning vault lamps. Kids in school uniforms, commuters with coffee, a mag-rail overhead. Every traffic light glows red. Hundreds of cars wait.
 
 - (No caption. The morning commute and the open noodle stalls show that it’s early morning in the Kettle.)
 
@@ -587,6 +587,71 @@ ROOK (Exposed): Helix’s lawyers got me out. Then they cut Pip off the program.
 
 Kestrel “Next”: “The Kettle 500. Kettle Circuit. This is the big one.”
 
+## Lead-ins: no fight or race starts cold
+
+As in Episode 1, every fight and race gets a short build-up before any controls card appears.
+
+- **Red Light (truck chase).** At the end of a3\_red\_light the camera stays on Jax, in the suit, at the crossing, as the truck’s engine roars. KESTREL: “It’s heading for the bus stop. Forty seconds. Volt’s charged. Go!” The chase starts with the truck already moving away, so the reason is on screen.
+- **The Pit.** Moxie’s voice booms from the commentary box while Jax wheels the robot out onto the sand and the crowd bangs the iron benches. MOXIE: “New blood from Kettle Street, folks! Let’s see if it lasts longer than the last one!” KESTREL explains the robot controls in one line before round one.
+- **Old Bones (Hex fight 2).** Inside the forge, the sigil door closes behind Jax. Dust falls from the gallery ring above. AUREL (whispering): “It followed you down here. Remember the sigil I showed you. Trace it on its chest and the Helix will burn out of it.” Hex lands on the crucible’s rim. Then the fight card.
+- **Wings (drone battle).** On the garage roof, Kestrel’s combat drone unfolds for the first time while a red cloud of Helix drones pours along the tunnel towards Kettle Street. KESTREL: “Thirty of them, one of me. I like those odds, if you’re helping.”
+- **The Kettle 500.** The full grid lines up under the floodlights, the crowd sings, and the camera rigs on the light towers turn red-magenta one by one. ROOK (on the radio): “Spark, they’re all looking at you. Every camera on the track.”
+
+### Cutscene `a3_lead_red_light` — “Forty Seconds” (1 panels)
+
+**Panel 1** · EXT. KETTLE & 9TH CROSSING
+
+- CAPTION: The truck’s engine roars. Nobody is in the cab.
+- KESTREL: It’s heading for the bus stop. Forty seconds. Volt’s charged. Go!
+
+### Cutscene `a3_lead_pit` — “New Blood” (1 panels)
+
+**Panel 1** · INT. THE PIT
+
+- CAPTION: The crowd bangs the iron benches while Jax wheels the robot out onto the sand.
+- MOXIE: New blood from Kettle Street, folks! Let’s see if it lasts longer than the last one!
+- KESTREL: Drive it like you drive the suit: strike, block, and wait for the other machine to overreach.
+
+### Cutscene `a3_lead_forge` — “It Followed You” (1 panels)
+
+**Panel 1** · INT. THE SEALED FORGE
+
+- CAPTION: The sigil door closes behind Jax. Dust falls from the gallery ring above.
+- AUREL: It followed you down here. Remember the sigil I showed you. Trace it on its chest and the Helix will burn out of it.
+
+### Cutscene `a3_lead_wings` — “Thirty of Them” (1 panels)
+
+**Panel 1** · EXT. THE GARAGE ROOF
+
+- CAPTION: Kestrel’s combat drone unfolds for the first time as a red cloud of Helix drones pours along the tunnel.
+- KESTREL: Thirty of them, one of me. I like those odds, if you’re helping.
+
+### Cutscene `a3_lead_500` — “Every Camera” (1 panels)
+
+**Panel 1** · EXT. KETTLE CIRCUIT, THE GRID
+
+- CAPTION: The crowd sings under the floodlights. One by one, the cameras on the light towers turn red-magenta.
+- ROOK: Spark, they’re all looking at you. Every camera on the track.
+
+## Quest guide: next steps, Episode 3
+
+Same rules as Episode 1. Each line is: **NEXT line** · marker · why.
+
+1. **Stop the hijacked truck before it reaches the bus stop.** · the truck, always on screen · KESTREL: There’s nobody driving it. Hit it with Volt and it’ll stall.
+2. **Walk back to Kettle & 9th the next morning.** · the crossing · the memorial at the bus stop, and a Helix van repainting the road as if nothing happened.
+3. **Find the Pit. Mag-rail to Lantern Market, then down the freight lift.** · the freight lift · KESTREL: The Pit’s fighters know the old Guild tunnels better than anyone.
+4. **Build a fight robot and win three rounds.** · the pit row workbench · the prize is the way into the Foundry ruins.
+5. **Open the Guild manhole on Kettle Street.** · the manhole · the core makes its sigil glow; KESTREL: It’s been waiting for a Guild core for sixty years.
+6. **Follow Aurel’s chalk arrows to the sealed forge.** · chalk arrows · three sigil pads on the way teach sigil tracing.
+7. **Trace the three sigils to open the forge door.** · each pad · Aurel explains each sigil as it lights.
+8. **Survive Hex and learn the purge sigil.** · the forge floor · AUREL: Trace it on its chest. It’ll burn the Helix out of it.
+9. **Launch Kestrel’s combat drone in the garage.** · the bench · teaches the drone before Wings.
+10. **Clear the drone swarm over Kettle Street.** · the swarm · Wings.
+11. **Follow the upload trace to Helix Mercy.** · the clinic corridor · plays a3\_rook; the choice on Rook comes after.
+12. **Race the Kettle 500.** · the car · hijacks mid-race; Rook’s gantry moment plays here.
+13. **Go home and rest.** · the garage · Hex is waiting; plays a3\_end, then Marr’s augments.
+14. **Fit your first augment at the workbench.** · the bench · KESTREL: Four slots now. Arm, legs, spine, eyes. They fit like car parts.
+
 ## Missions
 
 Seven missions, in story order. From Act 3, hijacks can hit mid-event: a rival car, a drone or a piece of track can turn red-magenta and attack.
@@ -672,7 +737,7 @@ Seven missions, in story order. From Act 3, hijacks can hit mid-event: a rival c
 
 - Briefing: The legal championship final, 5 laps. Helix has entered three hunter cars running your own suspension. They’ll stay on your line and try to put you in the wall. Nova is on the grid, for one side or the other.
 - HUD objective: Win the championship. Make a pit stop on lap 3.
-- Prize: 10,000 credits, the championship trophy, and access to the Helix Tower district in Act 4.
+- Prize: 10,000 credits and the championship trophy.
 
 **Grid**
 
