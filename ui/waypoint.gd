@@ -52,7 +52,7 @@ func _ready() -> void:
 	dot.top_radius = 0.045
 	dot.bottom_radius = 0.045
 	dot.height = 0.01
-	dot.material = glow(0.22)
+	dot.material = glow(0.3)
 	for i in TRAIL_DOTS:
 		trail.append(add_mesh(self, dot))
 
