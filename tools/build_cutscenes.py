@@ -105,7 +105,7 @@ NEON_HARBOR = [
   dict(set="studio", camera=[[-2.6, 1.7, 3.4], [0.4, 1.6, -3.5]], mood="mine", props=[{"kind": "workshop", "at": [0, 0, 0]}],
        cast=[at("guild", 1.7, -0.8, (1.4, -1.5), "Interact", 0)]),
   # Cinder Night.
-  dict(set="studio", camera=[[-7, 3.2, 31], [1, 9, -50]], mood="fire", props=[{"kind": "burning_city", "at": [0, 0, 0]}, light(-6, 3, 24, "#ff8030", 3, 12), light(1, 3, 25, "#ff9040", 3, 10)],
+  dict(set="studio", camera=[[-7, 2.6, 31], [1, -2, -50]], mood="fire", props=[{"kind": "burning_city", "at": [0, 0, 0]}, light(-6, 3, 24, "#ff8030", 3, 12), light(1, 3, 25, "#ff9040", 3, 10)],
        cast=[at("father", -7.6, 23, (-6, -40), "Idle", 0), at("child", -6.7, 23.2, (-6, -40), "Idle", 0, 0.6), at("miner", -3.2, 23, (0, -40), "Idle_Lantern", 0),
              at("mother", 0.4, 22.8, (3, -40), "Idle_No", 0), at("guild", 2.0, 23.4, (2, -40), "Idle_Tired", 0)]),
   dict(set="studio", camera=[[-7, 2.4, 7], [1, 2, -10]], mood="dawn", props=[{"kind": "ruins", "at": [0, 0, 0]}] +
