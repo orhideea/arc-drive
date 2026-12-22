@@ -399,7 +399,7 @@
       "pose": "Idle"
      },
      {
-      "who": "mother",
+      "who": "neighbor_woman",
       "at": [
        3.5,
        0.15,
@@ -412,7 +412,7 @@
       "pose": "Idle"
      },
      {
-      "who": "father",
+      "who": "neighbor_man",
       "at": [
        6,
        0.15,
@@ -425,7 +425,7 @@
       "pose": "Idle"
      },
      {
-      "who": "guild",
+      "who": "guild_elder",
       "at": [
        8.5,
        0.15,
@@ -2941,6 +2941,7 @@
      }
     ],
     "map_labels": [],
+    "exposure": 0.65,
     "camera": [
      [
       -4.6,
@@ -3198,7 +3199,7 @@
       "pose": "Idle"
      },
      {
-      "who": "mother",
+      "who": "neighbor_woman",
       "at": [
        3.5,
        0.15,
@@ -3211,7 +3212,7 @@
       "pose": "Idle"
      },
      {
-      "who": "father",
+      "who": "neighbor_man",
       "at": [
        6,
        0.15,
@@ -3224,7 +3225,7 @@
       "pose": "Idle"
      },
      {
-      "who": "guild",
+      "who": "guild_elder",
       "at": [
        8.5,
        0.15,
@@ -3715,7 +3716,7 @@
       "pose": "Idle"
      },
      {
-      "who": "mother",
+      "who": "neighbor_woman",
       "at": [
        3.5,
        0.15,
@@ -3728,7 +3729,7 @@
       "pose": "Idle"
      },
      {
-      "who": "father",
+      "who": "neighbor_man",
       "at": [
        6,
        0.15,
@@ -3741,7 +3742,7 @@
       "pose": "Idle"
      },
      {
-      "who": "guild",
+      "who": "guild_elder",
       "at": [
        8.5,
        0.15,
@@ -5121,7 +5122,7 @@
       "pose": "Idle"
      },
      {
-      "who": "mother",
+      "who": "neighbor_woman",
       "at": [
        3.5,
        0.15,
@@ -5134,7 +5135,7 @@
       "pose": "Idle"
      },
      {
-      "who": "father",
+      "who": "neighbor_man",
       "at": [
        6,
        0.15,
@@ -5147,7 +5148,7 @@
       "pose": "Idle"
      },
      {
-      "who": "guild",
+      "who": "guild_elder",
       "at": [
        8.5,
        0.15,
@@ -5372,15 +5373,15 @@
      {
       "who": "rook",
       "at": [
-       1.4,
+       2.1,
        0.3,
-       -6.6
+       -8.4
       ],
       "look": [
-       2.4,
-       -7.6
+       2.5,
+       -7.4
       ],
-      "pose": "GroundSit_Idle"
+      "pose": "Sitting_Idle"
      }
     ],
     "props": [
@@ -5510,6 +5511,7 @@
     "tags": [],
     "lines": [],
     "map_labels": [],
+    "exposure": 0.55,
     "camera": [
      [
       6.5,

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/person.gd" id="1_person"]
+
+[node name="ChildTall" type="Node3D"]
+script = ExtResource("1_person")
+hair = "beanie"
+skin_color = Color(0.93, 0.77, 0.67, 1)
+hand_color = Color(0.93, 0.77, 0.67, 1)
+top_color = Color(0.9, 0.75, 0.2, 1)
+sleeve_color = Color(0.9, 0.75, 0.2, 1)
+bottom_color = Color(0.3, 0.22, 0.16, 1)
+shoe_color = Color(0.2, 0.3, 0.7, 1)
+seam_color = Color(0, 0, 0, 1)
+hair_color = Color(0.28, 0.17, 0.09, 1)

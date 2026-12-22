@@ -102,6 +102,11 @@ static func make(info: Dictionary) -> Node3D:
 			prop = globe_fittings()
 		"market_stall":
 			prop = market_stall()
+		"noodle_counter":
+			prop = noodle_counter()
+		"stool":
+			prop = Node3D.new()
+			add_stool(prop, Vector3.ZERO, info.get("height", 0.7))
 		"floodlight":
 			prop = floodlight()
 		"rain":
@@ -1653,6 +1658,53 @@ static func market_stall() -> Node3D:
 	for x in [-1.0, 1.0]:
 		add_cylinder(stall, 0.12, 0.25, Vector3(x, 2.25, 0.6), Color(1, 0.4, 0.5), 4.0, 10)
 	add_light(stall, Vector3(0, 2.0, 0.8), Color(1, 0.6, 0.5), 2.0, 5.0)
+	return stall
+
+
+## A round stool with a red seat `height` off the floor and a ring to rest the feet on.
+static func add_stool(parent: Node3D, position: Vector3, height: float) -> void:
+	var steel := Color(0.5, 0.52, 0.55)
+	add_cylinder(parent, 0.2, 0.07, position + Vector3(0, height - 0.035, 0), Color(0.45, 0.07, 0.07))
+	add_cylinder(parent, 0.035, height - 0.07, position + Vector3(0, (height - 0.07) / 2.0, 0), steel)
+	add_cylinder(parent, 0.19, 0.03, position + Vector3(0, 0.015, 0), steel)
+	add_cylinder(parent, 0.17, 0.025, position + Vector3(0, height - 0.39, 0), steel)
+
+
+## Auntie Shu's counter: five stools, a bowl and chopsticks at each place, steaming pots on
+## the back bench, lanterns and a clock face behind the time.
+static func noodle_counter() -> Node3D:
+	var stall := Node3D.new()
+	var china := Color(0.8, 0.78, 0.72)
+	var steam := puff(Color(0.8, 0.8, 0.85), 0.0)
+	for i in 5:
+		var x := i - 2.0
+		add_stool(stall, Vector3(x, 0, -0.85), 0.75)
+		add_cone(stall, 0.07, 0.13, 0.1, Vector3(x, 1.21, -1.65), china)
+		add_cylinder(stall, 0.115, 0.01, Vector3(x, 1.262, -1.65), Color(0.6, 0.35, 0.08))
+		add_box(stall, Vector3(0.05, 0.015, 0.04), Vector3(x + 0.03, 1.27, -1.67), Color(0.9, 0.8, 0.5))
+		add_cylinder(stall, 0.025, 0.012, Vector3(x - 0.04, 1.27, -1.62), Color(0.2, 0.45, 0.12))
+		for side in [0.16, 0.19]:
+			add_box(stall, Vector3(0.012, 0.012, 0.3), Vector3(x + side, 1.17, -1.63), Color(0.55, 0.36, 0.18))
+		add_cylinder(stall, 0.045, 0.11, Vector3(x - 0.3, 1.215, -1.85), Color(0.2, 0.35, 0.4))
+		add_puffs(stall, Vector3(x, 1.3, -1.65), Vector3(0.08, 0.02, 0.08), 5, steam, 0.14, 0.18, 2.0, Color(1, 1, 1, 0.3))
+	for x in [-1.5, 0.5, 1.5]:
+		add_cylinder(stall, 0.03, 0.2, Vector3(x, 1.26, -2.15), Color(0.35, 0.06, 0.04))
+	# The back bench with its pots, and a stack of clean bowls.
+	add_box(stall, Vector3(5.6, 0.95, 0.5), Vector3(0, 0.475, -3.25), Color(0.25, 0.2, 0.17))
+	for x in [-1.3, 1.2]:
+		add_cylinder(stall, 0.27, 0.42, Vector3(x, 1.16, -3.15), Color(0.42, 0.44, 0.48))
+		add_cylinder(stall, 0.29, 0.03, Vector3(x, 1.38, -3.15), Color(0.6, 0.62, 0.66))
+		add_puffs(stall, Vector3(x, 1.42, -3.15), Vector3(0.3, 0.02, 0.3), 9, steam, 0.34, 0.35, 2.4, Color(1, 1, 1, 0.4))
+	for i in 5:
+		add_cone(stall, 0.08, 0.13, 0.05, Vector3(2.1, 0.98 + i * 0.045, -3.15), china)
+	# Paper lanterns along the awning.
+	for i in 6:
+		var at := Vector3(-3.0 + i * 1.2, 2.56, -1.2)
+		add_cylinder(stall, 0.13, 0.26, at, Color(0.85, 0.2, 0.1) if i % 2 == 0 else Color(0.9, 0.55, 0.15), 1.1, 10)
+		add_cylinder(stall, 0.07, 0.04, at + Vector3(0, 0.15, 0), IRON)
+	# The clock's face, behind the time on the wall.
+	add_box(stall, Vector3(0.8, 0.5, 0.04), Vector3(2.5, 2.2, -3.4), Color(0.12, 0.08, 0.05))
+	add_box(stall, Vector3(0.7, 0.4, 0.05), Vector3(2.5, 2.2, -3.39), Color(0.75, 0.72, 0.62))
 	return stall
 
 

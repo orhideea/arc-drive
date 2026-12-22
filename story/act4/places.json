@@ -6,22 +6,14 @@
   "reach": "door",
   "door": {
    "at": [
-    -16,
+    -17.2,
     0.15,
-    16.3
+    16.2
    ],
    "color": "#5a3318",
    "sign": "",
    "prompt": "Sit down at Auntie Shu's",
    "seat": true
-  },
-  "counter": {
-   "at": [0, 0, -1.5],
-   "height": 1.16,
-   "stools": [-2, -1, 0, 1, 2],
-   "steps": ["noodle_stall"],
-   "diners": {"guild_worker": 2, "miner": -1},
-   "bowls": [-2, 0, 1]
   },
   "open": {
    "steps": [
@@ -104,7 +96,7 @@
      1.13,
      -2
     ],
-    "color": "#d8c8a8",
+    "color": "#8a6440",
     "solid": false
    },
    {
@@ -118,22 +110,7 @@
      2.8,
      -2.5
     ],
-    "color": "#ffb040",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     1.2,
-     0.5,
-     0.7
-    ],
-    "at": [
-     -1.8,
-     1.4,
-     -2.3
-    ],
-    "color": "#e8e4dc",
+    "color": "#5a1c18",
     "solid": false
    },
    {
@@ -152,19 +129,12 @@
     "solid": false
    },
    {
-    "box": [
-     0.5,
-     0.5,
-     0.05
-    ],
+    "kind": "noodle_counter",
     "at": [
-     2.5,
-     2.2,
-     -3.4
-    ],
-    "color": "#f0e8d0",
-    "glow": true,
-    "solid": false
+     0,
+     0,
+     0
+    ]
    },
    {
     "box": [
@@ -279,16 +249,12 @@
     "id": "rook",
     "scene": "rook",
     "at": [
-     1,
-     0.2,
-     -1.23
+     2.9,
+     0,
+     -0.2
     ],
-    "yaw": 0,
-    "pose": "Sitting_Talking",
-    "eats": true,
-    "set": {
-     "bring_chair": false
-    },
+    "yaw": 200,
+    "pose": "Idle_Talking",
     "steps": [
      "noodle_stall"
     ],
@@ -301,13 +267,12 @@
     "id": "customer",
     "scene": "puppet",
     "at": [
-     -2,
-     0.2,
-     -1.23
+     -1.0,
+     0.3,
+     -1.18
     ],
     "yaw": 0,
     "pose": "Sitting_Idle",
-    "eats": true,
     "steps": [
      "noodle_stall"
     ],
@@ -342,7 +307,7 @@
    },
    {
     "at": [
-     -2,
+     -1.0,
      1.2,
      -0.6
     ],
@@ -368,14 +333,9 @@
    },
    {
     "at": [
-     0,
+     0.6,
      1.1,
-     -0.8
-    ],
-    "sit": [
-     0,
-     0.2,
-     -1.23
+     -1.4
     ],
     "prompt": "Finish your noodles",
     "lines": [

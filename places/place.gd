@@ -400,6 +400,9 @@ func add_prop(prop: Dictionary) -> void:
 		add_child(car)
 		car.position = to_vector(prop.at)
 		car.rotation.y = deg_to_rad(prop.get("yaw", 0.0))
+	elif prop.has("kind"):
+		# A piece of furnishing built by the cutscene props, such as a noodle counter.
+		add_child(PROPS.make(prop))
 	elif prop.has("grid"):
 		# A block of the same box repeated: rows of headstones, a row of lights.
 		for column in prop.count[0]:

@@ -74,7 +74,7 @@
       "pose": "Idle_Lantern"
      },
      {
-      "who": "miner",
+      "who": "miner_woman",
       "at": [
        2.4,
        -1.5,
@@ -87,7 +87,7 @@
       "pose": "Mining"
      },
      {
-      "who": "miner",
+      "who": "miner_old",
       "at": [
        0.6,
        -1.5,
@@ -156,7 +156,7 @@
       "pose": "Interact"
      },
      {
-      "who": "miner",
+      "who": "miner_woman",
       "at": [
        -1.6,
        0,
@@ -169,7 +169,7 @@
       "pose": "Mining"
      },
      {
-      "who": "miner",
+      "who": "miner_old",
       "at": [
        1.2,
        0,
@@ -182,7 +182,7 @@
       "pose": "Idle_Lantern"
      },
      {
-      "who": "miner",
+      "who": "guild_woman",
       "at": [
        -0.6,
        0,
@@ -251,7 +251,7 @@
       "pose": "Push"
      },
      {
-      "who": "guild",
+      "who": "guild_elder",
       "at": [
        4,
        0,
@@ -264,7 +264,7 @@
       "pose": "Mining"
      },
      {
-      "who": "guild",
+      "who": "guild_woman",
       "at": [
        -3,
        0,
@@ -277,7 +277,7 @@
       "pose": "Walk_Carry"
      },
      {
-      "who": "guild",
+      "who": "miner_old",
       "at": [
        7.5,
        0,
@@ -290,7 +290,7 @@
       "pose": "Interact"
      },
      {
-      "who": "guild",
+      "who": "neighbor_woman",
       "at": [
        12.5,
        0,
@@ -303,7 +303,7 @@
       "pose": "Surprise"
      },
      {
-      "who": "guild",
+      "who": "neighbor_man",
       "at": [
        -12.5,
        0,
@@ -723,7 +723,7 @@
       "pose": "Idle_No"
      },
      {
-      "who": "father",
+      "who": "neighbor_man",
       "at": [
        3.8,
        0,
@@ -762,7 +762,7 @@
       "pose": "Push"
      },
      {
-      "who": "guild",
+      "who": "guild_elder",
       "at": [
        -2.2,
        0,
@@ -844,7 +844,7 @@
       "pose": "Interact"
      },
      {
-      "who": "miner",
+      "who": "miner_woman",
       "at": [
        -1.4,
        0,
@@ -901,6 +901,7 @@
      ]
     ],
     "mood": "lab",
+    "exposure": 0.6,
     "props": [
      {
       "kind": "lab",
@@ -926,7 +927,7 @@
       "pose": "Interact"
      },
      {
-      "who": "scientist",
+      "who": "scientist_woman",
       "at": [
        3.5,
        0,
@@ -939,7 +940,7 @@
       "pose": "Counter_Idle"
      },
      {
-      "who": "scientist",
+      "who": "scientist_old",
       "at": [
        -4.2,
        0,
@@ -952,7 +953,7 @@
       "pose": "Interact"
      },
      {
-      "who": "scientist",
+      "who": "diner_eye",
       "at": [
        6.5,
        0,
@@ -1047,7 +1048,7 @@
       "pose": "Idle_FoldArms"
      },
      {
-      "who": "scientist",
+      "who": "scientist_woman",
       "at": [
        -4,
        0,
@@ -1481,7 +1482,7 @@
       "scale": 0.6
      },
      {
-      "who": "child",
+      "who": "child_girl",
       "at": [
        -0.5,
        0,
@@ -2360,7 +2361,7 @@
       "scale": 0.6
      },
      {
-      "who": "child",
+      "who": "child_girl",
       "at": [
        7.6,
        0.35,
@@ -2754,14 +2755,14 @@
     "set": "circuit",
     "camera": [
      [
-      54.6,
-      1.65,
-      -10.4
+      53.6,
+      2.5,
+      -10.9
      ],
      [
-      52.8,
-      1.45,
-      -12.6
+      52.2,
+      1.1,
+      -12.7
      ]
     ],
     "mood": "night",
@@ -2782,16 +2783,17 @@
      {
       "who": "jax",
       "at": [
-       51.7,
-       0.5,
+       51.95,
+       0.56,
        -12.6
       ],
       "look": [
        53,
        -12.6
       ],
-      "pose": "GroundSit_Idle",
-      "scale": 0.75
+      "pose": "Sitting_Idle",
+      "scale": 0.75,
+      "chair": false
      }
     ],
     "props": [
@@ -2808,12 +2810,12 @@
       "kind": "box",
       "at": [
        51.7,
-       0.25,
+       0.45,
        -12.6
       ],
       "size": [
        0.6,
-       0.5,
+       0.9,
        0.6
       ],
       "color": "#5a4a30"
@@ -3281,7 +3283,7 @@
       "pose": "Sprint"
      },
      {
-      "who": "marshal",
+      "who": "marshal_woman",
       "at": [
        58,
        0,
@@ -7023,6 +7025,7 @@
     "tags": [],
     "lines": [],
     "map_labels": [],
+    "exposure": 0.6,
     "camera": [
      [
       -15.8,
@@ -7672,6 +7675,7 @@
      ]
     ],
     "lights": "lamp",
+    "exposure": 0.7,
     "cast": [
      {
       "who": "jax",
@@ -8503,7 +8507,7 @@
        2.2,
        -10.8
       ],
-      "pose": "GroundSit_Idle"
+      "pose": "Sitting_Idle"
      },
      {
       "who": "jax",
@@ -10188,7 +10192,7 @@
       "scale": 0.6
      },
      {
-      "who": "child",
+      "who": "child_girl",
       "at": [
        1.6,
        0,
@@ -10202,7 +10206,7 @@
       "scale": 0.6
      },
      {
-      "who": "child",
+      "who": "child_boy",
       "at": [
        2.7,
        0,
@@ -10216,7 +10220,7 @@
       "scale": 0.6
      },
      {
-      "who": "child",
+      "who": "child_tall",
       "at": [
        3.8,
        0,
@@ -10967,6 +10971,7 @@
     "lights": "lamp",
     "core": "dark",
     "cameras": "white",
+    "exposure": 0.7,
     "cast": [
      {
       "who": "jax",
@@ -11044,35 +11049,46 @@
     "video": true,
     "camera": [
      [
-      6.2,
+      5.0,
       1.8,
-      -8.7
+      -8.6
      ],
      [
-      7.1,
-      1.15,
-      -9.7
+      6.8,
+      1.1,
+      -10.0
      ]
     ],
     "lights": "lamp",
     "core": "dark",
     "cameras": "white",
+    "exposure": 0.8,
     "cast": [
      {
       "who": "jax",
       "at": [
-       6.3,
-       0.3,
-       -10.5
+       6.46,
+       0.5,
+       -10.1
       ],
       "look": [
        7.1,
        -9.6
       ],
-      "pose": "Interact"
+      "pose": "Sitting_Talking",
+      "chair": false
      }
     ],
     "props": [
+     {
+      "kind": "stool",
+      "at": [
+       6.2,
+       0.3,
+       -10.3
+      ],
+      "height": 0.65
+     },
      {
       "kind": "light",
       "at": [
@@ -11081,7 +11097,7 @@
        -9.3
       ],
       "color": "#ffb040",
-      "energy": 1.5,
+      "energy": 1.0,
       "range": 2.0
      }
     ]
@@ -11114,35 +11130,46 @@
     "video": true,
     "camera": [
      [
-      6.5,
-      1.5,
-      -9.0
+      5.6,
+      1.7,
+      -8.6
      ],
      [
-      7.1,
-      1.15,
-      -9.7
+      7.0,
+      1.1,
+      -9.9
      ]
     ],
     "lights": "lamp",
     "core": "dark",
     "cameras": "white",
+    "exposure": 0.4,
     "cast": [
      {
       "who": "jax",
       "at": [
-       6.3,
-       0.3,
-       -10.5
+       6.46,
+       0.5,
+       -10.1
       ],
       "look": [
        7.1,
        -9.6
       ],
-      "pose": "Interact"
+      "pose": "Sitting_Idle",
+      "chair": false
      }
     ],
     "props": [
+     {
+      "kind": "stool",
+      "at": [
+       6.2,
+       0.3,
+       -10.3
+      ],
+      "height": 0.65
+     },
      {
       "kind": "light",
       "at": [
@@ -11151,7 +11178,7 @@
        -9.3
       ],
       "color": "#ffb040",
-      "energy": 3.0,
+      "energy": 2.0,
       "range": 2.5
      },
      {
