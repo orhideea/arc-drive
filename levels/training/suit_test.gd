@@ -17,7 +17,7 @@ const STEPS := [
 		"line": "KESTREL: Heavies are slow, but they stagger. When a target staggers, it reels back.", "until": "staggered"},
 	{"prompt": "[E]  Grab. Finish the staggered dummy.",
 		"line": "ROOK: Oh, that's horrible. Do it again.", "until": "grabbed"},
-	{"prompt": "[Space]  Dodge. When the broom glows, dodge through the swing. Twice.",
+	{"prompt": "[Shift]  Dodge. When the broom glows, dodge through the swing. Twice.",
 		"line": "KESTREL: When something glows before it swings, that's your warning. Dodge through it. You can't be hit mid-dodge.",
 		"until": "dodged", "count": 2},
 	{"prompt": "[F] or [L]  Parry. Tap it just before the broom hits.",

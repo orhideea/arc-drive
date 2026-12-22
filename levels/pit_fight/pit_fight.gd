@@ -58,7 +58,6 @@ static func set_up_place_fight(scene: Node3D, place_id: String, start: Vector3, 
 	fight_player.add_child(fighter_node)
 	fight_player.position = start
 	fight_player.rotation.y = facing
-	fight_player.space_dodges = true
 	scene.add_child(fight_player)
 	# Nothing can be used mid-fight.
 	fight_player.get_node("Reach").collision_mask = 0

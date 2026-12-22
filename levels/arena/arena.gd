@@ -80,7 +80,6 @@ static func set_up_suit_fight(scene: Node3D, start: Vector3, facing: float) -> P
 	scene.add_child(street)
 	# Nothing in the garage can be used mid-fight.
 	suit_player.get_node("Reach").collision_mask = 0
-	suit_player.space_dodges = true
 	var camera := street.get_node("ChaseCamera")
 	camera.follow_facing_always = true
 	camera.recenter_delay = 0.6
@@ -135,7 +134,7 @@ func next_wave() -> void:
 			Messages.show_tip("fight_vey", "PARRY THE CLAMP [F] or [L]. It locks for a moment. Punish it.")
 			Messages.say("KESTREL: That arm hits like a truck. Parry it, then hit him while it's stuck.")
 	if wave == 0:
-		Messages.show_tip("fight_dodge", "When an enemy glows, press [Space] to dodge. You can't be hit mid-dodge.")
+		Messages.show_tip("fight_dodge", "When an enemy glows, press [Shift] to dodge. You can't be hit mid-dodge.")
 	elif wave == 1:
 		Messages.show_tip("fight_parry", "Tap [F] or [L] just before a hit lands to parry.")
 

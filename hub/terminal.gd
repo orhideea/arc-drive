@@ -1,8 +1,8 @@
 extends Control
 ## A typed-command puzzle on Kestrel's terminal. The puzzle itself (its steps, answers,
 ## hints and replies) is data in story/puzzles.json, so later acts can add puzzles
-## without new code. The player can type ASK for a hint, a hint bar always shows the
-## next command to try, and after three misses Kestrel offers to do the step.
+## without new code. The player can type ASK for a hint, after three misses
+## Kestrel offers to do the step. The command to try shows after either.
 
 signal closed
 
@@ -92,7 +92,12 @@ func print_lines(lines: Array) -> void:
 
 
 func update_hint() -> void:
-	hint.text = "" if is_finished() else "Try: %s        (stuck? type ASK)" % current_step().try
+	if is_finished():
+		hint.text = ""
+	elif asks > 0 or misses >= MISSES_BEFORE_OFFER:
+		hint.text = "Try: %s" % current_step().try
+	else:
+		hint.text = "Stuck? Type ASK."
 
 
 func _on_text_submitted(text: String) -> void:
@@ -156,6 +161,7 @@ func count_miss() -> void:
 	if is_finished():
 		return
 	misses += 1
+	update_hint()
 	if misses >= MISSES_BEFORE_OFFER and not offered_help:
 		offered_help = true
 		print_lines(["KESTREL: Want me to take this one? Type YES, or keep trying."])
@@ -170,6 +176,7 @@ func ask_kestrel() -> void:
 	if asks < hints.size():
 		print_lines(["KESTREL: " + hints[asks]])
 		asks += 1
+		update_hint()
 	else:
 		print_lines(["KESTREL: I'll type it."])
 		print_line("> " + current_step().accept[0], "#9aa4b0")

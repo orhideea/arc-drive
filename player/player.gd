@@ -16,8 +16,6 @@ var can_move := true
 var dodge_time_left := 0.0
 var dodge_cooldown_left := 0.0
 var dodge_direction := Vector3.ZERO
-## In the suit fight, Space dodges instead of jumping, so every move is under the left hand.
-var space_dodges := false
 var nearest_interactable: Interactable
 var start_position := Vector3.ZERO
 
@@ -45,14 +43,13 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, target_velocity.z, acceleration * run_speed * delta)
 
 	if is_on_floor():
-		if not busy and not space_dodges and Input.is_action_just_pressed("jump"):
+		if not busy and Input.is_action_just_pressed("jump"):
 			velocity.y = jump_velocity
 			model.play_action("Jump_Start", 0.05, 1.5)
 	else:
 		velocity.y -= gravity * delta
 
-	var dodge_pressed := Input.is_action_just_pressed("dodge") or (space_dodges and Input.is_action_just_pressed("jump"))
-	if not busy and dodge_pressed and dodge_cooldown_left <= 0.0:
+	if not busy and Input.is_action_just_pressed("dodge") and dodge_cooldown_left <= 0.0:
 		start_dodge(direction)
 
 	move_and_slide()
@@ -61,7 +58,8 @@ func _physics_process(delta: float) -> void:
 		global_position = start_position
 		velocity = Vector3.ZERO
 
-	if direction != Vector3.ZERO:
+	# A side or back dodge keeps the way Jax was facing.
+	if direction != Vector3.ZERO and not is_dodging():
 		face_towards(direction, delta)
 	var flat_speed := Vector2(velocity.x, velocity.z).length()
 	model.animate(flat_speed, is_on_floor(), delta)
@@ -93,13 +91,19 @@ func get_facing() -> Vector3:
 	return -model.global_basis.z
 
 
+## Dodges the way the player is pressing, or straight back with nothing held.
 func start_dodge(direction: Vector3) -> void:
-	dodge_direction = direction if direction != Vector3.ZERO else get_facing()
-	dodge_direction = dodge_direction.normalized()
+	dodge_direction = direction.normalized() if direction != Vector3.ZERO else -get_facing()
 	dodge_time_left = dodge_duration
 	dodge_cooldown_left = dodge_cooldown
-	face_towards(dodge_direction, 1.0)
-	model.play_action("Roll", 0.05, 1.6)
+	# Positive angles are to Jax's left.
+	var angle := get_facing().signed_angle_to(dodge_direction, Vector3.UP)
+	if absf(angle) < PI / 4.0:
+		model.play_action("Roll", 0.05, 1.6)
+	elif absf(angle) > PI * 3.0 / 4.0:
+		model.play_action("BackFlip", 0.05, 2.5)
+	else:
+		model.play_action("Dodge_Left" if angle > 0.0 else "Dodge_Right", 0.05, 1.6)
 
 
 func is_dodging() -> bool:
