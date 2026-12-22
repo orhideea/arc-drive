@@ -1,5 +1,6 @@
 extends Node3D
 const Surfaces := preload("res://materials/surfaces.gd")
+const City := preload("res://hub/kettle_city.gd")
 ## Dresses Kettle Street and Jax's garage on top of hub.tscn.
 ##
 ## The Kettle is a whole city underground, built in one giant tunnel: its roof is the
@@ -33,9 +34,6 @@ const TUNNEL_NORTH := -230.0
 const TUNNEL_SOUTH := 250.0
 const TUNNEL_END := 480.0
 const TUNNEL_ROOF := 130.0
-## The part of the tunnel floor Kettle Street's own buildings stand on. The rest of the city
-## is built around it, out of reach.
-const DISTRICT := Rect2(-100.0, -26.0, 200.0, 78.0)
 ## The two ends of the walkable street.
 const STREET_END := 62.0
 ## Ladders up to the Crown's sewers, each sealed by Helix: [x, z]. The one in the back court
@@ -164,93 +162,12 @@ func build_tunnel() -> void:
 		run.rotation.z = PI / 2.0
 		shadowless(run)
 
-	add_city()
+	add_child(City.new())
 	add_street_ends()
 	for mouth: Array in [[Vector3(-TUNNEL_END, 0, 20), 90.0, 40.0], [Vector3(TUNNEL_END, 0, -60), -90.0, 40.0],
 			[Vector3(-260, 0, TUNNEL_NORTH), 0.0, 30.0], [Vector3(150, 0, TUNNEL_NORTH), 0.0, 30.0],
 			[Vector3(-120, 0, TUNNEL_SOUTH), 180.0, 30.0], [Vector3(300, 0, TUNNEL_SOUTH), 180.0, 30.0]]:
 		add_side_tunnel(mouth[0], mouth[1], mouth[2])
-
-
-## The rest of the Kettle, beyond the street: blocks of flats and workshops on the tunnel
-## floor, and more stacked on ledges up the tunnel walls, lit windows fading into the haze.
-## None of it can be reached, so it has no collision and is drawn as a few big batches.
-func add_city() -> void:
-	var dice := RandomNumberGenerator.new()
-	dice.seed = 2077
-	var looks := [Color(1, 0.75, 0.45), Color(0.6, 0.8, 1), Color(1, 0.4, 0.75)]
-	var blocks: Array = [[], [], []]
-	# On the floor: one building in each 26 metre plot, taller towards the walls.
-	var x := -TUNNEL_END + 15.0
-	while x < TUNNEL_END - 10.0:
-		var z := TUNNEL_NORTH + 15.0
-		while z < TUNNEL_SOUTH - 10.0:
-			var plot := Rect2(x - 13, z - 13, 26, 26)
-			if not plot.intersects(DISTRICT):
-				var toward_wall := minf(absf(z - 10.0) / 240.0, 1.0)
-				var height := dice.randf_range(18, 40) + toward_wall * dice.randf_range(10, 50)
-				var footprint := Vector2(dice.randf_range(14, 22), dice.randf_range(14, 22))
-				blocks[dice.randi() % 3].append(Transform3D(Basis.from_scale(Vector3(footprint.x, height, footprint.y)), Vector3(x, height / 2.0, z)))
-			z += 26.0
-		x += 26.0
-	# Ledges up the long walls, each with its own row of buildings: the city climbs the tunnel.
-	var ledge := paint(Color(0.16, 0.16, 0.18))
-	for wall_z: float in [TUNNEL_NORTH, TUNNEL_SOUTH]:
-		var inward := 1.0 if wall_z < 0 else -1.0
-		for tier in 3:
-			var top := 32.0 + tier * 28.0
-			var depth := 34.0 - tier * 8.0
-			shadowless(box(self, Vector3(TUNNEL_END * 2.0, 2.0, depth), Vector3(0, top - 1.0, wall_z + inward * depth / 2.0), ledge))
-			var along := -TUNNEL_END + 10.0
-			while along < TUNNEL_END - 10.0:
-				var size := Vector3(dice.randf_range(10, 18), dice.randf_range(10, 22), dice.randf_range(8, depth - 4))
-				var at := Vector3(along, top + size.y / 2.0, wall_z + inward * (size.z / 2.0 + 1.0))
-				blocks[dice.randi() % 3].append(Transform3D(Basis.from_scale(size), at))
-				along += size.x + dice.randf_range(1, 6)
-	for i in 3:
-		var mesh := BoxMesh.new()
-		mesh.material = window_material(looks[i], i)
-		var batch := MultiMesh.new()
-		batch.transform_format = MultiMesh.TRANSFORM_3D
-		batch.mesh = mesh
-		batch.instance_count = blocks[i].size()
-		for k in blocks[i].size():
-			batch.set_instance_transform(k, blocks[i][k])
-		var instance := MultiMeshInstance3D.new()
-		instance.multimesh = batch
-		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(instance)
-
-
-## Dark concrete with rows of windows, some lit in `color`. The windows are laid out in
-## the world's own metres, so a stretched box still has windows of the same size.
-func window_material(color: Color, seed_number: int) -> StandardMaterial3D:
-	var dice := RandomNumberGenerator.new()
-	dice.seed = seed_number
-	var wall := Image.create(64, 64, false, Image.FORMAT_RGB8)
-	var glow := Image.create(64, 64, false, Image.FORMAT_RGB8)
-	wall.fill(Color(0.1, 0.1, 0.11))
-	glow.fill(Color.BLACK)
-	for column in 8:
-		for row in 8:
-			var lit := dice.randf() < 0.45
-			for px in range(column * 8 + 2, column * 8 + 6):
-				for py in range(row * 8 + 2, row * 8 + 7):
-					wall.set_pixel(px, py, Color(0.04, 0.04, 0.05))
-					if lit:
-						glow.set_pixel(px, py, Color.WHITE)
-	var material := StandardMaterial3D.new()
-	material.albedo_texture = ImageTexture.create_from_image(wall)
-	material.emission_enabled = true
-	material.emission_texture = ImageTexture.create_from_image(glow)
-	material.emission = color
-	material.emission_energy_multiplier = 1.6
-	material.uv1_triplanar = true
-	material.uv1_world_triplanar = true
-	# One copy of the picture is 24 metres: eight windows of three metres each way.
-	material.uv1_scale = Vector3.ONE / 24.0
-	material.roughness = 0.9
-	return material
 
 
 ## Where the walkable street stops at each end: the road carries on past Helix's barrier,
@@ -271,7 +188,7 @@ func add_street_ends() -> void:
 	for side: float in [-1.0, 1.0]:
 		# The road carries on out of reach, to a block across the road.
 		shadowless(box(self, Vector3(40, 0.1, 24), Vector3(side * 82.0, -0.02, 8), paint(Color(0.1, 0.1, 0.11))))
-		shadowless(box(self, Vector3(16, 34, 44), Vector3(side * 104.0, 17, 8), window_material(AMBER, 7)))
+		shadowless(box(self, Vector3(16, 34, 44), Vector3(side * 104.0, 17, 8), City.window_material([AMBER, CYAN, AMBER, MAGENTA], 7)))
 		# Rubble and a construction fence past the barrier, so the closed road looks closed.
 		var rubble := paint(Color(0.24, 0.22, 0.2))
 		var dice := RandomNumberGenerator.new()
@@ -421,6 +338,8 @@ func add_sealed_ladder(x: float, z: float) -> void:
 	var hoop := TorusMesh.new()
 	hoop.inner_radius = 0.45
 	hoop.outer_radius = 0.5
+	hoop.rings = 12
+	hoop.ring_segments = 4
 	hoop.material = iron
 	var hoops: Array[Vector3] = []
 	y = 4.0

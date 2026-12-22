@@ -211,13 +211,6 @@ size = Vector3(1.5, 0.06, 0.1)
 [sub_resource type="BoxShape3D" id="BoxShape_27"]
 size = Vector3(20.64, 28, 16.62)
 
-[sub_resource type="BoxMesh" id="BoxMesh_28"]
-material = ExtResource("mat_concrete")
-size = Vector3(140, 1.2, 12)
-
-[sub_resource type="BoxShape3D" id="BoxShape_28"]
-size = Vector3(140, 1.2, 12)
-
 [sub_resource type="BoxMesh" id="BoxMesh_29"]
 material = ExtResource("mat_concrete")
 size = Vector3(1.6, 10.5, 1.6)
@@ -245,118 +238,6 @@ size = Vector3(1.6, 10.5, 1.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape_32"]
 size = Vector3(1.6, 10.5, 1.6)
-
-[sub_resource type="BoxMesh" id="BoxMesh_33"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_34"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_35"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_36"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_37"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_38"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_39"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_40"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_41"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_42"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_43"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_44"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_45"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_46"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_47"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_48"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_49"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_50"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_51"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_52"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_53"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_54"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_55"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_56"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_57"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_58"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_59"]
-material = SubResource("GlowCyan")
-size = Vector3(4, 0.1, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_60"]
-material = SubResource("GlowMagenta")
-size = Vector3(4, 0.1, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_61"]
 material = ExtResource("mat_concrete")
@@ -752,6 +633,8 @@ emission = Color(1, 0.35, 0.2, 1)
 emission_energy_multiplier = 3.0
 
 [sub_resource type="SphereMesh" id="LanternMesh"]
+radial_segments = 10
+rings = 5
 material = SubResource("LanternGlow")
 radius = 0.18
 height = 0.4
@@ -2113,15 +1996,6 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 5, 9.9, 20.05)
 [node name="ACUnit7" parent="Buildings" instance=ExtResource("29_r")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 30, 3.5, 20.05)
 
-[node name="OverpassDeck" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 11, 8)
-
-[node name="Shape" type="CollisionShape3D" parent="OverpassDeck"]
-shape = SubResource("BoxShape_28")
-
-[node name="Mesh" type="MeshInstance3D" parent="OverpassDeck"]
-mesh = SubResource("BoxMesh_28")
-
 [node name="OverpassPillar10" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -40, 5.25, 15.5)
 
@@ -2157,118 +2031,6 @@ shape = SubResource("BoxShape_32")
 
 [node name="Mesh" type="MeshInstance3D" parent="OverpassPillar96"]
 mesh = SubResource("BoxMesh_32")
-
-[node name="DeckLight5" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -65, 10.35, 3)
-mesh = SubResource("BoxMesh_33")
-
-[node name="DeckLightB5" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -65, 10.35, 13)
-mesh = SubResource("BoxMesh_34")
-
-[node name="DeckLight15" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -55, 10.35, 3)
-mesh = SubResource("BoxMesh_35")
-
-[node name="DeckLightB15" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -55, 10.35, 13)
-mesh = SubResource("BoxMesh_36")
-
-[node name="DeckLight25" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -45, 10.35, 3)
-mesh = SubResource("BoxMesh_37")
-
-[node name="DeckLightB25" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -45, 10.35, 13)
-mesh = SubResource("BoxMesh_38")
-
-[node name="DeckLight35" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -35, 10.35, 3)
-mesh = SubResource("BoxMesh_39")
-
-[node name="DeckLightB35" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -35, 10.35, 13)
-mesh = SubResource("BoxMesh_40")
-
-[node name="DeckLight45" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -25, 10.35, 3)
-mesh = SubResource("BoxMesh_41")
-
-[node name="DeckLightB45" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -25, 10.35, 13)
-mesh = SubResource("BoxMesh_42")
-
-[node name="DeckLight55" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15, 10.35, 3)
-mesh = SubResource("BoxMesh_43")
-
-[node name="DeckLightB55" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15, 10.35, 13)
-mesh = SubResource("BoxMesh_44")
-
-[node name="DeckLight65" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 10.35, 3)
-mesh = SubResource("BoxMesh_45")
-
-[node name="DeckLightB65" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 10.35, 13)
-mesh = SubResource("BoxMesh_46")
-
-[node name="DeckLight75" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 10.35, 3)
-mesh = SubResource("BoxMesh_47")
-
-[node name="DeckLightB75" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 10.35, 13)
-mesh = SubResource("BoxMesh_48")
-
-[node name="DeckLight85" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15, 10.35, 3)
-mesh = SubResource("BoxMesh_49")
-
-[node name="DeckLightB85" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15, 10.35, 13)
-mesh = SubResource("BoxMesh_50")
-
-[node name="DeckLight95" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 25, 10.35, 3)
-mesh = SubResource("BoxMesh_51")
-
-[node name="DeckLightB95" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 25, 10.35, 13)
-mesh = SubResource("BoxMesh_52")
-
-[node name="DeckLight105" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 35, 10.35, 3)
-mesh = SubResource("BoxMesh_53")
-
-[node name="DeckLightB105" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 35, 10.35, 13)
-mesh = SubResource("BoxMesh_54")
-
-[node name="DeckLight115" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 45, 10.35, 3)
-mesh = SubResource("BoxMesh_55")
-
-[node name="DeckLightB115" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 45, 10.35, 13)
-mesh = SubResource("BoxMesh_56")
-
-[node name="DeckLight125" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 55, 10.35, 3)
-mesh = SubResource("BoxMesh_57")
-
-[node name="DeckLightB125" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 55, 10.35, 13)
-mesh = SubResource("BoxMesh_58")
-
-[node name="DeckLight135" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 65, 10.35, 3)
-mesh = SubResource("BoxMesh_59")
-
-[node name="DeckLightB135" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 65, 10.35, 13)
-mesh = SubResource("BoxMesh_60")
 
 [node name="OverpassGlowA" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -20, 9, 8)

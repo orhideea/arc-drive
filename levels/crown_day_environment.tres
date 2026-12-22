@@ -1,8 +1,8 @@
 [gd_resource type="Environment" format=3]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_day"]
-sky_top_color = Color(0.22, 0.48, 0.9, 1)
-sky_horizon_color = Color(0.78, 0.88, 0.98, 1)
+sky_top_color = Color(0.09, 0.32, 0.78, 1)
+sky_horizon_color = Color(0.62, 0.8, 0.97, 1)
 ground_bottom_color = Color(0.55, 0.6, 0.66, 1)
 ground_horizon_color = Color(0.78, 0.88, 0.98, 1)
 sun_angle_max = 20.0
@@ -15,15 +15,15 @@ sky_material = SubResource("SkyMaterial_day")
 background_mode = 2
 sky = SubResource("Sky_day")
 ambient_light_source = 3
-ambient_light_energy = 1.0
+ambient_light_energy = 0.8
 reflected_light_source = 2
 tonemap_mode = 3
-tonemap_white = 6.0
+tonemap_white = 8.0
 ssr_enabled = true
 glow_enabled = true
-glow_intensity = 0.6
-glow_bloom = 0.05
+glow_intensity = 0.4
+glow_bloom = 0.0
 fog_enabled = true
-fog_light_color = Color(0.8, 0.88, 0.97, 1)
-fog_density = 0.0012
-fog_sky_affect = 0.3
+fog_light_color = Color(0.62, 0.78, 0.96, 1)
+fog_density = 0.00035
+fog_sky_affect = 0.0

@@ -325,7 +325,7 @@ func build_room() -> void:
 	var ground := add_box(Vector3(size.x, 0.2, size.z), Vector3(0, -0.1, 0), floor_color)
 	var floor_look := Surfaces.tinted(floor_surface(floor_color, outdoor), floor_color)
 	if outdoor and in_crown:
-		floor_look = Surfaces.tinted(Surfaces.WHITE_PANEL, Color(0.86, 0.88, 0.9))
+		floor_look = Surfaces.tinted(Surfaces.WHITE_PANEL, Color(0.76, 0.79, 0.83))
 	ground.get_node("Mesh").mesh.material = floor_look
 	var height := WALL_HEIGHT if outdoor else size.y
 	var wall_color := Color.html(data.get("walls", "#000000"))
@@ -348,7 +348,7 @@ func build_room() -> void:
 func add_sun(outdoor: bool) -> void:
 	var sun := DirectionalLight3D.new()
 	sun.light_color = Color(1, 0.96, 0.88)
-	sun.light_energy = 1.4 if outdoor else 0.5
+	sun.light_energy = 1.2 if outdoor else 0.5
 	sun.shadow_enabled = outdoor
 	sun.rotation_degrees = Vector3(-55, 35, 0)
 	add_child(sun)

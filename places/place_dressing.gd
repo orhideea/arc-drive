@@ -1,5 +1,6 @@
 extends RefCounted
 const Surfaces := preload("res://materials/surfaces.gd")
+const CrownCity := preload("res://places/crown_city.gd")
 ## Set dressing for a place, so its rooms and yards are more than bare boxes.
 ##
 ## Every room gets skirting, a cornice, a vent and a cable conduit. On top of that, the
@@ -15,8 +16,8 @@ const Surfaces := preload("res://materials/surfaces.gd")
 ##   "street"      outdoors: kerbs, puddles, street lamps and lit buildings past the edges
 ##   "cemetery"    outdoors: a stone wall with iron railings, trees and the city beyond
 ##   "sky"         outdoors, high up: railings, and towers rising out of the drop all round
-##   "crown"       up in the Crown: daylight through tall windows indoors; outdoors, white
-##                 glass towers in every direction, a city far bigger than the Kettle
+##   "crown"       up in the Crown: daylight through tall windows indoors; outdoors, the
+##                 white and glass city of places/crown_city.gd in every direction
 ## Outdoor places with no list get "street".
 ##
 ## Things that stand on the floor keep clear of the place's props, people and spots, and
@@ -418,45 +419,9 @@ func add_sky() -> void:
 
 func add_crown() -> void:
 	if data.get("outdoor", false):
-		add_crown_towers()
+		place.add_child(CrownCity.new(half, data.dressing.has("sky")))
 	else:
 		add_daylight_windows()
-
-
-## Clean glass towers with white bands and crystal spires on every side. A high place sees
-## them rising from 300 metres below; on the ground they stand on white paving.
-func add_crown_towers() -> void:
-	var is_high: bool = data.dressing.has("sky")
-	if not is_high:
-		add_apron(Surfaces.tinted(Surfaces.WHITE_PANEL, Color(0.86, 0.88, 0.9)))
-	var base := -320.0 if is_high else -0.2
-	var looks := [PROPS.glass(Color(0.78, 0.88, 0.97)), PROPS.glass(Color(0.88, 0.93, 0.98)), PROPS.glass(Color(0.72, 0.84, 0.95))]
-	var bands: Array[Transform3D] = []
-	var spires: Array[Transform3D] = []
-	var reach := maxf(half.x, half.z)
-	for i in 48:
-		var angle := dice.randf() * TAU
-		var distance := reach + dice.randf_range(25.0, 400.0)
-		var width := dice.randf_range(16.0, 40.0)
-		var top := dice.randf_range(-40.0, 220.0) if is_high else dice.randf_range(60.0, 380.0)
-		var x := cos(angle) * distance
-		var z := sin(angle) * distance
-		box(Vector3(width, top - base, width), Vector3(x, (top + base) / 2.0, z), looks[i % looks.size()])
-		var band_y := base + 30.0
-		while band_y < top:
-			bands.append(Transform3D(Basis.from_scale(Vector3(width + 0.6, 0.8, width + 0.6)), Vector3(x, band_y, z)))
-			band_y += 30.0
-		var spire_height := (top - base) * 0.15
-		var spire_basis := Basis(Vector3.UP, PI / 4.0).scaled(Vector3(width, spire_height, width))
-		spires.append(Transform3D(spire_basis, Vector3(x, top + spire_height / 2.0, z)))
-	var band := BoxMesh.new()
-	repeats(band, Surfaces.WHITE_PANEL, bands)
-	var spire := CylinderMesh.new()
-	spire.top_radius = 0.0
-	spire.bottom_radius = 0.7
-	spire.height = 1.0
-	spire.radial_segments = 4
-	repeats(spire, glow(Color(0.9, 0.95, 1), 0.4), spires)
 
 
 ## A row of tall windows down one long wall, bright with the daylight outside.

@@ -218,13 +218,9 @@ for i in range(46):
     scale = random.uniform(1.6, 4.5)
     place(f"Tower{i+1}", "Skyline", random.choice(kinds), (math.cos(a) * d, 0, 8 + math.sin(a) * d), yaw=-a - math.pi / 2, scale=scale)
 
-# Overpass above the street
-box("OverpassDeck", ".", (140, 1.2, 12), (0, 11, 8), "Concrete")
+# Pillars of the bridges over the street, which hub/kettle_city.gd builds
 for x in (-40, -12, 22, 46):
     box(f"OverpassPillar{x+50}", ".", (1.6, 10.5, 1.6), (x, 5.25, 15.5), "Concrete")
-for x in range(-65, 66, 10):
-    box(f"DeckLight{x+70}", ".", (4, 0.1, 0.3), (x, 10.35, 3), "GlowCyan", collide=False)
-    box(f"DeckLightB{x+70}", ".", (4, 0.1, 0.3), (x, 10.35, 13), "GlowMagenta", collide=False)
 light("OverpassGlowA", ".", (-20, 9, 8), CYAN, 1.5, 16)
 light("OverpassGlowB", ".", (20, 9, 8), MAGENTA, 1.5, 16)
 
@@ -328,7 +324,7 @@ for row, x in enumerate((-40, -20, 20, 40)):
         y = 7.5 - math.sin(k / 11 * math.pi) * 1.2
         node(f"Lantern{row * 12 + k + 1}", "MeshInstance3D", "Street", {"transform": tf(x, y, z), "mesh": 'SubResource("LanternMesh")'})
 mat("LanternGlow", "Color(1, 0.35, 0.2, 1)", "Color(1, 0.35, 0.2, 1)", 3.0)
-sub("SphereMesh", "LanternMesh", {"material": 'SubResource("LanternGlow")', "radius": "0.18", "height": "0.4"})
+sub("SphereMesh", "LanternMesh", {"material": 'SubResource("LanternGlow")', "radius": "0.18", "height": "0.4", "radial_segments": "10", "rings": "5"})
 
 # Puddles along the curbs catch the signs.
 mat("Puddle", "Color(0.02, 0.02, 0.03, 1)", metallic=0.6, rough=0.0)
