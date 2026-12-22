@@ -1458,14 +1458,14 @@ radius = 1.4
 size = Vector3(4.8, 5.5, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_BackEast"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(4.8, 5.5, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape_BackOverDoor"]
 size = Vector3(1.2, 2.9, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_BackOverDoor"]
-material = SubResource("Concrete")
+material = ExtResource("mat_concrete")
 size = Vector3(1.2, 2.9, 0.4)
 
 [node name="Hub" type="Node3D"]
