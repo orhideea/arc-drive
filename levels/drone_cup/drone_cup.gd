@@ -4,19 +4,21 @@ extends Node3D
 ## [Shift] to dash, dragging with the right mouse button to aim and the left mouse button to fire.
 ## Three rounds, each with one more of the league's drones, which circle the ring and fire slow red bolts.
 ## If Kestrel is knocked out twice, Kestrel asks for more armour and gets it.
+## The drone flies and fights with the parts and paint chosen in the garage.
 
 const PROPS := preload("res://cutscene/cutscene_props.gd")
+const RigStats := preload("res://garage/rig_stats.gd")
 const MAGENTA := Color(1, 0.1, 0.55)
 const CYAN := Color(0, 0.9, 1)
 ## The middle of the ring in the Pit, at flying height.
 const RING := Vector3(0, 2.5, 4)
-const FLY_SPEED := 7.0
-const DASH_SPEED := 18.0
 const BOLT_SPEED := 30.0
 const ENEMY_BOLT_SPEED := 9.0
 const ENEMY_BOLT_DAMAGE := 15.0
 const ENEMY_HEALTH := 3
-const FIRE_COOLDOWN := 0.25
+## A shield starts to refill this long after the last hit.
+const SHIELD_DELAY := 3.0
+const SHIELD_PER_SECOND := 10.0
 const ROUNDS := [2, 3, 4]
 ## A drone this close to the crosshair is what Kestrel shoots at, in radians.
 const AIM_HELP := 0.12
@@ -27,8 +29,12 @@ var drone: CharacterBody3D
 var camera: Camera3D
 var aim_yaw := PI
 var aim_pitch := -0.15
-var health := 100.0
-var max_health := 100.0
+## The figures for the drone as built in the garage (see rig_stats.gd).
+var stats := RigStats.of("drone", Game.rig)
+var max_health: float = stats.health
+var health := max_health
+var shield: float = stats.shield
+var time_since_hit := 0.0
 var fire_cooldown := 0.0
 var dash_time := 0.0
 var round_number := 0
@@ -47,7 +53,8 @@ func _ready() -> void:
 	add_child(Place.make_set("the_pit"))
 	add_ring_lights()
 	add_crosshair()
-	drone = make_drone(CYAN)
+	var frame := RigStats.fitted("frame", Game.rig)
+	drone = make_drone(Game.drone_design.paint, Game.drone_design.neon, frame.get("size", 1.0))
 	add_child(drone)
 	drone.position = RING + Vector3(0, 0, -4)
 	camera = Camera3D.new()
@@ -58,12 +65,13 @@ func _ready() -> void:
 	hud.retry_pressed.connect(get_tree().reload_current_scene)
 	hud.continue_pressed.connect(Game.complete_step)
 	if knockouts >= 2:
-		max_health = 150.0
+		max_health *= 1.5
 		Messages.say("KESTREL: Can I have a little more armour? I'll be careful with it. ...Thank you.")
 	health = max_health
 	hud.show_health(health, max_health)
 	hud.show_heat(0.0, false)
 	hud.show_fighter("KESTREL", "FLY  W A S D     UP  Space     DOWN  Ctrl     AIM  drag right mouse     FIRE  Left mouse     DASH  Shift")
+	show_shield()
 
 	var card := ControlsCard.show_once(self, "controls_drone", "DRONE FLYING", ["drone"])
 	if card:
@@ -83,8 +91,8 @@ func add_ring_lights() -> void:
 		PROPS.add_light(self, RING + Vector3(x, 4.0, 0), Color(1, 0.92, 0.8), 5.0, 18.0)
 
 
-## A small drone: a body, four rotors and a light in its own colour.
-func make_drone(color: Color) -> CharacterBody3D:
+## A small drone: a body to fly or shoot at, with the drone's shape on it.
+func make_drone(paint: Color, neon: Color, size := 1.0) -> CharacterBody3D:
 	var body := CharacterBody3D.new()
 	body.collision_layer = 2
 	body.collision_mask = 1
@@ -92,12 +100,7 @@ func make_drone(color: Color) -> CharacterBody3D:
 	shape.shape = SphereShape3D.new()
 	shape.shape.radius = 0.4
 	body.add_child(shape)
-	PROPS.add_box(body, Vector3(0.5, 0.18, 0.5), Vector3.ZERO, Color(0.15, 0.16, 0.2))
-	PROPS.add_box(body, Vector3(0.2, 0.06, 0.08), Vector3(0, 0, -0.27), color, 3.0)
-	PROPS.add_box(body, Vector3(0.36, 0.05, 0.03), Vector3(0, 0.08, 0.26), color, 3.0)
-	for corner: Vector3 in [Vector3(-0.35, 0.1, -0.35), Vector3(0.35, 0.1, -0.35), Vector3(-0.35, 0.1, 0.35), Vector3(0.35, 0.1, 0.35)]:
-		PROPS.add_box(body, Vector3(0.22, 0.02, 0.22), corner, Color(0.5, 0.52, 0.58))
-	PROPS.add_light(body, Vector3(0, -0.2, 0), color, 1.5, 3.0)
+	RigStats.build_drone(body, paint, neon, size)
 	return body
 
 
@@ -105,7 +108,7 @@ func start_round() -> void:
 	round_number += 1
 	var count: int = ROUNDS[round_number - 1]
 	for i in count:
-		var enemy := make_drone(MAGENTA)
+		var enemy := make_drone(RigStats.DEFAULT_DRONE.paint, MAGENTA)
 		add_child(enemy)
 		var angle := TAU * i / count
 		enemy.position = RING + Vector3(cos(angle) * 5.0, 0.5, sin(angle) * 5.0)
@@ -130,8 +133,9 @@ func _physics_process(delta: float) -> void:
 	if not playing:
 		return
 	fire_cooldown -= delta
+	refill_shield(delta)
 	if Input.is_action_pressed("attack_light") and fire_cooldown <= 0.0:
-		fire_cooldown = FIRE_COOLDOWN
+		fire_cooldown = 1.0 / stats.fire_rate
 		fire(drone.global_position, drone.global_position.direction_to(aim_point()), true)
 	move_enemies(delta)
 	move_bolts(delta)
@@ -181,7 +185,7 @@ func fly(delta: float) -> void:
 	dash_time -= delta
 	if Input.is_action_just_pressed("dodge") and direction != Vector3.ZERO:
 		dash_time = 0.2
-	var speed := DASH_SPEED if dash_time > 0.0 else FLY_SPEED
+	var speed: float = stats.dash if dash_time > 0.0 else stats.speed
 	drone.velocity = drone.velocity.lerp(direction.normalized() * speed, minf(8.0 * delta, 1.0))
 	drone.move_and_slide()
 	drone.position.y = clampf(drone.position.y, 0.6, 7.0)
@@ -241,7 +245,7 @@ func move_bolts(delta: float) -> void:
 
 
 func hit_enemy(enemy: Dictionary) -> void:
-	enemy.health -= 1
+	enemy.health -= int(stats.damage)
 	Sound.play("punch", -8.0, 1.4)
 	if enemy.health > 0:
 		return
@@ -256,14 +260,32 @@ func hit_enemy(enemy: Dictionary) -> void:
 
 
 func hit_kestrel() -> void:
-	health -= ENEMY_BOLT_DAMAGE
+	time_since_hit = 0.0
+	var damage: float = ENEMY_BOLT_DAMAGE * (1.0 - stats.armour)
+	var blocked := minf(shield, damage)
+	shield -= blocked
+	health -= damage - blocked
 	hud.show_health(health, max_health)
+	show_shield()
 	Sound.play("glitch", -8.0)
 	if not said_ow:
 		said_ow = true
 		Messages.say("KESTREL: Ow. Is that what that is? Ow.")
 	if health <= 0.0:
 		knocked_out()
+
+
+func refill_shield(delta: float) -> void:
+	time_since_hit += delta
+	if time_since_hit > SHIELD_DELAY and shield < stats.shield:
+		shield = minf(stats.shield, shield + SHIELD_PER_SECOND * delta)
+		show_shield()
+
+
+## The shield's charge is shown beside Kestrel's name, if a shield is fitted.
+func show_shield() -> void:
+	if stats.shield > 0.0:
+		hud.show_fighter("KESTREL   SHIELD %d" % shield)
 
 
 func round_won() -> void:
