@@ -1,5 +1,6 @@
 extends Node3D
 const Waypoint := preload("res://ui/waypoint.gd")
+const FightBoard := preload("res://ui/fight_board.gd")
 ## Kettle Street and Jax's garage: where the player goes between events.
 ## Connects the garage's interactive objects to the screens they open, and the
 ## mag-rail station and Rook's door to the other places in story/places.json.
@@ -50,6 +51,8 @@ const STEP_GREETINGS := {
 }
 ## Places with their own door on Kettle Street, built from story/places.json.
 const DOOR_SIZE := Vector2(1.2, 2.3)
+## The freight lift down to the Pit, on the far pavement.
+const PIT_LIFT := Vector3(43.0, 0.15, -3.95)
 
 ## Kestrel's first words when the player arrives, so someone new knows where they are.
 const FIRST_VISIT_LINES := [
@@ -106,6 +109,8 @@ func _ready() -> void:
 	$RookDoor/Entrance.interacted.connect(enter.bind("rook_flat", rook_door))
 	$Garage/SideDoorLook.interacted.connect(toggle_side_door)
 	add_doors()
+	if Game.side_fights_open():
+		add_pit_lift()
 	add_noodle_counter()
 	if Game.has_flag("has_crucible"):
 		add_crucible()
@@ -322,6 +327,43 @@ func add_doors() -> void:
 		doors[id] = door
 
 
+## The lift to the illegal fights: its fight board takes the entry fee.
+func add_pit_lift() -> void:
+	var lift := Node3D.new()
+	lift.name = "PitLift"
+	lift.position = PIT_LIFT
+	add_child(lift)
+	add_door(lift, Color(0.35, 0.22, 0.08))
+	var sign_label := Label3D.new()
+	sign_label.add_to_group("framed")
+	sign_label.text = "THE PIT  ·  LIFT"
+	sign_label.pixel_size = 0.006
+	sign_label.font_size = 64
+	sign_label.outline_size = 0
+	sign_label.modulate = Color(1, 0.7, 0.25)
+	sign_label.position = Vector3(0, 2.65, 0.05)
+	lift.add_child(sign_label)
+	var entrance := Interactable.new()
+	entrance.prompt = "Look at the fight board"
+	entrance.collision_layer = 8
+	entrance.collision_mask = 0
+	entrance.monitoring = false
+	var shape := CollisionShape3D.new()
+	shape.shape = SphereShape3D.new()
+	shape.shape.radius = 1.4
+	entrance.add_child(shape)
+	entrance.position = Vector3(0, 1, 0.8)
+	entrance.interacted.connect(open_fight_board)
+	lift.add_child(entrance)
+
+
+func open_fight_board() -> void:
+	player.can_move = false
+	Messages.show_prompt("")
+	await FightBoard.open_over(self).closed
+	player.can_move = true
+
+
 ## Stools along Auntie Shu's counter, with people eating on some of them.
 func add_noodle_counter() -> void:
 	var counter := NoodleCounter.new()
@@ -395,6 +437,8 @@ func open_crucible() -> void:
 func arrival_spot(spot: String) -> Vector3:
 	if spot == "door:noodle_stall":
 		return doors.noodle_stall.position + Vector3(0, 0.25, -1.2)
+	if spot == "pit_lift":
+		return PIT_LIFT + Vector3(0, 0.25, 1.6)
 	if spot.begins_with("door:"):
 		return doors[spot.trim_prefix("door:")].position + Vector3(0, 0.25, 1.6)
 	if spot == "manhole":

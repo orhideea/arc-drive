@@ -5,6 +5,7 @@ extends Node3D
 ## Three rounds, each with one more of the league's drones, which circle the ring and fire slow red bolts.
 ## If Kestrel is knocked out twice, Kestrel asks for more armour and gets it.
 ## The drone flies and fights with the parts and paint chosen in the garage.
+## A bout from the fight board (Game.side_bout) is a single round against that opponent.
 
 const PROPS := preload("res://cutscene/cutscene_props.gd")
 const RigStats := preload("res://garage/rig_stats.gd")
@@ -45,6 +46,8 @@ var bolts: Array[Dictionary] = []
 var said_first_hit := false
 var said_ow := false
 var playing := false
+## The fight board bout, or {} in the story.
+var side: Dictionary = Game.side_bout
 
 @onready var hud: CanvasLayer = $FightHud
 
@@ -63,8 +66,8 @@ func _ready() -> void:
 	camera.current = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	hud.retry_pressed.connect(get_tree().reload_current_scene)
-	hud.continue_pressed.connect(Game.complete_step)
-	if knockouts >= 2:
+	hud.continue_pressed.connect(Game.complete_step if side.is_empty() else Game.leave_side_bout)
+	if side.is_empty() and knockouts >= 2:
 		max_health *= 1.5
 		Messages.say("KESTREL: Can I have a little more armour? I'll be careful with it. ...Thank you.")
 	health = max_health
@@ -76,6 +79,11 @@ func _ready() -> void:
 	var card := ControlsCard.show_once(self, "controls_drone", "DRONE FLYING", ["drone"])
 	if card:
 		await card.closed
+	if not side.is_empty():
+		hud.show_message("UNDERGROUND DRONE CUP\n%s" % side.name, 3.0)
+		await get_tree().create_timer(3.0).timeout
+		start_round()
+		return
 	hud.show_message("UNDERGROUND DRONE CUP\nThree rounds. Kestrel flies.", 4.0)
 	Messages.show_tip("combat_drone", "[W] [A] [S] [D] to fly, [Space] up, [Ctrl] down, hold the right mouse button and drag to aim, [Left mouse] to fire, [Shift] to dash.")
 	Messages.say("KESTREL: Oh. Oh, Jax. Up is so much bigger than I thought.")
@@ -106,15 +114,18 @@ func make_drone(paint: Color, neon: Color, size := 1.0) -> CharacterBody3D:
 
 func start_round() -> void:
 	round_number += 1
-	var count: int = ROUNDS[round_number - 1]
+	var count: int = ROUNDS[round_number - 1] if side.is_empty() else side.drones
 	for i in count:
 		var enemy := make_drone(RigStats.DEFAULT_DRONE.paint, MAGENTA)
 		add_child(enemy)
 		var angle := TAU * i / count
 		enemy.position = RING + Vector3(cos(angle) * 5.0, 0.5, sin(angle) * 5.0)
-		enemies.append({"body": enemy, "health": ENEMY_HEALTH, "angle": angle, "reload": 2.0 + i})
-	hud.show_message("ROUND %d" % round_number, 2.0)
-	Messages.say("MOXIE: Round %d! %d drones in the ring, and one very excited bird!" % [round_number, count])
+		enemies.append({"body": enemy, "health": side.get("hull", ENEMY_HEALTH), "angle": angle, "reload": 2.0 + i})
+	if side.is_empty():
+		hud.show_message("ROUND %d" % round_number, 2.0)
+		Messages.say("MOXIE: Round %d! %d drones in the ring, and one very excited bird!" % [round_number, count])
+	else:
+		Messages.say("MOXIE: %s in the ring! Money's down, no refunds!" % side.name)
 	playing = true
 
 
@@ -220,7 +231,8 @@ func move_enemies(delta: float) -> void:
 			body.look_at(drone.global_position)
 		enemy.reload -= delta
 		if enemy.reload <= 0.0:
-			enemy.reload = randf_range(2.5, 4.0)
+			var reload: float = side.get("reload", 3.0)
+			enemy.reload = randf_range(reload - 0.5, reload + 1.0)
 			fire(body.global_position, body.global_position.direction_to(drone.global_position), false)
 
 
@@ -252,7 +264,7 @@ func hit_enemy(enemy: Dictionary) -> void:
 	enemies.erase(enemy)
 	enemy.body.queue_free()
 	Sound.play("enemy_down", -4.0)
-	if not said_first_hit:
+	if not said_first_hit and side.is_empty():
 		said_first_hit = true
 		Messages.say("KESTREL: I did that. I want that written down somewhere permanent.")
 	if enemies.is_empty():
@@ -261,14 +273,14 @@ func hit_enemy(enemy: Dictionary) -> void:
 
 func hit_kestrel() -> void:
 	time_since_hit = 0.0
-	var damage: float = ENEMY_BOLT_DAMAGE * (1.0 - stats.armour)
+	var damage: float = side.get("bolt", ENEMY_BOLT_DAMAGE) * (1.0 - stats.armour)
 	var blocked := minf(shield, damage)
 	shield -= blocked
 	health -= damage - blocked
 	hud.show_health(health, max_health)
 	show_shield()
 	Sound.play("glitch", -8.0)
-	if not said_ow:
+	if not said_ow and side.is_empty():
 		said_ow = true
 		Messages.say("KESTREL: Ow. Is that what that is? Ow.")
 	if health <= 0.0:
@@ -291,6 +303,9 @@ func show_shield() -> void:
 func round_won() -> void:
 	playing = false
 	clear_bolts()
+	if not side.is_empty():
+		finish_side(true)
+		return
 	if round_number >= ROUNDS.size():
 		win()
 		return
@@ -316,7 +331,19 @@ func win() -> void:
 			"+%d credits" % prize, true)
 
 
+func finish_side(won: bool) -> void:
+	playing = false
+	clear_bolts()
+	var reward := Game.finish_side_bout(won)
+	await get_tree().create_timer(2.0).timeout
+	var text := "%s is down. Moxie counts out your winnings." % side.name if won else "%s wins. Moxie keeps the entry fee." % side.name
+	hud.show_results("YOU WIN" if won else "KNOCKED OUT", text, reward, won, true)
+
+
 func knocked_out() -> void:
+	if not side.is_empty():
+		finish_side(false)
+		return
 	playing = false
 	knockouts += 1
 	clear_bolts()

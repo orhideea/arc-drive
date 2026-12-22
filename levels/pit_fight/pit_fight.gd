@@ -3,12 +3,15 @@ extends Node3D
 ## Market. The robot uses the suit's moves, slower and heavier. In bout 3 the other robot is
 ## hijacked: it turns red-magenta, speeds up, and has to be stopped before it breaks through
 ## to the crowd. After two lost bouts Moxie offers an easier opponent.
+## A bout from the fight board (Game.side_bout) is a single one against that opponent, with
+## the robot or the suit.
 
 const PLAYER := preload("res://player/player.tscn")
 const CAMERA := preload("res://camera/chase_camera.tscn")
 const FIGHTER := preload("res://player/suit_fighter.gd")
 const ROBOT := preload("res://characters/trooper.tscn")
 const MOXIE := preload("res://characters/moxie.tscn")
+const SUIT := preload("res://characters/jax_suit.tscn")
 const PROPS := preload("res://cutscene/cutscene_props.gd")
 const AMBER := Color(1, 0.7, 0.25)
 const MAGENTA := Color(1, 0.1, 0.55)
@@ -42,6 +45,8 @@ var next_commentary_at := 0.66
 var hijacked := false
 var hijack_time_left := 0.0
 var over := false
+## The fight board bout, or {} in the story.
+var side: Dictionary = Game.side_bout
 
 @onready var hud: CanvasLayer = $FightHud
 
@@ -77,37 +82,46 @@ func _ready() -> void:
 	var robot: Person = ROBOT.instantiate()
 	robot.seam_color = Color(0, 0.9, 1)
 	robot.top_color = Color(0.45, 0.36, 0.22)
-	player = set_up_place_fight(self, "the_pit", RING + Vector3(0, 0.4, -4), PI, robot)
+	var in_suit: bool = side.get("as_suit", false)
+	var body: Person = SUIT.instantiate() if in_suit else robot
+	if in_suit:
+		robot.free()
+	player = set_up_place_fight(self, "the_pit", RING + Vector3(0, 0.4, -4), PI, body)
 	for x: float in [-6.0, 6.0]:
 		PROPS.add_light(self, RING + Vector3(x, 5.0, 0), Color(1, 0.9, 0.75), 4.5, 18.0)
-	# Heavier and slower than the suit.
-	player.run_speed *= 0.77
 	fighter = player.get_node("Fighter")
-	fighter.damage_taken_scale = 0.8
+	if not in_suit:
+		# The robot is heavier, slower and harder to hurt than the suit.
+		player.run_speed *= 0.77
+		fighter.damage_taken_scale = 0.8
 	fighter.health_changed.connect(hud.show_health)
 	fighter.heat_changed.connect(hud.show_heat)
 	fighter.defeated.connect(lose_bout)
 	hud.retry_pressed.connect(get_tree().reload_current_scene)
-	hud.continue_pressed.connect(Game.complete_step)
-	hud.show_fighter("YOUR ROBOT")
+	hud.continue_pressed.connect(Game.complete_step if side.is_empty() else Game.leave_side_bout)
+	hud.show_fighter("JAX" if in_suit else "YOUR ROBOT")
 	var moxie: Person = MOXIE.instantiate()
 	moxie.position = Vector3(0, 6.2, 13)
 	moxie.rotation.y = PI
 	add_child(moxie)
 
-	hud.show_message("THE PIT\nWin three bouts. Your robot uses the suit's moves, slower and heavier.", 4.0)
+	if side.is_empty():
+		hud.show_message("THE PIT\nWin three bouts. Your robot uses the suit's moves, slower and heavier.", 4.0)
+	else:
+		hud.show_message("THE PIT\n%s" % side.name, 3.0)
 	var card := ControlsCard.show_once(self, "controls_fight", "SUIT FIGHT", ["fight"])
 	if card:
 		await card.closed
-	Messages.show_tip("fight_robot", "Your robot uses the suit's moves, slower and heavier. Same keys.")
-	if bouts_won == 0 and losses == 0:
+	if side.is_empty():
+		Messages.show_tip("fight_robot", "Your robot uses the suit's moves, slower and heavier. Same keys.")
+	if side.is_empty() and bouts_won == 0 and losses == 0:
 		Messages.say("MOXIE: Light, heavy, block, dodge. Grab when they're wobbling. That's it. Everything else is opinions.")
 	await get_tree().create_timer(3.0).timeout
 	start_bout()
 
 
 func start_bout() -> void:
-	var bout: Dictionary = BOUTS[bouts_won]
+	var bout: Dictionary = BOUTS[bouts_won] if side.is_empty() else side
 	opponent_name = bout.name
 	next_commentary_at = 0.66
 	opponent = Enemy.create("trooper")
@@ -118,7 +132,10 @@ func start_bout() -> void:
 	opponent.model.seam_color = AMBER
 	opponent.max_health = bout.health
 	opponent.move_speed = bout.speed
-	if losses >= 2:
+	if not side.is_empty():
+		opponent.damage = side.damage
+		opponent.windup_time = side.windup
+	elif losses >= 2:
 		# Grandma Ironsides: eighty percent rust.
 		opponent_name = "GRANDMA IRONSIDES"
 		opponent.max_health *= 0.5
@@ -127,8 +144,12 @@ func start_bout() -> void:
 	opponent.health = opponent.max_health
 	opponent.died.connect(_on_opponent_died)
 	hud.show_boss(opponent_name, 1.0)
-	hud.show_objective("BOUT %d OF 3" % (bouts_won + 1))
-	Messages.say("MOXIE: Bout %d! In the cyan corner, the suit kid's robot! In the amber corner, %s!" % [bouts_won + 1, opponent_name])
+	if side.is_empty():
+		hud.show_objective("BOUT %d OF 3" % (bouts_won + 1))
+		Messages.say("MOXIE: Bout %d! In the cyan corner, the suit kid's robot! In the amber corner, %s!" % [bouts_won + 1, opponent_name])
+	else:
+		hud.show_objective("BEAT %s" % opponent_name)
+		Messages.say("MOXIE: In the cyan corner, the Kettle kid! In the amber corner, %s!" % opponent_name)
 
 
 func _process(delta: float) -> void:
@@ -140,7 +161,7 @@ func _process(delta: float) -> void:
 		next_commentary_at -= 0.33
 		Messages.say(COMMENTARY[commentary_said % COMMENTARY.size()])
 		commentary_said += 1
-	if bouts_won == 2 and not hijacked and fraction < 0.6:
+	if side.is_empty() and bouts_won == 2 and not hijacked and fraction < 0.6:
 		hijack()
 	if hijacked:
 		hijack_time_left -= delta
@@ -164,6 +185,9 @@ func hijack() -> void:
 
 
 func _on_opponent_died(_enemy: Enemy) -> void:
+	if not side.is_empty():
+		finish_side(true)
+		return
 	bouts_won += 1
 	hijacked = false
 	hud.hide_boss()
@@ -192,11 +216,24 @@ func win() -> void:
 func lose_bout() -> void:
 	if over:
 		return
+	if not side.is_empty():
+		finish_side(false)
+		return
 	over = true
 	losses += 1
 	hud.hide_boss()
 	hud.show_objective("")
 	hud.show_results("KNOCKED OUT", "Your robot's down. Moxie's crew drags it back to pit row for repairs. Try the bout again.", "", false)
+
+
+func finish_side(won: bool) -> void:
+	over = true
+	hud.hide_boss()
+	hud.show_objective("")
+	var reward := Game.finish_side_bout(won)
+	await get_tree().create_timer(2.0).timeout
+	var text := "%s is scrap. Moxie counts out your winnings." % side.name if won else "%s wins. Moxie keeps the entry fee." % side.name
+	hud.show_results("YOU WIN" if won else "KNOCKED OUT", text, reward, won, true)
 
 
 ## Only one attack at a time, so the player can read it.

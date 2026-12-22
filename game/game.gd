@@ -239,6 +239,10 @@ var car_design := DEFAULT_DESIGN.duplicate()
 var rig := {}
 var suit_design := RigStats.DEFAULT_SUIT.duplicate()
 var drone_design := RigStats.DEFAULT_DRONE.duplicate()
+## Wins and losses against each opponent on the fight board, as id -> [wins, losses].
+var records := {}
+## The fight board bout being fought, outside the story, or {} (see levels/side_bouts.gd).
+var side_bout := {}
 ## The place from story/places.json that the place scene builds next.
 var place_id := ""
 ## Where on Kettle Street to put Jax when they come back from a place: "station" or "rook_door".
@@ -274,6 +278,7 @@ func reset_progress() -> void:
 	rig = {}
 	suit_design = RigStats.DEFAULT_SUIT.duplicate()
 	drone_design = RigStats.DEFAULT_DRONE.duplicate()
+	records = {}
 	equipped = {}
 	for id in STARTING_PARTS:
 		var part := get_part(id)
@@ -298,6 +303,7 @@ func save_game() -> void:
 	file.set_value("progress", "rig", rig)
 	file.set_value("progress", "suit_design", suit_design)
 	file.set_value("progress", "drone_design", drone_design)
+	file.set_value("progress", "records", records)
 	file.set_value("progress", "resume_place", resume_place)
 	file.save(SAVE_PATH)
 
@@ -326,6 +332,7 @@ func load_game() -> void:
 	rig = file.get_value("progress", "rig", {})
 	suit_design.merge(file.get_value("progress", "suit_design", {}), true)
 	drone_design.merge(file.get_value("progress", "drone_design", {}), true)
+	records = file.get_value("progress", "records", {})
 
 
 ## M mutes and unmutes, F11 switches full screen on and off. Text fields get their keys first.
@@ -479,6 +486,7 @@ func current_step() -> Dictionary:
 
 ## Goes to wherever the story is now: a cutscene, the credits, or the garage before an event.
 func continue_story() -> void:
+	side_bout = {}
 	match current_step().kind:
 		"cutscene":
 			Loading.go_to(CUTSCENE)
@@ -560,6 +568,7 @@ func go_to_place(id: String, place_name: String, subtitle: String) -> void:
 
 ## Starts the step's race or fight, after its lead-in the first time.
 func start_event() -> void:
+	side_bout = {}
 	var intro: String = current_step().get("lead_in", "")
 	if intro != "" and not has_flag("seen_" + intro):
 		lead_in = intro
@@ -681,3 +690,52 @@ func buy_rig_part(id: String) -> bool:
 func fit_rig_part(id: String) -> void:
 	rig[RigStats.PARTS[id].slot] = id
 	save_game()
+
+
+## The illegal fights are open once Jax has bought the frame back at the Lantern Market.
+func side_fights_open() -> bool:
+	return has_flag("bought_frame")
+
+
+func record_of(id: String) -> Array:
+	return records.get(id, [0, 0])
+
+
+## Pays the entry fee and goes into a bout from the fight board.
+func start_side_bout(bout: Dictionary) -> void:
+	credits -= bout.fee
+	side_bout = bout
+	objective = "Beat %s." % bout.name
+	why = ""
+	save_game()
+	Loading.go_to(bout.scene)
+
+
+## Records the result and pays out. Returns what was won, for the results screen.
+func finish_side_bout(won: bool) -> String:
+	var record := record_of(side_bout.id).duplicate()
+	record[0 if won else 1] += 1
+	records[side_bout.id] = record
+	var reward := ""
+	if won:
+		credits += side_bout.prize
+		reward = "+%d credits" % side_bout.prize
+		var part: String = side_bout.get("part", "")
+		if part != "" and not owns_rig_part(part):
+			give_part(part)
+			reward += "   +%s" % RigStats.PARTS[part].name
+	save_game()
+	return reward
+
+
+## Back to where the fight board was.
+func leave_side_bout() -> void:
+	var place: String = side_bout.back
+	side_bout = {}
+	objective = ""
+	if place == "":
+		arrive_at = "pit_lift"
+		Loading.go_to(HUB)
+		return
+	var data: Dictionary = StoryData.load_file("places.json")[place]
+	go_to_place(place, data.name, data.subtitle)

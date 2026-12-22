@@ -738,7 +738,7 @@
   "subtitle": "A Guild casting hall under the Lantern Market",
   "reach": "train",
   "stop": "The Pit (Lantern Market, freight lift)",
-  "open": {
+  "open": {"also_after": "met_moxie", 
    "steps": [
     "the_pit",
     "wings"
@@ -824,7 +824,7 @@
    13.5
   ],
   "facing": 0,
-  "props": [
+  "props": [{"box": [2.4, 1.4, 0.1], "at": [3.6, 1.7, 15.85], "color": "#20303a", "solid": false}, 
    {
     "box": [
      12,
@@ -1190,7 +1190,7 @@
     "color": "#3a3430"
    }
   ],
-  "signs": [
+  "signs": [{"text": "FIGHT BOARD", "at": [3.6, 2.7, 15.75], "color": "#ffb040", "size": 0.008, "yaw": 180}, 
    {
     "text": "THE PIT",
     "at": [
@@ -1376,6 +1376,7 @@
     ]
    }
   ],
+  "fight_board": {"at": [3.6, 1, 14.6], "prompt": "Look at the fight board"},
   "exit": {
    "at": [
     0,

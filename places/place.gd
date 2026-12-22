@@ -16,6 +16,7 @@ const NIGHT := preload("res://levels/night_environment.tres")
 ## The Crown is always seen in clear, bright daylight.
 const CROWN_DAY := preload("res://levels/crown_day_environment.tres")
 const SIGIL_CARD := preload("res://ui/sigil_card.gd")
+const FightBoard := preload("res://ui/fight_board.gd")
 ## How tall the invisible walls around an open-air place are.
 const WALL_HEIGHT := 4.0
 
@@ -40,6 +41,9 @@ static func load_places() -> Dictionary:
 ## the story steps it lists by id, or between two step numbers, maybe after a flag.
 static func is_open(place: Dictionary, game: Node) -> bool:
 	var open: Dictionary = place.get("open", {})
+	# Somewhere that stays open for good once this flag is set, such as the Lantern Market.
+	if open.get("also_after", "") != "" and game.has_flag(open.also_after):
+		return true
 	if open.get("race_only", false):
 		# The pit lane: open for races that don't name another venue.
 		return game.current_step().kind == "race" and not game.current_step().has("venue")
@@ -96,6 +100,8 @@ func _ready() -> void:
 			add_waiting_spot(choice).interacted.connect(_on_choice.bind(choice))
 	if data.has("buy") and is_for_now(data.buy, false) and not Game.has_flag(data.buy.flag):
 		add_waiting_spot(data.buy).interacted.connect(_on_buy)
+	if data.has("fight_board") and Game.side_fights_open():
+		add_spot(data.fight_board.at, data.fight_board.prompt).interacted.connect(_on_fight_board)
 	if data.has("race_at"):
 		add_spot(data.race_at.at, data.race_at.prompt).interacted.connect(_on_race)
 	for pad: Dictionary in data.get("sigils", []):
@@ -537,6 +543,14 @@ func add_waiting_spot(thing: Dictionary) -> Interactable:
 		spot.visible = is_for_now(thing)
 		spots_waiting.append([spot, thing])
 	return spot
+
+
+## The illegal fights, run from the freight lift.
+func _on_fight_board() -> void:
+	player.can_move = false
+	Messages.show_prompt("")
+	await FightBoard.open_over(self, Game.place_id).closed
+	player.can_move = true
 
 
 ## Starts the story's race if it's run from here. Races without a venue start in the pit lane.
