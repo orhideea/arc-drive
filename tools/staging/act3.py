@@ -205,9 +205,7 @@ def assemble(cutscenes, videos):
     cutscenes["a3_forge"]["panels"] = forge + what_i_saw + parse_cutscene("a3_forge_hex", hex_part)
 
     split_first_cutscene(cutscenes, "a3_red_light")
-    # Panels 4 and 5 are dropped: the chase that follows says the same. Only the aftermath is left to play.
-    del cutscenes["a3_red_light_rest"]["panels"][:2]
-    cutscenes["a3_red_light"]["panels"] = recap(sys.argv[1], [1, 2, 3]) + [EPISODE_TITLE(3, "Hijack")] + cutscenes["a3_red_light"]["panels"]
+    cutscenes["a3_red_light"]["panels"] = videos["Previously on ARC//DRIVE"] + [EPISODE_TITLE(3, "Hijack")] + cutscenes["a3_red_light"]["panels"]
 
     # The end title and the "Next time" cuts come after the last panel of "a3_end".
     last = cutscenes["a3_end"]["panels"][-1]

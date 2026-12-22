@@ -216,7 +216,7 @@ STAGING.update({
 
 def assemble(cutscenes, videos):
     # The recap and the title open the act, before the noodle stall.
-    cutscenes["a4_previously"] = {"title": "Previously on ARC//DRIVE", "panels": recap(sys.argv[1], [2, 3, 5]) + [EPISODE_TITLE(4, "Contagion")]}
+    cutscenes["a4_previously"] = {"title": "Previously on ARC//DRIVE", "panels": videos["Previously on ARC//DRIVE"] + [EPISODE_TITLE(4, "Contagion")]}
     split_first_cutscene(cutscenes, "a4_contagion")
     after = cutscenes.pop("a4_marr_after")
     cutscenes["a4_marr"]["panels"] += shorten("Good Morning", videos["Good Morning"]) + after["panels"]
