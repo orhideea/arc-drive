@@ -1,10 +1,11 @@
 extends Node3D
 ## Dresses Kettle Street and Jax's garage on top of hub.tscn.
 ##
-## The Kettle is the old city under the Crown's deck, built in a huge tunnel: its roof is
-## the Kettle's sky. Drones fly under it, cameras watch from the light poles, and ladders
-## climb the tunnel walls to potholes that would lead up to the Crown, if Helix hadn't
-## fenced them off. Graffiti covers the walls and the windows are lit.
+## The Kettle is a whole city underground, built in one giant tunnel: its roof is the
+## Kettle's sky, and the city climbs its walls on ledges and runs off down side tunnels.
+## Nothing opens on to the Crown. The only ways up are ladders into the Crown's sewers, and
+## Helix has sealed every one. Drones fly under the roof, cameras watch from the light
+## poles, graffiti covers the walls and the windows are lit.
 ##
 ## In the garage: tools on the walls, a cluttered bench, Jax's chemistry corner, furniture,
 ## a proper roll-up garage door, the steel side door, and oil and grime everywhere.
@@ -15,6 +16,9 @@ const GRAFFITI_FONT := preload("res://assets/fonts/SedgwickAveDisplay-Regular.tt
 const CONCRETE := preload("res://assets/city/T_Concrete_BaseColor.png")
 const CONCRETE_NORMAL := preload("res://assets/city/T_Concrete_Normal.png")
 const STREET_LIGHT := preload("res://props/street_light.tscn")
+const SMALL_BUILDING := preload("res://assets/city/Building_Small_1.gltf")
+const MEDIUM_BUILDING := preload("res://assets/city/Building_Medium_2_001.gltf")
+const LARGE_BUILDING := preload("res://assets/city/Building_Large_2.gltf")
 
 const MAGENTA := Color(1, 0.1, 0.55)
 const CYAN := Color(0, 0.9, 1)
@@ -24,15 +28,20 @@ const DARK_STEEL := Color(0.12, 0.12, 0.13)
 const RUBBER := Color(0.05, 0.05, 0.05)
 const WOOD := Color(0.35, 0.24, 0.14)
 
-## The tunnel the Kettle is built in: its walls to the north and south, its two far ends,
-## and the height of its roof.
-const TUNNEL_NORTH := -40.0
-const TUNNEL_SOUTH := 56.0
-const TUNNEL_END := 120.0
-const TUNNEL_ROOF := 50.0
-## Ladders up the tunnel walls, each to a pothole in the roof: [x, which wall].
-const LADDERS := [[-70.0, "north"], [-12.0, "north"], [48.0, "north"], [95.0, "north"],
-		[-50.0, "south"], [22.0, "south"], [80.0, "south"]]
+## The tunnel the Kettle is built in: a whole city underground. Its walls to the north and
+## south, its two far ends, and the height of its roof. Kettle Street is one small district.
+const TUNNEL_NORTH := -230.0
+const TUNNEL_SOUTH := 250.0
+const TUNNEL_END := 480.0
+const TUNNEL_ROOF := 130.0
+## The part of the tunnel floor Kettle Street's own buildings stand on. The rest of the city
+## is built around it, out of reach.
+const DISTRICT := Rect2(-100.0, -26.0, 200.0, 78.0)
+## The two ends of the walkable street.
+const STREET_END := 62.0
+## Ladders up to the Crown's sewers, each sealed by Helix: [x, z]. The one in the back court
+## is close enough to touch.
+const LADDERS := [[-7.0, 46.2], [-44.0, -24.0], [12.0, -24.0], [44.0, -24.0], [-50.0, 40.0], [32.0, 40.0]]
 ## Each drone flies a loop: [middle of the loop, size of the loop, speed, has a searchlight].
 const DRONE_PATHS := [
 	[Vector3(-40, 22, 8), Vector2(18, 10), 0.35, false],
@@ -40,7 +49,7 @@ const DRONE_PATHS := [
 	[Vector3(45, 18, 8), Vector2(12, 8), 0.5, false],
 	[Vector3(-10, 34, 0), Vector2(50, 25), 0.12, false],
 	[Vector3(30, 40, 20), Vector2(40, 20), 0.15, false],
-	[Vector3(-60, 26, 20), Vector2(20, 12), 0.3, false],
+	[Vector3(-45, 26, 20), Vector2(14, 12), 0.3, false],
 	[Vector3(0, 15, 8), Vector2(26, 5), 0.25, true],
 	[Vector3(-30, 17, 10), Vector2(16, 6), 0.3, true],
 ]
@@ -69,9 +78,9 @@ const TAGS := [
 	[Vector3(22, 2.2, 14.68), 180, "777", Color(1, 0.55, 0.15), 0.012],
 	[Vector3(-12, 2.0, 14.68), 180, "NO GODS\nNO HELIX", Color(1, 1, 1), 0.006],
 	[Vector3(-30, 2.0, 19.73), 180, "SPARK", Color(1, 0.2, 0.7), 0.01],
-	[Vector3(-30, 30, -39.9), 0, "THE KETTLE REMEMBERS", Color(0.2, 0.9, 1), 0.09],
-	[Vector3(30, 26, 55.9), 180, "HELIX OUT", Color(1, 0.2, 0.7), 0.12],
-	[Vector3(70, 14, -39.9), 0, "UP THERE IS THE CROWN", Color(1, 0.9, 0.2), 0.05],
+	[Vector3(-95.9, 22, 8), 90, "THE KETTLE\nREMEMBERS", Color(0.2, 0.9, 1), 0.05],
+	[Vector3(95.9, 22, 8), -90, "HELIX OUT", Color(1, 0.2, 0.7), 0.06],
+	[Vector3(-9.2, 3.6, 46.7), 180, "UP THERE IS\nTHE CROWN", Color(1, 0.9, 0.2), 0.008],
 ]
 
 var materials := {}
@@ -87,7 +96,7 @@ func _ready() -> void:
 	blinkers = paint(Color(1, 0.1, 0.1), 4.0)
 	build_tunnel()
 	for ladder: Array in LADDERS:
-		add_ladder_and_pothole(ladder[0], ladder[1] == "north")
+		add_sealed_ladder(ladder[0], ladder[1])
 	for path: Array in DRONE_PATHS:
 		add_drone(path[3])
 	add_light_pole_cameras()
@@ -101,6 +110,8 @@ func _ready() -> void:
 	add_pegboards()
 	add_chemistry_corner()
 	add_furniture()
+	add_back_room()
+	add_loft()
 	add_posters()
 	add_grime()
 
@@ -123,98 +134,288 @@ func build_tunnel() -> void:
 	rock.normal_texture = CONCRETE_NORMAL
 	rock.roughness = 0.7
 	rock.uv1_triplanar = true
-	rock.uv1_scale = Vector3.ONE * 0.08
+	rock.uv1_world_triplanar = true
+	rock.uv1_scale = Vector3.ONE * 0.02
 	var length := TUNNEL_END * 2.0
 	var width := TUNNEL_SOUTH - TUNNEL_NORTH
 	var middle_z := (TUNNEL_SOUTH + TUNNEL_NORTH) / 2.0
 	# The roof and walls cast no shadows, so the dim light from above still reaches the street.
-	shadowless(box(self, Vector3(length + 4, 3, width + 4), Vector3(0, TUNNEL_ROOF + 1.5, middle_z), rock))
-	shadowless(box(self, Vector3(length, TUNNEL_ROOF, 2), Vector3(0, TUNNEL_ROOF / 2.0, TUNNEL_NORTH - 1), rock))
-	shadowless(box(self, Vector3(length, TUNNEL_ROOF, 2), Vector3(0, TUNNEL_ROOF / 2.0, TUNNEL_SOUTH + 1), rock))
+	shadowless(box(self, Vector3(length + 8, 4, width + 8), Vector3(0, TUNNEL_ROOF + 2, middle_z), rock))
+	shadowless(box(self, Vector3(length, TUNNEL_ROOF, 4), Vector3(0, TUNNEL_ROOF / 2.0, TUNNEL_NORTH - 2), rock))
+	shadowless(box(self, Vector3(length, TUNNEL_ROOF, 4), Vector3(0, TUNNEL_ROOF / 2.0, TUNNEL_SOUTH + 2), rock))
 	for side: float in [-1.0, 1.0]:
-		shadowless(box(self, Vector3(2, TUNNEL_ROOF, width + 4), Vector3(side * (TUNNEL_END + 1), TUNNEL_ROOF / 2.0, middle_z), rock))
+		shadowless(box(self, Vector3(4, TUNNEL_ROOF, width + 8), Vector3(side * (TUNNEL_END + 2), TUNNEL_ROOF / 2.0, middle_z), rock))
+	# The tunnel floor everywhere outside the street, under the rest of the city.
+	shadowless(box(self, Vector3(length, 0.1, width), Vector3(0, -0.1, middle_z), paint(Color(0.07, 0.07, 0.08))))
 
 	# Concrete ribs across the roof, with dim work lights strung under them.
-	var strip := paint(Color(0.75, 0.85, 1.0), 1.5)
-	var x := -TUNNEL_END + 12.0
+	var lamps: Array[Vector3] = []
+	var x := -TUNNEL_END + 30.0
 	while x < TUNNEL_END:
-		shadowless(box(self, Vector3(1.6, 3, width), Vector3(x, TUNNEL_ROOF - 1.5, middle_z), rock))
-		for wall_z in [TUNNEL_NORTH + 0.6, TUNNEL_SOUTH - 0.6]:
-			shadowless(box(self, Vector3(1.6, TUNNEL_ROOF, 1.2), Vector3(x, TUNNEL_ROOF / 2.0, wall_z), rock))
-		var z := TUNNEL_NORTH + 8.0
+		shadowless(box(self, Vector3(4, 6, width), Vector3(x, TUNNEL_ROOF - 3, middle_z), rock))
+		var z := TUNNEL_NORTH + 20.0
 		while z < TUNNEL_SOUTH:
-			box(self, Vector3(0.3, 0.1, 5), Vector3(x, TUNNEL_ROOF - 3.1, z), strip)
-			z += 12.0
-		x += 24.0
+			lamps.append(Vector3(x, TUNNEL_ROOF - 6.2, z))
+			z += 30.0
+		x += 60.0
+	var strip := BoxMesh.new()
+	strip.size = Vector3(0.6, 0.2, 10)
+	strip.material = paint(Color(0.75, 0.85, 1.0), 1.5)
+	add_many(strip, lamps)
 
 	# Big pipes and cable runs along the roof.
 	var pipe := paint(Color(0.18, 0.16, 0.15), 0.0, 0.6)
-	for z in [-24.0, -2.0, 30.0, 44.0]:
-		var run := cylinder(self, 0.7, length, Vector3(0, TUNNEL_ROOF - 4.5, z), pipe)
+	for z in [-150.0, -60.0, -2.0, 30.0, 110.0, 190.0]:
+		var run := cylinder(self, 1.6, length, Vector3(0, TUNNEL_ROOF - 10, z), pipe)
 		run.rotation.z = PI / 2.0
 		shadowless(run)
 
+	add_city()
+	add_street_ends()
+	for mouth: Array in [[Vector3(-TUNNEL_END, 0, 20), 90.0, 40.0], [Vector3(TUNNEL_END, 0, -60), -90.0, 40.0],
+			[Vector3(-260, 0, TUNNEL_NORTH), 0.0, 30.0], [Vector3(150, 0, TUNNEL_NORTH), 0.0, 30.0],
+			[Vector3(-120, 0, TUNNEL_SOUTH), 180.0, 30.0], [Vector3(300, 0, TUNNEL_SOUTH), 180.0, 30.0]]:
+		add_side_tunnel(mouth[0], mouth[1], mouth[2])
 
-## A ladder up the tunnel wall into a pothole in the roof. Helix has fenced the pothole off.
-func add_ladder_and_pothole(x: float, north: bool) -> void:
-	var out := 1.0 if north else -1.0
-	var wall_z := TUNNEL_NORTH if north else TUNNEL_SOUTH
+
+## The rest of the Kettle, beyond the street: blocks of flats and workshops on the tunnel
+## floor, and more stacked on ledges up the tunnel walls, lit windows fading into the haze.
+## None of it can be reached, so it has no collision and is drawn as a few big batches.
+func add_city() -> void:
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 2077
+	var looks := [Color(1, 0.75, 0.45), Color(0.6, 0.8, 1), Color(1, 0.4, 0.75)]
+	var blocks: Array = [[], [], []]
+	# On the floor: one building in each 26 metre plot, taller towards the walls.
+	var x := -TUNNEL_END + 15.0
+	while x < TUNNEL_END - 10.0:
+		var z := TUNNEL_NORTH + 15.0
+		while z < TUNNEL_SOUTH - 10.0:
+			var plot := Rect2(x - 13, z - 13, 26, 26)
+			if not plot.intersects(DISTRICT):
+				var toward_wall := minf(absf(z - 10.0) / 240.0, 1.0)
+				var height := dice.randf_range(18, 40) + toward_wall * dice.randf_range(10, 50)
+				var footprint := Vector2(dice.randf_range(14, 22), dice.randf_range(14, 22))
+				blocks[dice.randi() % 3].append(Transform3D(Basis.from_scale(Vector3(footprint.x, height, footprint.y)), Vector3(x, height / 2.0, z)))
+			z += 26.0
+		x += 26.0
+	# Ledges up the long walls, each with its own row of buildings: the city climbs the tunnel.
+	var ledge := paint(Color(0.16, 0.16, 0.18))
+	for wall_z: float in [TUNNEL_NORTH, TUNNEL_SOUTH]:
+		var inward := 1.0 if wall_z < 0 else -1.0
+		for tier in 3:
+			var top := 32.0 + tier * 28.0
+			var depth := 34.0 - tier * 8.0
+			shadowless(box(self, Vector3(TUNNEL_END * 2.0, 2.0, depth), Vector3(0, top - 1.0, wall_z + inward * depth / 2.0), ledge))
+			var along := -TUNNEL_END + 10.0
+			while along < TUNNEL_END - 10.0:
+				var size := Vector3(dice.randf_range(10, 18), dice.randf_range(10, 22), dice.randf_range(8, depth - 4))
+				var at := Vector3(along, top + size.y / 2.0, wall_z + inward * (size.z / 2.0 + 1.0))
+				blocks[dice.randi() % 3].append(Transform3D(Basis.from_scale(size), at))
+				along += size.x + dice.randf_range(1, 6)
+	for i in 3:
+		var mesh := BoxMesh.new()
+		mesh.material = window_material(looks[i], i)
+		var batch := MultiMesh.new()
+		batch.transform_format = MultiMesh.TRANSFORM_3D
+		batch.mesh = mesh
+		batch.instance_count = blocks[i].size()
+		for k in blocks[i].size():
+			batch.set_instance_transform(k, blocks[i][k])
+		var instance := MultiMeshInstance3D.new()
+		instance.multimesh = batch
+		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(instance)
+
+
+## Dark concrete with rows of windows, some lit in `color`. The windows are laid out in
+## the world's own metres, so a stretched box still has windows of the same size.
+func window_material(color: Color, seed_number: int) -> StandardMaterial3D:
+	var dice := RandomNumberGenerator.new()
+	dice.seed = seed_number
+	var wall := Image.create(64, 64, false, Image.FORMAT_RGB8)
+	var glow := Image.create(64, 64, false, Image.FORMAT_RGB8)
+	wall.fill(Color(0.1, 0.1, 0.11))
+	glow.fill(Color.BLACK)
+	for column in 8:
+		for row in 8:
+			var lit := dice.randf() < 0.45
+			for px in range(column * 8 + 2, column * 8 + 6):
+				for py in range(row * 8 + 2, row * 8 + 7):
+					wall.set_pixel(px, py, Color(0.04, 0.04, 0.05))
+					if lit:
+						glow.set_pixel(px, py, Color.WHITE)
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = ImageTexture.create_from_image(wall)
+	material.emission_enabled = true
+	material.emission_texture = ImageTexture.create_from_image(glow)
+	material.emission = color
+	material.emission_energy_multiplier = 1.6
+	material.uv1_triplanar = true
+	material.uv1_world_triplanar = true
+	# One copy of the picture is 24 metres: eight windows of three metres each way.
+	material.uv1_scale = Vector3.ONE / 24.0
+	material.roughness = 0.9
+	return material
+
+
+## Where the walkable street stops at each end: the road carries on past Helix's barrier,
+## between more buildings, to a block across the road where the street turns away.
+## Invisible walls follow the barrier so nobody walks off into the city.
+func add_street_ends() -> void:
+	var buildings := hub.get_node("Buildings")
+	# Buildings to close the gaps between the last ones on each side and the street's end,
+	# and more along the closed-off road beyond it.
+	for spot: Array in [[SMALL_BUILDING, Vector3(64.93, 0, -4.3), 0.0], [SMALL_BUILDING, Vector3(-62.73, 0, -4.3), 0.0],
+			[MEDIUM_BUILDING, Vector3(55.9, 0, 20.3), PI], [SMALL_BUILDING, Vector3(-67.28, 0, 20.3), PI],
+			[LARGE_BUILDING, Vector3(80.5, 0, -4.3), 0.0], [LARGE_BUILDING, Vector3(-83.0, 0, -4.3), 0.0],
+			[LARGE_BUILDING, Vector3(74.5, 0, 20.3), PI], [LARGE_BUILDING, Vector3(-82.0, 0, 20.3), PI]]:
+		var building: Node3D = spot[0].instantiate()
+		building.position = spot[1]
+		building.rotation.y = spot[2]
+		buildings.add_child(building)
+	for side: float in [-1.0, 1.0]:
+		# The road carries on out of reach, to a block across the road.
+		shadowless(box(self, Vector3(40, 0.1, 24), Vector3(side * 82.0, -0.02, 8), paint(Color(0.1, 0.1, 0.11))))
+		shadowless(box(self, Vector3(16, 34, 44), Vector3(side * 104.0, 17, 8), window_material(AMBER, 7)))
+		# Rubble and a construction fence past the barrier, so the closed road looks closed.
+		var rubble := paint(Color(0.24, 0.22, 0.2))
+		var dice := RandomNumberGenerator.new()
+		dice.seed = 11 if side < 0 else 17
+		for i in 14:
+			var chunk := box(self, Vector3(dice.randf_range(0.6, 2.2), dice.randf_range(0.4, 1.4), dice.randf_range(0.6, 2.2)),
+					Vector3(side * dice.randf_range(65, 75), 0.3, dice.randf_range(-1, 17)), rubble)
+			chunk.rotation = Vector3(dice.randf_range(-0.3, 0.3), dice.randf() * TAU, dice.randf_range(-0.3, 0.3))
+		var fence := paint(Color(0.55, 0.57, 0.6, 0.5), 0.0, 0.6)
+		shadowless(box(self, Vector3(0.05, 3.0, 26), Vector3(side * 62.1, 7.5, 8), fence))
+		for z in range(-5, 22, 3):
+			box(self, Vector3(0.1, 3.0, 0.1), Vector3(side * 62.1, 7.5, z), paint(STEEL, 0.0, 0.6))
+		# The invisible wall: from the north buildings to the south ones, far above a jump.
+		var wall := StaticBody3D.new()
+		wall.position = Vector3(side * (STREET_END - 0.6), 15, 8)
+		var shape := CollisionShape3D.new()
+		shape.shape = BoxShape3D.new()
+		shape.shape.size = Vector3(0.4, 30, 36)
+		wall.add_child(shape)
+		add_child(wall)
+
+
+## A side tunnel branching off the main one: a dark bore with work lights round its mouth
+## and the headlights of traffic far inside. `turn` faces the mouth into the main tunnel.
+func add_side_tunnel(at: Vector3, turn: float, size: float) -> void:
+	var mouth := Node3D.new()
+	mouth.position = at
+	mouth.rotation.y = deg_to_rad(turn)
+	add_child(mouth)
+	shadowless(box(mouth, Vector3(size, size * 0.6, 6), Vector3(0, size * 0.3, 2.9), paint(Color(0.01, 0.01, 0.012))))
+	var frame := paint(Color(0.3, 0.3, 0.32))
+	shadowless(box(mouth, Vector3(size + 6, 4, 2), Vector3(0, size * 0.6 + 2, 6.5), frame))
+	for side: float in [-1.0, 1.0]:
+		shadowless(box(mouth, Vector3(3, size * 0.6, 2), Vector3(side * (size / 2.0 + 1.5), size * 0.3, 6.5), frame))
+	for i in 9:
+		box(mouth, Vector3(0.8, 0.4, 0.4), Vector3(-size / 2.0 + i * size / 8.0, size * 0.6 - 0.3, 7.6), paint(AMBER, 4.0))
+	for i in 3:
+		sphere(mouth, 0.4, Vector3(-3 + i * 3, 1.2, 4 - i * 0.5), paint(Color(1, 0.95, 0.8), 3.0))
+
+
+## Draws one mesh at many places in a single batch.
+func add_many(mesh: Mesh, spots: Array[Vector3]) -> void:
+	var batch := MultiMesh.new()
+	batch.transform_format = MultiMesh.TRANSFORM_3D
+	batch.mesh = mesh
+	batch.instance_count = spots.size()
+	for i in spots.size():
+		batch.set_instance_transform(i, Transform3D(Basis.IDENTITY, spots[i]))
+	var instance := MultiMeshInstance3D.new()
+	instance.multimesh = batch
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(instance)
+
+
+## A ladder from the ground to a sewer hatch of the Crown, high in the tunnel roof. Helix
+## has sealed both ends: a welded cage with a padlocked chain and warning signs at the
+## bottom, and a striped steel plate bolted over the hatch at the top, with a beacon.
+func add_sealed_ladder(x: float, z: float) -> void:
 	var ladder := Node3D.new()
-	ladder.position = Vector3(x, 0, wall_z + out * 0.5)
+	ladder.position = Vector3(x, 0, z)
 	add_child(ladder)
 	var iron := paint(Color(0.3, 0.27, 0.24), 0.0, 0.6)
 	for side in [-0.3, 0.3]:
 		box(ladder, Vector3(0.06, TUNNEL_ROOF, 0.06), Vector3(side, TUNNEL_ROOF / 2.0, 0), iron)
-	# Hundreds of rungs, drawn as one mesh.
-	var rungs := MultiMesh.new()
-	rungs.transform_format = MultiMesh.TRANSFORM_3D
+	# Hundreds of rungs and the safety hoops round them, each drawn as one batch.
 	var rung := BoxMesh.new()
 	rung.size = Vector3(0.6, 0.04, 0.04)
 	rung.material = iron
-	rungs.mesh = rung
-	rungs.instance_count = int(TUNNEL_ROOF / 0.35)
-	for i in rungs.instance_count:
-		rungs.set_instance_transform(i, Transform3D(Basis.IDENTITY, Vector3(0, 0.3 + i * 0.35, 0)))
-	var rungs_instance := MultiMeshInstance3D.new()
-	rungs_instance.multimesh = rungs
-	ladder.add_child(rungs_instance)
-	# Brackets holding it off the wall, and a safety cage near the top.
-	var y := 2.0
+	var rungs: Array[Vector3] = []
+	var y := 0.3
 	while y < TUNNEL_ROOF:
-		box(ladder, Vector3(0.7, 0.05, 0.5), Vector3(0, y, -out * 0.25), iron)
-		y += 4.0
-	var hoop_y := TUNNEL_ROOF - 10.0
-	while hoop_y < TUNNEL_ROOF:
-		var hoop := torus(ladder, 0.45, 0.5, Vector3(0, hoop_y, out * 0.3), iron)
-		hoop.scale = Vector3(1, 1, 0.8)
-		hoop_y += 1.5
+		rungs.append(Vector3(x, y, z))
+		y += 0.35
+	add_many(rung, rungs)
+	var hoop := TorusMesh.new()
+	hoop.inner_radius = 0.45
+	hoop.outer_radius = 0.5
+	hoop.material = iron
+	var hoops: Array[Vector3] = []
+	y = 4.0
+	while y < TUNNEL_ROOF:
+		hoops.append(Vector3(x, y, z))
+		y += 1.5
+	add_many(hoop, hoops)
 
-	# The pothole: a dark shaft in the roof, with a little of the Crown's light at the top.
-	var hole_at := Vector3(x, TUNNEL_ROOF, wall_z + out * 1.5)
-	shadowless(cylinder(self, 1.3, 0.04, hole_at - Vector3(0, 0.03, 0), paint(Color.BLACK)))
-	shadowless(cylinder(self, 0.7, 0.02, hole_at - Vector3(0, 0.06, 0), paint(Color(0.9, 0.95, 1), 0.3)))
-	torus(self, 1.3, 1.6, hole_at - Vector3(0, 0.05, 0), paint(Color(0.15, 0.14, 0.13)))
-	# Helix's barrier across it: striped planks, a sign and a flashing beacon.
-	var barrier := Node3D.new()
-	barrier.position = hole_at - Vector3(0, 0.5, 0)
-	add_child(barrier)
+	# The bottom: a steel cage welded round the first three metres, chained and padlocked.
 	var stripes := hazard_stripes()
-	for angle in [0.5, -0.5, PI / 2.0]:
-		var plank := box(barrier, Vector3(3.4, 0.14, 0.4), Vector3.ZERO, stripes)
+	var bars := paint(Color(0.5, 0.5, 0.52), 0.0, 0.7)
+	for i in 7:
+		var along := -0.6 + i * 0.2
+		box(ladder, Vector3(0.04, 3.0, 0.04), Vector3(along, 1.6, -0.6), bars)
+		box(ladder, Vector3(0.04, 3.0, 0.04), Vector3(along, 1.6, 0.6), bars)
+		box(ladder, Vector3(0.04, 3.0, 0.04), Vector3(-0.6, 1.6, along), bars)
+		box(ladder, Vector3(0.04, 3.0, 0.04), Vector3(0.6, 1.6, along), bars)
+	for band_y in [0.4, 1.6, 3.05]:
+		box(ladder, Vector3(1.3, 0.1, 1.3), Vector3(0, band_y, 0), stripes)
+	add_solid_in(ladder, Vector3(1.3, 3.2, 1.3), Vector3(0, 1.6, 0))
+	var chain := paint(Color(0.6, 0.58, 0.5), 0.0, 0.8)
+	for i in 6:
+		var link := torus(ladder, 0.03, 0.05, Vector3(-0.25 + i * 0.1, 1.2, -0.64), chain)
+		link.rotation.x = PI / 2.0 if i % 2 else 0.0
+	box(ladder, Vector3(0.12, 0.14, 0.05), Vector3(0.1, 1.05, -0.67), paint(AMBER, 0.0, 0.8))
+	for k in 4:
+		var turn := k * PI / 2.0
+		var facing := Vector3(sin(turn), 0, cos(turn))
+		var plate := box(ladder, Vector3(1.1, 0.7, 0.02), facing * 0.64 + Vector3(0, 2.3, 0), paint(Color(0.95, 0.95, 0.9)))
+		plate.rotation.y = turn
+		var words := sign_text("SEALED\nHELIX CONSTRUCTION\nNO ACCESS TO THE CROWN", Color(0.8, 0.05, 0.3), 0.0035)
+		words.position = facing * 0.66 + Vector3(0, 2.3, 0)
+		words.rotation.y = turn
+		ladder.add_child(words)
+	sphere(ladder, 0.12, Vector3(0, 3.25, 0), paint(AMBER, 4.0))
+	var low_glow := OmniLight3D.new()
+	low_glow.light_color = AMBER
+	low_glow.light_energy = 1.5
+	low_glow.omni_range = 6.0
+	low_glow.position = Vector3(0, 3.4, 0)
+	ladder.add_child(low_glow)
+
+	# The top: the sewer hatch in the roof, closed with a bolted plate and a flashing beacon.
+	var hatch := Node3D.new()
+	hatch.position = Vector3(0, TUNNEL_ROOF - 0.3, 0)
+	ladder.add_child(hatch)
+	cylinder(hatch, 1.6, 0.3, Vector3.ZERO, paint(DARK_STEEL, 0.0, 0.7))
+	cylinder(hatch, 1.4, 0.32, Vector3.ZERO, stripes)
+	for i in 10:
+		var angle := i * TAU / 10.0
+		cylinder(hatch, 0.08, 0.36, Vector3(cos(angle) * 1.5, 0, sin(angle) * 1.5), paint(STEEL, 0.0, 0.9))
+	for angle in [0.6, -0.6]:
+		var plank := box(hatch, Vector3(3.6, 0.2, 0.5), Vector3(0, -0.3, 0), stripes)
 		plank.rotation.y = angle
-	var plate := box(barrier, Vector3(2.4, 0.9, 0.05), Vector3(0, -0.8, out * 1.2), paint(Color(0.9, 0.9, 0.85)))
-	plate.rotation.y = 0.0 if north else PI
-	var words := sign_text("HELIX CONSTRUCTION\nNO ACCESS", Color(0.8, 0.05, 0.35), 0.006)
-	words.position = Vector3(0, -0.8, out * 1.23)
-	words.rotation.y = 0.0 if north else PI
-	barrier.add_child(words)
-	sphere(barrier, 0.15, Vector3(1.4, -0.15, 0), paint(AMBER, 4.0))
-	var glow := OmniLight3D.new()
-	glow.light_color = AMBER
-	glow.light_energy = 2.0
-	glow.omni_range = 8.0
-	glow.position = Vector3(0, -1.2, out * 1.0)
-	barrier.add_child(glow)
+	sphere(hatch, 0.35, Vector3(0, -0.6, 0), blinkers)
+	var beacon := OmniLight3D.new()
+	beacon.light_color = AMBER
+	beacon.light_energy = 6.0
+	beacon.omni_range = 18.0
+	beacon.position = Vector3(0, -1.5, 0)
+	hatch.add_child(beacon)
 
 
 # ---------- Drones and cameras ----------
@@ -588,6 +789,258 @@ func add_chemistry_corner() -> void:
 	lab.add_child(chair)
 
 
+# ---------- The back room ----------
+
+## The back room, through the door in the middle of the garage's back wall, under the
+## loft. To a customer it's a storeroom door. Inside: the Mark One suit in its gantry,
+## racks of suit parts, a bench, crates, pipes and room to move. The inside runs from
+## x -5.6 to 7.8 and z -28 to -18.2, with the floor at 0.3 and the ceiling at 4.8.
+func add_back_room() -> void:
+	var walls: Material = garage.get_node("BackWall/Mesh").mesh.material
+	var floor_material: Material = garage.get_node("Floor/Mesh").mesh.material
+	solid_box(Vector3(14.2, 0.3, 10.2), Vector3(1.1, 0.15, -23.3), floor_material)
+	solid_box(Vector3(14.2, 0.3, 10.2), Vector3(1.1, 4.95, -23.3), walls)
+	solid_box(Vector3(0.4, 5.1, 10.2), Vector3(-5.8, 2.55, -23.3), walls)
+	solid_box(Vector3(0.4, 5.1, 10.2), Vector3(8.0, 2.55, -23.3), walls)
+	solid_box(Vector3(14.2, 5.1, 0.4), Vector3(1.1, 2.55, -28.2), walls)
+
+	# The door: plain grey, like a cupboard. [E] opens and closes it from either side.
+	var door := Door.new()
+	door.name = "BackRoomDoor"
+	door.size = Vector2(1.2, 2.3)
+	door.color = Color(0.36, 0.36, 0.35)
+	door.has_frame = false
+	door.swing = 95.0
+	door.position = Vector3(2.6, 0.3, -18.0)
+	garage.add_child(door)
+	var frame := Door.make_frame(Vector2(1.2, 2.3), Color(0.2, 0.2, 0.2), false)
+	frame.position = door.position
+	garage.add_child(frame)
+	var stencil := sign_text("STORE", Color(0.75, 0.75, 0.7), 0.0035)
+	stencil.position = Vector3(2.6, 2.2, -17.74)
+	garage.add_child(stencil)
+	var handle := Interactable.new()
+	handle.name = "BackRoomDoorHandle"
+	handle.prompt = "Open the back room"
+	handle.collision_layer = 8
+	handle.collision_mask = 0
+	handle.monitoring = false
+	var reach := CollisionShape3D.new()
+	reach.shape = SphereShape3D.new()
+	reach.shape.radius = 0.9
+	handle.add_child(reach)
+	handle.position = Vector3(2.6, 1.0, -18.0)
+	handle.interacted.connect(func() -> void:
+		door.toggle()
+		handle.prompt = "Close the back room door" if door.is_open else "Open the back room")
+	garage.add_child(handle)
+
+	# Strip lights, and a cyan work light on the suit.
+	for x in [-1.4, 4.4]:
+		box(garage, Vector3(2.6, 0.08, 0.35), Vector3(x, 4.75, -23.1), paint(Color(0.9, 0.95, 1), 2.5))
+		var light := OmniLight3D.new()
+		light.name = "BackRoomLight"
+		light.light_color = Color(1, 0.85, 0.6)
+		light.light_energy = 1.6
+		light.omni_range = 8.0
+		light.position = Vector3(x, 4.3, -23.1)
+		garage.add_child(light)
+	var suit_light := OmniLight3D.new()
+	suit_light.name = "SuitBayLight"
+	suit_light.light_color = CYAN
+	suit_light.light_energy = 1.2
+	suit_light.omni_range = 4.0
+	suit_light.position = Vector3(4.6, 3.2, -26.4)
+	garage.add_child(suit_light)
+
+	add_suit_gantry()
+	add_suit_racks()
+	add_back_room_bench()
+	# Crates in a corner, pipes along the ceiling, and a mat where Jax tries the suit out.
+	for spot in [Vector3(-4.9, 0.3, -27.4), Vector3(-4.2, 0.3, -27.4), Vector3(-4.55, 0.9, -27.4), Vector3(-4.9, 0.3, -26.7)]:
+		crate(spot)
+	add_solid(Vector3(1.4, 1.5, 1.4), Vector3(-4.55, 1.05, -27.0))
+	for run: Array in [[4.55, -27.75, 0.1, Color(0.7, 0.42, 0.25)], [4.3, -27.8, 0.07, Color(0.3, 0.28, 0.26)], [4.5, -18.45, 0.12, Color(0.3, 0.28, 0.26)]]:
+		var pipe := cylinder(garage, run[2], 13.2, Vector3(1.1, run[0], run[1]), paint(run[3], 0.0, 0.7))
+		pipe.rotation.z = PI / 2.0
+	box(garage, Vector3(0.6, 0.5, 9.6), Vector3(-3.6, 4.5, -23.2), paint(Color(0.5, 0.52, 0.55), 0.0, 0.6))
+	box(garage, Vector3(6.0, 0.02, 4.4), Vector3(0.6, 0.31, -23.0), paint(Color(0.08, 0.08, 0.09)))
+	for z in [-25.15, -20.85]:
+		box(garage, Vector3(6.0, 0.022, 0.08), Vector3(0.6, 0.31, z), paint(AMBER))
+	var rule := note("NO SUIT TESTS\nWHEN I'M EATING\n- ROOK")
+	rule.scale = Vector3.ONE * 3.0
+	place(rule, Vector3(1.0, 1.6, -18.22), Vector3(0, PI, 0.05))
+
+
+## The Mark One stands in a steel gantry against the far wall, inside a painted bay, with a
+## chain hoist over it.
+func add_suit_gantry() -> void:
+	var steel := paint(Color(0.85, 0.65, 0.1), 0.0, 0.4)
+	for x in [3.5, 5.7]:
+		box(garage, Vector3(0.15, 3.4, 0.15), Vector3(x, 2.0, -27.7), steel)
+		box(garage, Vector3(0.15, 0.15, 1.2), Vector3(x, 0.38, -27.2), steel)
+		add_solid(Vector3(0.2, 3.4, 0.2), Vector3(x, 2.0, -27.7))
+	box(garage, Vector3(2.4, 0.2, 0.2), Vector3(4.6, 3.75, -27.7), steel)
+	box(garage, Vector3(0.3, 0.25, 0.3), Vector3(4.6, 3.55, -27.5), paint(DARK_STEEL, 0.0, 0.6))
+	var chain := paint(Color(0.6, 0.58, 0.5), 0.0, 0.8)
+	for i in 8:
+		var link := torus(garage, 0.02, 0.035, Vector3(4.6, 3.35 - i * 0.07, -27.5), chain)
+		link.rotation.x = PI / 2.0 if i % 2 else 0.0
+	for x in [3.35, 5.85]:
+		box(garage, Vector3(0.08, 0.02, 1.9), Vector3(x, 0.31, -27.0), paint(AMBER))
+	box(garage, Vector3(2.58, 0.02, 0.08), Vector3(4.6, 0.31, -26.05), paint(AMBER))
+
+
+## Racks of spare suit parts along the west wall: helmets, gauntlets, chest plates and servos.
+func add_suit_racks() -> void:
+	var steel := paint(Color(0.35, 0.36, 0.38), 0.0, 0.6)
+	var plate := paint(Color(0.55, 0.57, 0.6), 0.0, 0.5)
+	var carbon := paint(Color(0.12, 0.12, 0.13), 0.0, 0.3)
+	for rack_z in [-26.6, -23.4]:
+		for corner in [Vector2(-5.5, -1.1), Vector2(-4.95, -1.1), Vector2(-5.5, 1.1), Vector2(-4.95, 1.1)]:
+			box(garage, Vector3(0.05, 2.4, 0.05), Vector3(corner.x, 1.5, rack_z + corner.y), steel)
+		for shelf_y in [0.45, 1.15, 1.85, 2.6]:
+			box(garage, Vector3(0.6, 0.04, 2.25), Vector3(-5.22, shelf_y, rack_z), steel)
+		add_solid(Vector3(0.65, 2.4, 2.3), Vector3(-5.22, 1.5, rack_z))
+		for i in 3:
+			var at := Vector3(-5.2, 2.79, rack_z - 0.7 + i * 0.7)
+			sphere(garage, 0.17, at, plate if i != 1 else carbon)
+			box(garage, Vector3(0.05, 0.08, 0.2), at + Vector3(0.15, 0.0, 0), paint(Color(0.1, 0.4, 0.5), 1.2))
+		for i in 4:
+			box(garage, Vector3(0.14, 0.26, 0.12), Vector3(-5.2, 2.0, rack_z - 0.8 + i * 0.52), carbon if i % 2 else plate)
+		for i in 2:
+			var chest := box(garage, Vector3(0.08, 0.55, 0.7), Vector3(-5.35, 1.45, rack_z - 0.5 + i * 0.95), plate)
+			chest.rotation.z = -0.15
+		for i in 5:
+			var servo := cylinder(garage, 0.08, 0.16, Vector3(-5.2, 0.55, rack_z - 0.9 + i * 0.45), paint(DARK_STEEL, 0.0, 0.7))
+			servo.rotation.x = PI / 2.0
+
+
+## A workbench along the east wall for suit work, with tools on a pegboard above.
+func add_back_room_bench() -> void:
+	box(garage, Vector3(0.8, 0.08, 4.0), Vector3(7.35, 1.0, -22.8), paint(Color(0.3, 0.3, 0.3), 0.0, 0.5))
+	for z in [-24.7, -20.9]:
+		for x in [7.0, 7.7]:
+			box(garage, Vector3(0.06, 0.96, 0.06), Vector3(x, 0.78, z), paint(DARK_STEEL, 0.0, 0.6))
+	add_solid(Vector3(0.8, 1.0, 4.0), Vector3(7.35, 0.8, -22.8))
+	box(garage, Vector3(0.02, 1.0, 4.0), Vector3(7.79, 1.75, -22.8), pegboard_material())
+	hang_tools(7.76, -PI / 2.0, -24.7, 1.3, 1.0, 3.8)
+	sphere(garage, 0.16, Vector3(7.35, 1.2, -23.9), paint(Color(0.55, 0.57, 0.6), 0.0, 0.5))
+	box(garage, Vector3(0.3, 0.2, 0.25), Vector3(7.45, 1.14, -22.4), paint(Color(0.2, 0.2, 0.22)))
+	var laptop := Furniture.make("laptop", 0.22, Color(0.5, 0.5, 0.5))
+	laptop.position = Vector3(7.35, 1.04, -21.3)
+	laptop.rotation.y = PI / 2.0
+	garage.add_child(laptop)
+
+
+# ---------- The loft ----------
+
+## Steel stairs along the front of the loft, from beside the back room door up to a landing
+## by the east wall. Jax walks on one smooth ramp hidden under the treads.
+func add_loft() -> void:
+	var steel := paint(Color(0.2, 0.21, 0.22), 0.0, 0.6)
+	var tread_material := paint(Color(0.45, 0.46, 0.47), 0.0, 0.7)
+	# Fifteen steps of 18 cm, from x 2.0 up to the landing at x 6.4, 3 m up.
+	var run := 4.4 / 15.0
+	for i in 15:
+		box(garage, Vector3(run + 0.02, 0.05, 1.1), Vector3(2.0 + (i + 0.5) * run, 0.3 + 0.18 * (i + 1) - 0.025, -13.8), tread_material)
+	var slope := atan2(2.7, 4.55)
+	var length := sqrt(2.7 * 2.7 + 4.55 * 4.55)
+	for z in [-14.37, -13.23]:
+		var stringer := box(garage, Vector3(length, 0.25, 0.05), Vector3(4.125, 1.5, z), steel)
+		stringer.rotation.z = slope
+	var ramp := StaticBody3D.new()
+	ramp.name = "StairRamp"
+	ramp.position = Vector3(4.125 + sin(slope) * 0.05, 1.65 - cos(slope) * 0.05, -13.8)
+	ramp.rotation.z = slope
+	var ramp_shape := CollisionShape3D.new()
+	ramp_shape.shape = BoxShape3D.new()
+	ramp_shape.shape.size = Vector3(length, 0.1, 1.2)
+	ramp.add_child(ramp_shape)
+	garage.add_child(ramp)
+	# The landing, the loft floor with boards on top, and the beam and posts holding it up.
+	solid_box(Vector3(1.4, 0.15, 1.2), Vector3(7.1, 2.925, -13.8), steel)
+	solid_box(Vector3(6.0, 0.15, 3.4), Vector3(4.8, 2.925, -16.1), steel)
+	for i in 12:
+		box(garage, Vector3(0.48, 0.02, 3.38), Vector3(2.05 + i * 0.5, 3.01, -16.1), paint(WOOD.lightened(0.05 * (i % 3))))
+	box(garage, Vector3(6.0, 0.2, 0.15), Vector3(4.8, 2.75, -14.47), steel)
+	for x in [1.88, 4.3]:
+		box(garage, Vector3(0.14, 2.55, 0.14), Vector3(x, 1.575, -14.5), steel)
+		add_solid(Vector3(0.14, 2.55, 0.14), Vector3(x, 1.575, -14.5))
+	add_railing(Vector3(1.85, 3.0, -14.42), Vector3(6.4, 3.0, -14.42))
+	add_railing(Vector3(1.85, 3.0, -17.8), Vector3(1.85, 3.0, -14.42))
+	add_railing(Vector3(6.4, 3.0, -13.22), Vector3(7.8, 3.0, -13.22))
+	add_railing(Vector3(2.0, 0.39, -13.22), Vector3(6.4, 3.0, -13.22))
+	add_loft_furniture()
+
+
+## A railing from `from` to `to` (both at floor level): posts, a top rail and a middle rail,
+## with an invisible wall so nobody falls through.
+func add_railing(from: Vector3, to: Vector3) -> void:
+	var steel := paint(Color(0.2, 0.21, 0.22), 0.0, 0.6)
+	var flat := Vector3(to.x - from.x, 0, to.z - from.z)
+	var along := flat.length()
+	var turn := atan2(-flat.z, flat.x)
+	var tilt := atan2(to.y - from.y, along)
+	var length := (to - from).length()
+	var middle := (from + to) / 2.0
+	for height in [1.0, 0.5]:
+		var rail := box(garage, Vector3(length, 0.045, 0.045), middle + Vector3(0, height, 0), steel)
+		rail.rotation = Vector3(0, turn, tilt)
+	var posts := ceili(along)
+	for i in posts + 1:
+		box(garage, Vector3(0.045, 1.0, 0.045), from.lerp(to, float(i) / posts) + Vector3(0, 0.5, 0), steel)
+	var wall := StaticBody3D.new()
+	wall.position = middle + Vector3(0, 0.55, 0)
+	wall.rotation = Vector3(0, turn, tilt)
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	shape.shape.size = Vector3(length, 1.1, 0.06)
+	wall.add_child(shape)
+	garage.add_child(wall)
+
+
+## Jax's sleeping loft: a bed, drawers with a lamp, a desk with a laptop and books, a shelf
+## with the snowglobe on top, boxes, a rug and a hanging bulb.
+func add_loft_furniture() -> void:
+	var floor_y := 3.02
+	for item: Array in [["bedSingle", 0.6, Vector3(7.2, 0, -16.8), Color(0.55, 0.5, 0.6)],
+			["sideTableDrawers", 0.55, Vector3(6.15, 0, -17.6), Color(0.6, 0.5, 0.42)],
+			["lampSquareTable", 0.4, Vector3(6.15, 0.55, -17.62), Color(0.9, 0.85, 0.75)],
+			["desk", 0.75, Vector3(4.2, 0, -17.4), Color(0.55, 0.45, 0.35)],
+			["laptop", 0.22, Vector3(4.0, 0.75, -17.45), Color(0.45, 0.45, 0.5)],
+			["books", 0.15, Vector3(4.7, 0.75, -17.55), Color(0.8, 0.6, 0.5)],
+			["chairDesk", 0.95, Vector3(4.2, 0, -16.65), Color(0.4, 0.38, 0.36)],
+			["bookcaseOpen", 1.4, Vector3(2.3, 0, -17.55), Color(0.5, 0.45, 0.4)],
+			["cardboardBoxClosed", 0.38, Vector3(2.35, 0, -14.95), Color(0.75, 0.62, 0.48)],
+			["cardboardBoxClosed", 0.38, Vector3(2.85, 0, -14.9), Color(0.75, 0.62, 0.48)],
+			["cardboardBoxClosed", 0.38, Vector3(2.6, 0.38, -14.95), Color(0.75, 0.62, 0.48)],
+			["rugRectangle", 0.012, Vector3(4.6, 0, -15.6), Color(0.6, 0.3, 0.35)]]:
+		var thing := Furniture.make(item[0], item[1], item[3])
+		thing.position = item[2] + Vector3(0, floor_y, 0)
+		garage.add_child(thing)
+	add_solid(Vector3(0.95, 0.5, 1.85), Vector3(7.2, floor_y + 0.25, -16.8))
+	add_solid(Vector3(0.8, 0.55, 0.35), Vector3(6.15, floor_y + 0.27, -17.6))
+	add_solid(Vector3(1.45, 0.75, 0.78), Vector3(4.2, floor_y + 0.375, -17.4))
+	add_solid(Vector3(0.66, 1.4, 0.42), Vector3(2.3, floor_y + 0.7, -17.55))
+	add_solid(Vector3(1.0, 0.8, 0.5), Vector3(2.6, floor_y + 0.4, -14.95))
+	var bulb := OmniLight3D.new()
+	bulb.name = "LoftLight"
+	bulb.light_color = Color(1, 0.8, 0.55)
+	bulb.light_energy = 1.0
+	bulb.omni_range = 5.0
+	bulb.position = Vector3(4.8, 4.6, -16.0)
+	garage.add_child(bulb)
+	box(garage, Vector3(0.01, 0.6, 0.01), Vector3(4.8, 5.05, -16.0), paint(RUBBER))
+	sphere(garage, 0.07, Vector3(4.8, 4.72, -16.0), paint(Color(1, 0.85, 0.6), 3.0))
+
+
+## A box Jax can't walk through.
+func solid_box(size: Vector3, at: Vector3, material: Material) -> MeshInstance3D:
+	add_solid(size, at)
+	return box(garage, size, at, material)
+
+
 # ---------- Furniture and clutter ----------
 
 func add_furniture() -> void:
@@ -609,7 +1062,7 @@ func add_furniture() -> void:
 		garage.add_child(parts_box)
 	# Jax's battered wheeled stool by the bench.
 	var stool := Furniture.make("chairDesk", 0.95, Color(0.4, 0.38, 0.36))
-	stool.position = Vector3(5.4, 0.3, -12.85)
+	stool.position = Vector3(5.8, 0.3, -12.3)
 	stool.rotation.y = -1.9
 	garage.add_child(stool)
 	# A cabinet under the old radio, beside the bench.
@@ -645,7 +1098,7 @@ func crate(at: Vector3) -> void:
 ## Posters of old races on the walls, faded and peeling.
 func add_posters() -> void:
 	var posters := [
-		[Vector3(3.0, 2.5, -17.78), 0.0, "KETTLE 500\n'09", Color(0.7, 0.2, 0.15)],
+		[Vector3(5.9, 2.0, -17.78), 0.0, "KETTLE 500\n'09", Color(0.7, 0.2, 0.15)],
 		[Vector3(-7.78, 3.35, -11.0), PI / 2.0, "HARBOR\nGRAND PRIX", Color(0.15, 0.3, 0.55)],
 		[Vector3(7.78, 2.4, -4.9), -PI / 2.0, "NIGHT\nCIRCUIT", Color(0.55, 0.15, 0.45)],
 		[Vector3(-1.6, 3.4, -17.78), 0.0, "DOCKS\nDASH '14", Color(0.6, 0.45, 0.1)],
@@ -851,6 +1304,17 @@ func add_solid(size: Vector3, at: Vector3) -> void:
 	shape.shape.size = size
 	solid.add_child(shape)
 	garage.add_child(solid)
+
+
+## The same, inside another node, with `at` measured from that node.
+func add_solid_in(parent: Node3D, size: Vector3, at: Vector3) -> void:
+	var solid := StaticBody3D.new()
+	solid.position = at
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	shape.shape.size = size
+	solid.add_child(shape)
+	parent.add_child(solid)
 
 
 func shadowless(mesh: MeshInstance3D) -> void:

@@ -882,10 +882,10 @@ size = Vector3(16, 0.3, 14)
 
 [sub_resource type="BoxMesh" id="BoxMesh_133"]
 material = SubResource("Concrete")
-size = Vector3(16, 5.5, 0.4)
+size = Vector3(10, 5.5, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape_133"]
-size = Vector3(16, 5.5, 0.4)
+size = Vector3(10, 5.5, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_134"]
 material = SubResource("Concrete")
@@ -997,73 +997,6 @@ size = Vector3(0.5, 0.2, 0.5)
 [sub_resource type="BoxMesh" id="BoxMesh_151"]
 material = SubResource("GlowWhite")
 size = Vector3(0.2, 0.06, 0.2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_152"]
-material = SubResource("DarkMetal")
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxShape3D" id="BoxShape_152"]
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxMesh" id="BoxMesh_153"]
-material = SubResource("DarkMetal")
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxShape3D" id="BoxShape_153"]
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxMesh" id="BoxMesh_154"]
-material = SubResource("DarkMetal")
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxShape3D" id="BoxShape_154"]
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxMesh" id="BoxMesh_155"]
-material = SubResource("DarkMetal")
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxShape3D" id="BoxShape_155"]
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxMesh" id="BoxMesh_156"]
-material = SubResource("DarkMetal")
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxShape3D" id="BoxShape_156"]
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxMesh" id="BoxMesh_157"]
-material = SubResource("DarkMetal")
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxShape3D" id="BoxShape_157"]
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxMesh" id="BoxMesh_158"]
-material = SubResource("DarkMetal")
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxShape3D" id="BoxShape_158"]
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxMesh" id="BoxMesh_159"]
-material = SubResource("DarkMetal")
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxShape3D" id="BoxShape_159"]
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxMesh" id="BoxMesh_160"]
-material = SubResource("DarkMetal")
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxShape3D" id="BoxShape_160"]
-size = Vector3(1.4, 0.15, 0.45)
-
-[sub_resource type="BoxMesh" id="BoxMesh_161"]
-material = SubResource("Metal")
-size = Vector3(0.05, 0.05, 4.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_162"]
 material = SubResource("Metal")
@@ -1564,6 +1497,20 @@ size = Vector3(1.2, 2.3, 0.1)
 
 [sub_resource type="SphereShape3D" id="Sphere_Doorway"]
 radius = 1.4
+
+[sub_resource type="BoxShape3D" id="BoxShape_BackEast"]
+size = Vector3(4.8, 5.5, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_BackEast"]
+material = SubResource("Concrete")
+size = Vector3(4.8, 5.5, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape_BackOverDoor"]
+size = Vector3(1.2, 2.9, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_BackOverDoor"]
+material = SubResource("Concrete")
+size = Vector3(1.2, 2.9, 0.4)
 
 [node name="Hub" type="Node3D"]
 script = ExtResource("16_r")
@@ -3464,13 +3411,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 5.5, -11)
 mesh = SubResource("BoxMesh_132")
 
 [node name="BackWall" type="StaticBody3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.75, -18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3, 2.75, -18)
 
 [node name="Shape" type="CollisionShape3D" parent="Garage/BackWall"]
 shape = SubResource("BoxShape_133")
 
 [node name="Mesh" type="MeshInstance3D" parent="Garage/BackWall"]
 mesh = SubResource("BoxMesh_133")
+
+[node name="BackWallEast" type="StaticBody3D" parent="Garage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.6, 2.75, -18)
+
+[node name="Shape" type="CollisionShape3D" parent="Garage/BackWallEast"]
+shape = SubResource("BoxShape_BackEast")
+
+[node name="Mesh" type="MeshInstance3D" parent="Garage/BackWallEast"]
+mesh = SubResource("BoxMesh_BackEast")
+
+[node name="BackWallOverDoor" type="StaticBody3D" parent="Garage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.6, 4.05, -18)
+
+[node name="Shape" type="CollisionShape3D" parent="Garage/BackWallOverDoor"]
+shape = SubResource("BoxShape_BackOverDoor")
+
+[node name="Mesh" type="MeshInstance3D" parent="Garage/BackWallOverDoor"]
+mesh = SubResource("BoxMesh_BackOverDoor")
 
 [node name="WestWallBack" type="StaticBody3D" parent="Garage"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8, 2.75, -16.8)
@@ -3654,91 +3619,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.6, 3, -11)
 light_color = Color(1, 0.8, 0.55, 1)
 light_energy = 3
 omni_range = 7
-
-[node name="Stair1" type="StaticBody3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.1, 0.5, -13.8)
-
-[node name="Shape" type="CollisionShape3D" parent="Garage/Stair1"]
-shape = SubResource("BoxShape_152")
-
-[node name="Mesh" type="MeshInstance3D" parent="Garage/Stair1"]
-mesh = SubResource("BoxMesh_152")
-
-[node name="Stair2" type="StaticBody3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.1, 1.08, -14.22)
-
-[node name="Shape" type="CollisionShape3D" parent="Garage/Stair2"]
-shape = SubResource("BoxShape_153")
-
-[node name="Mesh" type="MeshInstance3D" parent="Garage/Stair2"]
-mesh = SubResource("BoxMesh_153")
-
-[node name="Stair3" type="StaticBody3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.1, 1.66, -14.64)
-
-[node name="Shape" type="CollisionShape3D" parent="Garage/Stair3"]
-shape = SubResource("BoxShape_154")
-
-[node name="Mesh" type="MeshInstance3D" parent="Garage/Stair3"]
-mesh = SubResource("BoxMesh_154")
-
-[node name="Stair4" type="StaticBody3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.1, 2.24, -15.06)
-
-[node name="Shape" type="CollisionShape3D" parent="Garage/Stair4"]
-shape = SubResource("BoxShape_155")
-
-[node name="Mesh" type="MeshInstance3D" parent="Garage/Stair4"]
-mesh = SubResource("BoxMesh_155")
-
-[node name="Stair5" type="StaticBody3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.1, 2.82, -15.48)
-
-[node name="Shape" type="CollisionShape3D" parent="Garage/Stair5"]
-shape = SubResource("BoxShape_156")
-
-[node name="Mesh" type="MeshInstance3D" parent="Garage/Stair5"]
-mesh = SubResource("BoxMesh_156")
-
-[node name="Stair6" type="StaticBody3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.1, 3.4, -15.9)
-
-[node name="Shape" type="CollisionShape3D" parent="Garage/Stair6"]
-shape = SubResource("BoxShape_157")
-
-[node name="Mesh" type="MeshInstance3D" parent="Garage/Stair6"]
-mesh = SubResource("BoxMesh_157")
-
-[node name="Stair7" type="StaticBody3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.1, 3.98, -16.32)
-
-[node name="Shape" type="CollisionShape3D" parent="Garage/Stair7"]
-shape = SubResource("BoxShape_158")
-
-[node name="Mesh" type="MeshInstance3D" parent="Garage/Stair7"]
-mesh = SubResource("BoxMesh_158")
-
-[node name="Stair8" type="StaticBody3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.1, 4.56, -16.74)
-
-[node name="Shape" type="CollisionShape3D" parent="Garage/Stair8"]
-shape = SubResource("BoxShape_159")
-
-[node name="Mesh" type="MeshInstance3D" parent="Garage/Stair8"]
-mesh = SubResource("BoxMesh_159")
-
-[node name="Stair9" type="StaticBody3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.1, 5.14, -17.16)
-
-[node name="Shape" type="CollisionShape3D" parent="Garage/Stair9"]
-shape = SubResource("BoxShape_160")
-
-[node name="Mesh" type="MeshInstance3D" parent="Garage/Stair9"]
-mesh = SubResource("BoxMesh_160")
-
-[node name="StairRail" type="MeshInstance3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.4, 3.4, -15.6)
-mesh = SubResource("BoxMesh_161")
 
 [node name="RoofHatch" type="MeshInstance3D" parent="Garage"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.1, 5.4, -17.3)
@@ -4128,7 +4008,7 @@ codex_entry = "Kestrel"
 shape = SubResource("Sphere_Kestrel")
 
 [node name="SuitFrame" type="StaticBody3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.5, 0.95, -16.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 0.95, -27.35)
 
 [node name="Shape" type="CollisionShape3D" parent="Garage/SuitFrame"]
 shape = SubResource("BoxShape_188")
@@ -4137,11 +4017,11 @@ shape = SubResource("BoxShape_188")
 mesh = SubResource("BoxMesh_188")
 
 [node name="Tarp" type="MeshInstance3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.5, 1.15, -16.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 1.15, -27.3)
 mesh = SubResource("BoxMesh_189")
 
 [node name="SuitStencil" type="Label3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.5, 1.7, -16.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 1.7, -26.85)
 pixel_size = 0.004
 modulate = Color(0.9, 0.9, 0.9, 1)
 text = "MK I"
@@ -4194,7 +4074,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.4, 0.68, -7.6)
 mesh = SubResource("TyreMesh")
 
 [node name="Exosuit" type="Area3D" parent="Garage"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.5, 1, -16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 1, -26.3)
 collision_layer = 8
 collision_mask = 0
 monitoring = false
@@ -4378,18 +4258,18 @@ codex_entry = "Memory 1"
 shape = SubResource("Sphere_SnowglobeFind1")
 
 [node name="Snowglobe2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.4, 2.6, -17.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.3, 4.6, -17.55)
 mesh = SubResource("GlobeMesh")
 script = ExtResource("18_r")
 
 [node name="SnowglobeLight2" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.4, 2.9, -17.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.3, 4.9, -17.2)
 light_color = Color(0.8, 0.9, 1, 1)
 light_energy = 0.6
 omni_range = 2
 
 [node name="SnowglobeFind2" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.4, 2.6, -17.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.3, 4.0, -16.9)
 collision_layer = 8
 collision_mask = 0
 monitoring = false
