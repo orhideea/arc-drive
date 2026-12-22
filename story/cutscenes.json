@@ -156,7 +156,7 @@
       "pose": "Interact"
      },
      {
-      "who": "miner",
+      "who": "miner_woman",
       "at": [
        -1.6,
        0,
@@ -169,7 +169,7 @@
       "pose": "Mining"
      },
      {
-      "who": "miner",
+      "who": "miner_old",
       "at": [
        1.2,
        0,
@@ -182,7 +182,7 @@
       "pose": "Idle_Lantern"
      },
      {
-      "who": "miner",
+      "who": "guild_woman",
       "at": [
        -0.6,
        0,
@@ -251,7 +251,7 @@
       "pose": "Push"
      },
      {
-      "who": "guild",
+      "who": "guild_elder",
       "at": [
        4,
        0,
@@ -264,7 +264,7 @@
       "pose": "Mining"
      },
      {
-      "who": "guild",
+      "who": "guild_woman",
       "at": [
        -3,
        0,
@@ -277,7 +277,7 @@
       "pose": "Walk_Carry"
      },
      {
-      "who": "guild",
+      "who": "miner_old",
       "at": [
        7.5,
        0,
@@ -290,7 +290,7 @@
       "pose": "Interact"
      },
      {
-      "who": "guild",
+      "who": "neighbor_woman",
       "at": [
        12.5,
        0,
@@ -303,7 +303,7 @@
       "pose": "Surprise"
      },
      {
-      "who": "guild",
+      "who": "neighbor_man",
       "at": [
        -12.5,
        0,
@@ -723,7 +723,7 @@
       "pose": "Idle_No"
      },
      {
-      "who": "father",
+      "who": "neighbor_man",
       "at": [
        3.8,
        0,
@@ -762,7 +762,7 @@
       "pose": "Push"
      },
      {
-      "who": "guild",
+      "who": "guild_elder",
       "at": [
        -2.2,
        0,
@@ -844,7 +844,7 @@
       "pose": "Interact"
      },
      {
-      "who": "miner",
+      "who": "miner_woman",
       "at": [
        -1.4,
        0,
@@ -926,7 +926,7 @@
       "pose": "Interact"
      },
      {
-      "who": "scientist",
+      "who": "scientist_woman",
       "at": [
        3.5,
        0,
@@ -939,7 +939,7 @@
       "pose": "Counter_Idle"
      },
      {
-      "who": "scientist",
+      "who": "scientist_old",
       "at": [
        -4.2,
        0,
@@ -952,7 +952,7 @@
       "pose": "Interact"
      },
      {
-      "who": "scientist",
+      "who": "diner_eye",
       "at": [
        6.5,
        0,
@@ -1047,7 +1047,7 @@
       "pose": "Idle_FoldArms"
      },
      {
-      "who": "scientist",
+      "who": "scientist_woman",
       "at": [
        -4,
        0,
