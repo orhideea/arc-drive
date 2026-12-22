@@ -73,7 +73,7 @@ func _ready() -> void:
 	health = max_health
 	hud.show_health(health, max_health)
 	hud.show_heat(0.0, false)
-	hud.show_fighter("KESTREL", "FLY  W A S D     UP  Space     DOWN  Ctrl     AIM  drag right mouse     FIRE  Left mouse     DASH  Shift")
+	hud.show_fighter(fighter_name(), "FLY  W A S D     UP  Space     DOWN  Ctrl     AIM  drag right mouse     FIRE  Left mouse     DASH  Shift")
 	show_shield()
 
 	var card := ControlsCard.show_once(self, "controls_drone", "DRONE FLYING", ["drone"])
@@ -91,6 +91,11 @@ func _ready() -> void:
 	Messages.say("MOXIE: First AI in the league! Somebody check the rulebook. No, don't. I don't care.")
 	await get_tree().create_timer(5.0).timeout
 	start_round()
+
+
+## The story's drone is Kestrel's; a fight board bout is just the one built in the garage.
+func fighter_name() -> String:
+	return "KESTREL" if side.is_empty() else "YOUR DRONE"
 
 
 ## The league lights the ring so the drones can be seen.
@@ -297,7 +302,7 @@ func refill_shield(delta: float) -> void:
 ## The shield's charge is shown beside Kestrel's name, if a shield is fitted.
 func show_shield() -> void:
 	if stats.shield > 0.0:
-		hud.show_fighter("KESTREL   SHIELD %d" % shield)
+		hud.show_fighter("%s   SHIELD %d" % [fighter_name(), shield])
 
 
 func round_won() -> void:
