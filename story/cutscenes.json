@@ -353,95 +353,20 @@
     ],
     "map_labels": [],
     "video": true,
-    "set": "studio",
+    "set": "street",
     "camera": [
      [
+      0,
       3,
-      12,
-      26
+      8
      ],
      [
-      0,
-      22,
-      -110
+      -44,
+      25,
+      -24
      ]
     ],
-    "mood": "kettle",
-    "cast": [],
-    "props": [
-     {
-      "kind": "kettle",
-      "at": [
-       0,
-       0,
-       0
-      ]
-     },
-     {
-      "kind": "car",
-      "at": [
-       -3,
-       -0.04,
-       -40
-      ],
-      "yaw": 180,
-      "paint": "#9a2b2b",
-      "neon": "#00e5ff",
-      "move": [
-       0,
-       0,
-       -8
-      ]
-     },
-     {
-      "kind": "car",
-      "at": [
-       3,
-       -0.04,
-       -26
-      ],
-      "yaw": 0,
-      "paint": "#2b4f9a",
-      "neon": "#ff1a8c",
-      "move": [
-       0,
-       0,
-       8
-      ]
-     },
-     {
-      "kind": "car",
-      "at": [
-       -3,
-       -0.04,
-       -12
-      ],
-      "yaw": 180,
-      "paint": "#3b3b3f",
-      "neon": "#ffb040",
-      "move": [
-       0,
-       0,
-       -8
-      ]
-     },
-     {
-      "kind": "car",
-      "at": [
-       3,
-       -0.04,
-       2
-      ],
-      "yaw": 0,
-      "paint": "#2b8a5d",
-      "neon": "#00e5ff",
-      "move": [
-       0,
-       0,
-       8
-      ]
-     }
-    ]
+    "cast": []
    },
    {
     "place": "The way up",
@@ -459,31 +384,20 @@
     ],
     "map_labels": [],
     "video": true,
-    "set": "studio",
+    "set": "street",
     "camera": [
      [
-      -4,
-      6,
-      -42
+      -3.5,
+      1.6,
+      41
      ],
      [
-      -14,
-      34,
-      -60
+      -7,
+      3.6,
+      46.2
      ]
     ],
-    "mood": "kettle",
-    "cast": [],
-    "props": [
-     {
-      "kind": "kettle",
-      "at": [
-       0,
-       0,
-       0
-      ]
-     }
-    ]
+    "cast": []
    },
    {
     "place": "The advert: home",

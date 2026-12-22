@@ -124,8 +124,9 @@ NEON_HARBOR = [
        [{"kind": "drone", "at": [x, 22, z], "color": "#ffffff", "move": [0, 0, -2]} for x, z in ((-8, 0), (6, -20), (-2, -45))],
        cast=[at("exec", 2, 30, (2, 0), "Walk", 0.35), at("mother", -3.5, 26, (-3.5, 40), "Walk", 0.35), at("father", -2.6, 25.6, (-2.6, 40), "Walk", 0.35),
              at("scientist", 4.5, 22, (4.5, 0), "Walk", 0.35)]),
-  dict(set="studio", camera=[[3, 12, 26], [0, 22, -110]], mood="kettle", cast=[], props=[{"kind": "kettle", "at": [0, 0, 0]}] + KETTLE_TRAFFIC),
-  dict(set="studio", camera=[[-4, 6, -42], [-14, 34, -60]], mood="kettle", cast=[], props=[{"kind": "kettle", "at": [0, 0, 0]}]),
+  # The Kettle and its sealed ladders, shot on the real Kettle Street.
+  dict(set="street", camera=[[0, 3, 8], [-44, 25, -24]], cast=[]),
+  dict(set="street", camera=[[-3.5, 1.6, 41], [-7, 3.6, 46.2]], cast=[]),
   # The Helix advert, on a TV: a warm home, cars driving, an arm moving, Overclock.
   dict(set="studio", camera=[[2.6, 1.5, 3.2], [-0.2, 1.0, -2.5]], mood="day", overlay="tv", props=[{"kind": "home", "at": [0, 0, 0]}],
        cast=[at("father", -1.6, -1.2, (0, -2.4), "Yes", 0), at("mother", 1.4, -1.4, (0, -2.4), "Idle_Talking", 0),
