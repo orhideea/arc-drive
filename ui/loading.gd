@@ -3,6 +3,8 @@ extends CanvasLayer
 ## and a progress bar that follows the real load.
 ## Added to the project as the "Loading" autoload.
 
+const StoryDataScript := preload("res://story/story_data.gd")
+
 const TIPS := [
 	"Drift into a corner, boost out of it.",
 	"Sit in a rival's slipstream to gain speed without spending boost.",
@@ -16,7 +18,6 @@ const TIPS := [
 const PLACES := {
 	"res://hub/hub.tscn": ["KETTLE STREET", "A street of garages and noodle stalls in the Kettle, the old city under the Crown's deck. It rains here day and night.", "kettle", "Press E to talk to people. They notice more than you'd think."],
 	"res://levels/circuit/circuit.tscn": ["KETTLE CIRCUIT", "The Kettle's only race track, laid out through the ruins of the old docks. The pit wall still has a scar nobody has repaired.", "circuit", "Parts with shielding shorten Overclock's hacks."],
-	"res://cutscene/cutscene.tscn": ["NEON HARBOR", "", "kettle", ""],
 	"res://ui/main_menu.tscn": ["ARC//DRIVE", "", "kettle", ""],
 	"res://ui/credits.tscn": ["ARC//DRIVE", "", "kettle", ""],
 	"res://levels/arena/arena.tscn": ["KETTLE STREET", "The garage, after midnight. Retrieval is here.", "kettle", ""],
@@ -36,6 +37,14 @@ const PLACES := {
 	"res://levels/globe_fight/globe_fight.tscn": ["THE HEART OF THE GLOBE", "The garage, drawn in lines. Overclock is waiting.", "garage", ""],
 	"res://levels/aether_duel/aether_duel.tscn": ["THE SNOWGLOBE", "Inside the glass, as it cracks.", "mercy", ""],
 }
+## Each episode's name and its skyline colours, shown while a cutscene loads.
+const EPISODES := [
+	["CLEAN LINES", "kettle"],
+	["GLITCH", "circuit"],
+	["HIJACK", "garage"],
+	["CONTAGION", "mercy"],
+	["THE GLOBE", "cemetery"],
+]
 ## Places that share a scene and are given a heading by the caller.
 const PLACES_BY_TITLE := {
 	"KETTLE CEMETERY": ["KETTLE CEMETERY", "Nine names on one plaque, and somebody still leaves fresh flowers every week.", "cemetery", "Press C to see the case board."],
@@ -57,6 +66,8 @@ func go_to(path: String, title := "", subtitle := "") -> void:
 		place = PLACES_BY_TITLE[title.to_upper()]
 	elif title != "":
 		place = [title, subtitle, "", ""]
+	if path == Game.CUTSCENE:
+		place = cutscene_heading()
 	%Place.text = place[0]
 	%Detail.text = place[1]
 	if path == "res://levels/circuit/circuit.tscn":
@@ -84,3 +95,15 @@ func go_to(path: String, title := "", subtitle := "") -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	hide()
+
+
+## For a cutscene: the episode it belongs to, and the cutscene's own title.
+func cutscene_heading() -> Array:
+	var act := 1
+	for i in mini(Game.story_step, Game.STORY.size()):
+		if Game.STORY[i].kind == "credits":
+			act += 1
+	var episode: Array = EPISODES[mini(act, EPISODES.size()) - 1]
+	var id: String = Game.lead_in if Game.lead_in != "" else Game.current_step().get("id", "")
+	var cutscene: Dictionary = StoryDataScript.load_file("cutscenes.json").get(id, {})
+	return ["EPISODE %d · %s" % [act, episode[0]], cutscene.get("title", ""), episode[1], ""]

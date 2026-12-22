@@ -1,7 +1,8 @@
 extends Node3D
 ## Third-person camera that follows a target.
-## The mouse pointer stays on screen. The player turns the camera by dragging with the right
-## mouse button (or two fingers on a trackpad), with Z and X, or with the right stick.
+## The mouse pointer stays on screen. The player turns the camera by dragging with either mouse
+## button (or two fingers on a trackpad), with Z and X, or with the right stick. In fights the left
+## button attacks, so there only the right button turns the camera.
 ## When following a car, the camera also swings back behind it after a short pause.
 
 @export var target: Node3D
@@ -37,7 +38,9 @@ var view_index := 0
 var zoom := 0.0
 
 var look_yaw := 0.0
-var look_pitch := -0.2
+const DEFAULT_PITCH := -0.2
+
+var look_pitch := DEFAULT_PITCH
 var follow_yaw := 0.0
 var time_since_look := 0.0
 
@@ -77,10 +80,17 @@ func _unhandled_input(event: InputEvent) -> void:
 			apply_view()
 			return
 	var sensitivity: float = Game.settings.mouse_sensitivity * 0.001
-	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+	if event is InputEventMouseMotion and event.button_mask & drag_buttons():
 		turn_camera(event.relative * sensitivity)
 	elif event is InputEventPanGesture:
 		turn_camera(event.delta * sensitivity * 10.0)
+
+
+## The mouse buttons that turn the camera when dragged.
+func drag_buttons() -> int:
+	if follow_facing_always:
+		return MOUSE_BUTTON_MASK_RIGHT
+	return MOUSE_BUTTON_MASK_RIGHT | MOUSE_BUTTON_MASK_LEFT
 
 
 ## Turns the camera by `amount` radians across (x) and down (y).
@@ -128,6 +138,9 @@ func _physics_process(delta: float) -> void:
 			var moving: bool = Vector2(target.velocity.x, target.velocity.z).length() > 0.5
 			if moving or follow_facing_always:
 				look_yaw = lerp_angle(look_yaw, yaw_along(target.get_facing()), turn_speed * 0.6 * delta)
+		# Level the view again once the player stops looking, so it never stays looking straight down.
+		if time_since_look > recenter_delay:
+			look_pitch = lerpf(look_pitch, DEFAULT_PITCH, turn_speed * delta)
 		rotation.y = look_yaw
 
 

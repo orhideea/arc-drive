@@ -19,11 +19,11 @@ const SECTIONS := {
 		["F", "Use a pickup"],
 		["R", "Back on the track if stuck"],
 		["V  or  middle mouse", "Change the camera (first person too)"],
-		["Right mouse drag  or  Z X", "Turn the camera (trackpad: two-finger drag)"],
+		["Drag with either mouse button  or  Z X", "Look around (trackpad: two-finger drag)"],
 	]],
 	"on_foot": ["ON FOOT", [
 		["W A S D  or  arrows", "Walk"],
-		["Right mouse drag  or  Z X", "Turn the camera (trackpad: two-finger drag)"],
+		["Drag with either mouse button  or  Z X", "Look around (trackpad: two-finger drag)"],
 		["E", "Use, talk, open"],
 		["Space", "Jump"],
 		["Shift", "Dodge"],
