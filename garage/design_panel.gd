@@ -5,14 +5,16 @@ extends HBoxContainer
 ## the car on the lift and are saved to Game.car_design.
 
 const CAR_SCENE := preload("res://vehicles/car/car.tscn")
+const CarStats := preload("res://vehicles/car/car_stats.gd")
+const StatBars := preload("res://garage/stat_bars.gd")
 
 ## Each slider: design key, label, left end, right end.
 const SLIDERS := [
-	["nose", "NOSE", "short", "long and low"],
-	["width", "BODY WIDTH", "narrow", "wide"],
-	["roof", "ROOF", "low", "tall"],
-	["spoiler", "SPOILER", "none", "high"],
-	["armour", "ARMOUR THICKNESS", "thin", "thick"],
+	["nose", "NOSE", "short", "long, slips through air"],
+	["width", "BODY WIDTH", "narrow, darts", "wide, grips"],
+	["roof", "ROOF", "low, faster", "tall"],
+	["spoiler", "SPOILER", "none, faster", "high, grips"],
+	["armour", "ARMOUR THICKNESS", "light", "thick, tough"],
 	["lights", "HEADLIGHTS", "low in the bumper", "high on the wings"],
 ]
 const TOPS := ["canopy", "hardtop", "open"]
@@ -25,15 +27,18 @@ const TEXT_SIZE := 20
 const SMALL_TEXT_SIZE := 16
 const MATERIAL_NOTES := {
 	"steel": "Steel: cheap, heavy, forgiving.",
-	"carbon": "Carbon: 180 kg lighter. Faster off the line.",
+	"carbon": "Carbon: 180 kg lighter and quicker, but cracks sooner.",
 	"titanium": "Titanium: 90 kg lighter and tougher. Shrugs off EMPs.",
 }
 
 var preview_car: Car
 var turntable: Node3D
 var preview_camera: Camera3D
-var camera_distance := 5.6
-var stats_label: Label
+var camera_distance := 6.2
+var material_label: Label
+var stat_bars: StatBars
+## The design as it was when the tab was opened, which the green and red compare with.
+var opened_design: Dictionary = Game.car_design.duplicate()
 ## Seconds since the player last dragged the car; it starts turning by itself again after a while.
 var time_since_drag := 10.0
 
@@ -42,7 +47,14 @@ func _ready() -> void:
 	add_theme_constant_override("separation", 16)
 	add_child(make_stage())
 	add_child(make_controls())
+	visibility_changed.connect(_on_visibility_changed)
 	update_preview()
+
+
+func _on_visibility_changed() -> void:
+	if is_visible_in_tree():
+		opened_design = Game.car_design.duplicate()
+		update_preview()
 
 
 func _process(delta: float) -> void:
@@ -68,15 +80,17 @@ func place_camera() -> void:
 	preview_camera.look_at_from_position(direction * camera_distance + Vector3(0, 0.3, 0), Vector3(0, 0.6, 0))
 
 
-## The turning car, with a line under it saying how to move it.
+## The turning car, with how to move it and the figures for the design under it.
 func make_stage() -> Control:
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_child(make_preview())
-	var hint := make_label("Drag the car to turn it.\nScroll over it to zoom.", SMALL_TEXT_SIZE)
+	var hint := make_label("Drag to turn, scroll to zoom.", SMALL_TEXT_SIZE)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.modulate = Color(1, 1, 1, 0.65)
 	column.add_child(hint)
+	stat_bars = StatBars.new()
+	column.add_child(stat_bars)
 	return column
 
 
@@ -84,7 +98,7 @@ func make_stage() -> Control:
 func make_preview() -> Control:
 	var container := SubViewportContainer.new()
 	container.stretch = true
-	container.custom_minimum_size = Vector2(260, 240)
+	container.custom_minimum_size = Vector2(260, 200)
 	container.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	container.gui_input.connect(_on_preview_input)
 
@@ -187,11 +201,11 @@ func make_controls() -> Control:
 	column.add_child(pickers)
 
 	var bottom := HBoxContainer.new()
-	stats_label = make_label("", SMALL_TEXT_SIZE)
-	stats_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	stats_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stats_label.add_theme_color_override("font_color", Color(0.6, 0.9, 1))
-	bottom.add_child(stats_label)
+	material_label = make_label("", SMALL_TEXT_SIZE)
+	material_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	material_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	material_label.add_theme_color_override("font_color", Color(0.6, 0.9, 1))
+	bottom.add_child(material_label)
 	var reset := Button.new()
 	reset.text = "RESET DESIGN"
 	reset.add_theme_font_size_override("font_size", TEXT_SIZE)
@@ -260,9 +274,6 @@ func update_preview() -> void:
 	var scene := get_tree().current_scene
 	if scene and scene.has_node("Garage/ProjectCar"):
 		scene.get_node("Garage/ProjectCar").apply_design(design)
-	var weight := Car.design_mass_change(design)
-	stats_label.text = "%s\nWeight %s%d kg     Grip %s%.1f" % [
-		MATERIAL_NOTES[design.material],
-		"+" if weight >= 0.0 else "", weight,
-		"+" if Car.design_grip(design) >= 0.0 else "", Car.design_grip(design),
-	]
+	material_label.text = MATERIAL_NOTES[design.material]
+	var parts := Game.equipped_parts()
+	stat_bars.show_stats(CarStats.of(design, parts), CarStats.of(opened_design, parts), StatBars.DESIGN_ROWS)

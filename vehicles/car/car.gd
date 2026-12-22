@@ -10,6 +10,7 @@ signal item_picked(car: Car, item: String)
 signal boosted(car: Car)
 
 const ITEMS := ["NITRO", "SHIELD", "EMP"]
+const CarStats := preload("res://vehicles/car/car_stats.gd")
 
 @export var player_controlled := true
 @export var neon_color := Color(0, 0.9, 1)
@@ -62,8 +63,10 @@ var shield_time := 0.0
 var stun_time := 0.0
 ## The garage design the car was last built with.
 var current_design := {}
-## From the garage design. Thicker armour shortens EMP hits.
+## From the garage design. Armour shortens EMP hits and hacks.
 var armour := 0.0
+## Cornering force compared with the starting car. More of it steers tighter at speed.
+var cornering := 1.0
 ## Set by the race when the car is tucked in behind another one.
 var in_slipstream := false
 ## Added to the player's steering while Overclock has hold of the car, from -1 to 1.
@@ -153,7 +156,7 @@ func _physics_process(delta: float) -> void:
 		engine_force *= 1.2
 
 	var speed_ratio := clampf(get_speed() / high_speed, 0.0, 1.0)
-	var steer_limit := lerpf(max_steer_angle, high_speed_steer_angle, speed_ratio)
+	var steer_limit := lerpf(max_steer_angle, high_speed_steer_angle * cornering, speed_ratio)
 	var steer_rate := steer_return_speed if absf(steer_input) < absf(steering / maxf(steer_limit, 0.01)) else steer_speed
 	steering = move_toward(steering, steer_input * steer_limit, steer_rate * delta)
 
@@ -282,27 +285,19 @@ func apply_design(design: Dictionary) -> void:
 
 	# Take off the last design's weight and grip before adding this one's.
 	if not current_design.is_empty():
-		mass -= design_mass_change(current_design)
+		mass -= CarStats.design_mass_change(current_design)
 		for wheel in [$FrontLeft, $FrontRight, $RearLeft, $RearRight]:
-			wheel.wheel_friction_slip -= design_grip(current_design)
+			wheel.wheel_friction_slip -= CarStats.design_grip(current_design)
 	current_design = design.duplicate()
-	mass += design_mass_change(design)
+	mass += CarStats.design_mass_change(design)
 	for wheel in [$FrontLeft, $FrontRight, $RearLeft, $RearRight]:
-		wheel.wheel_friction_slip += design_grip(design)
-	normal_grip = rear_left.wheel_friction_slip
-	armour = design.armour + (0.3 if design.material == "titanium" else 0.0)
+		wheel.wheel_friction_slip += CarStats.design_grip(design)
+	drag = CarStats.drag(design)
+	downforce = CarStats.downforce(design)
+	steer_speed = 2.5 * CarStats.turn_in(design)
+	armour = CarStats.armour_of(design)
+	update_grip()
 	set_neon_color(design.neon)
-
-
-## How much heavier or lighter the design makes the car, in kilograms.
-static func design_mass_change(design: Dictionary) -> float:
-	var material_change: float = {"steel": 0.0, "carbon": -180.0, "titanium": -90.0}[design.material]
-	return material_change + design.armour * 350.0
-
-
-## Extra grip from the design: a wider body and a bigger spoiler hold the road better.
-static func design_grip(design: Dictionary) -> float:
-	return (design.width - 0.5) * 0.6 + design.spoiler * 0.8
 
 
 ## Adds the stats of each part to the car.
@@ -315,8 +310,13 @@ func apply_parts(parts: Array[Part]) -> void:
 		shielding += part.shielding
 		for wheel in [$FrontLeft, $FrontRight, $RearLeft, $RearRight]:
 			wheel.wheel_friction_slip += part.grip
-	normal_grip = rear_left.wheel_friction_slip
 	shielding = clampf(shielding, 0.0, 1.0)
+	update_grip()
+
+
+func update_grip() -> void:
+	normal_grip = rear_left.wheel_friction_slip
+	cornering = CarStats.cornering(normal_grip, downforce, mass)
 
 
 func set_neon_color(color: Color) -> void:

@@ -7,6 +7,8 @@ extends Node
 
 signal started
 
+const CarStats := preload("res://vehicles/car/car_stats.gd")
+
 @export var race_line: Path3D
 @export var cars: Node3D
 @export var hud: CanvasLayer
@@ -358,7 +360,7 @@ func _on_item_used(car: Car, item: String) -> void:
 		if target == player_racer.car:
 			hud.show_message("SHIELD BLOCKED THE EMP", 1.5)
 		return
-	target.stun_time = 1.5 * (1.0 - clampf(target.armour, 0.0, 1.0) * 0.6)
+	target.stun_time = 1.5 * (1.0 - CarStats.protection(target.armour))
 	if target == player_racer.car:
 		hud.show_message("EMP HIT", 1.5, Color(1, 0.3, 0.3))
 		Sound.play("glitch", -2.0)

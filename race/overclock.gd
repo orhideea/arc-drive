@@ -8,6 +8,7 @@ extends Node
 @export var enabled := false
 @export var time_between_attacks := 13.0
 
+const CarStats := preload("res://vehicles/car/car_stats.gd")
 const OVERCLOCK_COLOR := Color(1, 0.2, 0.5)
 ## Half the road: the road is 20 metres wide.
 const BARRIER_SIZE := Vector3(10, 2.5, 1.5)
@@ -185,7 +186,7 @@ func hack_player() -> void:
 		return
 	say("OVERCLOCK: Your telemetry looks... unreliable.")
 	explain("hack")
-	hack_time_left = HACK_TIME * (1.0 - car.shielding * 0.5)
+	hack_time_left = HACK_TIME * (1.0 - car.shielding * 0.5) * (1.0 - CarStats.protection(car.armour))
 	race.hud.glitch(hack_time_left)
 	car.hack_pull = 0.35 if randf() < 0.5 else -0.35
 	car.engine_power *= 0.5

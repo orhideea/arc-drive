@@ -3,6 +3,7 @@ extends Control
 
 signal closed
 
+const CarStats := preload("res://vehicles/car/car_stats.gd")
 const SLOTS := ["core", "frame", "drive", "armor", "module"]
 const SLOT_LABELS := {
 	"core": "CORE  -  power and Flux type",
@@ -34,19 +35,10 @@ const PURCHASE_QUIPS := [
 	"KESTREL: Rook will ask how much that cost. I will say I do not know.",
 	"KESTREL: New part. The car seems happier. I am projecting.",
 ]
-## Each stat bar: label, stat name, the value that fills the bar, and whether lower is better.
-const STAT_BARS := [
-	["POWER", "engine_power", 4000.0, false],
-	["BOOST", "boost_power", 4800.0, false],
-	["BOOST REFILL", "boost_refill", 0.2, false],
-	["GRIP", "grip", 6.0, false],
-	["WEIGHT", "mass", 1300.0, true],
-	["SHIELDING", "shielding", 1.0, false],
-]
-
 var selected_slot := "core"
 var selected_part: Part
 var design_button := Button.new()
+var stat_bars := preload("res://garage/stat_bars.gd").new()
 var design_panel := preload("res://garage/design_panel.gd").new()
 
 @onready var credits_label: Label = %Credits
@@ -81,6 +73,7 @@ func _ready() -> void:
 	design_button.add_theme_font_size_override("font_size", SLOT_TEXT_SIZE)
 	design_button.pressed.connect(select_design)
 	slot_buttons.add_child(design_button)
+	stat_rows.add_child(stat_bars)
 	design_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	design_panel.hide()
 	%PartsPanel.get_parent().add_child(design_panel)
@@ -194,44 +187,7 @@ func show_stats(part: Part) -> void:
 	var preview_parts: Array = []
 	for fitted in current_parts:
 		preview_parts.append(part if fitted.slot == part.slot else fitted)
-	var now := Part.total_stats(current_parts)
-	var preview := Part.total_stats(preview_parts)
-
-	for child in stat_rows.get_children():
-		child.queue_free()
-	for bar_info in STAT_BARS:
-		var stat: String = bar_info[1]
-		var row := HBoxContainer.new()
-		var name_label := Label.new()
-		name_label.text = bar_info[0]
-		name_label.custom_minimum_size = Vector2(170, 0)
-		name_label.add_theme_font_size_override("font_size", 18)
-		var bar := ProgressBar.new()
-		bar.show_percentage = false
-		bar.max_value = bar_info[2]
-		bar.value = preview[stat]
-		bar.custom_minimum_size = Vector2(220, 14)
-		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var change := Label.new()
-		change.add_theme_font_size_override("font_size", 18)
-		var difference: float = preview[stat] - now[stat]
-		if not is_zero_approx(difference):
-			var better: bool = (difference > 0.0) != bar_info[3]
-			change.text = ("+" if difference > 0.0 else "") + format_stat(stat, difference)
-			change.modulate = Color(0.4, 1, 0.5) if better else Color(1, 0.4, 0.4)
-		row.add_child(name_label)
-		row.add_child(bar)
-		row.add_child(change)
-		stat_rows.add_child(row)
-
-
-func format_stat(stat: String, value: float) -> String:
-	match stat:
-		"boost_refill", "shielding":
-			return "%d%%" % roundi(value * 100.0)
-		"grip":
-			return "%.1f" % value
-	return "%d" % roundi(value)
+	stat_bars.show_stats(CarStats.of(Game.car_design, preview_parts), CarStats.of(Game.car_design, current_parts))
 
 
 func _on_action_pressed() -> void:
