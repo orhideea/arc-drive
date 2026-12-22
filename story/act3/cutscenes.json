@@ -150,7 +150,8 @@
       14.5
      ]
     ],
-    "mood": "flux",
+    "mood": "night",
+    "fill": 0.6,
     "cast": [
      {
       "who": "jax",
@@ -1290,93 +1291,37 @@
     "set": "studio",
     "camera": [
      [
-      0,
-      2.0,
-      6
+      6,
+      3.0,
+      17
      ],
      [
-      0,
-      2.4,
-      -3
+      -1,
+      5,
+      -4
      ]
     ],
-    "mood": "flux",
+    "mood": "cold",
     "cast": [],
     "props": [
      {
-      "kind": "box",
+      "kind": "factory",
       "at": [
        0,
-       2,
-       -3
-      ],
-      "size": [
-       7,
-       4,
-       2
-      ],
-      "color": "#2a2228"
-     },
-     {
-      "kind": "box",
-      "at": [
-       -2.4,
-       5,
-       -3
-      ],
-      "size": [
-       0.8,
-       3,
-       0.8
-      ],
-      "color": "#2a2228"
-     },
-     {
-      "kind": "box",
-      "at": [
-       2.4,
-       5.5,
-       -3
-      ],
-      "size": [
-       0.8,
-       4,
-       0.8
-      ],
-      "color": "#2a2228"
+       0,
+       0
+      ]
      },
      {
       "kind": "sign",
       "at": [
        0,
-       3.2,
-       -1.9
+       11,
+       -2
       ],
       "text": "ASHGROVE FLUX WORKS",
-      "color": "#ff1a8c",
-      "size": 0.008
-     },
-     {
-      "kind": "light",
-      "at": [
-       -2.4,
-       6.8,
-       -3
-      ],
-      "color": "#ff1a8c",
-      "energy": 3,
-      "range": 6
-     },
-     {
-      "kind": "light",
-      "at": [
-       2.4,
-       7.8,
-       -3
-      ],
-      "color": "#ff1a8c",
-      "energy": 3,
-      "range": 6
+      "color": "#fff0c8",
+      "size": 0.022
      }
     ]
    },
@@ -1484,56 +1429,168 @@
     "set": "studio",
     "camera": [
      [
-      0.4,
-      1.6,
-      4.2
+      0.6,
+      2.3,
+      4.6
      ],
      [
-      0,
-      1.3,
-      -1
+      -1.6,
+      1.8,
+      -5
      ]
     ],
     "mood": "fire",
+    "fill": 0.5,
     "cast": [
      {
       "who": "guild",
       "at": [
-       -1.2,
+       -3.6,
        0,
-       -0.6
+       -3.4
       ],
       "look": [
        0,
-       3
+       4
       ],
       "pose": "Idle_Tired"
      },
      {
       "who": "guild",
       "at": [
-       1.2,
+       -2.2,
+       0,
+       -3.6
+      ],
+      "look": [
+       0,
+       4
+      ],
+      "pose": "Idle_Tired"
+     },
+     {
+      "who": "father",
+      "at": [
+       -4.6,
+       0,
+       0.2
+      ],
+      "look": [
+       -3,
+       -6
+      ],
+      "pose": "Idle_No"
+     },
+     {
+      "who": "miner",
+      "at": [
+       -3.0,
+       0,
+       0.8
+      ],
+      "look": [
+       -3,
+       -6
+      ],
+      "pose": "Idle_Talking"
+     },
+     {
+      "who": "mother",
+      "at": [
+       -1.4,
+       0,
+       0.4
+      ],
+      "look": [
+       -3,
+       -6
+      ],
+      "pose": "Idle_No"
+     },
+     {
+      "who": "miner",
+      "at": [
+       0.4,
        0,
        -0.6
       ],
       "look": [
-       0,
-       3
+       -3,
+       -6
       ],
-      "pose": "Idle_Tired"
+      "pose": "Idle_Lantern"
+     },
+     {
+      "who": "father",
+      "at": [
+       -5.4,
+       0,
+       -1.4
+      ],
+      "look": [
+       -3,
+       -6
+      ],
+      "pose": "Idle"
      }
     ],
     "props": [
      {
-      "kind": "sign",
+      "kind": "sealed_forge",
       "at": [
        0,
-       2.6,
-       -1.6
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "torch",
+      "at": [
+       -4.25,
+       2.2,
+       0.2
+      ]
+     },
+     {
+      "kind": "torch",
+      "at": [
+       -1.0499999999999998,
+       2.2,
+       0.4
+      ]
+     },
+     {
+      "kind": "torch",
+      "at": [
+       0.75,
+       2.2,
+       -0.6
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.9,
+       3.4,
+       -5.9
       ],
-      "text": "GUILD SORCERY BURNS CITY",
-      "color": "#f0e8d8",
-      "size": 0.008
+      "size": [
+       3.6,
+       1.0,
+       0.08
+      ],
+      "color": "#e8e0cc"
+     },
+     {
+      "kind": "sign",
+      "at": [
+       0.9,
+       3.4,
+       -5.0
+      ],
+      "text": "GUILD SORCERY\nBURNS CITY",
+      "color": "#181410",
+      "size": 0.005
      }
     ]
    },
@@ -1555,50 +1612,100 @@
     "set": "studio",
     "camera": [
      [
-      0,
-      1.6,
-      4.0
+      0.8,
+      3.6,
+      7
      ],
      [
       0,
-      1.6,
-      -1
+      4.9,
+      -3
      ]
     ],
     "mood": "dawn",
     "cast": [],
     "props": [
      {
+      "kind": "factory",
+      "at": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       6.7,
+       -2.45
+      ],
+      "size": [
+       6.4,
+       0.9,
+       0.1
+      ],
+      "color": "#8a6a2a"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       5.4,
+       -2.45
+      ],
+      "size": [
+       5.2,
+       0.8,
+       0.1
+      ],
+      "color": "#5a5048"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       3.6,
+       -2.45
+      ],
+      "size": [
+       4.0,
+       1.5,
+       0.1
+      ],
+      "color": "#f4f4f6"
+     },
+     {
       "kind": "sign",
       "at": [
        0,
-       2.6,
-       -1.5
+       6.7,
+       -2.2
       ],
       "text": "ASHGROVE FLUX WORKS",
-      "color": "#8a6a2a",
+      "color": "#fff0c8",
       "size": 0.006
      },
      {
       "kind": "sign",
       "at": [
        0,
-       2.0,
-       -1.5
+       5.4,
+       -2.2
       ],
       "text": "ASHGROVE-HELICAL",
-      "color": "#c0a060",
+      "color": "#f0d890",
       "size": 0.006
      },
      {
       "kind": "sign",
       "at": [
        0,
-       1.2,
-       -1.5
+       3.6,
+       -2.2
       ],
       "text": "HELIX",
-      "color": "#ffffff",
+      "color": "#d01868",
       "size": 0.016
      }
     ]
@@ -2239,17 +2346,18 @@
     "map_labels": [],
     "camera": [
      [
-      -3.6,
-      1.9,
-      -11.2
+      -5.0,
+      1.8,
+      -10.6
      ],
      [
       -6.2,
       1.3,
-      -13.8
+      -14
      ]
     ],
     "lights": "lamp",
+    "fill": 0.6,
     "cast": [
      {
       "who": "rook",
@@ -3630,85 +3738,71 @@
     "tags": [],
     "lines": [],
     "map_labels": [],
-    "set": "studio",
+    "set": "place:noodle_stall",
     "camera": [
      [
-      0,
+      0.6,
       1.6,
-      3.4
+      1.4
      ],
      [
       0,
-      1.2,
-      0
+      1.3,
+      -1.2
      ]
     ],
-    "mood": "flux",
     "auto": 3.0,
+    "exposure": 0.75,
     "cast": [
      {
       "who": "father",
       "at": [
        -0.6,
-       0.2,
-       0
+       0,
+       -0.9
       ],
       "look": [
-       0,
-       -2
+       -0.6,
+       -3
       ],
-      "pose": "Sitting_Idle"
+      "pose": "Idle"
      },
      {
       "who": "mother",
       "at": [
        0.6,
-       0.2,
-       0
+       0,
+       -0.9
       ],
       "look": [
-       0,
-       -2
+       0.6,
+       -3
       ],
-      "pose": "Sitting_Idle"
+      "pose": "Idle"
      }
     ],
     "props": [
-     {
-      "kind": "box",
-      "at": [
-       0,
-       0.9,
-       -0.6
-      ],
-      "size": [
-       2.4,
-       0.1,
-       0.8
-      ],
-      "color": "#6a4a2a"
-     },
      {
       "kind": "light",
       "at": [
        -0.6,
        1.6,
-       0
+       -1.2
       ],
       "color": "#ff1a8c",
-      "energy": 2,
-      "range": 2
+      "energy": 1.5,
+      "range": 1.6
      },
      {
       "kind": "light",
       "at": [
        0.6,
        1.6,
-       0
+       -1.2
       ],
       "color": "#ff1a8c",
-      "energy": 2,
-      "range": 2
+      "energy": 1.5,
+      "range": 1.6
      }
     ]
    },
@@ -3765,32 +3859,32 @@
      }
     ],
     "map_labels": [],
-    "set": "studio",
+    "set": "place:marr_lockup",
     "camera": [
      [
-      0.6,
-      1.5,
-      1.6
+      0.2,
+      1.6,
+      1.2
      ],
      [
-      0,
-      1.3,
-      0
+      0.8,
+      1.4,
+      -1.4
      ]
     ],
-    "mood": "flux",
     "auto": 3.0,
+    "fill": 0.5,
     "cast": [
      {
       "who": "marr",
       "at": [
+       0.8,
        0,
-       0,
-       0
+       -1.4
       ],
       "look": [
-       0,
-       3
+       0.2,
+       1.2
       ],
       "pose": "Idle_TalkingPhone"
      }
@@ -3799,12 +3893,12 @@
      {
       "kind": "light",
       "at": [
-       0.2,
+       0.6,
        1.5,
-       0.4
+       -0.8
       ],
       "color": "#ff1a8c",
-      "energy": 2,
+      "energy": 1.5,
       "range": 2
      }
     ]
@@ -4365,17 +4459,18 @@
     "set": "studio",
     "camera": [
      [
-      0,
-      1.6,
-      3.2
+      0.4,
+      1.75,
+      -5.2
      ],
      [
-      0,
-      1.4,
-      -1
+      -0.1,
+      1.55,
+      -9
      ]
     ],
-    "mood": "day",
+    "mood": "night",
+    "fill": 0.8,
     "overlay": "tv",
     "cast": [
      {
@@ -4383,14 +4478,40 @@
       "at": [
        0,
        0,
-       -1
+       -9
       ],
       "look": [
-       0,
-       3
+       0.4,
+       -5.2
       ],
       "pose": "Idle_Talking",
       "label": "ADRIAN SOLENNE"
+     },
+     {
+      "who": "mother",
+      "at": [
+       -1.2,
+       0,
+       -6.8
+      ],
+      "look": [
+       0,
+       -9
+      ],
+      "pose": "Idle"
+     },
+     {
+      "who": "father",
+      "at": [
+       1.5,
+       0,
+       -7.0
+      ],
+      "look": [
+       0,
+       -9
+      ],
+      "pose": "Idle"
      }
     ],
     "props": [
@@ -4398,26 +4519,76 @@
       "kind": "box",
       "at": [
        0,
+       -0.1,
+       -8
+      ],
+      "size": [
+       14,
+       0.2,
+       14
+      ],
+      "color": "#3a3e48"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.5,
+       -10.6
+      ],
+      "size": [
+       9,
+       5,
+       0.2
+      ],
+      "color": "#1c2a50"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
        0.55,
-       -0.4
+       -8.4
       ],
       "size": [
        0.8,
        1.1,
        0.4
       ],
-      "color": "#d8f0ff"
+      "color": "#d8dce8"
      },
      {
       "kind": "sign",
       "at": [
        0,
-       2.9,
-       -2.4
+       2.6,
+       -10.4
       ],
       "text": "HELIX",
       "color": "#ff1a8c",
-      "size": 0.02
+      "size": 0.012
+     },
+     {
+      "kind": "light",
+      "at": [
+       -2.5,
+       3.5,
+       -8
+      ],
+      "color": "#e0e8ff",
+      "energy": 2.0,
+      "range": 7
+     },
+     {
+      "kind": "light",
+      "at": [
+       2.5,
+       3.5,
+       -8
+      ],
+      "color": "#e0e8ff",
+      "energy": 2.0,
+      "range": 7
      }
     ]
    },
