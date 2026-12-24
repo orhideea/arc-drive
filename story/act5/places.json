@@ -21,7 +21,7 @@
   "walls": "#a8d8ff",
   "ambient": [
    "#fff0d0",
-   1.1
+   0.6
   ],
   "spawn": [
    0,
@@ -694,7 +694,7 @@
   "walls": "#7a5a3a",
   "ambient": [
    "#ffd8a0",
-   1.0
+   0.7
   ],
   "spawn": [
    0,
@@ -1047,7 +1047,7 @@
   "walls": "#5a4a40",
   "ambient": [
    "#ffe8c8",
-   1.0
+   0.65
   ],
   "spawn": [
    0,
@@ -1326,7 +1326,7 @@
   "walls": "#e8ecf4",
   "ambient": [
    "#f0f4ff",
-   1.0
+   0.5
   ],
   "spawn": [
    0,
@@ -1555,7 +1555,7 @@
   "walls": "#f4f6fa",
   "ambient": [
    "#f4f8ff",
-   0.9
+   0.45
   ],
   "spawn": [
    0,
@@ -1812,7 +1812,7 @@
   "walls": "#8a7a6a",
   "ambient": [
    "#ffd8b0",
-   0.9
+   0.65
   ],
   "spawn": [
    0,
@@ -2047,7 +2047,7 @@
   "walls": "#f4f6f8",
   "ambient": [
    "#ffffff",
-   1.2
+   0.55
   ],
   "spawn": [
    0,

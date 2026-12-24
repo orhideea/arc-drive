@@ -446,7 +446,7 @@
   "outdoor": true,
   "floor": "#33363c",
   "ambient": [
-   "#ff4080",
+   "#8a6090",
    0.5
   ],
   "lights": [
@@ -457,7 +457,7 @@
      -9
     ],
     "color": "#ff2050",
-    "energy": 3.0,
+    "energy": 1.2,
     "range": 14
    },
    {
@@ -536,7 +536,7 @@
      7,
      2
     ],
-    "color": "#ff4080",
+    "color": "#8a6090",
     "glow": true,
     "solid": false
    },
@@ -760,9 +760,9 @@
    40
   ],
   "floor": "#c9cfd6",
-  "walls": "#dfe4ea",
+  "walls": "#b4bcc6",
   "ambient": [
-   "#ff7090",
+   "#a894b4",
    0.35
   ],
   "lights": [
@@ -773,7 +773,7 @@
      15
     ],
     "color": "#ff3050",
-    "energy": 1.0,
+    "energy": 0.6,
     "range": 10
    },
    {
@@ -783,7 +783,7 @@
      5
     ],
     "color": "#ff3050",
-    "energy": 1.0,
+    "energy": 0.6,
     "range": 10
    },
    {
@@ -793,7 +793,7 @@
      -5
     ],
     "color": "#ff3050",
-    "energy": 1.0,
+    "energy": 0.6,
     "range": 10
    },
    {
@@ -1245,7 +1245,7 @@
   "walls": "#2e2a28",
   "ambient": [
    "#8090c0",
-   0.4
+   1.2
   ],
   "lights": [
    {
@@ -1955,7 +1955,7 @@
   "walls": "#4a4640",
   "ambient": [
    "#8090b0",
-   0.9
+   1.8
   ],
   "lights": [
    {
@@ -2128,7 +2128,7 @@
     "text": "TRAFFIC CONTROL PROJECT\nOVERCLOCK v0.1",
     "at": [
      0,
-     1.5,
+     2.45,
      -1.48
     ],
     "size": 0.004,
@@ -2261,11 +2261,11 @@
    6,
    44
   ],
-  "floor": "#e8eaee",
-  "walls": "#f4f5f7",
+  "floor": "#c4c8d0",
+  "walls": "#b8bec8",
   "ambient": [
    "#ffffff",
-   0.7
+   0.3
   ],
   "lights": [
    {
@@ -2275,7 +2275,7 @@
      14
     ],
     "color": "#ffffff",
-    "energy": 2.5,
+    "energy": 1.0,
     "range": 14
    },
    {
@@ -2285,7 +2285,7 @@
      0
     ],
     "color": "#ffffff",
-    "energy": 2.0,
+    "energy": 0.8,
     "range": 12
    },
    {
@@ -2431,7 +2431,7 @@
      21.6
     ],
     "size": 0.016,
-    "color": "#202028",
+    "color": "#f4f4fa",
     "yaw": 180
    },
    {
