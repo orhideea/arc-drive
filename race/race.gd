@@ -10,6 +10,7 @@ signal started
 const CarStats := preload("res://vehicles/car/car_stats.gd")
 const BikeLook := preload("res://vehicles/bike/bike_look.gd")
 const RailLesson := preload("res://vehicles/bike/rail_lesson.gd")
+const GlobeDrive := preload("res://race/globe_drive.gd")
 const PitStop := preload("res://race/pit_stop.gd")
 
 @export var race_line: Path3D
@@ -101,6 +102,10 @@ func _ready() -> void:
 		var lesson := RailLesson.new()
 		lesson.race = self
 		add_child(lesson)
+	if step.has("build"):
+		var drive := GlobeDrive.new()
+		drive.race = self
+		add_child(drive)
 	hud.continue_pressed.connect(_on_continue_pressed)
 	hud.retry_pressed.connect(get_tree().reload_current_scene)
 	hud.get_node("TrackMap").setup.call_deferred(self)
@@ -499,6 +504,8 @@ func say_result(place: int) -> void:
 func _on_continue_pressed() -> void:
 	if step.has("practice"):
 		Game.end_practice()
+	elif step.has("build"):
+		Game.end_build_drive()
 	elif step.has("trial"):
 		Loading.go_to(Game.MAIN_MENU)
 	elif step.kind == "race":

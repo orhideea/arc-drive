@@ -569,38 +569,11 @@
      "KESTREL: It can't draw things it doesn't understand. It never understood the Guild.",
      "KESTREL: Pick the build. Fill every slot with a Guild sigil, and use the Aether core."
     ],
-    "options": [
-     {
-      "id": "helix",
-      "label": "Helix cell, Helix plating, Helix everything",
-      "retry": true,
-      "lines": [
-       "OVERCLOCK: Lovely choice. I can draw that all day.",
-       "KESTREL: Of course it can. It made those."
-      ]
-     },
-     {
-      "id": "aether",
-      "label": "Aether core, stable Flux, a Guild sigil on every slot",
-      "sets": "any_route",
-      "lines": [
-       "You fit the core. You etch a sigil onto every part, one by one. The garage lights flicker.",
-       "OVERCLOCK: That isn't a valid configuration.",
-       "JAX: It's valid. You just can't draw it.",
-       "You drive one lap. Behind you, the grandstand renders as wireframe. Then the pit wall. Then the sky.",
-       "GLOBE STABILITY: DROPPING.",
-       "KESTREL: It can't keep up with you. That's a crack. A big one."
-      ]
-     },
-     {
-      "id": "stable",
-      "label": "The stable core, and the parts you always use",
-      "retry": true,
-      "lines": [
-       "OVERCLOCK: I know this car. I've watched it every night for a year.",
-       "KESTREL: It knows your usual build. Give it something it's never seen."
-      ]
-     }
+    "editor": true,
+    "lines": [
+     "You fit the core. You etch a sigil onto every part, one by one. The garage lights flicker.",
+     "OVERCLOCK: That isn't a valid configuration.",
+     "JAX: It's valid. You just can't draw it."
     ]
    }
   ],

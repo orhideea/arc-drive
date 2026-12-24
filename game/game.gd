@@ -708,6 +708,26 @@ func start_practice() -> void:
 	Loading.go_to(RACE)
 
 
+## The Build route's drive through the Globe in a car it can't draw.
+func start_build_drive() -> void:
+	side_bout = {}
+	trial = {"kind": "race", "build": true, "id": "build_drive", "look": "sim", "laps": 3,
+			"talk": {"start": ["You drive one lap. Behind you, the grandstand renders as wireframe. Then the pit wall. Then the sky.",
+					"GLOBE STABILITY: DROPPING."]},
+			"rival_skill": 1.0, "rivals": [], "rigged": false}
+	objective = "Drive until the city can't keep up."
+	why = ""
+	Loading.go_to(RACE)
+
+
+func end_build_drive() -> void:
+	trial = {}
+	set_flag("route_build")
+	set_flag("any_route")
+	var place: Dictionary = StoryData.load_file("places.json")["globe_circuit"]
+	go_to_place("globe_circuit", place.name, place.subtitle)
+
+
 func end_practice() -> void:
 	trial = {}
 	var place: Dictionary = StoryData.load_file("places.json")["sky_lanes"]

@@ -19,6 +19,7 @@ const CROWN_DAY := preload("res://levels/crown_day_environment.tres")
 const SIGIL_CARD := preload("res://ui/sigil_card.gd")
 const FightBoard := preload("res://ui/fight_board.gd")
 const MarketCard := preload("res://ui/market_card.gd")
+const SigilBuild := preload("res://garage/sigil_build.gd")
 const Seams := preload("res://hub/seams.gd")
 const DroneWatch := preload("res://levels/pier_nine/drone_watch.gd")
 ## How tall the invisible walls around an open-air place are.
@@ -268,6 +269,9 @@ func _on_choice(choice: Dictionary) -> void:
 	player.can_move = false
 	Messages.play_conversation(choice.intro)
 	await Messages.conversation_finished
+	if choice.get("editor", false):
+		_on_build(choice)
+		return
 	var card := ChoiceCard.new()
 	card.add_text(choice.title, 34, Color(0.2, 0.9, 1))
 	var clues := Game.clues_found()
@@ -305,6 +309,18 @@ func _on_choice(choice: Dictionary) -> void:
 	if Game.check_step_done():
 		return
 	player.can_move = true
+
+
+## The Build route: the car is put together in the sigil editor, then driven.
+func _on_build(choice: Dictionary) -> void:
+	var card := SigilBuild.open_over(self)
+	await card.closed
+	if not card.complete:
+		player.can_move = true
+		return
+	Messages.play_conversation(choice.lines)
+	await Messages.conversation_finished
+	Game.start_build_drive()
 
 
 ## A Guild sigil pad, such as the three on the sealed forge's door: the player traces its
