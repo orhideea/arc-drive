@@ -6051,14 +6051,12 @@
    },
    {
     "place": "JAX’S GARAGE, NIGHT",
-    "notes": [],
+    "notes": [
+     "On the terminal screen, in small red-magenta letters: Hello again."
+    ],
     "sfx": "",
     "tags": [],
     "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "Hello again."
-     },
      {
       "speaker": "CAPTION",
       "text": "ARC//DRIVE will return."

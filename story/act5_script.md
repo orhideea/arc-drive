@@ -790,7 +790,7 @@ Unlocked by collecting every hidden mini snowglobe.
 
 **Panel 3** · Same · In frame: the terminal
 
-- (On the terminal screen, in small red-magenta letters: Hello again.)
+- *On the terminal screen, in small red-magenta letters: Hello again.*
 - CAPTION: ARC//DRIVE will return.
 
 ### Credits

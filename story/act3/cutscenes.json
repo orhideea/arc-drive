@@ -4954,14 +4954,12 @@
   "panels": [
    {
     "place": "THE PIT",
-    "notes": [],
+    "notes": [
+     "PICTURE: The crowd bangs the iron benches while Jax wheels the robot out onto the sand."
+    ],
     "sfx": "",
     "tags": [],
     "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "The crowd bangs the iron benches while Jax wheels the robot out onto the sand."
-     },
      {
       "speaker": "MOXIE",
       "text": "New blood from Kettle Street, folks! Let’s see if it lasts longer than the last one!"
@@ -5274,14 +5272,12 @@
   "panels": [
    {
     "place": "KETTLE CIRCUIT, THE GRID",
-    "notes": [],
+    "notes": [
+     "PICTURE: The crowd sings under the floodlights. One by one, the cameras on the light towers turn red-magenta."
+    ],
     "sfx": "",
     "tags": [],
     "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "The crowd sings under the floodlights. One by one, the cameras on the light towers turn red-magenta."
-     },
      {
       "speaker": "ROOK",
       "text": "Spark, they’re all looking at you. Every camera on the track."

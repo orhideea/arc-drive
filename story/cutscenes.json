@@ -10606,14 +10606,12 @@
   "panels": [
    {
     "place": "FLOODED STORM DRAIN, UNDER THE LANTERN MARKET",
-    "notes": [],
+    "notes": [
+     "PICTURE: Racers rev their engines in the black water while flares spit along the walls."
+    ],
     "sfx": "",
     "tags": [],
     "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "Racers rev their engines in the black water while flares spit along the walls."
-     },
      {
       "speaker": "KADE",
       "text": "Slot seven, sweetheart. The boy with the torch will wave you in."
@@ -10774,14 +10772,12 @@
   "panels": [
    {
     "place": "SKY LANES START PLATFORM, 300 METRES UP",
-    "notes": [],
+    "notes": [
+     "PICTURE: The bikes clamp onto the rail and the platform swings out over the tunnel."
+    ],
     "sfx": "",
     "tags": [],
     "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "The bikes clamp onto the rail and the platform swings out over the tunnel."
-     },
      {
       "speaker": "DEX",
       "text": "Don’t look down. I mean it. I looked down once and I’ve regretted it for three years."
