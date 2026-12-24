@@ -4,7 +4,7 @@ extends PauseCard
 
 const RigStats := preload("res://garage/rig_stats.gd")
 ## Car parts only this stall sells. The suit and drone stock are the parts marked "market".
-const CAR_PARTS := ["phantom_cell", "retrieval_drive"]
+const CAR_PARTS := ["rail_skimmer", "phantom_cell", "retrieval_drive"]
 
 var credits_line: Label
 var list := GridContainer.new()
@@ -45,7 +45,8 @@ func stock() -> Array:
 			items.append([id, part.name, "%s %s. %s" % [kind, part.slot, part.text], part.price, game.owns_rig_part(id)])
 	for id: String in CAR_PARTS:
 		var part: Part = game.get_part(id)
-		items.append([id, part.display_name, "Car %s. %s" % [part.slot, part.description], part.price, game.owned_parts.has(id)])
+		var kind := "Bike drive" if part.slot == "bike_drive" else "Car " + part.slot
+		items.append([id, part.display_name, "%s. %s" % [kind, part.description], part.price, game.owned_parts.has(id)])
 	return items
 
 

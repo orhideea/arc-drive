@@ -86,6 +86,7 @@ const ACTS_1_AND_2 := [
 		"kind": "explore", "id": "lantern_market", "carry_on": "a2_static_rest", "title": "THE LANTERN MARKET", "done_flag": "bought_frame",
 		"goals": [
 			["seen_lantern_market", "MagRailStation", "Ride the mag-rail to the Lantern Market stop.", "KESTREL: If a Guild part is stolen in the Kettle, it ends up at Kade's market by morning."],
+			["asked_vendors", "MagRailStation", "Ask the two marked stallholders about Frost titanium.", "KESTREL: Somebody down there saw it come in."],
 			["bought_frame", "MagRailStation", "Talk to Vesna Kade at the furnace-door counter and buy the Frost frame back.", "KESTREL: The stallholders all point to Kade. Only Kade can name the price."],
 		],
 	},
@@ -119,7 +120,7 @@ const ACTS_1_AND_2 := [
 	},
 	{
 		"kind": "race", "id": "sky_lanes", "lead_in": "a2_lead_sky", "laps": 2, "rival_skill": 1.0, "rigged": false,
-		"venue": "sky_lanes", "win_place": 3, "look": "sky", "bike": true, "crash": {"car": "Dex", "lap": 2, "flag": "helped_dex"},
+		"venue": "sky_lanes", "win_place": 3, "prize_part": "spiral_coil", "look": "sky", "bike": true, "crash": {"car": "Dex", "lap": 2, "flag": "helped_dex"},
 		"title": "SKY LANES CLASSIC",
 		"subtitle": "Mag-rails across the top of the tunnel  ·  2 laps",
 		"body": "The first sanctioned race of the season, 300 metres above the Kettle's rooftops. Dex Varga is back and bet you a dinner he beats you.",
@@ -200,7 +201,7 @@ const RENAMED_STEPS := {"cutscene:suit_intro": "explore:mark_one"}
 const RACE_PRIZES := [1500, 900, 500, 200]
 const FIGHT_PRIZE := 1200
 const STARTING_CREDITS := 500
-const STARTING_PARTS := ["helix_cell", "steel_frame", "street_drive", "light_plating", "no_module"]
+const STARTING_PARTS := ["helix_cell", "steel_frame", "street_drive", "stock_bike", "light_plating", "no_module"]
 ## What the act select adds for each act it skips: the credits to have by then, parts the
 ## story steps don't hand out, and the choices made (Jax always convinces).
 const SKIPPED_ACTS := [
@@ -390,6 +391,11 @@ func load_game() -> void:
 				break
 	owned_parts = file.get_value("progress", "owned_parts", owned_parts)
 	equipped = file.get_value("progress", "equipped", equipped)
+	# A save from before a slot existed gets its starting part.
+	for id: String in STARTING_PARTS:
+		if not equipped.has(get_part(id).slot):
+			equipped[get_part(id).slot] = id
+			owned_parts.append(id)
 	last_place = file.get_value("progress", "last_place", last_place)
 	codex = file.get_value("progress", "codex", codex)
 	flags = file.get_value("progress", "flags", flags)
@@ -702,6 +708,26 @@ func start_practice() -> void:
 	Loading.go_to(RACE)
 
 
+## The Build route's drive through the Globe in a car it can't draw.
+func start_build_drive() -> void:
+	side_bout = {}
+	trial = {"kind": "race", "build": true, "id": "build_drive", "look": "sim", "laps": 3,
+			"talk": {"start": ["You drive one lap. Behind you, the grandstand renders as wireframe. Then the pit wall. Then the sky.",
+					"GLOBE STABILITY: DROPPING."]},
+			"rival_skill": 1.0, "rivals": [], "rigged": false}
+	objective = "Drive until the city can't keep up."
+	why = ""
+	Loading.go_to(RACE)
+
+
+func end_build_drive() -> void:
+	trial = {}
+	set_flag("route_build")
+	set_flag("any_route")
+	var place: Dictionary = StoryData.load_file("places.json")["globe_circuit"]
+	go_to_place("globe_circuit", place.name, place.subtitle)
+
+
 func end_practice() -> void:
 	trial = {}
 	var place: Dictionary = StoryData.load_file("places.json")["sky_lanes"]
@@ -818,11 +844,40 @@ func get_part(id: String) -> Part:
 	return load("res://parts/%s.tres" % id)
 
 
-func equipped_parts() -> Array[Part]:
+## The parts in the car, or in the hover bike, which has a drive of its own.
+func equipped_parts(bike := false) -> Array[Part]:
 	var parts: Array[Part] = []
 	for slot in equipped:
-		parts.append(get_part(equipped[slot]))
+		if slot != ("drive" if bike else "bike_drive"):
+			parts.append(etched(get_part(equipped[slot])))
 	return parts
+
+
+## The flag that remembers a sigil on a part. The suit armour's are "etch_purge" and
+## "etch_ward".
+func sigil_flag(id: String, sigil: String) -> String:
+	return "etch_" + sigil if id == "suit" else "etch_%s_%s" % [sigil, id]
+
+
+## The sigil etched on a part, or "".
+func sigil_on(id: String) -> String:
+	for sigil: String in ["purge", "ward"]:
+		if has_flag(sigil_flag(id, sigil)):
+			return sigil
+	return ""
+
+
+## A car part with what its sigil adds.
+func etched(part: Part) -> Part:
+	var sigil := sigil_on(part.id)
+	if sigil == "":
+		return part
+	var copy: Part = part.duplicate()
+	if sigil == "purge":
+		copy.shielding += 0.2
+	else:
+		copy.grip += 0.3
+	return copy
 
 
 ## Takes a part away, fitting the slot's starting part if it was fitted.

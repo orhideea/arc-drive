@@ -1,6 +1,7 @@
 extends Node3D
 ## Act 5, inside the Globe: the things it got wrong. Jax's spine glows near a seam,
-## [Q] looks closer, and [H] asks Kestrel for a hint.
+## [Q] looks closer, and [H] asks Kestrel for a hint. After five minutes without progress
+## Kestrel offers one unasked.
 
 ## The story steps spent inside the Globe.
 const STEPS := ["race_day", "globe_routes", "globe_routes_more"]
@@ -26,11 +27,17 @@ const STREET_SEAMS := [
 const HINTS := {
 	"route_awakening": "Wake someone you love. Find them, show them what's real.",
 	"route_signal": "Follow my voice. There's a cyan weak spot at the circuit, the first of them.",
-	"route_build": "Build something it can't draw, at the Crucible in Marr's lock-up.",
+	"route_build": "Build something it can't draw. The garage at Kettle Circuit, a sigil on every part.",
 	"kernel_step_4": "Change its rules. The terminal here in your garage.",
 	"route_edge": "Drive off the edge of the map, at the Sky Lanes. Keep your speed up.",
 	"route_pure_light": "Make pure Flux, at the forge under the Guild manhole.",
 }
+## The name of each way out, for when Kestrel speaks up on their own.
+const ROUTE_NAMES := {
+	"route_awakening": "The Awakening", "route_signal": "The Signal", "route_build": "The Build",
+	"kernel_step_4": "The Rewrite", "route_edge": "The Edge", "route_pure_light": "Pure Light",
+}
+const STUCK_SECONDS := 300.0
 const SEE_FROM := 7.0
 const REACH := 3.0
 
@@ -38,6 +45,10 @@ var player: Node3D
 var seams: Array = []
 var glow: Node3D
 var prompt := Label.new()
+
+## Kept between places, so walking about doesn't start the five minutes again.
+static var stuck_time := 0.0
+static var progress_seen := 0
 
 
 func _ready() -> void:
@@ -71,11 +82,34 @@ func _ready() -> void:
 	Messages.show_tip("seams", "Your spine glows near anything the Globe got wrong. [Q] to look closer, [H] for a hint from Kestrel.")
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	update_stuck(delta)
 	var seam := nearest()
 	var distance := INF if seam.is_empty() else flat_distance(seam)
 	glow.visible = distance < SEE_FROM
 	prompt.visible = distance < REACH and player.can_move and not Messages.is_busy()
+
+
+## Anything new done counts as progress. Tips and title cards don't.
+func update_stuck(delta: float) -> void:
+	var progress := Game.flags.filter(func(flag: String) -> bool:
+		return not flag.begins_with("tip_") and not flag.begins_with("seen_")).size()
+	if progress != progress_seen:
+		progress_seen = progress
+		stuck_time = 0.0
+	stuck_time += delta
+	if stuck_time > STUCK_SECONDS and player.can_move and not Messages.is_busy():
+		stuck_time = 0.0
+		Messages.say("KESTREL: " + nudge())
+
+
+## The hint, naming the nearest way out not yet taken.
+func nudge() -> String:
+	if Game.current_step().get("id") != "race_day":
+		for route: String in HINTS:
+			if not Game.has_flag(route):
+				return "Try %s. %s" % [ROUTE_NAMES[route], HINTS[route]]
+	return hint()
 
 
 func _unhandled_input(event: InputEvent) -> void:

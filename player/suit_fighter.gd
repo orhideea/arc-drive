@@ -45,6 +45,8 @@ var augments: Array[String] = []
 var double_jumped := false
 var was_airborne := false
 var was_dodging := false
+## The Weakness Lens's [Tab] view: a mark on every enemy showing where to hit them.
+var weak_points_shown := false
 
 @onready var player: Player = get_parent()
 
@@ -87,6 +89,7 @@ func _physics_process(delta: float) -> void:
 		heal(REGEN_PER_SECOND * delta)
 	update_lock_on(delta)
 	update_augments()
+	update_weak_points()
 	if overheated_time > 0.0:
 		overheated_time -= delta
 		player.can_move = overheated_time <= 0.0
@@ -122,6 +125,43 @@ func update_augments() -> void:
 		heat = maxf(0.0, heat - 25.0)
 		heat_changed.emit(heat_percent(), overheated_time > 0.0)
 	was_dodging = player.is_dodging()
+
+
+## [Tab] shows each enemy's seam: what will hurt it most right now.
+func update_weak_points() -> void:
+	if "weakness_lens" not in augments:
+		return
+	Messages.show_tip("weak_points", "Press [Tab] to see the weak points. Everything has a seam.")
+	if Input.is_action_just_pressed("codex"):
+		weak_points_shown = not weak_points_shown
+	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
+		var mark: Label3D = enemy.get_node_or_null("WeakPoint")
+		if not mark:
+			mark = Label3D.new()
+			mark.name = "WeakPoint"
+			mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			mark.no_depth_test = true
+			mark.font_size = 64
+			mark.pixel_size = 0.004
+			mark.outline_size = 16
+			enemy.add_child(mark)
+		mark.visible = weak_points_shown and enemy.state != "dead"
+		var seam := weak_point(enemy.state)
+		mark.text = seam[0]
+		mark.modulate = seam[1]
+		mark.position.y = seam[2]
+
+
+## What to do to an enemy in this state, as [words, colour, height of the mark].
+static func weak_point(state: String) -> Array:
+	match state:
+		"windup":
+			return ["◇ PARRY", Color(1, 0.7, 0.1), 1.45]
+		"locked":
+			return ["◆ ARM  ×2", Color(1, 0.3, 0.3), 1.45]
+		"stagger":
+			return ["◆ GRAB [E]", Color(0.4, 1, 0.5), 1.2]
+	return ["◆ SEAM: HEAVY", Color(0, 0.9, 1), 1.2]
 
 
 ## Turns the suit towards the nearest enemy while Jax isn't walking somewhere,

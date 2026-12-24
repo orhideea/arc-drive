@@ -2582,6 +2582,8 @@
    }
   ],
   "looks": [
+   {"at": [-8.4, 1.4, -7], "prompt": "Ask about Frost titanium", "flag": "asked_cells", "mark": true, "steps": ["lantern_market"], "after_flag": "seen_lantern_market", "completes": {"flag": "asked_vendors", "needs": ["asked_cells", "asked_brass"]}, "lines": ["JAX: I'm looking for Frost titanium. A car frame.", "VENDOR: Titanium's not my shelf, friend. Cells I've got. Frames go to Kade.", "VENDOR: Furnace door, far end. You can't miss her. People try."]},
+   {"at": [8.4, 1.4, 0], "prompt": "Ask about Frost titanium", "flag": "asked_brass", "mark": true, "steps": ["lantern_market"], "after_flag": "seen_lantern_market", "completes": {"flag": "asked_vendors", "needs": ["asked_cells", "asked_brass"]}, "lines": ["JAX: Seen any Frost titanium come through?", "VENDOR: If it's shiny and it used to be somebody's, it's at Kade's.", "VENDOR: End of the hall. Be polite. She remembers who isn't."]},
    {
     "at": [
      -10.4,
@@ -2661,6 +2663,7 @@
    },
    {
     "flag": "met_kade",
+     "after_flag": "asked_vendors",
     "at": [
      0,
      0,
@@ -4781,7 +4784,7 @@
   "pier_nine": {
   "name": "PIER NINE",
   "dressing": [
-   "street"
+   "dock"
   ],
   "rain": true,
   "subtitle": "The old cargo pier, midnight",
@@ -4806,7 +4809,8 @@
    44
   ],
   "outdoor": true,
-  "floor": "#2e3238",
+  "floor": "#544435",
+  "floor_surface": "wood",
   "ambient": [
    "#6078b0",
    0.55
@@ -4860,136 +4864,15 @@
   ],
   "facing": 0,
   "props": [
-   {
-    "box": [
-     7,
-     2.6,
-     2.4
-    ],
-    "at": [
-     -3,
-     1.3,
-     12
-    ],
-    "color": "#7a3b2a"
-   },
-   {
-    "box": [
-     2.4,
-     2.6,
-     6
-    ],
-    "at": [
-     7.5,
-     1.3,
-     9
-    ],
-    "color": "#2a5a6a"
-   },
-   {
-    "box": [
-     6,
-     2.6,
-     2.4
-    ],
-    "at": [
-     4,
-     1.3,
-     1
-    ],
-    "color": "#6a5a2a"
-   },
-   {
-    "box": [
-     2.4,
-     2.6,
-     6
-    ],
-    "at": [
-     -7.5,
-     1.3,
-     2
-    ],
-    "color": "#3a3f66"
-   },
-   {
-    "box": [
-     7,
-     2.6,
-     2.4
-    ],
-    "at": [
-     -3,
-     1.3,
-     -8
-    ],
-    "color": "#2a5a3a"
-   },
-   {
-    "box": [
-     2.4,
-     2.6,
-     5
-    ],
-    "at": [
-     7.5,
-     1.3,
-     -10
-    ],
-    "color": "#7a3b2a"
-   },
-   {
-    "box": [
-     1.4,
-     1.3,
-     1.4
-    ],
-    "at": [
-     0.5,
-     0.65,
-     6.5
-    ],
-    "color": "#6a4a2a"
-   },
-   {
-    "box": [
-     1.4,
-     1.3,
-     1.4
-    ],
-    "at": [
-     0,
-     0.65,
-     -2.5
-    ],
-    "color": "#6a4a2a"
-   },
-   {
-    "box": [
-     5,
-     2.6,
-     2.4
-    ],
-    "at": [
-     4,
-     1.3,
-     -16
-    ],
-    "color": "#3a3f66"
-   },
-   {
-    "box": [
-     26,
-     0.5,
-     0.4
-    ],
-    "at": [
-     0,
-     0.25,
-     -21.6
-    ],
-    "color": "#c8a020"
-   }
+   {"box": [7, 2.6, 2.4], "at": [-3, 1.3, 12], "color": "#7a3b2a", "container": "HELIX FREIGHT"},
+   {"box": [2.4, 2.6, 6], "at": [7.5, 1.3, 9], "color": "#2a5a6a", "container": "KETTLE HARBOUR CO."},
+   {"box": [6, 2.6, 2.4], "at": [4, 1.3, 1], "color": "#6a5a2a", "container": "HELIX  ·  COLD CHAIN"},
+   {"box": [2.4, 2.6, 6], "at": [-7.5, 1.3, 2], "color": "#3a3f66", "container": "CROWN LINES"},
+   {"box": [7, 2.6, 2.4], "at": [-3, 1.3, -8], "color": "#2a5a3a", "container": "HELIX FREIGHT"},
+   {"box": [2.4, 2.6, 5], "at": [7.5, 1.3, -10], "color": "#7a3b2a", "container": "PIER 9  STORAGE"},
+   {"box": [1.4, 1.9, 1.4], "at": [0.5, 0.95, 6.5], "crates": true},
+   {"box": [1.4, 1.9, 1.4], "at": [0, 0.95, -2.5], "crates": true},
+   {"box": [5, 2.6, 2.4], "at": [4, 1.3, -16], "color": "#3a3f66", "container": "HELIX  ·  SEALED"}
   ],
   "signs": [
    {
@@ -5047,6 +4930,7 @@
   ],
   "stealth": {
    "flag": "kade_job_done",
+   "why": "KESTREL: Stay out of the red beam and it can't see you.",
    "crate": [
     -6,
     0,
