@@ -206,7 +206,7 @@ STAGING.update({
  ],
  "a4_lead_lights": [
   dict(camera=[[0, 3.0, 10], [0, 3, -4]], mood="night", cast=[at("jax_suit", -0.6, 3, (0, 10), "Idle", 0.15)],
-       props=[{"kind": "drone", "at": [x, 3.2, 1], "color": CYAN} for x in (-2, 0, 2)]),
+       props=[{"kind": "drone", "at": [x, 3.0, 2], "color": CYAN, "scale": 2.2} for x in (-2.6, 0.2, 2.6)]),
  ],
  "a4_lead_siege": [
   dict(set="place:helix_tower", camera=[[1.6, 2.0, 3.6], [-0.4, 1.4, -8]], mood="",

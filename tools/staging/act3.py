@@ -8,7 +8,13 @@ RED = "#ff2020"
 RED_LIGHTS = [{"kind": "box", "at": [x, 4.3, z], "size": [0.45, 0.95, 0.45], "color": RED, "energy": 4.0} for x in (-6, 6) for z in (-6, 6)]
 QUEUE = [car(x, 0.6, -2.2, paint=p) for x, p in ((-12, "#9a2b2b"), (-18, "#3b3b3f"), (-24, "#2b8a5d"))] + \
         [car(2.2, 0.6, z, yaw=0, paint=p) for z, p in ((-12, "#5d2b8a"), (-18, GOLD))]
-TRUCK = car(-7, 0.6, -2.2, paint=WHITE, neon=MAGENTA)
+# The driverless truck: a tall cargo box, an empty cab with its headlights on, and wheels.
+TRUCK = [{"kind": "box", "at": [-8.4, 2.0, -2.2], "size": [4.4, 2.6, 2.3], "color": "#d8d8de"},
+         {"kind": "box", "at": [-8.4, 2.0, -1.03], "size": [4.4, 0.25, 0.02], "color": MAGENTA, "energy": 2.0},
+         {"kind": "box", "at": [-5.3, 1.6, -2.2], "size": [1.6, 1.8, 2.2], "color": "#8a2030"},
+         {"kind": "box", "at": [-4.48, 2.0, -2.2], "size": [0.04, 0.8, 1.9], "color": "#10141c"}] + \
+        [{"kind": "box", "at": [-4.47, 1.0, z], "size": [0.05, 0.2, 0.35], "color": "#fff4d0", "energy": 6.0} for z in (-2.95, -1.45)] + \
+        [{"kind": "box", "at": [x, 0.55, z], "size": [0.9, 0.9, 0.35], "color": "#101012"} for x in (-10, -7.4, -5.3) for z in (-3.25, -1.15)]
 # The steel gantry over Jax's pit box at the Kettle 500.
 GANTRY = [{"kind": "box", "at": [54, 4.6, -5], "size": [7, 0.4, 1.2], "color": "#5a5a60"},
           {"kind": "box", "at": [50.6, 2.4, -5], "size": [0.3, 4.6, 0.3], "color": "#4a4a50"},
@@ -20,9 +26,9 @@ STAGING.update({
   dict(set="place:kettle_crossing", camera=[[0, 7, 22], [0, 1, -2]], mood="day",
        cast=[at("child", 6.8, 6.4, (0, 0), "Idle", 0, 0.6), at("mother", 7.4, 6.8, (0, 0), "Idle_Talking", 0), at("father", -6.8, 6.6, (0, 0), "Idle_TalkingPhone", 0),
              at("guild", 7.0, -6.8, (0, 0), "Idle", 0), at("child", -6.6, -6.4, (0, 0), "Idle_LookAround", 0, 0.6)],
-       props=RED_LIGHTS + QUEUE + [TRUCK]),
+       props=RED_LIGHTS + QUEUE + TRUCK),
   dict(set="place:kettle_crossing", camera=[[-4.4, 1.3, -0.4], [-7, 1.0, -2.2]], mood="day", cast=[],
-       props=RED_LIGHTS + QUEUE + [TRUCK, light(-6.4, 1.1, -2.2, MAGENTA, 2.5, 3),
+       props=RED_LIGHTS + QUEUE + [car(-7, 0.6, -2.2, paint=WHITE, neon=MAGENTA), light(-6.4, 1.1, -2.2, MAGENTA, 2.5, 3),
               {"kind": "sign", "at": [-6.2, 1.9, -1.2], "text": "ROUTE OPTIMISED", "color": MAGENTA, "size": 0.004}]),
   dict(set="place:kettle_crossing", camera=[[5, 1.2, 4.5], [-2, 1.2, -1]], mood="day",
        cast=[at("mother", 1.4, 1.6, (6, 6), "Surprise", 0), at("child", 2.0, 2.4, (6, 6), "Sprint", 0, 0.6), at("father", -1.2, 3.0, (-6, 8), "Sprint", 0),
@@ -56,7 +62,7 @@ STAGING.update({
  ],
  # Panels 5 to 7 of "a3_forge", after the "What I Saw" video.
  "a3_forge_hex": [
-  dict(set="place:sealed_forge", camera=[[0.5, 1.5, 3.4], [0, 5.4, -8]], cast=[at("hex", 0, -8.2, (0, 2), "Crouch_Idle", 5.7)],
+  dict(set="place:sealed_forge", camera=[[0.3, 2.8, -1.6], [0, 5.9, -8]], cast=[at("hex", 0, -8.2, (0, 2), "Crouch_Idle", 5.7)],
        props=[light(0, 6.4, -7.6, MAGENTA, 2, 3)]),
   dict(set="place:sealed_forge", camera=[[2.8, 1.6, 5.2], [0, 1.4, 1]],
        cast=[at("aurel", -3.6, 3.6, (-6, 8), "Walk", 0), at("jax_suit", 0.8, 2.6, (0, -8), "Spell_Simple_Idle", 0)],
@@ -138,7 +144,7 @@ VIDEO_STAGING.update({
        cast=[at("nova", 13.4, -3.2, (15, 1), "GroundSit_Idle", 0), at("jax", 14.6, -0.8, (13.4, -3.2), "Idle", 0)]),
   dict(set="place:hospital_act2", camera=[[-1.0, 1.3, 0.2], [-3.8, 0.8, -2]],
        cast=[at("rook", -3.8, -2, (0, -2), "GroundSit_Idle", 0)], props=[light(-3.4, 0.8, -1.6, MAGENTA, 1.0, 2)]),
-  dict(set="place:kettle_crossing", camera=[[0, 9, 22], [0, 1, -2]], mood="day", cast=[], props=RED_LIGHTS + QUEUE + [TRUCK]),
+  dict(set="place:kettle_crossing", camera=[[0, 9, 22], [0, 1, -2]], mood="day", cast=[], props=RED_LIGHTS + QUEUE + TRUCK),
  ],
  "What I Saw": [
   dict(set="place:sealed_forge", camera=[[-0.4, 1.4, 4.4], [-0.6, 0.9, 1.6]],
@@ -175,10 +181,11 @@ VIDEO_STAGING.update({
 STAGING.update({
  "a3_lead_red_light": [
   dict(set="place:kettle_crossing", camera=[[2, 1.8, 2], [-6, 1.2, -2]], mood="day", cast=[at("jax_suit", -0.5, 0, (-7, -2.2), "Idle", 0)],
-       props=RED_LIGHTS + [TRUCK]),
+       props=RED_LIGHTS + TRUCK),
  ],
  "a3_lead_pit": [
-  dict(set="place:the_pit", camera=[[3, 2.4, 8], [0, 1, 0]], mood="", cast=[at("jax", -1, 2, (0, -6), "Push", 0), at("moxie", 2, -3, (0, 6), "Idle_Talking", 0)]),
+  dict(set="place:the_pit", camera=[[3, 2.4, 8], [0, 1, 0]], mood="", cast=[at("jax", -1, 2, (0, -6), "Push", 0), at("moxie", 2, -3, (0, 6), "Idle_Talking", 0)],
+       props=[{"kind": "dummy", "at": [0.3, 0, 1.2], "yaw": 180}]),
  ],
  "a3_lead_forge": [
   dict(set="place:sealed_forge", camera=[[2.8, 1.8, 6], [0, 2, -2]],
@@ -187,7 +194,7 @@ STAGING.update({
  ],
  "a3_lead_wings": [
   dict(camera=[[-2.6, 12.0, -7.4], [3, 11.8, 4]], cast=[at("jax", -0.5, -4.6, (8, 30), "Idle", ROOF)],
-       props=[KESTREL_DRONE | {"at": [0.6, 12.2, -3.4]}] + [{"kind": "drone", "at": [x, 14 + x % 2, 14 + x], "color": RED, "move": [0, 0, -2]} for x in (-6, -3, 0, 3, 6)]),
+       props=[KESTREL_DRONE | {"at": [0.6, 12.2, -3.4]}] + [{"kind": "drone", "at": [x, 12.6 + x % 2 * 0.3, 5 + x % 3], "color": RED, "scale": 1.8, "move": [0, 0, -1]} for x in (-4, -2, 0, 2, 4)]),
  ],
  "a3_lead_500": [
   dict(set="place:pit_lane", camera=[[-6, 3, 6], [6, 1, -3]], mood="", cast=[at("rook", -2, 2, (6, -3), "Idle_TalkingPhone", 0)],

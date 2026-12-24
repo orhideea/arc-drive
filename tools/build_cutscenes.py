@@ -339,8 +339,8 @@ STAGING = {
   dict(camera=[[0.2, 1.75, -12.4], [2.4, 1.3, -16]], lights="lamp", hide=SUIT_NODES,
        cast=[at("jax", 2.3, -15.7, (1.5, -16.6), "Interact"), at("rook", 4.4, -13.2, (2.6, -15.4), "Walk_Carry") | {"walk": 1.0}],
        props=[MARK_ONE | {"tarp": "on"}]),
-  dict(camera=[[2.9, 1.75, -13.0], [1.6, 1.5, -16.6]], lights="lamp", hide=SUIT_NODES,
-       cast=[at("jax", 2.7, -15.9, (1.5, -16.4), "Idle")],
+  dict(camera=[[0.7, 1.8, -13.9], [1.8, 1.35, -16.6]], lights="lamp", hide=SUIT_NODES,
+       cast=[at("jax", 0.2, -16.0, (1.5, -16.4), "Idle")],
        props=[MARK_ONE, {"kind": "smoke", "at": [1.5, 1.8, -16.2], "size": 0.4, "color": "#bbb5a8"}]),
   dict(camera=[[1.5, 1.7, -12.3], [1.5, 1.5, -16]], lights="lamp", hide=SUIT_NODES,
        cast=[at("jax", 0.3, -15.4, (2.8, -15.4), "Idle_Talking"), at("rook", 2.8, -15.4, (0.3, -15.4), "Idle_FoldArms")], props=[MARK_ONE]),
@@ -376,7 +376,7 @@ STAGING = {
   dict(camera=[[2.0, 1.7, -13.4], [3.4, 1.65, -15.8]], lights="blackout", hide=["Garage/ShutterRolled", "Garage/SuitStencil"],
        cast=[at("vey", 3.4, -15.8, (1.0, -12.2), "Idle_Talking"), at("jax", 1.0, -12.2, (3.4, -15.8), "Idle_Shield")],
        props=[light(3.8, 0.5, -16.6, CYAN, 3, 3)]),
-  dict(camera=[[3.3, 1.6, -13.2], [1.4, 1.2, -16.2]], lights="blackout", hide=["Garage/ShutterRolled"] + SUIT_NODES,
+  dict(camera=[[0.6, 1.7, -12.8], [1.5, 1.3, -16.3]], lights="blackout", hide=["Garage/ShutterRolled"] + SUIT_NODES,
        cast=[at("jax", 1.4, -15.2, (1.8, -10), "Idle_LookAround")], props=[MARK_ONE | {"at": [1.5, F, -16.9], "tarp": "half"}, light(3.8, 0.6, -16.4, CYAN, 3, 5)]),
   dict(camera=[[0.8, 0.9, -8.2], [1.5, 1.6, -15.6]], lights="blackout", hide=["Garage/ShutterRolled"] + SUIT_NODES,
        cast=[at("jax_suit", 1.5, -15.6, (0, -6), "Idle_Shield"), at("vey", 6.2, -11.2, (7, -11.2), "Interact")] +
@@ -389,7 +389,7 @@ STAGING = {
        props=[light(-4.2, 1.4, -6.6, CYAN, 3, 6)]),
   dict(camera=[[-2.7, 1.75, -6.3], [-4.5, 1.6, -6.9]], lights="blackout", hide=["Garage/ShutterRolled", "Garage/Tarp", "Garage/SuitFrame"],
        cast=[at("jax_suit", -4.5, -6.8, (1, -7), "Idle_Shield"), at("rook", -6.6, -8.4, (0, -8.4), "GroundSit_Idle")],
-       props=[light(-4.0, 1.5, -6.6, CYAN, 3, 4), light(-2.3, 1.7, -5.0, MAGENTA, 2, 4), light(-2.5, 1.7, -8.8, MAGENTA, 2, 4)]),
+       props=[light(-4.0, 1.5, -6.6, CYAN, 1.0, 4), light(-2.3, 1.7, -5.0, MAGENTA, 2, 4), light(-2.5, 1.7, -8.8, MAGENTA, 2, 4)]),
   dict(camera=None, cast=[]),
  ],
  "ending": [
@@ -420,7 +420,7 @@ STAGING = {
   dict(camera=None, cast=[]),
   # Next time.
   dict(camera=[[1, 3, 18], [1, 3.5, 3]], lights="blackout", auto=3.0, cast=[], props=[{"kind": "signals", "at": [-20, 0.15, 3], "count": 8, "spacing": 5}]),
-  dict(exposure=0.6, camera=[[-15.8, 1.7, 13.8], [-14, 1.3, 17]], auto=3.0,
+  dict(exposure=0.45, camera=[[-15.8, 1.7, 13.8], [-14, 1.3, 17]], auto=3.0,
        cast=[at("rook", -14, 16.4, (-14, 18), "Idle_LookAround", 0.15), at("kade", -14, 18.2, (-14, 16.4), "Idle", 0.15)],
        props=[{"kind": "market_stall", "at": [-14, 0.15, 17.4], "yaw": 180}, {"kind": "box", "at": [-14, 1.05, 16.85], "size": [0.3, 0.15, 0.2], "color": "#8a7a5a"}]),
   dict(camera=[[7.6, 0.5, 6.8], [6, 0.8, 5]], lights="blackout", cast=[at("hex", 6, 5, (9, 9), "Crouch_Idle", 0.15)], props=[light(6.3, 1.2, 5.6, MAGENTA, 1.5, 2)]),
@@ -749,8 +749,8 @@ STAGING.update({
  "a2_lead_hunted": [
   dict(camera=[[0, 2.0, 9], [0, 2.2, -2]], mood="night", cast=[at("jax", 0, 3, (0, 10), "Idle_LookAround", 0.15)],
        props=[{"kind": "traffic_camera", "at": [3, 0, -1]}]),
-  dict(camera=[[1.6, 1.6, 6], [0, 1.3, 0]], mood="night",
-       cast=[at("hex", 0, -0.5, (0, 6), "Crouch_Idle", 0.15), at("jax", 0.6, 3.6, (0, -0.5), "Idle", 0.15)],
+  dict(camera=[[1.3, 1.6, 4.2], [0, 1.1, -0.5]], mood="night",
+       cast=[at("hex", 0, -0.5, (0, 6), "Crouch_Idle", 0.15), at("jax", 1.7, 2.2, (0, -0.5), "Idle", 0.15)],
        props=[light(0, 2.5, 0.6, MAGENTA, 3, 5)]),
  ],
 })

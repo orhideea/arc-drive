@@ -729,6 +729,10 @@ static func add_sparks(parent: Node3D, position: Vector3, color: Color) -> void:
 static func add_rain(parent: Node3D, area: Vector3) -> void:
 	var drops := int(clampf(area.x * area.z * 0.6, 200, 2500))
 	var rain_look := material(Color(0.7, 0.8, 1, 0.45), 0.6)
+	# Drops right in front of the lens would show as fat blue bars, so they fade out.
+	rain_look.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	rain_look.distance_fade_min_distance = 2.0
+	rain_look.distance_fade_max_distance = 4.0
 	add_particles(parent, Vector3(0, area.y, 0), Vector3(area.x, 2, area.z), drops, rain_look, Vector3(0.015, 0.5, 0.015),
 			Vector3(0.6, -16, 0), (area.y + 2.0) / 16.0)
 
