@@ -2513,7 +2513,8 @@
     "lines": [
      "A furnace door with a cash box bolted to it. The cash box has a better lock than my garage."
     ]
-   }
+   },
+   {"at": [1.9, 1, -14.6], "prompt": "Ask Kade about a side job", "after_flag": "met_kade", "flag": "kade_job", "optional": true, "steps": ["lantern_market", "marr_lockup", "undertow", "sky_lanes", "garage_logs", "nova_bay"], "lines": ["KADE: There's a Helix drone that does a run past Pier Nine at midnight. Full of cells. Bring me the crate, I'll knock two thousand off.", "JAX: So you want me to rob Helix.", "KADE: I want you to help a small business owner, sweetheart.", "KESTREL: Pier Nine is on the mag-rail now. You don't have to. The frame can always be bought for the full price."]}
   ],
   "scenes": [
    {
@@ -4652,5 +4653,343 @@
     ]
    }
   ]
+ },
+  "pier_nine": {
+  "name": "PIER NINE",
+  "dressing": [
+   "street"
+  ],
+  "rain": true,
+  "subtitle": "The old cargo pier, midnight",
+  "reach": "train",
+  "stop": "Pier Nine (Kade's job)",
+  "open": {
+   "steps": [
+    "lantern_market",
+    "marr_lockup",
+    "undertow",
+    "sky_lanes",
+    "garage_logs",
+    "nova_bay"
+   ],
+   "after_flag": "kade_job",
+   "until_flag": "kade_job_done"
+  },
+  "closed_note": "Nothing to do at Pier Nine yet.",
+  "size": [
+   26,
+   0,
+   44
+  ],
+  "outdoor": true,
+  "floor": "#2e3238",
+  "ambient": [
+   "#6078b0",
+   0.55
+  ],
+  "lights": [
+   {
+    "at": [
+     0,
+     5,
+     18
+    ],
+    "color": "#ffd9a0",
+    "energy": 2.0,
+    "range": 10
+   },
+   {
+    "at": [
+     -7,
+     5,
+     4
+    ],
+    "color": "#80b0ff",
+    "energy": 2.0,
+    "range": 11
+   },
+   {
+    "at": [
+     7,
+     5,
+     -6
+    ],
+    "color": "#80b0ff",
+    "energy": 2.0,
+    "range": 11
+   },
+   {
+    "at": [
+     0,
+     4,
+     -18
+    ],
+    "color": "#ff4fa0",
+    "energy": 2.0,
+    "range": 9
+   }
+  ],
+  "spawn": [
+   0,
+   0,
+   19
+  ],
+  "facing": 0,
+  "props": [
+   {
+    "box": [
+     7,
+     2.6,
+     2.4
+    ],
+    "at": [
+     -3,
+     1.3,
+     12
+    ],
+    "color": "#7a3b2a"
+   },
+   {
+    "box": [
+     2.4,
+     2.6,
+     6
+    ],
+    "at": [
+     7.5,
+     1.3,
+     9
+    ],
+    "color": "#2a5a6a"
+   },
+   {
+    "box": [
+     6,
+     2.6,
+     2.4
+    ],
+    "at": [
+     4,
+     1.3,
+     1
+    ],
+    "color": "#6a5a2a"
+   },
+   {
+    "box": [
+     2.4,
+     2.6,
+     6
+    ],
+    "at": [
+     -7.5,
+     1.3,
+     2
+    ],
+    "color": "#3a3f66"
+   },
+   {
+    "box": [
+     7,
+     2.6,
+     2.4
+    ],
+    "at": [
+     -3,
+     1.3,
+     -8
+    ],
+    "color": "#2a5a3a"
+   },
+   {
+    "box": [
+     2.4,
+     2.6,
+     5
+    ],
+    "at": [
+     7.5,
+     1.3,
+     -10
+    ],
+    "color": "#7a3b2a"
+   },
+   {
+    "box": [
+     1.4,
+     1.3,
+     1.4
+    ],
+    "at": [
+     0.5,
+     0.65,
+     6.5
+    ],
+    "color": "#6a4a2a"
+   },
+   {
+    "box": [
+     1.4,
+     1.3,
+     1.4
+    ],
+    "at": [
+     0,
+     0.65,
+     -2.5
+    ],
+    "color": "#6a4a2a"
+   },
+   {
+    "box": [
+     5,
+     2.6,
+     2.4
+    ],
+    "at": [
+     4,
+     1.3,
+     -16
+    ],
+    "color": "#3a3f66"
+   },
+   {
+    "box": [
+     26,
+     0.5,
+     0.4
+    ],
+    "at": [
+     0,
+     0.25,
+     -21.6
+    ],
+    "color": "#c8a020"
+   }
+  ],
+  "signs": [
+   {
+    "text": "PIER 9",
+    "at": [
+     0,
+     3.4,
+     -21.8
+    ],
+    "color": "#ffd040",
+    "size": 0.02
+   },
+   {
+    "text": "HELIX FREIGHT  ·  NO ENTRY",
+    "at": [
+     7,
+     2.2,
+     21.8
+    ],
+    "color": "#ff4fa0",
+    "size": 0.007,
+    "yaw": 180
+   }
+  ],
+  "people": [
+   {
+    "id": "moth",
+    "scene": "moth",
+    "at": [
+     2.6,
+     0,
+     20
+    ],
+    "yaw": 30,
+    "talk": [
+     "MOTH: Stay out of the red. It's not complicated. It's just terrifying."
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "flag": "pier_nine_briefed",
+    "at": [
+     0,
+     0,
+     19
+    ],
+    "radius": 4,
+    "lines": [
+     "MOTH: The drone comes past on a loop. See the red light it shines on the ground? That's what it can see. Stay out of the red.",
+     "MOTH: If it sees you, a bar goes up at the top of the screen. Hide behind something and the bar goes down. If it fills, the drone calls Wardens, and we both run.",
+     "KESTREL: And if things go badly, I can jam it with Volt for a few seconds. Press [V]. It's one use, so save it."
+    ]
+   }
+  ],
+  "stealth": {
+   "flag": "kade_job_done",
+   "crate": [
+    -6,
+    0,
+    -18
+   ],
+   "pay": 2000,
+   "part": "nitro_injector",
+   "drones": [
+    {
+     "path": [
+      [
+       -8,
+       8
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       -8,
+       4
+      ]
+     ],
+     "speed": 2.6
+    },
+    {
+     "path": [
+      [
+       9,
+       -4
+      ],
+      [
+       -9,
+       -3
+      ],
+      [
+       -9,
+       -14
+      ],
+      [
+       2,
+       -12
+      ]
+     ],
+     "speed": 2.4
+    }
+   ],
+   "done_lines": [
+    "KADE (on the phone): Is that my crate I hear breathing? Lovely.",
+    "KADE: Two thousand, as promised. Cash in hand. And a little something off a Helix van. Don't ask.",
+    "KESTREL: Plus two thousand credits, and a Nitro Injector for the car."
+   ]
+  },
+  "exit": {
+   "at": [
+    0,
+    1,
+    21
+   ],
+   "prompt": "Slip back out to the mag-rail",
+   "to": "street",
+   "spot": "station"
+  },
+  "next": "Take the crate without being seen."
  }
-}
+ }

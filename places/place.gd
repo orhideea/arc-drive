@@ -18,6 +18,7 @@ const CROWN_DAY := preload("res://levels/crown_day_environment.tres")
 const SIGIL_CARD := preload("res://ui/sigil_card.gd")
 const FightBoard := preload("res://ui/fight_board.gd")
 const MarketCard := preload("res://ui/market_card.gd")
+const DroneWatch := preload("res://levels/pier_nine/drone_watch.gd")
 ## How tall the invisible walls around an open-air place are.
 const WALL_HEIGHT := 4.0
 
@@ -29,6 +30,8 @@ var scenes_waiting: Array = []
 ## Things to use that stay hidden until their "after_flag" is set, as [spot, entry] pairs.
 var spots_waiting: Array = []
 var waypoint: Waypoint
+## The drones watching this place, if it has a "stealth" entry.
+var watch: Node3D
 
 @onready var player: Player = $Player
 
@@ -42,6 +45,9 @@ static func load_places() -> Dictionary:
 ## the story steps it lists by id, or between two step numbers, maybe after a flag.
 static func is_open(place: Dictionary, game: Node) -> bool:
 	var open: Dictionary = place.get("open", {})
+	# Somewhere that is done with for good once this flag is set, such as a one-off job.
+	if game.has_flag(open.get("until_flag", "")):
+		return false
 	# Somewhere that stays open for good once this flag is set, such as the Lantern Market.
 	if open.get("also_after", "") != "" and game.has_flag(open.also_after):
 		return true
@@ -105,6 +111,9 @@ func _ready() -> void:
 		add_spot(data.fight_board.at, data.fight_board.prompt).interacted.connect(_on_fight_board)
 	if data.has("black_market") and Game.side_fights_open():
 		add_spot(data.black_market.at, data.black_market.prompt).interacted.connect(_on_black_market)
+	if data.has("stealth") and not Game.has_flag(data.stealth.flag):
+		watch = DroneWatch.new()
+		add_child(watch)
 	if data.has("race_at"):
 		add_spot(data.race_at.at, data.race_at.prompt).interacted.connect(_on_race)
 	for pad: Dictionary in data.get("sigils", []):
@@ -144,10 +153,12 @@ func _process(_delta: float) -> void:
 ## Where to go next in this place, and what to say about it: [position, instruction].
 ## With nothing left to do here, it's the way out.
 func next_step() -> Array:
+	if watch and not Game.has_flag(data.stealth.flag):
+		return watch.next_step()
 	for scene: Dictionary in scenes_waiting:
 		if not scene.has("after_flag") or Game.has_flag(scene.after_flag):
 			return [to_vector(scene.at), data.get("next", "Follow the marker.")]
-	var clues: Array = data.get("looks", []).filter(func(look: Dictionary) -> bool: return look.has("flag"))
+	var clues: Array = data.get("looks", []).filter(func(look: Dictionary) -> bool: return look.has("flag") and not look.get("optional", false))
 	for thing: Dictionary in clues + data.get("sigils", []) + data.get("choices", []):
 		if not Game.has_flag(thing.flag) and is_for_now(thing):
 			return [to_vector(thing.at), thing.prompt + " (follow the marker)"]
@@ -582,6 +593,8 @@ func leave() -> void:
 	if data.exit.has("needs") and not Game.has_flag(data.exit.needs):
 		Messages.say(data.exit.needs_note)
 		return
+	if watch:
+		await watch.pay_out()
 	if exit_door:
 		player.can_move = false
 		exit_door.open()
