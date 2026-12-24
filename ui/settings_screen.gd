@@ -28,6 +28,7 @@ const MAX_PANEL_SIZE := Vector2(1000, 640)
 
 var page := 0
 var checkboxes := {}
+var difficulty := OptionButton.new()
 var pages: Array[Control] = []
 
 @onready var rows: GridContainer = %Rows
@@ -50,6 +51,14 @@ func _ready() -> void:
 		checkbox.toggled.connect(change_setting.bind(checkbox_info[0]))
 		checkboxes[checkbox_info[0]] = checkbox
 		add_row(checkbox_info[1], checkbox)
+	for id: String in Game.DIFFICULTIES:
+		difficulty.add_item(Game.DIFFICULTIES[id].name)
+		difficulty.set_item_tooltip(difficulty.item_count - 1, Game.DIFFICULTIES[id].about)
+	difficulty.item_selected.connect(func(index: int) -> void:
+		change_setting(Game.DIFFICULTIES.keys()[index], "difficulty"))
+	add_row("DIFFICULTY", difficulty)
+	rows.move_child(rows.get_child(-2), 0)
+	rows.move_child(difficulty, 1)
 	pages = [%Options, %Keys]
 	%Back.pressed.connect(close)
 	%PreviousPage.pressed.connect(show_page.bind(-1))
@@ -76,6 +85,7 @@ func change_setting(value: Variant, setting: String) -> void:
 func update_checkboxes() -> void:
 	for setting: String in checkboxes:
 		checkboxes[setting].set_pressed_no_signal(Game.settings[setting])
+	difficulty.select(Game.DIFFICULTIES.keys().find(Game.settings.difficulty))
 
 
 ## Changes page by `step` pages, wrapping round.

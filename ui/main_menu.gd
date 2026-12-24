@@ -19,6 +19,9 @@ func _ready() -> void:
 	%Continue.pressed.connect(_on_continue_pressed)
 	%ActSelect.pressed.connect(open_acts)
 	%ActsBack.pressed.connect(show_buttons)
+	%DifficultiesBack.pressed.connect(show_buttons)
+	for id: String in Game.DIFFICULTIES:
+		add_difficulty_button(id)
 	for i in ACT_NAMES.size():
 		add_act_button(i + 1)
 	%Settings.pressed.connect(open_settings)
@@ -36,9 +39,32 @@ func _process(delta: float) -> void:
 
 func _on_new_game_pressed() -> void:
 	if Game.has_save():
-		ask("Start a new game? Your current progress will be lost.", "START", "CANCEL", Game.new_game)
+		ask("Start a new game? Your current progress will be lost.", "START", "CANCEL", open_difficulties)
 	else:
-		Game.new_game()
+		open_difficulties()
+
+
+func add_difficulty_button(id: String) -> void:
+	var info: Dictionary = Game.DIFFICULTIES[id]
+	var button := Button.new()
+	button.text = info.name
+	button.tooltip_text = info.about
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.pressed.connect(func() -> void:
+		Game.settings.difficulty = id
+		Game.save_settings()
+		Game.new_game())
+	%Difficulties.add_child(button)
+	%Difficulties.move_child(button, -3)
+
+
+## New Game asks how hard it should be. The choice can be changed later in Settings.
+func open_difficulties() -> void:
+	%Buttons.hide()
+	%Question.hide()
+	%Difficulties.show()
+	# The one chosen last time is ready to press.
+	%Difficulties.get_child(Game.DIFFICULTIES.keys().find(Game.settings.difficulty)).grab_focus()
 
 
 func _on_continue_pressed() -> void:
@@ -73,11 +99,19 @@ func show_buttons() -> void:
 	$Menu/SettingsScreen.hide()
 	%Question.hide()
 	%Acts.hide()
+	%Difficulties.hide()
 	%Buttons.show()
 	if %Continue.disabled:
 		%NewGame.grab_focus()
 	else:
 		%Continue.grab_focus()
+
+
+## Esc goes back to the main buttons. The settings screen closes itself.
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause") and not %Buttons.visible and not $Menu/SettingsScreen.visible:
+		get_viewport().set_input_as_handled()
+		show_buttons()
 
 
 func ask(question: String, confirm_text: String, cancel_text: String, action: Callable) -> void:

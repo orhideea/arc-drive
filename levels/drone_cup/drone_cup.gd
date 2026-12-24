@@ -125,7 +125,7 @@ func start_round() -> void:
 		add_child(enemy)
 		var angle := TAU * i / count
 		enemy.position = RING + Vector3(cos(angle) * 5.0, 0.5, sin(angle) * 5.0)
-		enemies.append({"body": enemy, "health": side.get("hull", ENEMY_HEALTH), "angle": angle, "reload": 2.0 + i})
+		enemies.append({"body": enemy, "health": roundi(side.get("hull", ENEMY_HEALTH) * Game.difficulty().enemy_toughness), "angle": angle, "reload": 2.0 + i})
 	if side.is_empty():
 		hud.show_message("ROUND %d" % round_number, 2.0)
 		Messages.say("MOXIE: Round %d! %d drones in the ring, and one very excited bird!" % [round_number, count])
@@ -278,7 +278,7 @@ func hit_enemy(enemy: Dictionary) -> void:
 
 func hit_kestrel() -> void:
 	time_since_hit = 0.0
-	var damage: float = side.get("bolt", ENEMY_BOLT_DAMAGE) * (1.0 - stats.armour)
+	var damage: float = side.get("bolt", ENEMY_BOLT_DAMAGE) * Game.difficulty().enemy_damage * (1.0 - stats.armour)
 	var blocked := minf(shield, damage)
 	shield -= blocked
 	health -= damage - blocked

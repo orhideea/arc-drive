@@ -77,7 +77,7 @@ func _ready() -> void:
 			car.apply_parts(Game.equipped_parts())
 			car.apply_design(Game.car_design)
 		else:
-			car.engine_power *= rival_skill
+			car.engine_power *= rival_skill * Game.difficulty().rival_power
 	if step.get("ramming", false):
 		for racer in racers:
 			if racer != player_racer:

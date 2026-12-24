@@ -179,7 +179,7 @@ func heal(amount: float) -> void:
 
 
 func add_heat(amount: float) -> void:
-	heat = minf(stats.heat_limit, heat + amount)
+	heat = minf(stats.heat_limit, heat + amount * Game.difficulty().heat)
 	if heat_percent() >= 75.0:
 		Messages.show_tip("fight_heat", "Heavy moves build heat. Overheat and the suit stalls. Back off to cool.")
 	if heat >= stats.heat_limit:
@@ -213,7 +213,7 @@ func take_hit(amount: float, attacker: Node3D) -> void:
 		parried_hit.emit()
 		return
 	time_since_hit = 0.0
-	health = maxf(0.0, health - amount * damage_taken_scale * (1.0 - stats.armour))
+	health = maxf(0.0, health - amount * Game.difficulty().enemy_damage * damage_taken_scale * (1.0 - stats.armour))
 	Sound.play_at("punch", player.global_position, 0.0, 0.7)
 	player.model.play_action("Hit_Chest", 0.05, 1.4)
 	health_changed.emit(health, max_health)

@@ -209,7 +209,17 @@ const DEFAULT_DESIGN := {
 	"light_colour": "white",
 }
 
+## What each difficulty multiplies. Normal leaves everything as it is.
+const DIFFICULTIES := {
+	"story": {"name": "STORY", "about": "Slower rivals, softer hits, cheaper losses.",
+			"rival_power": 0.85, "enemy_damage": 0.6, "enemy_toughness": 0.85, "heat": 0.8, "repairs": 0.5},
+	"normal": {"name": "NORMAL", "about": "The game as it was made.",
+			"rival_power": 1.0, "enemy_damage": 1.0, "enemy_toughness": 1.0, "heat": 1.0, "repairs": 1.0},
+	"hard": {"name": "HARD", "about": "Stronger rivals and enemies, and the suit heats faster.",
+			"rival_power": 1.12, "enemy_damage": 1.3, "enemy_toughness": 1.2, "heat": 1.25, "repairs": 1.5},
+}
 const DEFAULT_SETTINGS := {
+	"difficulty": "normal",
 	"master_volume": 0.8,
 	"music_volume": 0.7,
 	"effects_volume": 0.8,
@@ -254,6 +264,11 @@ var objective := ""
 var why := ""
 ## The lead-in cutscene being played, or "" for a story cutscene.
 var lead_in := ""
+
+
+## The multipliers for the difficulty chosen in Settings (see DIFFICULTIES).
+func difficulty() -> Dictionary:
+	return DIFFICULTIES.get(settings.difficulty, DIFFICULTIES.normal)
 
 
 func _ready() -> void:

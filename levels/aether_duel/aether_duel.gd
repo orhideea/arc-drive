@@ -152,7 +152,7 @@ func push_lights(delta: float) -> void:
 	# [R] pushes Jax's light. Overclock always pushes back.
 	if Input.is_action_pressed("reset_car"):
 		balance += (JAX_PUSH + allies_awake * ALLY_PUSH) * delta
-	balance -= OVERCLOCK_PUSH * delta
+	balance -= OVERCLOCK_PUSH * Game.difficulty().enemy_damage * delta
 
 	time_to_amber -= delta
 	if time_to_amber <= 0.0:

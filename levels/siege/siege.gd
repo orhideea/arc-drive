@@ -94,7 +94,7 @@ func spawn_next() -> void:
 func harm_civilians(delta: float) -> void:
 	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
 		if not frozen.has(enemy) and enemy.global_position.distance_to(CIVILIANS_AT) < HARM_REACH:
-			civilians_health -= HARM_PER_SECOND * delta
+			civilians_health -= HARM_PER_SECOND * Game.difficulty().enemy_damage * delta
 	hud.show_boss("CIVILIANS", maxf(civilians_health, 0.0) / 100.0)
 	if civilians_health < 25.0 and not backup_came:
 		backup_came = true

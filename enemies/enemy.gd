@@ -279,7 +279,7 @@ func take_hit(amount: float, heavy: bool) -> void:
 	# A locked arm takes double damage: that's the reward for a good parry.
 	if state == "locked":
 		amount *= 2.0
-	health -= amount
+	health -= amount / Game.difficulty().enemy_toughness
 	if kind != "vey" and kind != "hex":
 		spark()
 	if health <= 0.0:
