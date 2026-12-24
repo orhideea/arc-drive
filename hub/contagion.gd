@@ -1,4 +1,4 @@
-extends Node3D
+extends "res://hub/street_cast.gd"
 ## Wave 3 on Kettle Street: people with Helix implants stand still, looking up, and speak
 ## with one voice. Auntie Shu hides behind her counter until her husband is cured.
 
@@ -48,26 +48,3 @@ func cure_husband(husband: Person, spot: Interactable) -> void:
 			"AUNTIE SHU: Take this. My nephew left it under the counter. It runs hot, so it must be yours.",
 			"KESTREL: That's an Ember Core. It's on your parts list now."])
 
-
-func add_person(who: String, at: Vector3, yaw: float) -> Person:
-	var person: Person = load("res://characters/%s.tscn" % who).instantiate()
-	person.position = at
-	person.rotation.y = yaw
-	add_child(person)
-	return person
-
-
-func add_talk(at: Vector3, prompt: String, lines: Array) -> Interactable:
-	var spot := Interactable.new()
-	spot.prompt = prompt
-	spot.collision_layer = 8
-	spot.collision_mask = 0
-	spot.monitoring = false
-	spot.first_look = PackedStringArray(lines)
-	var shape := CollisionShape3D.new()
-	shape.shape = SphereShape3D.new()
-	shape.shape.radius = 1.0
-	spot.add_child(shape)
-	spot.position = at + Vector3(0, 1, 0)
-	add_child(spot)
-	return spot

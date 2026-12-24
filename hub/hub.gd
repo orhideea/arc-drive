@@ -75,6 +75,7 @@ const Glitches := preload("res://hub/glitches.gd")
 const Seams := preload("res://hub/seams.gd")
 const GlobeStreet := preload("res://hub/globe_street.gd")
 const Contagion := preload("res://hub/contagion.gd")
+const Act1Street := preload("res://hub/act1_street.gd")
 ## The steps of Act 2, while Overclock's first wave is playing with the street.
 const GLITCH_STEPS := ["lantern_market", "marr_lockup", "undertow", "sky_lanes", "garage_logs", "nova_bay", "nova_chase"]
 ## The front of Auntie Shu's counter, the stools along it and who is eating there.
@@ -149,6 +150,8 @@ func _ready() -> void:
 		add_child(Glitches.new())
 	if Contagion.STEPS.has(step.get("id", "")):
 		add_child(Contagion.new())
+	if Act1Street.STEPS.has(step.get("id", "")):
+		add_child(Act1Street.new())
 	if Seams.STEPS.has(step.get("id", "")):
 		var globe := GlobeStreet.new()
 		globe.player = player

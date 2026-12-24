@@ -159,6 +159,7 @@
     "solid": false
    },
    {
+    "until_flag": "rook_stopped",
     "box": [
      0.02,
      0.36,
@@ -174,6 +175,7 @@
     "solid": false
    },
    {
+    "until_flag": "rook_stopped",
     "box": [
      0.02,
      0.36,
@@ -188,6 +190,7 @@
     "solid": false
    },
    {
+    "until_flag": "rook_stopped",
     "box": [
      0.02,
      0.36,
@@ -202,6 +205,7 @@
     "solid": false
    },
    {
+    "until_flag": "rook_stopped",
     "box": [
      0.02,
      0.36,
@@ -216,6 +220,7 @@
     "solid": false
    },
    {
+    "until_flag": "rook_stopped",
     "box": [
      0.02,
      0.36,
@@ -231,6 +236,7 @@
     "solid": false
    },
    {
+    "until_flag": "rook_stopped",
     "box": [
      0.02,
      0.36,
@@ -260,6 +266,7 @@
   "people": [
    {
     "id": "rook",
+    "steps": ["qualifier", "suit_test", "grand_prix"],
     "scene": "rook",
     "at": [
      1.8,
@@ -273,6 +280,73 @@
     ],
     "talk_again": [
      "ROOK: Go race, Spark. I'll keep counting."
+    ]
+   },
+   {
+    "id": "rook_convinced",
+    "scene": "rook",
+    "at": [
+     1.8,
+     0,
+     -0.4
+    ],
+    "yaw": 90,
+    "pose": "Sitting_Idle",
+    "after_flag": "rook_convinced",
+    "steps": [
+     "kettle_500",
+     "augments"
+    ],
+    "talk": [
+     "ROOK: It asks me how you are every night, as if it cares. What am I supposed to tell it?",
+     "JAX: Tell it I'm tired. That one's true."
+    ],
+    "talk_again": [
+     "ROOK: Two phones. The cyan one says SEND THIS ONE, so I don't get it wrong."
+    ]
+   },
+   {
+    "id": "rook_stopped",
+    "scene": "rook",
+    "at": [
+     1.8,
+     0,
+     -0.4
+    ],
+    "yaw": 90,
+    "pose": "Idle_Tired",
+    "after_flag": "rook_stopped",
+    "steps": [
+     "kettle_500",
+     "augments"
+    ],
+    "talk": [
+     "ROOK: Came for the rest of my stuff? There isn't much."
+    ],
+    "talk_again": [
+     "ROOK: The bag's by the door. I haven't decided where it's going."
+    ]
+   },
+   {
+    "id": "rook_exposed",
+    "scene": "rook",
+    "at": [
+     1.8,
+     0,
+     -0.4
+    ],
+    "yaw": 90,
+    "pose": "GroundSit_Idle",
+    "after_flag": "rook_exposed",
+    "steps": [
+     "kettle_500",
+     "augments"
+    ],
+    "talk": [
+     "ROOK: Helix's lawyers got me out. Then they cut Pip off the program. So, congratulations, I suppose."
+    ],
+    "talk_again": [
+     "ROOK: There was an Aegis seal on the door. I broke it. What are they going to do, arrest me?"
     ]
    }
   ],
@@ -309,10 +383,59 @@
     "lines": [
      "No sky. Just the far wall of the tunnel, stacked with lit windows, and the rock vault above it, dripping. Somewhere up there, past two hundred metres of rock, Helix Tower is standing in the sun."
     ]
+   },
+   {
+    "at": [
+     3.1,
+     1.0,
+     -0.8
+    ],
+    "prompt": "Look at the second phone",
+    "after_flag": "rook_convinced",
+    "steps": [
+     "kettle_500",
+     "augments"
+    ],
+    "lines": [
+     "A second phone on the desk, marked in cyan tape: SEND THIS ONE."
+    ]
+   },
+   {
+    "at": [
+     0,
+     0.6,
+     2.4
+    ],
+    "prompt": "Look at the packed bag",
+    "after_flag": "rook_stopped",
+    "steps": [
+     "kettle_500",
+     "augments"
+    ],
+    "lines": [
+     "A packed bag by the door. The wall where Pip's drawings were is bare except for the tape."
+    ]
+   },
+   {
+    "at": [
+     -1.6,
+     1.2,
+     2.4
+    ],
+    "prompt": "Look at the door",
+    "after_flag": "rook_exposed",
+    "steps": [
+     "kettle_500",
+     "augments"
+    ],
+    "lines": [
+     "An Aegis seal on the door, broken."
+    ]
    }
   ],
   "scenes": [
    {
+    "steps": ["qualifier", "suit_test", "grand_prix"],
     "flag": "seen_rook_flat",
     "at": [
      0,
@@ -346,7 +469,7 @@
    "to": "street",
    "spot": "rook_door"
   },
-  "next": "The Qualifier starts soon. Mag-rail, east end of the street."
+  "next": "Head back down when you're ready."
  },
  "pit_lane": {
   "name": "KETTLE CIRCUIT",

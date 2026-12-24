@@ -320,7 +320,9 @@ func build() -> void:
 	var size := to_vector(data.size)
 	build_room()
 	for prop: Dictionary in data.get("props", []):
-		add_prop(prop)
+		# Some things are taken away once a flag is set, like Pip's drawings.
+		if not Game.has_flag(prop.get("until_flag", "")):
+			add_prop(prop)
 	for sign_info: Dictionary in data.get("signs", []):
 		add_sign(sign_info)
 	for light: Dictionary in data.get("lights", []):
