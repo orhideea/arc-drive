@@ -11,6 +11,7 @@ const Waypoint := preload("res://ui/waypoint.gd")
 const CHARACTER_FOLDER := "res://characters/%s.tscn"
 const PROPS := preload("res://cutscene/cutscene_props.gd")
 const DRESSING := preload("res://places/place_dressing.gd")
+const Dock := preload("res://places/dock.gd")
 const NoodleCounter := preload("res://props/noodle_counter.gd")
 const NIGHT := preload("res://levels/night_environment.tres")
 ## The Crown is always seen in clear, bright daylight.
@@ -143,7 +144,12 @@ func _process(_delta: float) -> void:
 	waypoint.target = next[0]
 	var goal := Game.current_goal()
 	Game.why = "" if goal.is_empty() else goal[3]
-	$Hud/Info.show_objective(Game.current_step().get("title", data.name), next[1], Game.why)
+	var title: String = Game.current_step().get("title", data.name)
+	# A side job has its own heading and reason, not those of the story step it sits in.
+	if watch and not Game.has_flag(data.stealth.flag):
+		title = data.name
+		Game.why = data.stealth.why
+	$Hud/Info.show_objective(title, next[1], Game.why)
 	if scenes_waiting.is_empty() or Messages.is_busy() or not player.can_move:
 		return
 	for scene: Dictionary in scenes_waiting:
@@ -368,6 +374,8 @@ func build_room() -> void:
 	var floor_color := Color.html(data.floor)
 	var ground := add_box(Vector3(size.x, 0.2, size.z), Vector3(0, -0.1, 0), floor_color)
 	var floor_look := Surfaces.tinted(floor_surface(floor_color, outdoor), floor_color)
+	if data.has("floor_surface"):
+		floor_look = Surfaces.tinted(Surfaces.WOOD, floor_color)
 	if outdoor and in_crown:
 		floor_look = Surfaces.tinted(Surfaces.WHITE_PANEL, Color(0.76, 0.79, 0.83))
 	ground.get_node("Mesh").mesh.material = floor_look
@@ -434,6 +442,10 @@ func add_prop(prop: Dictionary) -> void:
 	elif prop.has("kind"):
 		# A piece of furnishing built by the cutscene props, such as a noodle counter.
 		add_child(PROPS.make(prop))
+	elif prop.has("container"):
+		add_child(Dock.container(prop, color))
+	elif prop.has("crates"):
+		add_child(Dock.crate_stack(prop))
 	elif prop.has("grid"):
 		# A block of the same box repeated: rows of headstones, a row of lights.
 		for column in prop.count[0]:

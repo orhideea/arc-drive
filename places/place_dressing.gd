@@ -1,6 +1,7 @@
 extends RefCounted
 const Surfaces := preload("res://materials/surfaces.gd")
 const CrownCity := preload("res://places/crown_city.gd")
+const Dock := preload("res://places/dock.gd")
 ## Set dressing for a place, so its rooms and yards are more than bare boxes.
 ##
 ## Every room gets skirting, a cornice, a vent and a cable conduit. On top of that, the
@@ -14,6 +15,7 @@ const CrownCity := preload("res://places/crown_city.gd")
 ##   "tower"       steel mullions, planters and ceiling panels
 ##   "sim"         the Globe: glowing seams on every edge and a patch of unfinished wireframe
 ##   "street"      outdoors: kerbs, puddles, street lamps and lit buildings past the edges
+##   "dock"        outdoors: a timber pier over the harbour, with lamps and cranes (places/dock.gd)
 ##   "cemetery"    outdoors: a stone wall with iron railings, trees and the city beyond
 ##   "sky"         outdoors, high up: railings, and towers rising out of the drop all round
 ##   "helix"       the entrance of Helix Tower at the far end of its boulevard
@@ -76,6 +78,8 @@ func dress() -> void:
 				add_sim()
 			"street":
 				add_street()
+			"dock":
+				Dock.new(self).build()
 			"cemetery":
 				add_cemetery()
 			"sky":
