@@ -161,10 +161,11 @@ NEON_HARBOR = [
        cast=[at("father", -4, -4, (0, -11), "Idle_No", 0), at("mother", -1.5, -3.6, (0, -11), "Idle_Talking", 0), at("miner", 1, -3.2, (0, -11), "Idle_No", 0),
              at("father", 3.8, -4.2, (0, -11), "Idle", 0), at("guild", 2.5, -9.5, (0, -4), "Idle_Tired", 0), at("trooper", 3.3, -8.9, (2.5, -9.5), "Push", 0),
              at("guild", -2.2, -10, (0, -4), "Hit_Chest", 0), at("trooper", -1.5, -9.3, (-2.2, -10), "Push", 0)]),
-  dict(set="studio", camera=[[3, 2.2, 7], [0, 2, -5]], mood="cold", props=[{"kind": "sealed_forge", "at": [0, 0, 0]}],
+  dict(set="studio", camera=[[1.6, 2.1, 3.4], [-1.6, 1.6, -5.5]], mood="cold", exposure=1.5, fill=1.0,
+       props=[{"kind": "sealed_forge", "at": [0, 0, 0]}, light(-1.5, 3.5, -2.5, "#c8d8ff", 3.0, 9), light(-3.5, 2.0, -4.8, AMBER, 2.0, 4)],
        cast=[at("miner", -4.8, -5.2, (-3, -5.8), "Interact", 0), at("miner", -1.4, -5.0, (-3, -5.8), "Push", 0), at("trooper", 1, -2, (-3, -5), "Idle_FoldArms", 0)]),
   # Helix: the lab, then the vault and the bonfire of sigils.
-  dict(set="studio", camera=[[-7, 2.3, 4.5], [2, 1.3, -8]], mood="lab", exposure=0.6, props=[{"kind": "lab", "at": [0, 0, 0]}],
+  dict(set="studio", camera=[[-7, 2.3, 4.5], [2, 1.3, -8]], mood="lab", exposure=0.8, props=[{"kind": "lab", "at": [0, 0, 0]}],
        cast=[at("scientist", -4.8, -2.2, (-5.3, -3), "Interact", 0), at("scientist", 3.5, -2.2, (3.5, -3), "Counter_Idle", 0),
              at("scientist", -4.2, -7.2, (-4.5, -8), "Interact", 0), at("scientist", 6.5, -6, (3.5, -8), "Idle_Talking", 0), at("exec", 0, -5.5, (-4, -3), "Idle_FoldArms", 0)]),
   dict(set="studio", camera=[[-1.5, 1.8, 5], [-1, 1.5, -8]], mood="night", props=[{"kind": "vault_yard", "at": [0, 0, 0]}],
@@ -200,10 +201,11 @@ NEON_HARBOR = [
        cast=[at("warden_white", 9, 8, (7, 12), "Yes", 0.35), at("warden_white", 10.5, 8.5, (7.6, 12.6), "Idle", 0.35),
              at("child", 7, 12, (9, 8), "Celebration", 0.35, 0.6), at("child", 7.6, 12.6, (10.5, 8.5), "Celebration", 0.35, 0.55)]),
   # Overclock: cameras, drones, everything with a red light in it.
-  dict(set="studio", camera=[[3.8, 6.4, 8.2], [2.3, 6.1, 6]], mood="kettle", cast=[],
-       props=[{"kind": "kettle", "at": [0, 0, 0]}, {"kind": "traffic_camera", "at": [2, 0, 6]}]),
-  dict(set="studio", camera=[[-6, 5, 12], [0, 10, -8]], mood="kettle", cast=[],
-       props=[{"kind": "kettle", "at": [0, 0, 0]}] + [{"kind": "drone", "at": [x, 12, -6 + abs(x)], "color": "#ff1020", "move": [0, 0, -1]} for x in (-6, -3, 0, 3, 6)] + KETTLE_TRAFFIC),
+  dict(set="studio", camera=[[3.1, 6.85, 7.1], [2.2, 6.1, 6]], mood="kettle", cast=[],
+       props=[{"kind": "kettle", "at": [0, 0, 0]}, {"kind": "traffic_camera", "at": [2, 0, 6]}, light(3.0, 7.0, 7.0, "#c8d0ff", 0.5, 3)]),
+  dict(set="studio", camera=[[-2.0, 2.2, 8.5], [0.3, 3.9, -1]], mood="kettle", cast=[],
+       props=[{"kind": "kettle", "at": [0, 0, 0]}, light(0, 6, 5, "#d0d8ff", 2.0, 9)] +
+             [{"kind": "drone", "at": [x, 4.0 + abs(x) * 0.25, 2.5 - abs(x)], "color": "#ff1020", "body": "#5a6070", "scale": 1.6, "move": [0, 0, -0.3]} for x in (-4, -2, 0, 2, 4)] + KETTLE_TRAFFIC),
   # A car, a Warden and a woman's arm, side by side, each switched to red.
   dict(set="studio", camera=[[-0.2, 1.6, 4.5], [0, 1.35, 1.2]], mood="kettle",
        props=[{"kind": "kettle", "at": [0, 0, 0]}, car(-2.7, 0.6, 1.0, yaw=145, paint="#5a5a66", neon="#ff1020"),
@@ -217,8 +219,10 @@ NEON_HARBOR = [
        props=[{"kind": "pit_desk", "at": [53, 0, -13.6], "yaw": 180}, {"kind": "box", "at": [51.7, 0.45, -12.6], "size": [0.6, 0.9, 0.6], "color": "#5a4a30"},
               car(54, 0.6, -5, paint=GOLD), PIT_ROW | {"at": [44, 0, -16]},
               light(54.2, 2.2, -11.0, "#ffd8a8", 2.0, 4)] + CIRCUIT_NIGHT),
-  dict(set="circuit", camera=[[56.4, 1.55, -1.6], [54.3, 1.35, -3.4]], mood="night",
-       cast=[at("corin", 54.2, -3.3, (56.5, -1.5), "Idle_Talking", 0)], props=[car(54, 0.6, -5, paint=GOLD), car(62, 0.6, -5, paint="#9a2b2b")] + CIRCUIT_NIGHT),
+  dict(set="circuit", camera=[[55.7, 1.6, -3.2], [53.9, 1.05, -5]], mood="night",
+       cast=[sit("corin", 54, -5, (60, -5), seat=0.55, pose="Driving")],
+       props=[{"kind": "cockpit", "at": [54, 0, -5], "yaw": 90, "color": "#9a7410", "number": "9"}, car(62, 0.6, -5, paint="#9a2b2b"),
+              light(55.6, 2.2, -3.8, "#ffd8a8", 2.0, 4)] + CIRCUIT_NIGHT),
   dict(set="circuit", camera=[[72, 1.2, 8], [58, 0.8, -2]], mood="night", cast=[],
        props=[car(48 + i * 4.5, 0.6, (-1) ** i * 1.5, yaw=90 + (i % 3 - 1) * 25, paint=GOLD if i == 4 else p, neon="#ff1020", roll=12 if i in (3, 4) else 0)
               for i, p in enumerate(["#9a2b2b", "#2b4f9a", "#3b3b3f", "#5d2b8a", GOLD, "#2b8a5d", "#8a7a2b", "#2b2b8a", "#8a2b6a"])] +
@@ -230,7 +234,8 @@ NEON_HARBOR = [
        props=[{"kind": "crash_pile", "at": [54, 0, -11]}, {"kind": "fence", "at": [50, 0, -4], "length": 14},
               {"kind": "box", "at": [52, 0.05, -6], "size": [0.22, 0.06, 0.08], "color": "#151518"},
               {"kind": "sign", "at": [57, 2.2, -9], "text": "Helix says a software fault has been corrected.", "color": "#e8e8ec", "size": 0.0025}] + CIRCUIT_NIGHT),
-  dict(set="studio", camera=[[1.2, 1.6, 5.5], [0.1, 0.9, -4.5]], mood="kettle", props=[{"kind": "backstreet", "at": [0, 0, 0]}],
+  dict(set="studio", camera=[[0.6, 1.6, -1.6], [0.8, 0.75, -5.6]], mood="kettle",
+       props=[{"kind": "backstreet", "at": [0, 0, 0]}, {"kind": "sparks", "at": [0.6, 0.6, -5.5], "color": "#ffd080"}, light(0.4, 1.8, -3.8, AMBER, 1.5, 4)],
        cast=[at("jax", 1.4, -5.4, (0.3, -5.6), "Fixing_Kneeling", 0, 0.88)]),
   dict(camera=None, cast=[], lines=[{"speaker": "TITLE", "text": "ARC//DRIVE"}, {"speaker": "SUBTITLE", "text": "Episode 1 · Clean Lines"}]),
 ]

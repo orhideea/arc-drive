@@ -652,11 +652,10 @@ func set_mood(mood: String) -> void:
 			environment.fog_density = 0.03
 		"lab":
 			environment.background_mode = Environment.BG_COLOR
-			environment.background_color = Color(0.9, 0.93, 0.97)
+			environment.background_color = Color(0.55, 0.6, 0.68)
 			environment.ambient_light_color = Color(0.95, 0.97, 1)
-			environment.ambient_light_energy = 0.8
+			environment.ambient_light_energy = 0.3
 			environment.fog_enabled = false
-			%Actors.add_child(Props.make({"kind": "sun", "at": [0, 0, 0]}))
 		"cold":
 			sky.sky_top_color = Color(0.02, 0.03, 0.06)
 			sky.sky_horizon_color = Color(0.12, 0.15, 0.22)

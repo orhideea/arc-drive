@@ -889,10 +889,10 @@
    26
   ],
   "floor": "#e9edf2",
-  "walls": "#f6f8fb",
+  "walls": "#c4ced8",
   "ambient": [
    "#dfe6ee",
-   0.55
+   0.28
   ],
   "lights": [
    {
@@ -1395,7 +1395,7 @@
   "floor": "#2a2e2a",
   "ambient": [
    "#8a93a8",
-   0.45
+   0.9
   ],
   "lights": [
    {
@@ -3694,10 +3694,10 @@
    26
   ],
   "floor": "#e9edf2",
-  "walls": "#f6f8fb",
+  "walls": "#c4ced8",
   "ambient": [
    "#dfe6ee",
-   0.55
+   0.28
   ],
   "lights": [
    {

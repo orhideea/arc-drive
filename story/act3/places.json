@@ -753,8 +753,8 @@
   "floor": "#2a2420",
   "walls": "#2e2622",
   "ambient": [
-   "#ff9050",
-   0.4
+   "#ffb080",
+   1.0
   ],
   "lights": [
    {
@@ -1408,8 +1408,8 @@
   "floor": "#1c1712",
   "walls": "#2a2016",
   "ambient": [
-   "#ff9a40",
-   0.7
+   "#ffc090",
+   1.3
   ],
   "lights": [
    {
@@ -1980,8 +1980,8 @@
   "floor": "#241a10",
   "walls": "#3a2814",
   "ambient": [
-   "#ffa040",
-   0.3
+   "#ffb870",
+   0.85
   ],
   "lights": [
    {
@@ -2276,10 +2276,10 @@
    26
   ],
   "floor": "#e9edf2",
-  "walls": "#f6f8fb",
+  "walls": "#c4ced8",
   "ambient": [
    "#dfe6ee",
-   0.55
+   0.28
   ],
   "lights": [
    {

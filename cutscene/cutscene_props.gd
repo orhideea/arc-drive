@@ -18,6 +18,8 @@ static func make(info: Dictionary) -> Node3D:
 	match info.kind:
 		"car":
 			prop = car(info)
+		"cockpit":
+			prop = cockpit(color, info.get("number", "9"))
 		"pit_desk":
 			prop = pit_desk()
 		"fence":
@@ -200,6 +202,39 @@ static func car(info: Dictionary) -> Node3D:
 	design.neon = Color.html(info.get("neon", "#00e5ff"))
 	body.ready.connect(body.apply_design.bind(design))
 	return body
+
+
+## A race car's open cockpit around a seated driver facing +Z: painted sides, a windscreen
+## frame, the steering wheel and the car's number. The floor is at (0, 0, 0).
+static func cockpit(paint: Color, number: String) -> Node3D:
+	var result := Node3D.new()
+	var dark := Color(0.07, 0.07, 0.08)
+	add_box(result, Vector3(1.1, 0.12, 1.9), Vector3(0, 0.06, 0), dark)
+	for side: float in [-1.0, 1.0]:
+		add_box(result, Vector3(0.22, 0.62, 1.9), Vector3(side * 0.62, 0.36, 0), paint)
+		add_box(result, Vector3(0.24, 0.05, 1.9), Vector3(side * 0.62, 0.69, 0), dark)
+		# The roll hoop over the driver's head, and the windscreen's pillars.
+		add_box(result, Vector3(0.09, 1.0, 0.09), Vector3(side * 0.56, 1.15, -0.62), paint)
+		add_box(result, Vector3(0.07, 0.07, 0.8), Vector3(side * 0.56, 0.95, 0.62), paint).rotation.x = -0.5
+	add_box(result, Vector3(1.2, 0.09, 0.09), Vector3(0, 1.65, -0.62), paint)
+	add_box(result, Vector3(0.6, 1.1, 0.14), Vector3(0, 0.65, -0.55), dark)
+	# The dash and the bonnet ahead of it.
+	add_box(result, Vector3(1.05, 0.2, 0.25), Vector3(0, 0.62, 0.82), dark)
+	add_box(result, Vector3(1.45, 0.35, 1.1), Vector3(0, 0.45, 1.45), paint)
+	for i in 3:
+		add_box(result, Vector3(0.07, 0.035, 0.02), Vector3(-0.3 + i * 0.09, 0.7, 0.69), Color(0.1, 0.9, 1), 3.0)
+	var wheel := MeshInstance3D.new()
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.13
+	ring.outer_radius = 0.17
+	ring.material = material(Color(0.14, 0.14, 0.16))
+	wheel.mesh = ring
+	wheel.position = Vector3(0, 0.82, 0.48)
+	wheel.rotation.x = PI / 2 - 0.3
+	result.add_child(wheel)
+	var label := add_text(result, number, Vector3(0, 0.45, 2.02), Color.WHITE, 0.006)
+	label.outline_size = 8
+	return result
 
 
 ## The pit wall desk: a table under an awning with three monitors.
@@ -1223,7 +1258,7 @@ static func sealed_forge() -> Node3D:
 ## The room is x = -10 to 10, z = 6 to -14, with windows on the left.
 static func lab() -> Node3D:
 	var room := Node3D.new()
-	var white := Color(0.93, 0.94, 0.96)
+	var white := Color(0.72, 0.74, 0.78)
 	add_shape(room, Vector3(20, 0.2, 20), Vector3(0, -0.1, -4), Surfaces.WHITE_PANEL)
 	add_box(room, Vector3(20, 5, 0.2), Vector3(0, 2.5, -14), white)
 	add_box(room, Vector3(0.2, 5, 20), Vector3(10, 2.5, -4), white)
@@ -1235,8 +1270,8 @@ static func lab() -> Node3D:
 	# Light panels in the ceiling.
 	for x in [-5.0, 0.0, 5.0]:
 		for z in [2.0, -4.0, -10.0]:
-			add_box(room, Vector3(2.5, 0.05, 1.2), Vector3(x, 4.88, z), Color(1, 1, 1), 3.0)
-		add_light(room, Vector3(x, 4.2, -4), Color(0.95, 0.97, 1), 2.0, 14.0)
+			add_box(room, Vector3(2.5, 0.05, 1.2), Vector3(x, 4.88, z), Color(1, 1, 1), 1.2)
+		add_light(room, Vector3(x, 4.2, -4), Color(0.95, 0.97, 1), 0.7, 14.0)
 	# Benches: glass cases with the scorched notebooks, a blue scanning line, screens, samples.
 	for z in [-3.0, -8.0]:
 		for x in [-4.5, 3.5]:
@@ -1511,7 +1546,7 @@ static func traffic_camera() -> Node3D:
 	var post := Node3D.new()
 	add_cylinder(post, 0.1, 6, Vector3(0, 3, 0), Color(0.18, 0.19, 0.2), 0.0, 8)
 	add_box(post, Vector3(1.4, 0.1, 0.1), Vector3(0.6, 5.9, 0), Color(0.18, 0.19, 0.2))
-	add_box(post, Vector3(0.6, 0.12, 0.3), Vector3(1.2, 5.85, 0), Color(1, 0.85, 0.6), 3.0)
+	add_box(post, Vector3(0.6, 0.12, 0.3), Vector3(1.2, 5.85, 0), Color(1, 0.85, 0.6), 1.2)
 	var head := Node3D.new()
 	head.position = Vector3(0, 6.15, 0)
 	head.set_meta("axis", 1)
@@ -1522,7 +1557,9 @@ static func traffic_camera() -> Node3D:
 	post.add_child(head)
 	add_box(head, Vector3(0.5, 0.25, 0.25), Vector3(0.2, 0, 0), Color(0.9, 0.9, 0.92))
 	add_box(head, Vector3(0.55, 0.04, 0.32), Vector3(0.22, 0.15, 0), Color(0.85, 0.85, 0.88))
-	add_cylinder(head, 0.08, 0.06, Vector3(0.47, 0, 0), Color(1, 0.08, 0.15), 6.0, 12).rotation.z = PI / 2
+	# A dark ring round the lens, so the glowing middle reads as an eye.
+	add_cylinder(head, 0.11, 0.08, Vector3(0.48, 0, 0), Color(0.05, 0.05, 0.06), 0.0, 16).rotation.z = PI / 2
+	add_cylinder(head, 0.06, 0.02, Vector3(0.53, 0, 0), Color(1, 0.08, 0.15), 6.0, 12).rotation.z = PI / 2
 	add_box(head, Vector3(0.05, 0.05, 0.05), Vector3(0.1, 0.0, 0.14), Color(1, 0.05, 0.1), 8.0)
 	add_light(head, Vector3(0.6, 0, 0), Color(1, 0.1, 0.15), 1.0, 3.0)
 	return post
