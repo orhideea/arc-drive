@@ -36,7 +36,9 @@ static func make(info: Dictionary) -> Node3D:
 			prop = big_screen(info.text)
 		"sign":
 			var label := floating_text(info.text, color, info.get("size", 0.01))
-			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			# A sign with a "yaw" is flat on a wall; the others turn to face the camera.
+			if not info.has("yaw"):
+				label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 			prop = label
 		"logo":
 			prop = overclock_logo()
@@ -521,7 +523,7 @@ static func snowglobe(size: float, cracked: bool) -> Node3D:
 	var sphere := SphereMesh.new()
 	sphere.radius = size
 	sphere.height = size * 2.0
-	sphere.material = material(Color(0.85, 0.95, 1, 0.25), 0.5)
+	sphere.material = material(Color(0.85, 0.95, 1, 0.25), 0.1)
 	ball.mesh = sphere
 	ball.position.y = size * 1.3
 	result.add_child(ball)
@@ -530,14 +532,14 @@ static func snowglobe(size: float, cracked: bool) -> Node3D:
 		var angle := i * TAU / 7.0
 		var height := size * (0.25 + (i % 3) * 0.15)
 		var spot := Vector3(cos(angle) * size * 0.45, size * 0.55 + height / 2.0, sin(angle) * size * 0.45)
-		add_box(result, Vector3(size * 0.14, height, size * 0.14), spot, Color(1, 0.85, 0.6), 2.0)
-	add_box(result, Vector3(size * 0.16, size * 0.7, size * 0.16), Vector3(0, size * 0.9, 0), MAGENTA, 3.0)
+		add_box(result, Vector3(size * 0.14, height, size * 0.14), spot, Color(1, 0.85, 0.6), 1.0)
+	add_box(result, Vector3(size * 0.16, size * 0.7, size * 0.16), Vector3(0, size * 0.9, 0), MAGENTA, 1.5)
 	if cracked:
 		for i in 3:
 			var crack := add_box(result, Vector3(size * 0.03, size * 1.2, size * 0.03), Vector3(0, size * 1.3, 0), CYAN, 6.0)
 			crack.rotation = Vector3(0.4 * i, i * 1.1, 0.7)
 			crack.position += Vector3(cos(i * 2.1), 0, sin(i * 2.1)) * size * 0.95
-	add_light(result, Vector3(0, size * 1.3, 0), Color(1, 1, 1), 1.5, size * 8.0)
+	add_light(result, Vector3(0, size * 1.3, 0), Color(1, 1, 1), 0.3, size * 8.0)
 	return result
 
 
@@ -718,7 +720,7 @@ static func add_embers(parent: Node3D, position: Vector3, area: Vector3) -> void
 
 
 static func add_sparks(parent: Node3D, position: Vector3, color: Color) -> void:
-	var sparks := add_particles(parent, position, Vector3.ONE * 0.2, 60, material(color, 10.0), Vector3(0.02, 0.02, 0.2), Vector3(0, 3, 0), 0.6)
+	var sparks := add_particles(parent, position, Vector3.ONE * 0.2, 40, material(color, 3.0), Vector3(0.01, 0.01, 0.1), Vector3(0, 3, 0), 0.6)
 	sparks.spread = 70.0
 	sparks.gravity = Vector3(0, -9.8, 0)
 

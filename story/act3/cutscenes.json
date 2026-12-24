@@ -1683,20 +1683,47 @@
     "set": "street",
     "camera": [
      [
-      -14,
-      3.5,
-      22
+      -12,
+      9,
+      16
      ],
      [
-      2,
       4,
-      -4
+      0,
+      6
      ]
     ],
     "mood": "fire",
     "lights": "blackout",
     "cast": [],
     "props": [
+     {
+      "kind": "fire",
+      "at": [
+       -6,
+       0.15,
+       16
+      ],
+      "size": 2.5
+     },
+     {
+      "kind": "fire",
+      "at": [
+       3,
+       0.15,
+       13
+      ],
+      "size": 3.0
+     },
+     {
+      "kind": "fire",
+      "at": [
+       10,
+       8,
+       -4
+      ],
+      "size": 3.0
+     },
      {
       "kind": "fire",
       "at": [
@@ -2405,6 +2432,9 @@
      ]
     ],
     "lights": "lamp",
+    "hide": [
+     "Garage/ProjectCar"
+    ],
     "screen_text": "HELIX HUNTER  -  KETTLE 500 FEED\n( REAR SUSPENSION )   ( FIREWALL )",
     "cast": [
      {
@@ -3564,17 +3594,18 @@
     "map_labels": [],
     "camera": [
      [
-      5.6,
-      1.5,
-      -10.2
+      6.0,
+      1.55,
+      -10.6
      ],
      [
-      6.7,
-      1.3,
-      -11.3
+      7.0,
+      1.35,
+      -11.45
      ]
     ],
     "lights": "lamp",
+    "exposure": 0.65,
     "cast": [
      {
       "who": "rook",
@@ -3584,22 +3615,38 @@
        -11.5
       ],
       "look": [
-       4,
-       -11
+       5.2,
+       -10.4
       ],
-      "pose": "Sitting_Idle"
+      "pose": "Sitting_Idle",
+      "implant": [
+       "arm",
+       "#00e5ff"
+      ],
+      "arm": [
+       [
+        -0.5,
+        -0.6,
+        0.6
+       ],
+       [
+        0.1,
+        0.5,
+        0.9
+       ]
+      ]
      }
     ],
     "props": [
      {
       "kind": "light",
       "at": [
-       6.7,
-       1.3,
-       -11.0
+       6.4,
+       1.5,
+       -10.6
       ],
       "color": "#00e5ff",
-      "energy": 3,
+      "energy": 0.8,
       "range": 2
      }
     ]
@@ -5146,9 +5193,9 @@
     "map_labels": [],
     "camera": [
      [
-      -2.8,
-      1.7,
-      -12.4
+      -3.6,
+      1.9,
+      -13.6
      ],
      [
       -5.5,
@@ -5157,6 +5204,9 @@
      ]
     ],
     "lights": "lamp",
+    "hide": [
+     "Garage/ProjectCar"
+    ],
     "door": "open",
     "screen_text": "HELIX  LIVE\nA SOFTWARE FAULT,\nNOW CORRECTED",
     "cast": [

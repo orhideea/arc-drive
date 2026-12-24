@@ -566,9 +566,11 @@ VIDEO_STAGING = {
   dict(set="place:marr_lockup", camera=[[2.0, 1.7, 1.8], [0, 1.3, -0.8]],
        cast=[at("marr", 1.0, -1.4, (-0.6, 1.4), "Idle_Talking", 0), at("jax", -0.6, 1.4, (1, -1.4), "Idle", 0)],
        props=[{"kind": "crucible", "at": [0, 0, -0.2], "glow": "#ff8a30"}]),
-  dict(camera=[[-11, 1.7, 3], [-14, 1.4, -4]], cast=[at("marr", -14, -3.6, (-12, 2), "Idle_FoldArms", 0.15), at("jax", -12.4, -1.0, (-6, 1), "Walk", 0.15)],
-       props=[{"kind": "box", "at": [-14, 1.3, -4.25], "size": [1.2, 2.3, 0.1], "color": "#1f5a35"}, {"kind": "crucible", "at": [-12.4, 0.15, 0.2]},
-              light(-14, 2.6, -3.6, "#ffd08a", 2, 4)]),
+  # The green door stands just proud of the shop front, with the crucible on a pallet.
+  dict(camera=[[-10.6, 1.7, 2.6], [-13.6, 1.3, -3]], cast=[at("marr", -14, -3.0, (-12, 2), "Idle_FoldArms", 0.15), at("jax", -12.4, -1.0, (-6, 1), "Walk", 0.15)],
+       props=[{"kind": "box", "at": [-14, 1.3, -3.6], "size": [1.4, 2.4, 0.15], "color": "#2a8a4a"},
+              {"kind": "box", "at": [-12.4, 0.21, 0.2], "size": [1.3, 0.12, 1.3], "color": "#8a6a3a"},
+              {"kind": "crucible", "at": [-12.4, 0.27, 0.2]}, light(-13.6, 2.6, -2.4, "#ffd08a", 2, 4)]),
  ],
 }
 
