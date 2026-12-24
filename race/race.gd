@@ -10,6 +10,7 @@ signal started
 const CarStats := preload("res://vehicles/car/car_stats.gd")
 const BikeLook := preload("res://vehicles/bike/bike_look.gd")
 const RailLesson := preload("res://vehicles/bike/rail_lesson.gd")
+const PitStop := preload("res://race/pit_stop.gd")
 
 @export var race_line: Path3D
 @export var cars: Node3D
@@ -92,6 +93,10 @@ func _ready() -> void:
 			if racer != player_racer:
 				racer.car.get_node("RivalDriver").ram_target = player_racer.car
 
+	if step.has("pit_stop"):
+		var pit := PitStop.new()
+		pit.race = self
+		add_child(pit)
 	if step.has("practice"):
 		var lesson := RailLesson.new()
 		lesson.race = self
@@ -437,8 +442,11 @@ func finish_race() -> void:
 		var time: String = hud.format_time(racer.finish_time) if racer.finish_time >= 0.0 else "--:--"
 		lines.append("%d.  %-10s %s" % [i + 1, racer.car.name, time])
 	var prize: int = Game.race_finished(place)
-	var reward := "+%d credits" % prize
 	var won: bool = place <= step.get("win_place", 1)
+	if won and step.has("win_prize"):
+		Game.credits += step.win_prize - prize
+		prize = step.win_prize
+	var reward := "+%d credits" % prize
 	if won and step.has("prize_part"):
 		Game.give_part(step.prize_part)
 		reward += "   +%s" % Game.get_part(step.prize_part).display_name

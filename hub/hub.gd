@@ -82,6 +82,7 @@ const GLITCH_STEPS := ["lantern_market", "marr_lockup", "undertow", "sky_lanes",
 const NOODLE_COUNTER := Vector3(-16, 0.15, 16.9)
 const NOODLE_STOOLS := [-1.6, -0.8, 0.0, 0.8, 1.6]
 const NOODLE_DINERS := {"guild_worker": -1.6, "miner": 0.8, "ad_mother": 1.6}
+const TROPHY_SPOT := Vector3(6.75, 1.0, -10.4)
 ## In front of the vice, on the corner of the workbench.
 const VICE_SPOT := Vector3(6.4, 1.0, -12.5)
 
@@ -118,6 +119,8 @@ func _ready() -> void:
 	if Game.side_fights_open():
 		add_pit_lift()
 	add_noodle_counter()
+	if Game.has_flag("champion"):
+		add_trophy()
 	if Game.has_flag("has_crucible"):
 		add_crucible()
 
@@ -392,6 +395,23 @@ func add_noodle_counter() -> void:
 	counter.add_stools(NOODLE_STOOLS)
 	for scene: String in NOODLE_DINERS:
 		counter.add_diner(scene, NOODLE_DINERS[scene], {"solid": true})
+
+
+## The Kettle 500 trophy, on the corner of the workbench.
+func add_trophy() -> void:
+	var gold := Color(1, 0.75, 0.2)
+	for part: Array in [[Vector3(0.22, 0.08, 0.22), 0.04], [Vector3(0.05, 0.2, 0.05), 0.18], [Vector3(0.24, 0.22, 0.24), 0.39]]:
+		var block := MeshInstance3D.new()
+		var shape := BoxMesh.new()
+		shape.size = part[0]
+		block.mesh = shape
+		var metal := StandardMaterial3D.new()
+		metal.albedo_color = gold
+		metal.metallic = 1.0
+		metal.roughness = 0.25
+		block.material_override = metal
+		block.position = TROPHY_SPOT + Vector3(0, part[1], 0)
+		add_child(block)
 
 
 ## A door in a frame, opening out onto the street.
