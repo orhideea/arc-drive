@@ -169,6 +169,25 @@ const ACTS_1_AND_2 := [
 			"lost": ["KESTREL: Gone. Nova knows this track better than we do."],
 		},
 	},
+	# Exposing Nova sometimes brings the officers Helix pays down on Jax.
+	{
+		"kind": "fight", "id": "crooked_officers", "only_if": "officers_turned",
+		"scene": "res://levels/puppet_fight/puppet_fight.tscn", "stage": "pit_garage", "start": [-18, 0.3, 4], "facing": -90,
+		"title": "NO WITNESSES\nThe officer with the chip wasn't alone. Get out through pit lane.",
+		"done_title": "CLEAR", "done_text": "Out the far end of pit lane, before the sirens.",
+		"waves": [
+			{
+				"objective": "Get out through pit lane (1 of 2)",
+				"lines": ["OFFICER: Sergeant Holloway's gone, kid. Just us now, and we never saw you.", "KESTREL: Those Wardens are on a private account. His."],
+				"enemies": [["trooper", -10, 3], ["trooper", -7, 6]],
+			},
+			{
+				"objective": "Get out through pit lane (2 of 2)",
+				"lines": ["KESTREL: Two more at the far end. After that it's open road."],
+				"enemies": [["trooper", 4, 4], ["shock", 10, 3], ["trooper", 8, 6]],
+			},
+		],
+	},
 	{"kind": "cutscene", "id": "a2_end"},
 	{"kind": "credits"},
 ]

@@ -269,6 +269,9 @@ func _on_choice(choice: Dictionary) -> void:
 		return
 	Game.set_flag(option.sets)
 	Game.set_flag(choice.flag)
+	# Something that only sometimes follows from a choice: [flag, how likely].
+	if option.has("sometimes") and randf() < option.sometimes[1]:
+		Game.set_flag(option.sometimes[0])
 	for flag: String in option.get("also_sets", []):
 		Game.set_flag(flag)
 	if option.has("gives"):
