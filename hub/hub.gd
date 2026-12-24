@@ -71,6 +71,9 @@ const CutsceneProps := preload("res://cutscene/cutscene_props.gd")
 const CutsceneScript := preload("res://cutscene/cutscene.gd")
 const StoryDataScript := preload("res://story/story_data.gd")
 const NoodleCounter := preload("res://props/noodle_counter.gd")
+const Glitches := preload("res://hub/glitches.gd")
+## The steps of Act 2, while Overclock's first wave is playing with the street.
+const GLITCH_STEPS := ["lantern_market", "marr_lockup", "undertow", "sky_lanes", "garage_logs", "nova_bay", "nova_chase"]
 ## The front of Auntie Shu's counter, the stools along it and who is eating there.
 ## Jax's stool is the middle one.
 const NOODLE_COUNTER := Vector3(-16, 0.15, 16.9)
@@ -136,6 +139,8 @@ func _ready() -> void:
 	if step.has("use"):
 		set_up_job(step)
 	set_up_act_3(step)
+	if GLITCH_STEPS.has(step.get("id", "")):
+		add_child(Glitches.new())
 
 	waypoint = Waypoint.add_to(self, player)
 	update_goal()
