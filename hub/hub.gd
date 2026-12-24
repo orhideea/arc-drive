@@ -72,6 +72,8 @@ const CutsceneScript := preload("res://cutscene/cutscene.gd")
 const StoryDataScript := preload("res://story/story_data.gd")
 const NoodleCounter := preload("res://props/noodle_counter.gd")
 const Glitches := preload("res://hub/glitches.gd")
+const Seams := preload("res://hub/seams.gd")
+const GlobeStreet := preload("res://hub/globe_street.gd")
 ## The steps of Act 2, while Overclock's first wave is playing with the street.
 const GLITCH_STEPS := ["lantern_market", "marr_lockup", "undertow", "sky_lanes", "garage_logs", "nova_bay", "nova_chase"]
 ## The front of Auntie Shu's counter, the stools along it and who is eating there.
@@ -141,6 +143,14 @@ func _ready() -> void:
 	set_up_act_3(step)
 	if GLITCH_STEPS.has(step.get("id", "")):
 		add_child(Glitches.new())
+	if Seams.STEPS.has(step.get("id", "")):
+		var globe := GlobeStreet.new()
+		globe.player = player
+		add_child(globe)
+		var seams := Seams.new()
+		seams.player = player
+		seams.seams = Seams.STREET_SEAMS
+		add_child(seams)
 
 	waypoint = Waypoint.add_to(self, player)
 	update_goal()

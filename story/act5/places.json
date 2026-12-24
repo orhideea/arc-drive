@@ -611,6 +611,7 @@
      1,
      4.4
     ],
+    "seam": true,
     "prompt": "Stand where the memorial was",
     "lines": [
      "A flower bed. Pink flowers, perfectly spaced.",
@@ -624,6 +625,7 @@
      1,
      -10
     ],
+    "seam": true,
     "prompt": "Look at the crowd",
     "lines": [
      "Every face in the grandstand is smiling. The same smile.",
@@ -636,6 +638,7 @@
      1,
      11.8
     ],
+    "seam": true,
     "prompt": "Look up",
     "lines": [
      "The sky is blue. Perfectly blue. You reach up and touch it. It's a wall, painted blue.",
@@ -989,6 +992,7 @@
      1,
      -10
     ],
+    "seam": true,
     "prompt": "Read a price tag",
     "lines": [
      "Every tag says FREE. The ones on the back say FREE too.",
@@ -1268,6 +1272,7 @@
      1,
      -7.4
     ],
+    "seam": true,
     "prompt": "Look at the sand",
     "lines": [
      "Raked smooth. No footprints. Nobody has ever stood here.",
@@ -1511,6 +1516,7 @@
      1.6,
      -4.4
     ],
+    "seam": true,
     "prompt": "Read the board",
     "lines": [
      "CRIMES TODAY: 0. Below it, every case from the last ten years, stamped SOLVED.",
@@ -1768,6 +1774,7 @@
      1.4,
      -4.6
     ],
+    "seam": true,
     "prompt": "Look at the server rack",
     "lines": [
      "One status light. Green. In the real lab, it's been red for ten years.",
@@ -1992,6 +1999,7 @@
      1,
      -5
     ],
+    "seam": true,
     "prompt": "Look at the forge fire",
     "lines": [
      "The fire doesn't flicker. You touch it. It's painted on.",
@@ -2004,6 +2012,7 @@
      1,
      -2.3
     ],
+    "seam": true,
     "prompt": "Look at Aurel's book",
     "lines": [
      "The same page. Page 211. His finger hasn't moved."
@@ -2207,6 +2216,7 @@
      1,
      0
     ],
+    "seam": true,
     "prompt": "Throw something off the bridge",
     "lines": [
      "You toss a bolt over the rail. It lands on the sea with a click, like it hit glass, and sits there.",
@@ -2219,6 +2229,7 @@
      1,
      -6.8
     ],
+    "seam": true,
     "prompt": "Look at the end of the road",
     "lines": [
      "The tarmac just stops. Past it, white. No sky, no ground. White."

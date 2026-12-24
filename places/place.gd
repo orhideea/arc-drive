@@ -18,6 +18,7 @@ const CROWN_DAY := preload("res://levels/crown_day_environment.tres")
 const SIGIL_CARD := preload("res://ui/sigil_card.gd")
 const FightBoard := preload("res://ui/fight_board.gd")
 const MarketCard := preload("res://ui/market_card.gd")
+const Seams := preload("res://hub/seams.gd")
 const DroneWatch := preload("res://levels/pier_nine/drone_watch.gd")
 ## How tall the invisible walls around an open-air place are.
 const WALL_HEIGHT := 4.0
@@ -92,7 +93,7 @@ func _ready() -> void:
 	if data.has("counter") and is_for_now(data.counter):
 		add_counter(data.counter)
 	for look: Dictionary in data.get("looks", []):
-		if not is_for_now(look, false):
+		if not is_for_now(look, false) or look.get("seam", false):
 			continue
 		var spot := add_waiting_spot(look)
 		spot.first_look = PackedStringArray(look.lines)
@@ -114,6 +115,11 @@ func _ready() -> void:
 	if data.has("stealth") and not Game.has_flag(data.stealth.flag):
 		watch = DroneWatch.new()
 		add_child(watch)
+	if data.get("dressing", []).has("sim"):
+		var seams := Seams.new()
+		seams.player = player
+		seams.seams = data.get("looks", []).filter(func(look: Dictionary) -> bool: return look.get("seam", false))
+		add_child(seams)
 	if data.has("race_at"):
 		add_spot(data.race_at.at, data.race_at.prompt).interacted.connect(_on_race)
 	for pad: Dictionary in data.get("sigils", []):
