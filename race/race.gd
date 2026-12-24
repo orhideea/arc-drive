@@ -413,6 +413,9 @@ func finish_race() -> void:
 	if won and step.has("prize_part"):
 		Game.give_part(step.prize_part)
 		reward += "   +%s" % Game.get_part(step.prize_part).display_name
+	# Stopping to help a crashed rival costs the race, not the reputation.
+	if won or not Game.has_flag(step.get("crash", {}).get("flag", "")):
+		Game.change_reputation(won)
 	var average := laps * track_length / player_racer.finish_time
 	var medal: String = Game.award_medal("race:" + step.get("id", ""), step.get("title", ""), Game.race_medal(place, average))
 	if medal != "":

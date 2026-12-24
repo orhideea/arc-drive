@@ -62,6 +62,12 @@ func _ready() -> void:
 	player.dodge_speed = stats.dodge / player.dodge_duration
 	player.dodge_cooldown = stats.dodge_wait
 	RigStats.paint_suit(player.get_node("Model"), Game.suit_design, Game.rig)
+	# A bruise lasts one fight. The Pit robot uses this script too, but can't be bruised.
+	if Game.bruised and player.get_node("Model").scene_file_path.ends_with("jax_suit.tscn"):
+		max_health *= Game.BRUISED_HEALTH
+		health = max_health
+		Game.rest()
+		Messages.say("KESTREL: You're still bruised from the last one. Careful.")
 
 
 func _physics_process(delta: float) -> void:

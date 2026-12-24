@@ -7,6 +7,7 @@ signal settings_changed
 
 const SIGN_STYLE := preload("res://ui/sign_style.gd")
 const RigStats := preload("res://garage/rig_stats.gd")
+const SideBouts := preload("res://levels/side_bouts.gd")
 const SAVE_PATH := "user://save.cfg"
 const SETTINGS_PATH := "user://settings.cfg"
 const MAIN_MENU := "res://ui/main_menu.tscn"
@@ -218,6 +219,9 @@ const DIFFICULTIES := {
 	"hard": {"name": "HARD", "about": "Stronger rivals and enemies, and the suit heats faster.",
 			"rival_power": 1.12, "enemy_damage": 1.3, "enemy_toughness": 1.2, "heat": 1.25, "repairs": 1.5},
 }
+const STARTING_REPUTATION := 10
+## The share of the suit's health Jax has while bruised.
+const BRUISED_HEALTH := 0.85
 ## Medal levels, from 1 to 4. 0 is no medal.
 const MEDAL_NAMES := ["", "BRONZE", "SILVER", "GOLD", "PLATINUM"]
 ## A win in one of these average speeds in metres a second or better earns one level more.
@@ -259,6 +263,10 @@ var records := {}
 var side_bout := {}
 ## The best medal won in each event, as event id -> {"name": ..., "level": 1 to 4}.
 var medals := {}
+## Goes up with wins and down with losses. Shown in the garage.
+var reputation := STARTING_REPUTATION
+## Set by a knockout in a side bout in the suit: less suit health for the next fight.
+var bruised := false
 ## The place from story/places.json that the place scene builds next.
 var place_id := ""
 ## Where on Kettle Street to put Jax when they come back from a place: "station" or "rook_door".
@@ -301,6 +309,8 @@ func reset_progress() -> void:
 	drone_design = RigStats.DEFAULT_DRONE.duplicate()
 	records = {}
 	medals = {}
+	reputation = STARTING_REPUTATION
+	bruised = false
 	equipped = {}
 	for id in STARTING_PARTS:
 		var part := get_part(id)
@@ -327,6 +337,8 @@ func save_game() -> void:
 	file.set_value("progress", "drone_design", drone_design)
 	file.set_value("progress", "records", records)
 	file.set_value("progress", "medals", medals)
+	file.set_value("progress", "reputation", reputation)
+	file.set_value("progress", "bruised", bruised)
 	file.set_value("progress", "resume_place", resume_place)
 	file.save(SAVE_PATH)
 
@@ -357,6 +369,8 @@ func load_game() -> void:
 	drone_design.merge(file.get_value("progress", "drone_design", {}), true)
 	records = file.get_value("progress", "records", {})
 	medals = file.get_value("progress", "medals", {})
+	reputation = file.get_value("progress", "reputation", STARTING_REPUTATION)
+	bruised = file.get_value("progress", "bruised", false)
 
 
 ## M mutes and unmutes, F11 switches full screen on and off. Text fields get their keys first.
@@ -623,6 +637,22 @@ func fight_won() -> int:
 	return FIGHT_PRIZE
 
 
+func change_reputation(won: bool) -> void:
+	reputation = maxi(reputation + (1 if won else -1), 0)
+	save_game()
+
+
+## Patching up after a lost side bout: half the entry fee again, and a bit more.
+func repair_cost(fee: int) -> int:
+	return mini(int((50 + fee * 0.5) * difficulty().repairs), credits)
+
+
+## A rest at the garage.
+func rest() -> void:
+	bruised = false
+	save_game()
+
+
 ## Keeps the best medal for an event, and returns the line for its results screen.
 func award_medal(event: String, title: String, level: int) -> String:
 	if level <= 0:
@@ -655,6 +685,9 @@ static func fight_medal(health_left: float) -> int:
 func record_fight(won: bool, health_left: float) -> String:
 	var step := current_step()
 	var id: String = step.get("id", "")
+	# Side bouts move reputation in finish_side_bout.
+	if side_bout.is_empty() and id != "suit_test":
+		change_reputation(won)
 	if not won or (side_bout.is_empty() and id in ["suit_test", "red_light"]):
 		return ""
 	var level := fight_medal(health_left)
@@ -780,6 +813,7 @@ func finish_side_bout(won: bool) -> String:
 	var record := record_of(side_bout.id).duplicate()
 	record[0 if won else 1] += 1
 	records[side_bout.id] = record
+	change_reputation(won)
 	var reward := ""
 	if won:
 		credits += side_bout.prize
@@ -788,6 +822,14 @@ func finish_side_bout(won: bool) -> String:
 		if part != "" and not owns_rig_part(part):
 			give_part(part)
 			reward += "   +%s" % RigStats.PARTS[part].name
+	else:
+		var repairs := repair_cost(side_bout.fee)
+		credits -= repairs
+		reward = "REPAIRS -%d cr" % repairs
+		# The robot and the drone can be rebuilt. In the suit it's Jax who gets hurt.
+		if side_bout.get("as_suit", false) and side_bout.scene == SideBouts.PIT_SCENE:
+			bruised = true
+			reward += "\nJax is bruised: less suit health next fight, unless Jax rests at the garage."
 	save_game()
 	return reward
 

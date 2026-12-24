@@ -47,6 +47,7 @@ var selected_tab := "car"
 var tab_buttons := {}
 var rig_panels := {}
 var design_button := Button.new()
+var rest_button := Button.new()
 var stat_bars := preload("res://garage/stat_bars.gd").new()
 var design_panel := preload("res://garage/design_panel.gd").new()
 
@@ -87,6 +88,12 @@ func _ready() -> void:
 	design_panel.hide()
 	%PartsPanel.get_parent().add_child(design_panel)
 	add_tabs()
+	rest_button.text = "REST  (Jax is bruised)"
+	rest_button.pressed.connect(func() -> void:
+		Game.rest()
+		rest_button.hide()
+		Messages.say("KESTREL: Twenty minutes on the couch. Much better."))
+	next_event_button.add_sibling(rest_button)
 	hide()
 
 
@@ -138,6 +145,7 @@ func open() -> void:
 	# Only the tabs the story has reached are shown, and none of them while there is just the car.
 	for tab: String in tab_buttons:
 		tab_buttons[tab].visible = Game.has_flag("seen_mark_one") and (TABS[tab] == "" or Game.has_flag(TABS[tab]))
+	rest_button.visible = Game.bruised
 	select_tab("car")
 	if step.id == "qualifier":
 		Messages.show_tip("garage_open", "Welcome to the garage. Click a slot on the left to see the parts you own.")
@@ -203,7 +211,7 @@ func part_status(part: Part) -> String:
 
 
 func refresh_slot_buttons() -> void:
-	credits_label.text = "%d CREDITS" % Game.credits
+	credits_label.text = "%d CREDITS  ·  REPUTATION %d" % [Game.credits, Game.reputation]
 	if selected_tab != "car":
 		return
 	for i in SLOTS.size():
