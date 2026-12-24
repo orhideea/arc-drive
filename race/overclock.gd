@@ -30,7 +30,7 @@ var hack_time_left := 0.0
 
 
 func _ready() -> void:
-	var step: Dictionary = Game.current_step()
+	var step: Dictionary = Game.race_step()
 	if step.kind == "race":
 		enabled = step.rigged
 	race.started.connect(_on_race_started)

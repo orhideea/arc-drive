@@ -103,10 +103,10 @@ script = ExtResource("7_logo")
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 72.0
-offset_top = 280.0
+offset_top = 260.0
 offset_right = 392.0
 offset_bottom = 600.0
-theme_override_constants/separation = 12
+theme_override_constants/separation = 8
 
 [node name="Continue" type="Button" parent="Menu/Root/Buttons"]
 unique_name_in_owner = true
@@ -124,6 +124,12 @@ alignment = 0
 unique_name_in_owner = true
 layout_mode = 2
 text = "ACT SELECT"
+alignment = 0
+
+[node name="TimeTrials" type="Button" parent="Menu/Root/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TIME TRIALS"
 alignment = 0
 
 [node name="Settings" type="Button" parent="Menu/Root/Buttons"]
@@ -155,6 +161,27 @@ offset_bottom = 600.0
 theme_override_constants/separation = 12
 
 [node name="ActsBack" type="Button" parent="Menu/Root/Acts"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "← BACK"
+alignment = 0
+
+[node name="Tracks" type="VBoxContainer" parent="Menu/Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 72.0
+offset_top = 280.0
+offset_right = 492.0
+offset_bottom = 600.0
+theme_override_constants/separation = 12
+
+[node name="About" type="Label" parent="Menu/Root/Tracks"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Three laps alone against the clock. Your best lap earns the medal."
+
+[node name="TracksBack" type="Button" parent="Menu/Root/Tracks"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "← BACK"

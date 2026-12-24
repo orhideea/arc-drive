@@ -49,6 +49,11 @@ func show_status(place: int, car_count: int, lap: int, laps: int, time: float) -
 	time_label.text = format_time(time)
 
 
+## In a time trial the best lap takes the place of the position.
+func show_best_lap(seconds: float) -> void:
+	place_label.text = "BEST %s" % (format_time(seconds) if seconds > 0.0 else "--:--")
+
+
 ## How far through the whole race the player is, from 0 to 1.
 func show_progress(fraction: float) -> void:
 	$Progress/Bar.value = fraction

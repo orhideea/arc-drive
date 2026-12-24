@@ -24,7 +24,7 @@ var struts := {}
 
 
 func _ready() -> void:
-	var look: String = Game.current_step().get("look", "")
+	var look: String = Game.race_step().get("look", "")
 	var length := race_line.curve.get_baked_length()
 	add_ribbon(-5.0, 0.25, CYAN)
 	add_ribbon(5.0, 0.25, AMBER)

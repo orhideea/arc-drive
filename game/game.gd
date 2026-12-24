@@ -225,7 +225,12 @@ const BRUISED_HEALTH := 0.85
 ## Medal levels, from 1 to 4. 0 is no medal.
 const MEDAL_NAMES := ["", "BRONZE", "SILVER", "GOLD", "PLATINUM"]
 ## A win in one of these average speeds in metres a second or better earns one level more.
-const FAST_RACE_SPEED := 40.0
+const FAST_RACE_SPEED := 41.0
+## The tracks that can be driven against the clock, by the race step's "look".
+const TRACKS := {"": "KETTLE CIRCUIT", "tunnels": "UNDERTOW TUNNELS", "sky": "SKY LANES", "sim": "GLOBE CIRCUIT"}
+const TRIAL_LAPS := 3
+## The average speed in metres a second that a lap needs for bronze, silver, gold and platinum.
+const TRIAL_SPEEDS := [34.0, 38.0, 41.0, 44.0]
 const DEFAULT_SETTINGS := {
 	"difficulty": "normal",
 	"master_volume": 0.8,
@@ -265,6 +270,10 @@ var side_bout := {}
 var medals := {}
 ## Goes up with wins and down with losses. Shown in the garage.
 var reputation := STARTING_REPUTATION
+## The best time trial lap on each track, in seconds, by "look".
+var best_laps := {}
+## The time trial being driven, as a race step, or {} in the story.
+var trial := {}
 ## Set by a knockout in a side bout in the suit: less suit health for the next fight.
 var bruised := false
 ## The place from story/places.json that the place scene builds next.
@@ -309,6 +318,7 @@ func reset_progress() -> void:
 	drone_design = RigStats.DEFAULT_DRONE.duplicate()
 	records = {}
 	medals = {}
+	best_laps = {}
 	reputation = STARTING_REPUTATION
 	bruised = false
 	equipped = {}
@@ -339,6 +349,7 @@ func save_game() -> void:
 	file.set_value("progress", "medals", medals)
 	file.set_value("progress", "reputation", reputation)
 	file.set_value("progress", "bruised", bruised)
+	file.set_value("progress", "best_laps", best_laps)
 	file.set_value("progress", "resume_place", resume_place)
 	file.save(SAVE_PATH)
 
@@ -371,6 +382,7 @@ func load_game() -> void:
 	medals = file.get_value("progress", "medals", {})
 	reputation = file.get_value("progress", "reputation", STARTING_REPUTATION)
 	bruised = file.get_value("progress", "bruised", false)
+	best_laps = file.get_value("progress", "best_laps", {})
 
 
 ## M mutes and unmutes, F11 switches full screen on and off. Text fields get their keys first.
@@ -635,6 +647,46 @@ func race_finished(place: int) -> int:
 func fight_won() -> int:
 	credits += FIGHT_PRIZE
 	return FIGHT_PRIZE
+
+
+## The race step being driven: the story's, or a time trial's.
+func race_step() -> Dictionary:
+	return current_step() if trial.is_empty() else trial
+
+
+## The tracks the story has raced on so far.
+func raced_tracks() -> Array:
+	var tracks := []
+	for step: Dictionary in STORY.slice(0, story_step):
+		if step.kind == "race" and not tracks.has(step.get("look", "")):
+			tracks.append(step.get("look", ""))
+	return tracks
+
+
+func start_trial(track: String) -> void:
+	side_bout = {}
+	trial = {"kind": "race", "trial": true, "id": track, "look": track, "laps": TRIAL_LAPS,
+			"rival_skill": 1.0, "rivals": [], "rigged": false}
+	objective = "Time trial: %s. Set your best lap." % TRACKS[track]
+	why = ""
+	Loading.go_to(RACE)
+
+
+static func trial_medal(lap_time: float, track_length: float) -> int:
+	var level := 0
+	for speed: float in TRIAL_SPEEDS:
+		if track_length / lap_time >= speed:
+			level += 1
+	return level
+
+
+## Keeps a lap if it's the best on this track. Returns true if it was.
+func save_lap(track: String, lap_time: float) -> bool:
+	if lap_time >= best_laps.get(track, INF):
+		return false
+	best_laps[track] = lap_time
+	save_game()
+	return true
 
 
 func change_reputation(won: bool) -> void:

@@ -46,10 +46,14 @@ var crashed_car: Car
 var crash_time_left := 0.0
 ## Rivals Overclock has taken over in this race (see update_hijacks).
 var taken_over: Array[Car] = []
+## Time trials: the lap being driven, when it began, and the times of the ones done.
+var timed_lap := 1
+var lap_started := 0.0
+var lap_times: Array[float] = []
 
 
 func _ready() -> void:
-	step = Game.current_step()
+	step = Game.race_step()
 	if step.kind == "race":
 		TrackLook.apply(get_parent(), step.get("look", ""))
 		laps = step.laps
@@ -114,6 +118,8 @@ func _physics_process(delta: float) -> void:
 	var standings := get_standings()
 	var player_car := player_racer.car
 	hud.show_status(standings.find(player_racer) + 1, racers.size(), player_racer.lap, laps, race_time)
+	if step.has("trial"):
+		hud.show_best_lap(Game.best_laps.get(step.id, 0.0))
 	hud.show_speed(player_car.get_speed() * 3.6, player_car.boost)
 	hud.show_item(player_car)
 	var distance_done := (player_racer.lap - 1) * track_length + player_racer.offset
@@ -142,6 +148,9 @@ func update_racer(racer: Racer) -> void:
 	elif racer.offset < track_length * 0.25 and new_offset > track_length * 0.75:
 		racer.lap -= 1
 	racer.offset = new_offset
+	if step.has("trial") and racer.lap > timed_lap:
+		time_lap()
+		timed_lap = racer.lap
 
 	if racer.lap > laps and racer.finish_time < 0.0:
 		racer.finish_time = race_time
@@ -396,6 +405,9 @@ func finish_race() -> void:
 	car.wants_boost = false
 	hud.show_stuck(false)
 	hud.show_wrong_way(false)
+	if step.has("trial"):
+		finish_trial()
+		return
 
 	var standings := get_standings()
 	var place := standings.find(player_racer) + 1
@@ -425,6 +437,30 @@ func finish_race() -> void:
 	say_result(place)
 
 
+func time_lap() -> void:
+	var lap_time := race_time - lap_started
+	lap_started = race_time
+	lap_times.append(lap_time)
+	if Game.save_lap(step.id, lap_time):
+		hud.show_message("BEST LAP  %s" % hud.format_time(lap_time), 2.0, Color(1, 0.8, 0.25))
+
+
+func finish_trial() -> void:
+	hud.show_message("FINISHED", 2.0)
+	await get_tree().create_timer(2.0).timeout
+	var lines := []
+	for i in lap_times.size():
+		lines.append("LAP %d    %s" % [i + 1, hud.format_time(lap_times[i])])
+	var best: float = lap_times.min()
+	var level := Game.trial_medal(best, track_length)
+	var medal: String = Game.award_medal("trial:" + step.id, Game.TRACKS[step.id], level)
+	lines.append("")
+	lines.append("BEST LAP EVER    %s" % hud.format_time(Game.best_laps[step.id]))
+	if level < Game.TRIAL_SPEEDS.size():
+		lines.append("%s LAP    %s" % [Game.MEDAL_NAMES[level + 1], hud.format_time(track_length / Game.TRIAL_SPEEDS[level])])
+	hud.show_results("\n".join(lines), medal if medal != "" else "No medal this time.")
+
+
 ## What the crew says about Act 1's results. Every place leads on in the story.
 func say_result(place: int) -> void:
 	match [Game.current_step().get("id", ""), place <= 3]:
@@ -436,7 +472,9 @@ func say_result(place: int) -> void:
 
 
 func _on_continue_pressed() -> void:
-	if Game.current_step().kind == "race":
+	if step.has("trial"):
+		Loading.go_to(Game.MAIN_MENU)
+	elif step.kind == "race":
 		Game.complete_step()
 	else:
 		get_tree().reload_current_scene()

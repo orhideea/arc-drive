@@ -132,7 +132,7 @@ func pause() -> void:
 	if Game.objective != "" and Game.why != "":
 		%Next.text += "\n" + Game.why
 	%Restart.visible = in_event
-	%QuitToGarage.visible = in_event
+	%QuitToGarage.visible = in_event and Game.trial.is_empty()
 	%SkipTraining.visible = get_tree().current_scene.scene_file_path == Game.SUIT_TEST
 	mouse_mode_before_pause = Input.mouse_mode
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
