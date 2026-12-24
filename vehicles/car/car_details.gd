@@ -66,6 +66,10 @@ func build(body: Node3D, design: Dictionary) -> void:
 		lamp_yaw = 0.35
 	lamp_position = Vector3(lamp_x, lamp_y, lamp_z)
 
+	if design.sticker != "none":
+		var z: float = nose[0] - 0.55
+		add_drawing(Vector3(0, body.section_at(z)[3] + 0.02, z))
+
 	var tail_y: float = tail[3] - 0.12
 	for side: float in [-1.0, 1.0]:
 		# Headlamps: a slim bar on each side.
@@ -144,6 +148,26 @@ func build_cockpit(width: float, open_top: bool) -> void:
 		add_box(Vector3(1.2, 0.05, 0.08), Vector3(0, 1.2, -0.85), trim_material)
 		for x: float in [-0.58, 0.58]:
 			add_box(Vector3(0.06, 0.4, 0.06), Vector3(x, 1.0, -0.85), trim_material)
+
+
+## Pip's drawing on the bonnet: a cyan race car with wings, on a sheet of paper.
+func add_drawing(at: Vector3) -> void:
+	add_box(Vector3(0.55, 0.008, 0.4), at, flat_colour(Color(0.95, 0.93, 0.88)))
+	var cyan := flat_colour(Color(0, 0.85, 1))
+	var black := flat_colour(Color(0.05, 0.05, 0.06))
+	var up := at + Vector3(0, 0.006, 0)
+	add_box(Vector3(0.34, 0.006, 0.09), up, cyan)
+	add_box(Vector3(0.16, 0.006, 0.06), up + Vector3(-0.02, 0, 0.07), cyan)
+	for side: float in [-1.0, 1.0]:
+		add_box(Vector3(0.075, 0.008, 0.075), up + Vector3(side * 0.11, 0, -0.06), black, PI / 4)
+		add_box(Vector3(0.14, 0.006, 0.035), up + Vector3(side * 0.18, 0, 0.09), cyan, side * -0.5)
+
+
+func flat_colour(color: Color) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = 0.9
+	return material
 
 
 func add_box(size: Vector3, at: Vector3, material: Material, yaw := 0.0, pitch := 0.0) -> void:

@@ -22,6 +22,8 @@ const WINDOWS := ["smoke", "dark", "cyan", "amber", "mirror"]
 const LIGHT_COLOURS := ["white", "ice", "amber", "violet"]
 const MATERIALS := ["steel", "carbon", "titanium"]
 const FINISHES := ["gloss", "matte", "metallic"]
+## Pip's drawing is offered once Jax has been to Rook's flat and seen them.
+const STICKERS := ["none", "pip's drawing"]
 const CONTROLS_WIDTH := 520.0
 const TEXT_SIZE := 20
 const SMALL_TEXT_SIZE := 16
@@ -196,6 +198,8 @@ func make_controls() -> Control:
 	add_choice(pickers, "TOP", TOPS, "top")
 	add_choice(pickers, "WINDOWS", WINDOWS, "windows")
 	add_choice(pickers, "LIGHTS", LIGHT_COLOURS, "light_colour")
+	if Game.has_flag("seen_rook_flat"):
+		add_choice(pickers, "STICKER", STICKERS, "sticker")
 	add_colour(pickers, "PAINT", "paint")
 	add_colour(pickers, "NEON", "neon")
 	column.add_child(pickers)

@@ -227,6 +227,7 @@ const DEFAULT_DESIGN := {
 	"windows": "smoke",
 	"lights": 0.3,
 	"light_colour": "white",
+	"sticker": "none",
 }
 
 ## What each difficulty multiplies. Normal leaves everything as it is.
