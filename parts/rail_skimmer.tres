@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "rail_skimmer"
+display_name = "Rail Skimmer"
+slot = "bike_drive"
+description = "Hover-bike drive. Quick lean, low top speed."
+flavour = "Kade swears it's only been stolen once."
+price = 1200
+engine_power = -500.0
+grip = 0.9

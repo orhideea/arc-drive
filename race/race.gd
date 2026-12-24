@@ -81,7 +81,7 @@ func _ready() -> void:
 		car.start_engine_sound()
 		if car.player_controlled:
 			player_racer = racer
-			car.apply_parts(Game.equipped_parts())
+			car.apply_parts(Game.equipped_parts(step.get("bike", false)))
 			car.apply_design(Game.car_design)
 		else:
 			car.engine_power *= rival_skill * Game.difficulty().rival_power

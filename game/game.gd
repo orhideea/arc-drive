@@ -119,7 +119,7 @@ const ACTS_1_AND_2 := [
 	},
 	{
 		"kind": "race", "id": "sky_lanes", "lead_in": "a2_lead_sky", "laps": 2, "rival_skill": 1.0, "rigged": false,
-		"venue": "sky_lanes", "win_place": 3, "look": "sky", "bike": true, "crash": {"car": "Dex", "lap": 2, "flag": "helped_dex"},
+		"venue": "sky_lanes", "win_place": 3, "prize_part": "spiral_coil", "look": "sky", "bike": true, "crash": {"car": "Dex", "lap": 2, "flag": "helped_dex"},
 		"title": "SKY LANES CLASSIC",
 		"subtitle": "Mag-rails across the top of the tunnel  ·  2 laps",
 		"body": "The first sanctioned race of the season, 300 metres above the Kettle's rooftops. Dex Varga is back and bet you a dinner he beats you.",
@@ -200,7 +200,7 @@ const RENAMED_STEPS := {"cutscene:suit_intro": "explore:mark_one"}
 const RACE_PRIZES := [1500, 900, 500, 200]
 const FIGHT_PRIZE := 1200
 const STARTING_CREDITS := 500
-const STARTING_PARTS := ["helix_cell", "steel_frame", "street_drive", "light_plating", "no_module"]
+const STARTING_PARTS := ["helix_cell", "steel_frame", "street_drive", "stock_bike", "light_plating", "no_module"]
 ## What the act select adds for each act it skips: the credits to have by then, parts the
 ## story steps don't hand out, and the choices made (Jax always convinces).
 const SKIPPED_ACTS := [
@@ -390,6 +390,11 @@ func load_game() -> void:
 				break
 	owned_parts = file.get_value("progress", "owned_parts", owned_parts)
 	equipped = file.get_value("progress", "equipped", equipped)
+	# A save from before a slot existed gets its starting part.
+	for id: String in STARTING_PARTS:
+		if not equipped.has(get_part(id).slot):
+			equipped[get_part(id).slot] = id
+			owned_parts.append(id)
 	last_place = file.get_value("progress", "last_place", last_place)
 	codex = file.get_value("progress", "codex", codex)
 	flags = file.get_value("progress", "flags", flags)
@@ -818,10 +823,12 @@ func get_part(id: String) -> Part:
 	return load("res://parts/%s.tres" % id)
 
 
-func equipped_parts() -> Array[Part]:
+## The parts in the car, or in the hover bike, which has a drive of its own.
+func equipped_parts(bike := false) -> Array[Part]:
 	var parts: Array[Part] = []
 	for slot in equipped:
-		parts.append(get_part(equipped[slot]))
+		if slot != ("drive" if bike else "bike_drive"):
+			parts.append(get_part(equipped[slot]))
 	return parts
 
 

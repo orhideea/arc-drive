@@ -8,11 +8,12 @@ const RigPanel := preload("res://garage/rig_panel.gd")
 ## The header's tabs, and the flag that brings each one: the suit once Jax has seen it,
 ## the drone once the Pit's cups are open.
 const TABS := {"car": "", "suit": "seen_mark_one", "drone": "bought_frame"}
-const SLOTS := ["core", "frame", "drive", "armor", "module"]
+const SLOTS := ["core", "frame", "drive", "bike_drive", "armor", "module"]
 const SLOT_LABELS := {
 	"core": "CORE  -  power and Flux type",
 	"frame": "FRAME  -  weight and handling",
 	"drive": "DRIVE  -  speed and acceleration",
+	"bike_drive": "BIKE DRIVE  -  hover-bike races only",
 	"armor": "ARMOR  -  protection and shielding",
 	"module": "MODULE  -  special ability",
 }
@@ -20,6 +21,7 @@ const ALL_PARTS := [
 	"helix_cell", "ember_core", "stable_core",
 	"steel_frame", "carbon_frame", "frost_titanium_frame", "ember_titanium_frame", "volt_titanium_frame",
 	"street_drive", "circuit_drive", "ember_drive",
+	"stock_bike", "rail_skimmer", "spiral_coil",
 	"light_plating", "iron_plating", "sigil_plating", "undertow_plating", "iron_undertow_plating",
 	"no_module", "drift_stabilizer", "nitro_injector", "volt_firewall", "volt_jammer", "pit_scanner",
 	"pit_brawler_frame", "purge_sigil",
@@ -31,11 +33,11 @@ const STORY_PARTS := [
 	"stable_core", "ember_titanium_frame", "volt_titanium_frame", "undertow_plating", "iron_undertow_plating", "volt_jammer", "pit_scanner",
 	"pit_brawler_frame", "purge_sigil",
 	"mark3_shell", "mercy_pulse", "squad_uplink", "aether_shard",
-	"phantom_cell", "retrieval_drive",
+	"phantom_cell", "retrieval_drive", "rail_skimmer", "spiral_coil",
 ]
-## Small enough that all six and the footer fit the window without scrolling.
-const SLOT_BUTTON_SIZE := Vector2(300, 64)
-const SLOT_TEXT_SIZE := 20
+## Small enough that all seven and the footer fit the window without scrolling.
+const SLOT_BUTTON_SIZE := Vector2(300, 56)
+const SLOT_TEXT_SIZE := 18
 const PURCHASE_QUIPS := [
 	"KESTREL: Installed. I gave it a name. I will not tell you the name.",
 	"KESTREL: Rook will ask how much that cost. I will say I do not know.",
@@ -146,6 +148,8 @@ func open() -> void:
 	for tab: String in tab_buttons:
 		tab_buttons[tab].visible = Game.has_flag("seen_mark_one") and (TABS[tab] == "" or Game.has_flag(TABS[tab]))
 	rest_button.visible = Game.bruised
+	# Hover bikes come with the Sky Lanes in Act 2.
+	slot_buttons.get_child(SLOTS.find("bike_drive")).visible = Game.has_flag("bought_frame")
 	select_tab("car")
 	if step.id == "qualifier":
 		Messages.show_tip("garage_open", "Welcome to the garage. Click a slot on the left to see the parts you own.")
@@ -217,7 +221,7 @@ func refresh_slot_buttons() -> void:
 	for i in SLOTS.size():
 		var slot: String = SLOTS[i]
 		var button: Button = slot_buttons.get_child(i)
-		button.text = "%s\n%s" % [slot.to_upper(), Game.get_part(Game.equipped[slot]).display_name]
+		button.text = "%s\n%s" % [slot.to_upper().replace("_", " "), Game.get_part(Game.equipped[slot]).display_name]
 		button.button_pressed = slot == selected_slot
 	design_button.button_pressed = selected_slot == "design"
 
@@ -245,7 +249,7 @@ func select_part(part: Part) -> void:
 
 ## Shows the car's stats with this part fitted, and how they differ from now.
 func show_stats(part: Part) -> void:
-	var current_parts := Game.equipped_parts()
+	var current_parts := Game.equipped_parts(part.slot == "bike_drive")
 	var preview_parts: Array = []
 	for fitted in current_parts:
 		preview_parts.append(part if fitted.slot == part.slot else fitted)

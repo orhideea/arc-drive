@@ -4,7 +4,7 @@ extends Resource
 
 @export var id := ""
 @export var display_name := ""
-@export_enum("core", "frame", "drive", "armor", "module") var slot := "core"
+@export_enum("core", "frame", "drive", "bike_drive", "armor", "module") var slot := "core"
 @export_multiline var description := ""
 ## A short joke or story line shown under the stats.
 @export var flavour := ""
