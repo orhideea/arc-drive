@@ -230,6 +230,8 @@ func select_part(part: Part) -> void:
 	selected_part = part
 	part_name.text = part.display_name
 	part_description.text = part.description
+	if Game.sigil_on(part.id) != "":
+		part_description.text += "  (%s sigil etched)" % Game.sigil_on(part.id).capitalize()
 	part_flavour.text = part.flavour
 	show_stats(part)
 
@@ -252,7 +254,7 @@ func show_stats(part: Part) -> void:
 	var current_parts := Game.equipped_parts(part.slot == "bike_drive")
 	var preview_parts: Array = []
 	for fitted in current_parts:
-		preview_parts.append(part if fitted.slot == part.slot else fitted)
+		preview_parts.append(Game.etched(part) if fitted.slot == part.slot else fitted)
 	stat_bars.show_stats(CarStats.of(Game.car_design, preview_parts), CarStats.of(Game.car_design, current_parts))
 
 

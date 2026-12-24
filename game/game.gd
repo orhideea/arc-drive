@@ -829,8 +829,35 @@ func equipped_parts(bike := false) -> Array[Part]:
 	var parts: Array[Part] = []
 	for slot in equipped:
 		if slot != ("drive" if bike else "bike_drive"):
-			parts.append(get_part(equipped[slot]))
+			parts.append(etched(get_part(equipped[slot])))
 	return parts
+
+
+## The flag that remembers a sigil on a part. The suit armour's are "etch_purge" and
+## "etch_ward".
+func sigil_flag(id: String, sigil: String) -> String:
+	return "etch_" + sigil if id == "suit" else "etch_%s_%s" % [sigil, id]
+
+
+## The sigil etched on a part, or "".
+func sigil_on(id: String) -> String:
+	for sigil: String in ["purge", "ward"]:
+		if has_flag(sigil_flag(id, sigil)):
+			return sigil
+	return ""
+
+
+## A car part with what its sigil adds.
+func etched(part: Part) -> Part:
+	var sigil := sigil_on(part.id)
+	if sigil == "":
+		return part
+	var copy: Part = part.duplicate()
+	if sigil == "purge":
+		copy.shielding += 0.2
+	else:
+		copy.grip += 0.3
+	return copy
 
 
 ## Takes a part away, fitting the slot's starting part if it was fitted.
