@@ -218,6 +218,10 @@ const DIFFICULTIES := {
 	"hard": {"name": "HARD", "about": "Stronger rivals and enemies, and the suit heats faster.",
 			"rival_power": 1.12, "enemy_damage": 1.3, "enemy_toughness": 1.2, "heat": 1.25, "repairs": 1.5},
 }
+## Medal levels, from 1 to 4. 0 is no medal.
+const MEDAL_NAMES := ["", "BRONZE", "SILVER", "GOLD", "PLATINUM"]
+## A win in one of these average speeds in metres a second or better earns one level more.
+const FAST_RACE_SPEED := 40.0
 const DEFAULT_SETTINGS := {
 	"difficulty": "normal",
 	"master_volume": 0.8,
@@ -253,6 +257,8 @@ var drone_design := RigStats.DEFAULT_DRONE.duplicate()
 var records := {}
 ## The fight board bout being fought, outside the story, or {} (see levels/side_bouts.gd).
 var side_bout := {}
+## The best medal won in each event, as event id -> {"name": ..., "level": 1 to 4}.
+var medals := {}
 ## The place from story/places.json that the place scene builds next.
 var place_id := ""
 ## Where on Kettle Street to put Jax when they come back from a place: "station" or "rook_door".
@@ -294,6 +300,7 @@ func reset_progress() -> void:
 	suit_design = RigStats.DEFAULT_SUIT.duplicate()
 	drone_design = RigStats.DEFAULT_DRONE.duplicate()
 	records = {}
+	medals = {}
 	equipped = {}
 	for id in STARTING_PARTS:
 		var part := get_part(id)
@@ -319,6 +326,7 @@ func save_game() -> void:
 	file.set_value("progress", "suit_design", suit_design)
 	file.set_value("progress", "drone_design", drone_design)
 	file.set_value("progress", "records", records)
+	file.set_value("progress", "medals", medals)
 	file.set_value("progress", "resume_place", resume_place)
 	file.save(SAVE_PATH)
 
@@ -348,6 +356,7 @@ func load_game() -> void:
 	suit_design.merge(file.get_value("progress", "suit_design", {}), true)
 	drone_design.merge(file.get_value("progress", "drone_design", {}), true)
 	records = file.get_value("progress", "records", {})
+	medals = file.get_value("progress", "medals", {})
 
 
 ## M mutes and unmutes, F11 switches full screen on and off. Text fields get their keys first.
@@ -612,6 +621,46 @@ func race_finished(place: int) -> int:
 func fight_won() -> int:
 	credits += FIGHT_PRIZE
 	return FIGHT_PRIZE
+
+
+## Keeps the best medal for an event, and returns the line for its results screen.
+func award_medal(event: String, title: String, level: int) -> String:
+	if level <= 0:
+		return ""
+	if level > medals.get(event, {}).get("level", 0):
+		medals[event] = {"name": title, "level": level}
+		save_game()
+	return "MEDAL: %s" % MEDAL_NAMES[level]
+
+
+## Races: gold for winning, silver for second and bronze for third. A fast win is platinum.
+static func race_medal(place: int, average_speed: float) -> int:
+	if place == 1 and average_speed >= FAST_RACE_SPEED:
+		return 4
+	return maxi(4 - place, 0)
+
+
+## Fights: by how much health is left at the end, from 0 to 1.
+static func fight_medal(health_left: float) -> int:
+	if health_left >= 0.9:
+		return 4
+	if health_left >= 0.65:
+		return 3
+	if health_left >= 0.4:
+		return 2
+	return 1
+
+
+## Called by the suit and drone fights' results screen. Returns the medal line, if one was won.
+func record_fight(won: bool, health_left: float) -> String:
+	var step := current_step()
+	var id: String = step.get("id", "")
+	if not won or (side_bout.is_empty() and id in ["suit_test", "red_light"]):
+		return ""
+	var level := fight_medal(health_left)
+	if not side_bout.is_empty():
+		return award_medal("bout:" + side_bout.id, side_bout.name, level)
+	return award_medal("fight:" + id, step.get("title", id.capitalize()), level)
 
 
 func has_flag(flag: String) -> bool:

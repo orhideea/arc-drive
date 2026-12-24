@@ -1,10 +1,12 @@
 extends CanvasLayer
 const KettleMap := preload("res://ui/kettle_map.gd")
+const MedalsScreen := preload("res://ui/medals_screen.gd")
 ## Esc pauses the game on Kettle Street, in places, in races and in fights.
 ## Added to the project as the "PauseMenu" autoload.
 
 var mouse_mode_before_pause := Input.MOUSE_MODE_VISIBLE
 var confirm_action := Callable()
+var medals_screen: Control
 ## A pause button in the top right corner, for players who don't know about Esc.
 var pause_button: Button
 ## Next to it, a button that changes the camera view, for players who don't know about V.
@@ -19,6 +21,7 @@ func _ready() -> void:
 	%Resume.pressed.connect(resume)
 	%Restart.pressed.connect(ask.bind("Restart this event?", "RESTART", restart_event))
 	%Settings.pressed.connect(open_settings)
+	%Medals.pressed.connect(open_medals)
 	%SkipTraining.pressed.connect(skip_training)
 	%QuitToGarage.pressed.connect(ask.bind("Leave this event and go back to the garage?", "LEAVE", go_to.bind(Game.HUB)))
 	%QuitToMenu.pressed.connect(ask.bind("Quit to the main menu? Progress is saved after every event.", "QUIT", go_to.bind(Game.MAIN_MENU)))
@@ -146,6 +149,9 @@ func resume() -> void:
 
 func show_buttons() -> void:
 	$SettingsScreen.hide()
+	if medals_screen:
+		medals_screen.queue_free()
+		medals_screen = null
 	%Question.hide()
 	%Buttons.show()
 	%Resume.grab_focus()
@@ -163,6 +169,13 @@ func ask(question: String, confirm_text: String, action: Callable) -> void:
 func open_settings() -> void:
 	%Buttons.hide()
 	$SettingsScreen.open()
+
+
+func open_medals() -> void:
+	%Buttons.hide()
+	medals_screen = MedalsScreen.new()
+	medals_screen.back.connect(show_buttons)
+	$Center.add_child(medals_screen)
 
 
 func skip_training() -> void:

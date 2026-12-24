@@ -5,6 +5,8 @@ signal retry_pressed
 signal continue_pressed
 
 var message_time_left := 0.0
+## The health last shown, from 0 to 1, for the medal at the end.
+var health_share := 1.0
 
 
 func _ready() -> void:
@@ -30,7 +32,8 @@ func show_fighter(fighter_name: String, controls := "") -> void:
 
 
 func show_health(health: float, max_health: float) -> void:
-	%Health.value = health / max_health * 100.0
+	health_share = health / max_health
+	%Health.value = health_share * 100.0
 
 
 func show_heat(heat: float, overheated: bool) -> void:
@@ -62,7 +65,8 @@ func hide_boss() -> void:
 func show_results(title: String, text: String, reward: String, won: bool, leave := false) -> void:
 	%Title.text = title
 	%Text.text = text
-	%Reward.text = reward
+	var medal: String = Game.record_fight(won, health_share)
+	%Reward.text = "\n".join([reward, medal]).strip_edges()
 	%Continue.visible = won or leave
 	%Retry.visible = not won and not leave
 	%Results.show()

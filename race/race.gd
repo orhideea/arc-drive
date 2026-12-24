@@ -413,6 +413,10 @@ func finish_race() -> void:
 	if won and step.has("prize_part"):
 		Game.give_part(step.prize_part)
 		reward += "   +%s" % Game.get_part(step.prize_part).display_name
+	var average := laps * track_length / player_racer.finish_time
+	var medal: String = Game.award_medal("race:" + step.get("id", ""), step.get("title", ""), Game.race_medal(place, average))
+	if medal != "":
+		reward += "\n" + medal
 	hud.show_results("\n".join(lines), reward)
 	say_lines(talk.get("won" if won else "lost", []))
 	say_result(place)
