@@ -28,6 +28,13 @@ var over := false
 
 func _ready() -> void:
 	player = PIT_FIGHT.set_up_place_fight(self, "sealed_forge", Vector3(0, 0.4, 4), 0.0, SUIT.instantiate())
+	# A soft light over the floor, so Hex stands out from the dark walls.
+	var fill := OmniLight3D.new()
+	fill.light_color = Color(0.85, 0.9, 1.0)
+	fill.light_energy = 1.5
+	fill.omni_range = 10.0
+	fill.position = Vector3(0, 4, -1)
+	add_child(fill)
 	fighter = player.get_node("Fighter")
 	fighter.health_changed.connect(hud.show_health)
 	fighter.heat_changed.connect(hud.show_heat)
