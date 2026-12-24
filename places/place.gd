@@ -32,6 +32,8 @@ var scenes_waiting: Array = []
 ## Things to use that stay hidden until their "after_flag" is set, as [spot, entry] pairs.
 var spots_waiting: Array = []
 var waypoint: Waypoint
+## The floating marks over people still to be asked, by the flag that clears each.
+var spots_marked := {}
 ## The drones watching this place, if it has a "stealth" entry.
 var watch: Node3D
 
@@ -100,6 +102,8 @@ func _ready() -> void:
 		spot.first_look = PackedStringArray(look.lines)
 		if look.has("flag"):
 			spot.interacted.connect(_on_clue_look.bind(look))
+		if look.get("mark", false) and not Game.has_flag(look.flag):
+			spots_marked[look.flag] = add_mark(spot)
 	for scene: Dictionary in data.get("scenes", []):
 		# A scene's "after_flag" is checked as the player walks about, since it can be set mid-visit.
 		if not Game.has_flag(scene.flag) and is_for_now(scene, false):
@@ -220,9 +224,25 @@ func _on_clue_look(look: Dictionary) -> void:
 	if look.has("sit"):
 		player.stand_up()
 	Game.set_flag(look.flag)
+	if spots_marked.has(look.flag):
+		spots_marked[look.flag].hide()
+	# Some looks count towards something bigger, such as asking both stallholders.
+	var completes: Dictionary = look.get("completes", {})
+	if not completes.is_empty() and completes.needs.all(func(flag: String) -> bool: return Game.has_flag(flag)):
+		Game.set_flag(completes.flag)
 	if Game.check_step_done():
 		return
 	player.can_move = true
+
+
+## A floating "?" over someone worth asking.
+func add_mark(spot: Interactable) -> Label3D:
+	var mark := PROPS.floating_text("?", Color(1, 0.8, 0.2), 0.012)
+	mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	mark.outline_size = 12
+	mark.position.y = 0.9
+	spot.add_child(mark)
+	return mark
 
 
 ## Buying something back across a counter, such as the Frost frame from Kade.

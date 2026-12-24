@@ -2582,6 +2582,8 @@
    }
   ],
   "looks": [
+   {"at": [-8.4, 1.4, -7], "prompt": "Ask about Frost titanium", "flag": "asked_cells", "mark": true, "steps": ["lantern_market"], "after_flag": "seen_lantern_market", "completes": {"flag": "asked_vendors", "needs": ["asked_cells", "asked_brass"]}, "lines": ["JAX: I'm looking for Frost titanium. A car frame.", "VENDOR: Titanium's not my shelf, friend. Cells I've got. Frames go to Kade.", "VENDOR: Furnace door, far end. You can't miss her. People try."]},
+   {"at": [8.4, 1.4, 0], "prompt": "Ask about Frost titanium", "flag": "asked_brass", "mark": true, "steps": ["lantern_market"], "after_flag": "seen_lantern_market", "completes": {"flag": "asked_vendors", "needs": ["asked_cells", "asked_brass"]}, "lines": ["JAX: Seen any Frost titanium come through?", "VENDOR: If it's shiny and it used to be somebody's, it's at Kade's.", "VENDOR: End of the hall. Be polite. She remembers who isn't."]},
    {
     "at": [
      -10.4,
@@ -2661,6 +2663,7 @@
    },
    {
     "flag": "met_kade",
+     "after_flag": "asked_vendors",
     "at": [
      0,
      0,

@@ -86,6 +86,7 @@ const ACTS_1_AND_2 := [
 		"kind": "explore", "id": "lantern_market", "carry_on": "a2_static_rest", "title": "THE LANTERN MARKET", "done_flag": "bought_frame",
 		"goals": [
 			["seen_lantern_market", "MagRailStation", "Ride the mag-rail to the Lantern Market stop.", "KESTREL: If a Guild part is stolen in the Kettle, it ends up at Kade's market by morning."],
+			["asked_vendors", "MagRailStation", "Ask the two marked stallholders about Frost titanium.", "KESTREL: Somebody down there saw it come in."],
 			["bought_frame", "MagRailStation", "Talk to Vesna Kade at the furnace-door counter and buy the Frost frame back.", "KESTREL: The stallholders all point to Kade. Only Kade can name the price."],
 		],
 	},
