@@ -3073,6 +3073,16 @@
       "color": "#ff1a8c",
       "energy": 3,
       "range": 8
+     },
+     {
+      "kind": "snowglobe",
+      "at": [
+       0,
+       1.0,
+       -3
+      ],
+      "size": 1.1,
+      "cracked": false
      }
     ]
    }

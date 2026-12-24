@@ -5361,6 +5361,81 @@
       "color": "#ff2020",
       "energy": 4,
       "range": 12
+     },
+     {
+      "kind": "traffic_camera",
+      "at": [
+       -0.5,
+       0,
+       0
+      ],
+      "yaw": -120,
+      "scale": 0.45
+     },
+     {
+      "kind": "traffic_camera",
+      "at": [
+       3,
+       0,
+       0
+      ],
+      "yaw": -120,
+      "scale": 0.45
+     },
+     {
+      "kind": "traffic_camera",
+      "at": [
+       7,
+       0,
+       0
+      ],
+      "yaw": -120,
+      "scale": 0.45
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.38,
+       2.77,
+       0.3
+      ],
+      "size": [
+       0.3,
+       0.3,
+       0.3
+      ],
+      "color": "#ff1a8c",
+      "energy": 5.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       3.12,
+       2.77,
+       0.3
+      ],
+      "size": [
+       0.3,
+       0.3,
+       0.3
+      ],
+      "color": "#ff1a8c",
+      "energy": 5.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       7.12,
+       2.77,
+       0.3
+      ],
+      "size": [
+       0.3,
+       0.3,
+       0.3
+      ],
+      "color": "#ff1a8c",
+      "energy": 5.0
      }
     ]
    }

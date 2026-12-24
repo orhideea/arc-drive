@@ -198,7 +198,9 @@ STAGING.update({
  ],
  "a3_lead_500": [
   dict(set="place:pit_lane", camera=[[-6, 3, 6], [6, 1, -3]], mood="", cast=[at("rook", -2, 2, (6, -3), "Idle_TalkingPhone", 0)],
-       props=[car(x, 0.6, -3, paint=p) for x, p in ((0, "#4d525e"), (7, "#9a2b2b"), (14, "#2b4f9a"))] + [light(4, 6, -6, RED, 4, 12)]),
+       props=[car(x, 0.6, -3, paint=p) for x, p in ((0, "#4d525e"), (7, "#9a2b2b"), (14, "#2b4f9a"))] + [light(4, 6, -6, RED, 4, 12)] +
+             [{"kind": "traffic_camera", "at": [x, 0, 0], "yaw": -120, "scale": 0.45} for x in (-0.5, 3, 7)] +
+             [{"kind": "box", "at": [x + 0.12, 2.77, 0.3], "size": [0.3, 0.3, 0.3], "color": MAGENTA, "energy": 5.0} for x in (-0.5, 3, 7)]),
  ],
 })
 

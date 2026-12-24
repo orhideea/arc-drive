@@ -200,7 +200,7 @@ STAGING.update({
  "a5_lead_boss": [
   dict(set=HEART, camera=[[1.4, 1.8, 4.6], [-0.2, 1.4, -3]], fill=0.8, cast=[at("jax_suit", 0, 0.5, (0, -5), "Idle", 0)],
        props=[{"kind": "box", "at": [x, 2, -4], "size": [0.04, 4, 0.04], "color": CYAN, "energy": 3.0} for x in (-4, -2, 0, 2, 4)] +
-             [{"kind": "box", "at": [0, y, -4], "size": [8, 0.04, 0.04], "color": CYAN, "energy": 3.0} for y in (0.5, 2, 3.5)] + [light(0, 3, -2, MAGENTA, 3, 8)]),
+             [{"kind": "box", "at": [0, y, -4], "size": [8, 0.04, 0.04], "color": CYAN, "energy": 3.0} for y in (0.5, 2, 3.5)] + [light(0, 3, -2, MAGENTA, 3, 8), snowglobe(0, 1.0, -3, 1.1)]),
  ],
 })
 

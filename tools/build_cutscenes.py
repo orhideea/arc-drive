@@ -113,6 +113,16 @@ PIT_ROW = {"kind": "pit_row", "at": [-1, 0, -16]}
 MARK_ONE = {"kind": "loader_suit", "at": [1.5, F, -16.6]}
 SUIT_NODES = ["Garage/Tarp", "Garage/SuitFrame", "Garage/SuitStencil"]
 
+# The rail at the edge of the sky platform, and two bikes clamped onto it: body, seat,
+# handlebar and a neon strip each.
+SKY_BIKES = [{"kind": "box", "at": [-0.4, 0.35, -1.6], "size": [6.0, 0.12, 0.12], "color": "#8a9098"}]
+for x, neon in ((-1.9, "#00e5ff"), (1.0, "#4dff6a")):
+    SKY_BIKES += [{"kind": "box", "at": [x, 0.62, -1.6], "size": [1.8, 0.4, 0.4], "color": "#2a2e38"},
+                  {"kind": "box", "at": [x - 0.35, 0.9, -1.6], "size": [0.7, 0.14, 0.3], "color": "#101014"},
+                  {"kind": "box", "at": [x + 0.6, 1.05, -1.6], "size": [0.12, 0.45, 0.12], "color": "#3a3e48"},
+                  {"kind": "box", "at": [x + 0.6, 1.28, -1.6], "size": [0.1, 0.1, 0.7], "color": "#3a3e48"},
+                  {"kind": "box", "at": [x, 0.62, -1.38], "size": [1.7, 0.08, 0.02], "color": neon, "energy": 3.0}]
+
 def rain(x, z, width=30, height=14):
     return {"kind": "rain", "at": [x, 0, z], "size": [width, height, width]}
 
@@ -744,7 +754,8 @@ STAGING.update({
  ],
  "a2_lead_sky": [
   dict(set="place:sky_lanes", camera=[[2.6, 1.9, 4], [0, 1.0, 0]], mood="",
-       cast=[at("jax", -0.8, 0.5, (2, 4), "Idle_LookAround", 0), at("dex", 0.9, 0.2, (-0.8, 0.5), "Idle_Talking", 0)]),
+       cast=[at("jax", -0.8, 0.5, (2, 4), "Idle_LookAround", 0), at("dex", 0.9, 0.2, (-0.8, 0.5), "Idle_Talking", 0)],
+       props=SKY_BIKES),
  ],
  "a2_lead_hunted": [
   dict(camera=[[0, 2.0, 9], [0, 2.2, -2]], mood="night", cast=[at("jax", 0, 3, (0, 10), "Idle_LookAround", 0.15)],
