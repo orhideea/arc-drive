@@ -17,7 +17,7 @@ void fragment() {
 	int region = region_at(standing);
 	bool below_hem = region >= BOTTOM && standing.y < waist_height - 0.09;
 	bool open_front = abs(standing.x) < 0.035 && standing.z > 0.0 && standing.y < neck_height - 0.09;
-	if (region == SKIN || region == HAND || below_hem || open_front) {
+	if (region == SKIN || region == HAND || below_hem || open_front || cut_off(standing)) {
 		discard;
 	}
 	ALBEDO = jacket_color.rgb;

@@ -86,8 +86,6 @@ static func make(info: Dictionary) -> Node3D:
 			prop = kettle()
 		"home":
 			prop = home()
-		"arm":
-			prop = prosthetic_arm()
 		"traffic_camera":
 			prop = traffic_camera()
 		"drone":
@@ -1602,46 +1600,6 @@ static func home() -> Node3D:
 		add_box(room, Vector3(0.6, 0.8, 0.02), Vector3(x, 2.4 + i % 2 * 0.25, -3.43), [Color(0.35, 0.55, 0.75), Color(0.85, 0.65, 0.35), Color(0.4, 0.6, 0.45), Color(0.75, 0.4, 0.4)][i])
 	add_box(room, Vector3(0.06, 2.4, 1.1), Vector3(4.47, 1.2, 1.0), wood.darkened(0.3))
 	return room
-
-
-## A Helix prosthetic arm, close up: white plates and red-magenta joint lights. The forearm
-## bends at the elbow and the fingers curl and open. The upper arm points along +X from the origin.
-static func prosthetic_arm() -> Node3D:
-	var arm := Node3D.new()
-	var white := Color(0.95, 0.95, 0.97)
-	var glow := Color(1, 0.15, 0.55)
-	add_cylinder(arm, 0.07, 0.34, Vector3(0.17, 0, 0), white, 0.0, 20).rotation.z = PI / 2
-	add_cylinder(arm, 0.075, 0.02, Vector3(0.05, 0, 0), glow, 4.0, 20).rotation.z = PI / 2
-	var elbow := Node3D.new()
-	elbow.position = Vector3(0.36, 0, 0)
-	elbow.set_meta("axis", 2)
-	elbow.set_meta("speed", 1.6)
-	elbow.set_meta("amount", 0.45)
-	elbow.add_to_group("swing")
-	arm.add_child(elbow)
-	var joint := MeshInstance3D.new()
-	var ball := SphereMesh.new()
-	ball.radius = 0.06
-	ball.height = 0.12
-	ball.material = material(glow, 5.0)
-	joint.mesh = ball
-	elbow.add_child(joint)
-	add_cylinder(elbow, 0.055, 0.3, Vector3(0.18, 0, 0), white, 0.0, 20).rotation.z = PI / 2
-	add_box(elbow, Vector3(0.2, 0.01, 0.06), Vector3(0.18, 0.055, 0), glow, 3.0)
-	add_box(elbow, Vector3(0.12, 0.05, 0.1), Vector3(0.38, 0, 0), white)
-	for i in 4:
-		var finger := Node3D.new()
-		finger.position = Vector3(0.44, 0, -0.04 + i * 0.027)
-		finger.set_meta("axis", 2)
-		finger.set_meta("speed", 3.0)
-		finger.set_meta("amount", 0.6)
-		finger.set_meta("phase", i * 0.3)
-		finger.add_to_group("swing")
-		elbow.add_child(finger)
-		add_box(finger, Vector3(0.08, 0.02, 0.02), Vector3(0.04, 0, 0), white)
-		add_box(finger, Vector3(0.012, 0.022, 0.022), Vector3(0.0, 0, 0), glow, 5.0)
-	add_light(elbow, Vector3(0, 0.15, 0.15), glow, 0.8, 1.2)
-	return arm
 
 
 ## A Kettle market stall: an awning, crates of fruit and lanterns. The counter is at (0, 0, 0)

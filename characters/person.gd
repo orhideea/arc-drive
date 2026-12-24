@@ -214,6 +214,9 @@ func rebuild() -> void:
 	add_hair()
 	for item in gear:
 		add_gear(item)
+	# After the clothes, so their sleeves can be taken off too.
+	if "prosthetic_arm" in gear:
+		add_prosthetic_arm(Color(1, 0.15, 0.6))
 	for piercing in piercings:
 		add_piercing(piercing)
 	set_up_animations()
@@ -308,6 +311,50 @@ static func region_at(p: Vector3, of_female: bool) -> int:
 	if p.y > edges.waist_height:
 		return REGION_TOP
 	return REGION_BOTTOM if p.y > edges.ankle_height else REGION_SHOE
+
+
+## A Helix prosthetic right arm from the shoulder to the fingertips: a thin dark frame with
+## white plates on it and fat joints lit in `glow`. It follows the body's own arm bones.
+func add_prosthetic_arm(glow: Color) -> void:
+	var metal := Color(0.1, 0.11, 0.13)
+	var white := Color(0.62, 0.66, 0.72)
+	for part: MeshInstance3D in skeleton.find_children("*", "MeshInstance3D", false, false):
+		var clothes: Material = part.material_override if part.material_override else part.get_surface_override_material(0)
+		if clothes is ShaderMaterial:
+			clothes.set_shader_parameter("no_right_arm", true)
+	var shoulder := rest_position("upperarm_r")
+	var elbow := rest_position("lowerarm_r")
+	var wrist := rest_position("hand_r")
+	attach("upperarm_r", sphere(0.085), metal, shoulder)
+	attach("upperarm_r", sphere(0.06), glow, shoulder + Vector3(-0.03, 0.02, 0.04), Vector3.ZERO, Vector3.ONE, true)
+	for limb: Array in [["upperarm_r", shoulder, elbow, 0.066], ["lowerarm_r", elbow, wrist, 0.056]]:
+		var from: Vector3 = limb[1]
+		var to: Vector3 = limb[2]
+		attach_limb(limb[0], from, to, 0.028, metal)
+		# Two pistons beside the bar, and a plate with a gap of bare frame at each end.
+		for side: float in [-0.042, 0.042]:
+			attach_limb(limb[0], from + Vector3(0, side, 0), to + Vector3(0, side, 0), 0.012, metal)
+		attach_limb(limb[0], from.lerp(to, 0.28), from.lerp(to, 0.72), limb[3], white)
+		attach_limb(limb[0], from.lerp(to, 0.47), from.lerp(to, 0.53), limb[3] + 0.006, glow, true)
+	attach("lowerarm_r", sphere(0.058), glow, elbow, Vector3.ZERO, Vector3.ONE, true)
+	attach("hand_r", sphere(0.036), glow, wrist, Vector3.ZERO, Vector3.ONE, true)
+	attach_limb("hand_r", wrist, wrist.lerp(rest_position("middle_01_r"), 0.95), 0.034, metal)
+	for finger in ["thumb", "index", "middle", "ring", "pinky"]:
+		for joint in [1, 2]:
+			var bone := "%s_0%d_r" % [finger, joint]
+			attach_limb(bone, rest_position(bone), rest_position("%s_0%d_r" % [finger, joint + 1]), 0.014, metal if joint == 1 else white)
+			attach(bone, sphere(0.015), glow, rest_position(bone), Vector3.ZERO, Vector3.ONE, true)
+
+
+## Where a bone sits on the body standing straight, in the body's own space.
+func rest_position(bone_name: String) -> Vector3:
+	return (skeleton.transform * skeleton.get_bone_global_rest(skeleton.find_bone(bone_name))).origin
+
+
+## A rod on a bone, from one point of the standing body to another.
+func attach_limb(bone_name: String, from: Vector3, to: Vector3, radius: float, color: Color, glow := false) -> void:
+	var turn := Basis(Quaternion(Vector3.UP, (to - from).normalized())).get_euler()
+	attach(bone_name, cylinder(radius, from.distance_to(to)), color, (from + to) / 2.0, turn, Vector3.ONE, glow)
 
 
 ## Puts a mesh on a bone. The position and turn are given in the body's own space
@@ -513,11 +560,6 @@ func add_gear(item: String) -> void:
 			attach("Head", box(Vector3(0.22, 0.03, 0.04)), Color(0.1, 0.1, 0.12), Vector3(0, eye_height + 0.12, 0.0))
 			attach("Head", box(Vector3(0.03, 0.08, 0.08)), Color(0.1, 0.1, 0.12), Vector3(0.11, eye_height - 0.02, 0.0))
 			attach("Head", box(Vector3(0.012, 0.012, 0.12)), Color(0.1, 0.1, 0.12), Vector3(0.09, eye_height - 0.08, 0.05))
-		"prosthetic_arm":
-			# A Helix prosthetic: clean white plates with red-magenta joint lights.
-			attach("lowerarm_r", cylinder(0.055, 0.28), Color(0.95, 0.95, 0.97), Vector3(-0.6, 1.44, -0.07), Vector3(0, 0, PI / 2))
-			attach("lowerarm_r", sphere(0.04), Color(1, 0.15, 0.6), Vector3(-0.45, 1.44, -0.07), Vector3.ZERO, Vector3.ONE, true)
-			attach("hand_r", sphere(0.025), Color(1, 0.15, 0.6), Vector3(-0.76, 1.44, -0.07), Vector3.ZERO, Vector3.ONE, true)
 		"chest_plate":
 			# A Warden robot's armoured chest, with its Helix cell glowing in the middle.
 			attach("spine_03", box(Vector3(0.36, 0.3, 0.12)), top_color.lightened(0.1), Vector3(0, 1.32, 0.09))
