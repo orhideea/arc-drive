@@ -854,6 +854,8 @@ func buy_rig_part(id: String) -> bool:
 
 func fit_rig_part(id: String) -> void:
 	rig[RigStats.PARTS[id].slot] = id
+	if RigStats.PARTS[id].slot.begins_with("aug_") and id != RigStats.standard(RigStats.PARTS[id].slot):
+		set_flag("fitted_augment")
 	save_game()
 
 

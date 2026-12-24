@@ -109,6 +109,8 @@ func make_controls() -> Control:
 	column.add_child(note)
 
 	for slot: String in RigStats.SLOTS[kind]:
+		if slot.begins_with("aug_") and not Game.has_flag("has_augments"):
+			continue
 		var title := make_label(RigStats.SLOT_LABELS[slot], SMALL_TEXT_SIZE)
 		title.modulate = Color(1, 0.75, 0.3)
 		column.add_child(title)

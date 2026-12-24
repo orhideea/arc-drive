@@ -4,7 +4,7 @@ extends RefCounted
 ## so what the garage says is what happens in the ring.
 
 const SLOTS := {
-	"suit": ["plating", "arms", "cooling", "legs"],
+	"suit": ["plating", "arms", "cooling", "legs", "aug_arm", "aug_legs", "aug_spine", "aug_eyes"],
 	"drone": ["frame", "weapon", "battery", "thrusters"],
 }
 const SLOT_LABELS := {
@@ -12,6 +12,10 @@ const SLOT_LABELS := {
 	"arms": "ARMS  -  light and heavy damage",
 	"cooling": "COOLING  -  heat",
 	"legs": "LEGS  -  speed and dodge",
+	"aug_arm": "AUGMENT: ARM",
+	"aug_legs": "AUGMENT: LEGS",
+	"aug_spine": "AUGMENT: SPINE",
+	"aug_eyes": "AUGMENT: EYES",
 	"frame": "FRAME  -  armour against speed",
 	"weapon": "WEAPON  -  bolt damage and fire rate",
 	"battery": "BATTERY / SHIELD",
@@ -70,6 +74,20 @@ const PARTS := {
 	"thruster_boots": {"slot": "legs", "name": "Thruster Boots", "price": 1900,
 			"add": {"dodge": 1.2, "dodge_wait": -0.15, "weight": 8.0},
 			"text": "A kick of gas: longer dodges, more often."},
+
+	# Marr's augments, shown once Jax has them. The fights read which are fitted.
+	"no_arm": {"slot": "aug_arm", "name": "Empty", "price": 0, "add": {}, "text": "Jax's own arm."},
+	"volt_fist": {"slot": "aug_arm", "name": "Volt Fist", "price": 0, "add": {},
+			"text": "Heavy attacks chain lightning to anyone close. It tingles. Marr says that's normal."},
+	"no_legs": {"slot": "aug_legs", "name": "Empty", "price": 0, "add": {}, "text": "Jax's own legs."},
+	"spring_servos": {"slot": "aug_legs", "name": "Spring Servos", "price": 0, "add": {"dodge": 1.2},
+			"text": "Jump again in mid-air, and dodge further. Jax keeps falling up stairs."},
+	"no_spine": {"slot": "aug_spine", "name": "Empty", "price": 0, "add": {}, "text": "Jax's own spine."},
+	"frost_spine": {"slot": "aug_spine", "name": "Frost Spine", "price": 0, "add": {},
+			"text": "Heat drains faster after a dodge. A cold line down your back, always."},
+	"no_eyes": {"slot": "aug_eyes", "name": "Empty", "price": 0, "add": {}, "text": "Jax's own eyes."},
+	"weakness_lens": {"slot": "aug_eyes", "name": "Weakness Lens", "price": 0, "add": {},
+			"text": "Longer to parry, and the ring turns amber before an enemy swings. Everything has a seam."},
 
 	"scout_frame": {"slot": "frame", "name": "Scout Frame", "price": 0, "add": {},
 			"text": "A plain league frame."},

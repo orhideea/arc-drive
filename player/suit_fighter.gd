@@ -40,6 +40,11 @@ var time_since_hit := 0.0
 ## Damage taken is multiplied by this. Lowered if the player keeps losing.
 var damage_taken_scale := 1.0
 var lock_on_marker: MeshInstance3D
+## Marr's augments fitted to Jax (never to the Pit robot), from rig_stats.gd.
+var augments: Array[String] = []
+var double_jumped := false
+var was_airborne := false
+var was_dodging := false
 
 @onready var player: Player = get_parent()
 
@@ -62,6 +67,9 @@ func _ready() -> void:
 	player.dodge_speed = stats.dodge / player.dodge_duration
 	player.dodge_cooldown = stats.dodge_wait
 	RigStats.paint_suit(player.get_node("Model"), Game.suit_design, Game.rig)
+	if player.get_node("Model").scene_file_path.ends_with("jax_suit.tscn"):
+		for slot: String in ["aug_arm", "aug_legs", "aug_spine", "aug_eyes"]:
+			augments.append(Game.rig.get(slot, RigStats.standard(slot)))
 	# A bruise lasts one fight. The Pit robot uses this script too, but can't be bruised.
 	if Game.bruised and player.get_node("Model").scene_file_path.ends_with("jax_suit.tscn"):
 		max_health *= Game.BRUISED_HEALTH
@@ -78,6 +86,7 @@ func _physics_process(delta: float) -> void:
 	if alive and time_since_hit > REGEN_DELAY and health < max_health:
 		heal(REGEN_PER_SECOND * delta)
 	update_lock_on(delta)
+	update_augments()
 	if overheated_time > 0.0:
 		overheated_time -= delta
 		player.can_move = overheated_time <= 0.0
@@ -93,10 +102,26 @@ func _physics_process(delta: float) -> void:
 	elif Input.is_action_just_pressed("attack_heavy"):
 		attack(true)
 	elif Input.is_action_just_pressed("parry"):
-		parry_time = PARRY_WINDOW
+		parry_time = PARRY_WINDOW * (1.5 if "weakness_lens" in augments else 1.0)
 		player.model.play_action("Sword_Block", 0.05, 1.6)
 	elif Input.is_action_just_pressed("grab"):
 		grab()
+
+
+## Spring Servos' second jump, and the Frost Spine shedding heat on a dodge.
+func update_augments() -> void:
+	if player.is_on_floor():
+		double_jumped = false
+	# Only in the air already, so the press that leaves the ground isn't counted twice.
+	elif was_airborne and "spring_servos" in augments and not double_jumped and player.can_move and Input.is_action_just_pressed("jump"):
+		double_jumped = true
+		player.velocity.y = player.jump_velocity
+		player.model.play_action("DoubleJump", 0.05, 1.5)
+	was_airborne = not player.is_on_floor()
+	if "frost_spine" in augments and player.is_dodging() and not was_dodging and heat > 0.0:
+		heat = maxf(0.0, heat - 25.0)
+		heat_changed.emit(heat_percent(), overheated_time > 0.0)
+	was_dodging = player.is_dodging()
 
 
 ## Turns the suit towards the nearest enemy while Jax isn't walking somewhere,
@@ -107,6 +132,8 @@ func update_lock_on(delta: float) -> void:
 	if not target:
 		return
 	lock_on_marker.global_position = target.global_position + Vector3(0, 0.05, 0)
+	var swinging := "weakness_lens" in augments and target.state == "windup"
+	(lock_on_marker.mesh as TorusMesh).material.albedo_color = Color(1, 0.7, 0.1) if swinging else Color(0, 0.9, 1)
 	var walking := Input.get_vector("move_left", "move_right", "move_forward", "move_back") != Vector2.ZERO
 	if alive and not walking and not player.is_dodging():
 		player.face_towards(target.global_position - player.global_position, delta)
@@ -149,9 +176,18 @@ func hit_in_front(amount: float, heavy: bool, reach: float) -> bool:
 		if offset.length() <= reach and player.get_facing().dot(offset.normalized()) > 0.3:
 			enemy.take_hit(amount, heavy)
 			hit_any = true
+			if heavy and "volt_fist" in augments:
+				chain_lightning(enemy, amount * 0.5)
 			if enemy.is_staggered() and enemy.kind != "vey":
 				Messages.show_tip("fight_grab", "Press [E] to grab a staggered enemy.")
 	return hit_any
+
+
+## The Volt Fist: a heavy blow jumps on to anyone standing near the one it hit.
+func chain_lightning(from: Enemy, amount: float) -> void:
+	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
+		if enemy != from and enemy.state != "dead" and enemy.global_position.distance_to(from.global_position) < 4.0:
+			enemy.take_hit(amount, false)
 
 
 func grab() -> void:

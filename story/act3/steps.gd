@@ -109,6 +109,17 @@ const STEPS := [
 		"rook_away_unless": "arm_built", "use": "Finish the new arm",
 		"goals": [["arm_built", "Garage/Vice", "Finish the new arm at the workbench.", "KESTREL: Mercy offered a Helix arm for free. That is what worries me."]],
 	},
-	{"kind": "cutscene", "id": "a3_end"},
+	{"kind": "cutscene", "id": "a3_end", "sets": "has_augments"},
+	{
+		"kind": "explore", "id": "augments", "title": "AUGMENTS", "done_flag": "fitted_augment",
+		"goals": [["fitted_augment", "Garage/CarOnLift", "Fit your first augment: the car's parts screen, SUIT tab.", "KESTREL: Four slots now. Arm, Legs, Spine, Eyes. They fit like car parts."]],
+		"greeting": [
+			"KESTREL: You have four augment slots now. Arm, Legs, Spine, Eyes. They fit like car parts.",
+			"KESTREL: Arm: your heavy attacks chain lightning. Legs: double jump and a longer dodge. Spine: you cool down faster after dodging. Eyes: you get longer to parry, and you can see the swing coming.",
+			"JAX: Kes, are you okay?",
+			"KESTREL: You were dead for forty seconds. I counted every one. Ask me again in a week.",
+		],
+		"rook": ["ROOK: Marr gave you upgrades. I got a new arm. We're a matching set."],
+	},
 	{"kind": "credits"},
 ]
