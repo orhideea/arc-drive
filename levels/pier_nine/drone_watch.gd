@@ -135,7 +135,9 @@ func _physics_process(delta: float) -> void:
 		seen = seen or sees(drone, player.global_position)
 	if not player.can_move or Messages.in_conversation:
 		seen = false
-	alert = clampf(alert + (ALERT_PER_SECOND if seen else -CALM_PER_SECOND) * delta, 0.0, 1.0)
+	# With the Ward Sigil etched on, drones lose track of Jax faster.
+	var calm := CALM_PER_SECOND * (1.6 if Game.has_flag("etch_ward") else 1.0)
+	alert = clampf(alert + (ALERT_PER_SECOND if seen else -calm) * delta, 0.0, 1.0)
 	meter.value = alert
 	meter.visible = alert > 0.0
 	meter_label.visible = alert > 0.0

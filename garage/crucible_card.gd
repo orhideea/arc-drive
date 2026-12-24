@@ -15,6 +15,11 @@ const ELEMENTS := {
 	"volt": ["VOLT", "Lightning and tricks", Color(0.7, 0.4, 1)],
 	"iron": ["IRON", "Weight and armour", Color(0.6, 0.6, 0.62)],
 }
+## The sigils that can be etched, by the flag that remembers which one is on.
+const SIGILS := {
+	"etch_purge": ["PURGE SIGIL", "Hits burn corrupt Flux"],
+	"etch_ward": ["WARD SIGIL", "Drones lose track of you faster"],
+}
 ## How fast the heat rises while the button is held, as a share of the bar per second.
 const HEAT_SPEED := 0.4
 const BAND_WIDTH := 0.1
@@ -59,7 +64,32 @@ func show_parts() -> void:
 			any = true
 	if not any:
 		add_text("None of your parts will take an element yet.", 18, Color(1, 1, 1, 0.6))
+	# Etching comes after the Sealed Forge, with the first sigil.
+	if Game.owned_parts.has("purge_sigil"):
+		add_button("Etch a sigil onto the suit armour", show_etching)
 	add_text("Esc to leave.", 16, Color(1, 1, 1, 0.5))
+
+
+## A sigil tells the armour's metal what to do. The suit holds one at a time.
+func show_etching() -> void:
+	clear_rows()
+	add_text("SIGIL ETCHING", 34, Color(1, 0.75, 0.3))
+	add_text("Suit armour holds one sigil.", 20)
+	for flag: String in SIGILS:
+		var fitted := "  ·  ETCHED" if Game.has_flag(flag) else ""
+		add_button("%s  ·  %s%s" % [SIGILS[flag][0], SIGILS[flag][1], fitted], etch.bind(flag))
+	add_button("Back", show_parts)
+	if not Game.has_flag("etch_purge") and not Game.has_flag("etch_ward"):
+		Messages.say("MARR: The Crucible puts an element into metal. A sigil tells that metal what to do with it. One sigil per part. Choose well.")
+		Messages.say("KESTREL: Purge on your armour means every hit burns corrupt Flux. Ward makes drones lose you faster.")
+
+
+func etch(flag: String) -> void:
+	for other: String in SIGILS:
+		Game.flags.erase(other)
+	Game.set_flag(flag)
+	Sound.play("pickup", -4.0)
+	show_etching()
 
 
 func pick_part(id: String) -> void:

@@ -169,6 +169,9 @@ func attack(heavy: bool) -> void:
 ## Damages every enemy in front of Jax within reach. Returns true if anything was hit.
 func hit_in_front(amount: float, heavy: bool, reach: float) -> bool:
 	var hit_any := false
+	# The Purge Sigil etched on the armour.
+	if Game.has_flag("etch_purge") and not augments.is_empty():
+		amount *= 1.2
 	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
 		if enemy.state == "dead":
 			continue
