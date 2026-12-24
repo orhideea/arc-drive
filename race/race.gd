@@ -8,6 +8,8 @@ extends Node
 signal started
 
 const CarStats := preload("res://vehicles/car/car_stats.gd")
+const BikeLook := preload("res://vehicles/bike/bike_look.gd")
+const RailLesson := preload("res://vehicles/bike/rail_lesson.gd")
 
 @export var race_line: Path3D
 @export var cars: Node3D
@@ -82,15 +84,24 @@ func _ready() -> void:
 			car.apply_design(Game.car_design)
 		else:
 			car.engine_power *= rival_skill * Game.difficulty().rival_power
+		# After the garage design, which would show the car's wing again.
+		if step.get("bike", false):
+			car.add_child(BikeLook.new())
 	if step.get("ramming", false):
 		for racer in racers:
 			if racer != player_racer:
 				racer.car.get_node("RivalDriver").ram_target = player_racer.car
 
+	if step.has("practice"):
+		var lesson := RailLesson.new()
+		lesson.race = self
+		add_child(lesson)
 	hud.continue_pressed.connect(_on_continue_pressed)
 	hud.retry_pressed.connect(get_tree().reload_current_scene)
 	hud.get_node("TrackMap").setup.call_deferred(self)
 	ControlsCard.show_once(self, "controls_driving", "DRIVING", ["driving", "general"])
+	if step.get("bike", false):
+		Messages.show_tip("hover_bike", "Bikes lean into corners. [A] [D] to lean, [Space] to hop across to the next rail.")
 
 
 func _physics_process(delta: float) -> void:
@@ -408,6 +419,12 @@ func finish_race() -> void:
 	if step.has("trial"):
 		finish_trial()
 		return
+	if step.has("practice"):
+		Game.set_flag("rail_practice_done")
+		say_lines(["DEX: Not bad, Kettle Street. The dinner bet's still on. Loser pays, winner picks.",
+				"JAX: You're going to pick something expensive.", "DEX: Oh, I'm going to pick something so expensive."])
+		hud.show_results("PRACTICE RAIL DONE", "")
+		return
 
 	var standings := get_standings()
 	var place := standings.find(player_racer) + 1
@@ -472,7 +489,9 @@ func say_result(place: int) -> void:
 
 
 func _on_continue_pressed() -> void:
-	if step.has("trial"):
+	if step.has("practice"):
+		Game.end_practice()
+	elif step.has("trial"):
 		Loading.go_to(Game.MAIN_MENU)
 	elif step.kind == "race":
 		Game.complete_step()

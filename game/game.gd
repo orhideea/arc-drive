@@ -119,7 +119,7 @@ const ACTS_1_AND_2 := [
 	},
 	{
 		"kind": "race", "id": "sky_lanes", "lead_in": "a2_lead_sky", "laps": 2, "rival_skill": 1.0, "rigged": false,
-		"venue": "sky_lanes", "win_place": 3, "look": "sky", "crash": {"car": "Dex", "lap": 2, "flag": "helped_dex"},
+		"venue": "sky_lanes", "win_place": 3, "look": "sky", "bike": true, "crash": {"car": "Dex", "lap": 2, "flag": "helped_dex"},
 		"title": "SKY LANES CLASSIC",
 		"subtitle": "Mag-rails across the top of the tunnel  ·  2 laps",
 		"body": "The first sanctioned race of the season, 300 metres above the Kettle's rooftops. Dex Varga is back and bet you a dinner he beats you.",
@@ -670,6 +670,22 @@ func start_trial(track: String) -> void:
 	objective = "Time trial: %s. Set your best lap." % TRACKS[track]
 	why = ""
 	Loading.go_to(RACE)
+
+
+## A lap with Dex on the Sky Lanes practice rail, then back to the start platform.
+func start_practice() -> void:
+	side_bout = {}
+	trial = {"kind": "race", "practice": true, "id": "rail_practice", "look": "sky", "bike": true,
+			"laps": 1, "rival_skill": 1.0, "rivals": [], "rigged": false}
+	objective = "Practice rail with Dex."
+	why = ""
+	Loading.go_to(RACE)
+
+
+func end_practice() -> void:
+	trial = {}
+	var place: Dictionary = StoryData.load_file("places.json")["sky_lanes"]
+	go_to_place("sky_lanes", place.name, place.subtitle)
 
 
 static func trial_medal(lap_time: float, track_length: float) -> int:

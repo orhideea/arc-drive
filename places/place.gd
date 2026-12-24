@@ -582,9 +582,31 @@ func _on_black_market() -> void:
 func _on_race() -> void:
 	var step: Dictionary = Game.current_step()
 	if step.kind == "race" and step.get("venue", "pit_lane") == Game.place_id:
-		Game.start_event()
+		if step.get("id") == "sky_lanes" and not Game.has_flag("rail_practice_done"):
+			offer_practice()
+		else:
+			Game.start_event()
 	else:
 		Messages.say(data.race_at.get("not_now", "ROOK: No race tonight, Spark."))
+
+
+## Dex offers the practice rail before the first Sky Lanes race.
+func offer_practice() -> void:
+	player.can_move = false
+	var card := ChoiceCard.new()
+	card.add_text("DEX", 34, Color(0.35, 1, 0.5))
+	card.add_text("First time on a bike? Come on, practice rail. I'll show you before the real thing.", 20)
+	card.add_choice("practice", "PRACTICE RAIL WITH DEX")
+	card.add_choice("race", "I'VE GOT IT  -  RACE")
+	add_child(card)
+	match await card.chosen:
+		"practice":
+			Game.start_practice()
+		"race":
+			Game.set_flag("rail_practice_done")
+			Game.start_event()
+		_:
+			player.can_move = true
 
 
 ## Goes back to Kettle Street, or on to the place the exit leads to, once any flag it

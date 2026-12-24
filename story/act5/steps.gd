@@ -69,7 +69,7 @@ const STEPS := [
 	},
 	{
 		"kind": "race", "id": "the_edge", "only_if": "route_edge", "laps": 1, "rival_skill": 1.0, "rigged": false,
-		"look": "sky", "venue": "globe_edge", "rivals": [], "start_now": true, "sets": "any_route",
+		"look": "sky", "bike": true, "venue": "globe_edge", "rivals": [], "start_now": true, "sets": "any_route",
 		"title": "THE EDGE",
 		"subtitle": "The Sky Lanes, past the end of the map  ·  1 lap",
 		"body": "The road builds itself in front of you, slower and slower. Don't slow down.",

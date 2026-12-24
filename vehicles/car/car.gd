@@ -71,6 +71,8 @@ var cornering := 1.0
 var in_slipstream := false
 ## Added to the player's steering while Overclock has hold of the car, from -1 to 1.
 var hack_pull := 0.0
+## True while the car is dressed as a hover bike (see bike_look.gd).
+var is_bike := false
 ## The engine's hum, started by the race. Its pitch rises with speed.
 var engine_sound: AudioStreamPlayer3D
 
@@ -186,7 +188,7 @@ func start_engine_sound() -> void:
 func read_player_input() -> void:
 	throttle = Input.get_axis("brake", "accelerate")
 	steer_input = clampf(Input.get_axis("steer_right", "steer_left") + hack_pull, -1.0, 1.0)
-	handbrake = Input.is_action_pressed("handbrake")
+	handbrake = Input.is_action_pressed("handbrake") and not is_bike
 	wants_boost = Input.is_action_pressed("boost")
 
 
