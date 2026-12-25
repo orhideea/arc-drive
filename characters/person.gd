@@ -164,6 +164,9 @@ const EDGES := {
 @export var bring_chair := true
 
 static var painted_meshes := {}
+## The body and hair models already loaded, by path. Holding on to them means they are read
+## from disk once, not again for every person, which made streets take seconds to open.
+static var models := {}
 static var animation_libraries: Array[AnimationLibrary] = []
 
 var body: Node3D
@@ -204,7 +207,7 @@ func rebuild() -> void:
 		return
 	if body:
 		body.free()
-	body = load(FEMALE_BODY if female else MALE_BODY).instantiate()
+	body = load_model(FEMALE_BODY if female else MALE_BODY).instantiate()
 	# The body faces +Z; turn it so the person faces -Z like everything else in the game.
 	body.rotation.y = PI
 	add_child(body)
@@ -220,6 +223,12 @@ func rebuild() -> void:
 	for piercing in piercings:
 		add_piercing(piercing)
 	set_up_animations()
+
+
+static func load_model(path: String) -> PackedScene:
+	if not models.has(path):
+		models[path] = load(path)
+	return models[path]
 
 
 func dress() -> void:
@@ -446,7 +455,7 @@ func add_hair_model(model_name: String) -> void:
 	var attachment := BoneAttachment3D.new()
 	attachment.bone_idx = bone
 	skeleton.add_child(attachment)
-	var model: Node3D = load(HAIR_FOLDER % model_name).instantiate()
+	var model: Node3D = load_model(HAIR_FOLDER % model_name).instantiate()
 	var bone_on_body := skeleton.transform * skeleton.get_bone_global_rest(bone)
 	model.transform = bone_on_body.affine_inverse() * Transform3D(Basis.IDENTITY, offset) * model.transform
 	attachment.add_child(model)
