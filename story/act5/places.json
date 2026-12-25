@@ -73,6 +73,7 @@
    }
   ],
   "props": [
+   {"kind": "snowglobe", "size": 0.12, "at": [18.5, 0, -10]},
    {
     "box": [
      36,
@@ -510,6 +511,7 @@
     ]
    },
    {
+    "after_flag": "hex_purged",
     "flag": "corin_awake",
     "at": [
      8,
@@ -721,6 +723,7 @@
    }
   ],
   "props": [
+   {"kind": "snowglobe", "size": 0.12, "at": [-11, 0, -14]},
    {
     "grid": [
      1.2,
@@ -1065,6 +1068,7 @@
    }
   ],
   "props": [
+   {"kind": "snowglobe", "size": 0.12, "at": [12.4, 0, -12.4]},
    {
     "box": [
      16,
@@ -1575,6 +1579,7 @@
    }
   ],
   "props": [
+   {"kind": "snowglobe", "size": 0.12, "at": [-4.4, 0, -5.4]},
    {
     "box": [
      1,
@@ -1833,6 +1838,7 @@
    }
   ],
   "props": [
+   {"kind": "snowglobe", "size": 0.12, "at": [8.2, 0, -8.2]},
    {
     "box": [
      3,

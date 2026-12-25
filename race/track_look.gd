@@ -115,6 +115,9 @@ static func make_sim(circuit: Node3D, dressing: Node3D) -> void:
 	environment.glow_intensity = 0.4
 	environment.fog_light_color = Color(0.7, 0.8, 1)
 	environment.fog_density = 0.002
+	# The sky stays a clean blue: nothing hangs in the air of the Globe.
+	environment.fog_sky_affect = 0.0
+	environment.volumetric_fog_enabled = false
 	circuit.get_node("WorldEnvironment").environment = environment
 	var sun := DirectionalLight3D.new()
 	sun.light_color = Color(1, 0.95, 0.85)
