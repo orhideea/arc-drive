@@ -2019,7 +2019,7 @@
     "size": 0.004,
     "color": "#c8c0a8"
    },
-   {"text": "Goal: zero traffic deaths.\nYear 1: 41 -> 3.\n\nIt isn't broken. It's poisoned.", "at": [-7.85, 1.7, -2], "size": 0.004, "color": "#202830", "yaw": 90, "frame": false}
+   {"text": "Goal: zero traffic deaths.\nYear 1: 41 -> 3.\n\nIt isn't broken. It's poisoned.", "at": [-7.85, 1.7, -2], "size": 0.0022, "color": "#202830", "yaw": 90, "frame": false}
   ],
   "people": [
    {
