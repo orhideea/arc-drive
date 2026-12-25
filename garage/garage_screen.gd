@@ -8,6 +8,11 @@ const RigPanel := preload("res://garage/rig_panel.gd")
 ## The header's tabs, and the flag that brings each one: the suit once Jax has seen it,
 ## the drone once the Pit's cups are open.
 const TABS := {"car": "", "suit": "seen_mark_one", "drone": "bought_frame"}
+## A line of advice for some story steps.
+const HINTS := {
+	"qualifier": "Welcome to the garage. Click a slot on the left to see the parts you own.",
+	"grand_prix": "Overclock will try to hack the car. Parts with SHIELDING keep it out.",
+}
 const SLOTS := ["core", "frame", "drive", "bike_drive", "armor", "module"]
 const SLOT_LABELS := {
 	"core": "CORE  -  power and Flux type",
@@ -151,10 +156,8 @@ func open() -> void:
 	# Hover bikes come with the Sky Lanes in Act 2.
 	slot_buttons.get_child(SLOTS.find("bike_drive")).visible = Game.has_flag("bought_frame")
 	select_tab("car")
-	if step.id == "qualifier":
-		Messages.show_tip("garage_open", "Welcome to the garage. Click a slot on the left to see the parts you own.")
-	elif step.id == "grand_prix":
-		Messages.show_tip("garage_shielding", "Overclock will try to hack the car. Parts with SHIELDING keep it out.")
+	# Written in the heading, where it covers nothing.
+	%Hint.text = HINTS.get(step.id, "")
 
 
 func close() -> void:
