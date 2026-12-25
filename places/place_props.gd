@@ -261,12 +261,18 @@ static func track_map() -> Node3D:
 	return result
 
 
+## The statue's stone. Kept for good: freed along with the statue, it went before the
+## figure's meshes did, and the engine printed errors on leaving the cemetery.
+static var stone: StandardMaterial3D
+
+
 ## A stone alchemist on a plinth, holding a crucible, with a sigil chalked on the base.
 static func statue() -> Node3D:
 	var result := Node3D.new()
-	var stone := StandardMaterial3D.new()
-	stone.albedo_color = Color(0.3, 0.33, 0.3)
-	stone.roughness = 0.9
+	if not stone:
+		stone = StandardMaterial3D.new()
+		stone.albedo_color = Color(0.3, 0.33, 0.3)
+		stone.roughness = 0.9
 	var plinth := box(result, Vector3(1.0, 0.8, 1.0), Vector3(0, 0.4, 0), Color.WHITE)
 	plinth.material_override = stone
 	var figure: Person = PERSON.instantiate()
@@ -276,6 +282,8 @@ static func statue() -> Node3D:
 	figure.ready.connect(func() -> void:
 		for mesh: MeshInstance3D in figure.find_children("*", "MeshInstance3D", true, false):
 			mesh.material_override = stone
+			for surface in mesh.mesh.get_surface_count():
+				mesh.set_surface_override_material(surface, stone)
 		for player: AnimationPlayer in figure.find_children("*", "AnimationPlayer", true, false):
 			player.speed_scale = 0.0)
 	result.add_child(figure)
