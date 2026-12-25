@@ -608,8 +608,17 @@ func add_hanging_lamp(top: Vector3, color: Color, drop: float) -> void:
 
 func add_plant(at: Vector3) -> void:
 	solid_drum(at, Surfaces.tinted(Surfaces.CONCRETE, Color(0.35, 0.3, 0.28)), 0.25, 0.5)
-	var leaves := sphere(0.45, at + Vector3(0, 0.9, 0), paint(Color(0.15, 0.35, 0.15)))
-	leaves.scale = Vector3(1, 1.3, 1)
+	var leaf := SphereMesh.new()
+	leaf.radius = 0.09
+	leaf.height = 0.18
+	var leaves: Array[Transform3D] = []
+	for i in 40:
+		var turn := i * 2.4
+		var up := i / 40.0
+		var spread := 0.32 * sin(PI * (0.15 + up * 0.8))
+		var flat := Basis.from_euler(Vector3(0.6 * sin(turn), turn, 0.4)).scaled(Vector3(1.0, 0.25, 1.8))
+		leaves.append(Transform3D(flat, at + Vector3(cos(turn) * spread, 0.55 + up * 0.85, sin(turn) * spread)))
+	repeats(leaf, paint(Color(0.15, 0.4, 0.17)), leaves)
 
 
 # ---------- Placing things ----------

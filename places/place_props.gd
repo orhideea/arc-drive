@@ -34,6 +34,26 @@ static func make(info: Dictionary) -> Node3D:
 			result = calendar()
 		"photo":
 			result = photo()
+		"shelves":
+			result = shelves()
+		"guild_pipes":
+			result = guild_pipes()
+		"implant_bin":
+			result = implant_bin()
+		"chalk_arrow":
+			result = chalk_arrow()
+		"noodle_boat":
+			result = noodle_boat()
+		"cash_box":
+			result = cash_box()
+		"stairs":
+			result = stairs()
+		"wanted_board":
+			result = wanted_board()
+		"coffee_machine":
+			result = coffee_machine()
+		"glass":
+			result = glass(info)
 	result.position = Vector3(info.at[0], info.at[1], info.at[2])
 	result.rotation.y = deg_to_rad(info.get("yaw", 0.0))
 	return result
@@ -269,6 +289,184 @@ static func broom_drill() -> Node3D:
 	box(arm, Vector3(0.05, 0.05, 1.5), Vector3(0, 0, 0.75), Color(0.6, 0.4, 0.2))
 	box(arm, Vector3(0.55, 0.1, 0.14), Vector3(0, 0, 1.52), Color(0.75, 0.15, 0.1))
 	box(arm, Vector3(0.52, 0.22, 0.1), Vector3(0, -0.15, 1.52), Color(0.85, 0.7, 0.35))
+	return result
+
+
+## A market trader's back shelves, full of parts in boxes.
+static func shelves() -> Node3D:
+	var result := Node3D.new()
+	var wood := Color(0.36, 0.24, 0.14)
+	for x: float in [-1.6, 0.0, 1.6]:
+		box(result, Vector3(0.1, 2.6, 0.5), Vector3(x, 1.3, 0), wood)
+	var goods := [Color(0.75, 0.55, 0.2), Color(0.5, 0.55, 0.62), Color(0.15, 0.55, 0.6), Color(0.65, 0.18, 0.2)]
+	for row in 4:
+		box(result, Vector3(3.3, 0.06, 0.55), Vector3(0, 0.25 + row * 0.72, 0), wood)
+		for i in 7:
+			var tall := 0.18 + ((i * 3 + row) % 4) * 0.09
+			box(result, Vector3(0.3, tall, 0.3), Vector3(-1.35 + i * 0.45, 0.28 + row * 0.72 + tall / 2.0, 0.05), goods[(i + row * 2) % goods.size()], 0.1)
+	return result
+
+
+## Old Foundry brass pipes up the wall, their Guild sigils still glowing.
+static func guild_pipes() -> Node3D:
+	var result := Node3D.new()
+	var brass := Color(0.72, 0.52, 0.2)
+	for x: float in [-0.7, 0.0, 0.7]:
+		PROPS.add_cylinder(result, 0.16, 3.6, Vector3(x, 1.8, 0), brass)
+		for y: float in [0.5, 1.9, 3.2]:
+			PROPS.add_cylinder(result, 0.21, 0.12, Vector3(x, y, 0), brass.darkened(0.35))
+	var across := PROPS.add_cylinder(result, 0.11, 1.8, Vector3(0, 2.6, 0.12), brass)
+	across.rotation.z = PI / 2
+	for x: float in [-0.35, 0.35]:
+		var sigil := PROPS.sigil(0.17, Color(1, 0.7, 0.2))
+		sigil.position = Vector3(x, 1.4, 0.18)
+		result.add_child(sigil)
+	return result
+
+
+## A bin of second-hand Helix arms, their red lights still blinking.
+static func implant_bin() -> Node3D:
+	var result := Node3D.new()
+	var steel := Color(0.3, 0.32, 0.36)
+	box(result, Vector3(0.9, 0.6, 0.6), Vector3(0, 0.3, 0), steel)
+	box(result, Vector3(0.95, 0.08, 0.65), Vector3(0, 0.62, 0), steel.darkened(0.3))
+	for i in 5:
+		var arm := Node3D.new()
+		arm.position = Vector3(-0.3 + i * 0.15, 0.7, (i % 2) * 0.2 - 0.1)
+		arm.rotation = Vector3(0.3 * (i % 3) - 0.3, i * 0.7, 0.35 * (i - 2))
+		result.add_child(arm)
+		box(arm, Vector3(0.1, 0.4, 0.1), Vector3(0, 0.15, 0), Color(0.82, 0.84, 0.9))
+		box(arm, Vector3(0.12, 0.05, 0.12), Vector3(0, 0.36, 0), Color(0.12, 0.12, 0.14))
+		box(arm, Vector3(0.09, 0.18, 0.09), Vector3(0, 0.47, 0), Color(0.7, 0.72, 0.8))
+		for finger: float in [-0.03, 0.0, 0.03]:
+			box(arm, Vector3(0.018, 0.1, 0.02), Vector3(finger, 0.61, 0), Color(0.25, 0.26, 0.3))
+		box(arm, Vector3(0.03, 0.03, 0.01), Vector3(0, 0.2, 0.056), Color(1, 0.05, 0.05), 4.0)
+	var lamp := PROPS.point_light(Color(1, 0.85, 0.8), 0.8, 2.5)
+	lamp.position = Vector3(0, 1.5, 0.5)
+	result.add_child(lamp)
+	return result
+
+
+## An arrow chalked on the wall, with a skull someone added.
+static func chalk_arrow() -> Node3D:
+	var result := Node3D.new()
+	var chalk := Color(0.92, 0.93, 0.88)
+	box(result, Vector3(1.1, 0.06, 0.01), Vector3.ZERO, chalk, 0.5)
+	box(result, Vector3(0.42, 0.06, 0.01), Vector3(0.43, 0.13, 0), chalk, 0.5, -40.0)
+	box(result, Vector3(0.42, 0.06, 0.01), Vector3(0.43, -0.13, 0), chalk, 0.5, 40.0)
+	box(result, Vector3(0.3, 0.26, 0.01), Vector3(-0.2, 0.42, 0), chalk, 0.5)
+	box(result, Vector3(0.18, 0.1, 0.01), Vector3(-0.2, 0.25, 0), chalk, 0.5)
+	for x: float in [-0.27, -0.13]:
+		box(result, Vector3(0.08, 0.08, 0.01), Vector3(x, 0.43, 0.01), Color(0.08, 0.06, 0.05))
+	for x: float in [-0.24, -0.2, -0.16]:
+		box(result, Vector3(0.012, 0.08, 0.01), Vector3(x, 0.24, 0.01), Color(0.08, 0.06, 0.05))
+	return result
+
+
+## A noodle stall in a rowing boat, floating in a puddle.
+static func noodle_boat() -> Node3D:
+	var result := Node3D.new()
+	var wood := Color(0.5, 0.3, 0.15)
+	box(result, Vector3(7.0, 0.01, 4.0), Vector3(0, 0.01, 0), Color(0.05, 0.2, 0.28), 0.5)
+	box(result, Vector3(2.6, 0.12, 1.1), Vector3(0, 0.1, 0), wood.darkened(0.3))
+	for side: float in [-1.0, 1.0]:
+		box(result, Vector3(2.6, 0.5, 0.1), Vector3(0, 0.38, side * 0.6), wood)
+		box(result, Vector3(2.6, 0.08, 0.14), Vector3(0, 0.65, side * 0.6), Color(0.8, 0.25, 0.2))
+		for end: float in [-1.0, 1.0]:
+			var bow := box(result, Vector3(0.95, 0.55, 0.1), Vector3(end * 1.63, 0.42, side * 0.31), wood)
+			bow.rotation.y = side * end * 0.68
+	for x: float in [-1.1, 1.1]:
+		box(result, Vector3(0.08, 1.8, 0.08), Vector3(x, 1.1, 0), wood)
+	box(result, Vector3(2.7, 0.07, 1.5), Vector3(0, 2.0, 0), Color(0.75, 0.18, 0.18))
+	var pot := Vector3(0.55, 0.75, 0.2)
+	PROPS.add_cylinder(result, 0.28, 0.4, pot, Color(0.6, 0.62, 0.66))
+	PROPS.add_puffs(result, pot + Vector3(0, 0.3, 0), Vector3(0.08, 0.02, 0.08), 6, PROPS.puff(Color(0.8, 0.8, 0.85), 0.0),
+			0.14, 0.18, 2.0, Color(1, 1, 1, 0.3))
+	for x: float in [-0.75, -0.4, -0.05]:
+		PROPS.add_cylinder(result, 0.12, 0.09, Vector3(x, 0.74, 0.55), Color(0.92, 0.9, 0.82))
+	for x: float in [-0.9, 0.9]:
+		PROPS.add_cylinder(result, 0.13, 0.28, Vector3(x, 1.75, 0.7), Color(1, 0.35, 0.2), 3.0, 10)
+	return result
+
+
+## Kade's cash box, bolted to the furnace door, with a lock better than the garage's.
+static func cash_box() -> Node3D:
+	var result := Node3D.new()
+	var steel := Color(0.32, 0.34, 0.4)
+	box(result, Vector3(0.5, 0.3, 0.35), Vector3(0, 0.15, 0), steel)
+	box(result, Vector3(0.52, 0.04, 0.37), Vector3(0, 0.27, 0), steel.lightened(0.3))
+	for x: float in [-0.2, 0.2]:
+		for y: float in [0.06, 0.22]:
+			PROPS.add_cylinder(result, 0.022, 0.02, Vector3(x, y, 0.18), Color(0.8, 0.65, 0.3)).rotation.x = PI / 2
+	PROPS.add_cylinder(result, 0.07, 0.05, Vector3(0, 0.14, 0.19), Color(0.85, 0.7, 0.3), 0.3).rotation.x = PI / 2
+	box(result, Vector3(0.02, 0.05, 0.01), Vector3(0, 0.14, 0.22), Color(0.05, 0.05, 0.05))
+	return result
+
+
+## A flight of stairs going up and away towards -Z, with a lit rail.
+static func stairs() -> Node3D:
+	var result := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	shape.shape.size = Vector3(2.4, 1.6, 2.4)
+	shape.position = Vector3(0, 0.8, -1.05)
+	result.add_child(shape)
+	var stone := Color(0.45, 0.42, 0.4)
+	for i in 8:
+		box(result, Vector3(2.4, 0.22 * (i + 1), 0.3), Vector3(0, 0.11 * (i + 1), -i * 0.3), stone)
+		box(result, Vector3(2.4, 0.03, 0.03), Vector3(0, 0.22 * (i + 1), 0.16 - i * 0.3), Color(1, 0.75, 0.3), 2.0)
+	for x: float in [-1.25, 1.25]:
+		var rail := box(result, Vector3(0.06, 0.06, 2.9), Vector3(x, 1.85, -1.05), Color(0, 0.85, 1), 2.0)
+		rail.rotation.x = atan2(0.22, 0.3)
+	return result
+
+
+## Aegis's wanted board: rows of faces, each on its own sheet.
+static func wanted_board() -> Node3D:
+	var result := Node3D.new()
+	box(result, Vector3(2.2, 1.35, 0.04), Vector3.ZERO, Color(0.3, 0.2, 0.12))
+	var skins := [Color(0.85, 0.65, 0.5), Color(0.6, 0.42, 0.3), Color(0.4, 0.27, 0.2)]
+	for i in 8:
+		var at := Vector3(-0.78 + (i % 4) * 0.52, 0.24 - (i / 4) * 0.58, 0.03)
+		box(result, Vector3(0.4, 0.5, 0.01), at, PAPER)
+		box(result, Vector3(0.26, 0.11, 0.008), at + Vector3(0, -0.07, 0.01), Color(0.2, 0.22, 0.3))
+		box(result, Vector3(0.14, 0.18, 0.008), at + Vector3(0, 0.07, 0.012), skins[i % 3])
+		box(result, Vector3(0.16, 0.05, 0.008), at + Vector3(0, 0.17, 0.016), Color(0.08, 0.06, 0.05))
+		for x: float in [-0.035, 0.035]:
+			box(result, Vector3(0.022, 0.015, 0.004), at + Vector3(x, 0.09, 0.02), Color(0.05, 0.05, 0.05))
+		box(result, Vector3(0.3, 0.035, 0.008), at + Vector3(0, -0.19, 0.012), Color(0.7, 0.08, 0.08))
+	return result
+
+
+## A Helix coffee machine on a cabinet, with a cup under the spout.
+static func coffee_machine() -> Node3D:
+	var result := Node3D.new()
+	box(result, Vector3(0.7, 0.8, 0.55), Vector3(0, 0.4, 0), Color(0.3, 0.32, 0.36))
+	box(result, Vector3(0.5, 0.62, 0.2), Vector3(0, 1.11, -0.14), Color(0.88, 0.89, 0.93))
+	box(result, Vector3(0.5, 0.18, 0.42), Vector3(0, 1.33, -0.03), Color(0.88, 0.89, 0.93))
+	box(result, Vector3(0.36, 0.03, 0.3), Vector3(0, 0.815, 0.06), Color(0.1, 0.1, 0.12))
+	box(result, Vector3(0.06, 0.1, 0.06), Vector3(0, 1.2, 0.08), Color(0.12, 0.12, 0.14))
+	PROPS.add_cylinder(result, 0.06, 0.12, Vector3(0, 0.89, 0.08), Color(0.95, 0.95, 0.95))
+	box(result, Vector3(0.4, 0.09, 0.01), Vector3(0, 1.34, 0.185), Color(1, 0.16, 0.54), 1.5)
+	var label := PROPS.floating_text("HELIX", Color.WHITE, 0.0012)
+	label.position = Vector3(0, 1.34, 0.195)
+	result.add_child(label)
+	return result
+
+
+## A see-through screen across a counter, "size" wide, high and thick.
+static func glass(info: Dictionary) -> Node3D:
+	var result := Node3D.new()
+	var size := Vector3(info.size[0], info.size[1], info.size[2])
+	var pane := StandardMaterial3D.new()
+	pane.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	pane.albedo_color = Color(0.6, 0.8, 1.0, 0.12)
+	pane.roughness = 0.05
+	PROPS.add_shape(result, size, Vector3.ZERO, pane)
+	for y: float in [-0.5, 0.5]:
+		box(result, Vector3(size.x, 0.05, 0.06), Vector3(0, y * size.y, 0), Color(0.3, 0.32, 0.36))
+	for x: float in [-0.5, -0.17, 0.17, 0.5]:
+		box(result, Vector3(0.05, size.y, 0.06), Vector3(x * size.x, 0, 0), Color(0.3, 0.32, 0.36))
 	return result
 
 
