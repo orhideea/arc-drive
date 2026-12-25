@@ -624,7 +624,7 @@ As in Episode 1, every fight and race gets a short build-up the player can see a
 
 **Panel 1** · EXT. FLOODED STORM DRAIN, UNDER THE LANTERN MARKET
 
-- CAPTION: Racers rev their engines in the black water while flares spit along the walls.
+- PICTURE: Racers rev their engines in the black water while flares spit along the walls.
 - KADE: Slot seven, sweetheart. The boy with the torch will wave you in.
 
 **Panel 2** · EXT. THE STARTING LINE
@@ -635,7 +635,7 @@ As in Episode 1, every fight and race gets a short build-up the player can see a
 
 **Panel 1** · EXT. SKY LANES START PLATFORM, 300 METRES UP
 
-- CAPTION: The bikes clamp onto the rail and the platform swings out over the tunnel.
+- PICTURE: The bikes clamp onto the rail and the platform swings out over the tunnel.
 - DEX: Don’t look down. I mean it. I looked down once and I’ve regretted it for three years.
 
 ### Cutscene `a2_lead_hunted` — “Something on the Roofs” (2 panels)

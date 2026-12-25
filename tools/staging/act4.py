@@ -32,9 +32,9 @@ def on_street(who, x, z, look, pose="Idle"):
 
 TOWER = (12, -80)
 HELIX_SIGN = {"kind": "sign", "at": [12, 42, -80], "text": "HELIX", "color": MAGENTA, "size": 0.2}
-CASE_BOARD = [{"kind": "box", "at": [-7.9, 1.6, -13.2], "size": [0.05, 1.0, 1.4], "color": "#9a6a3a"},
-              {"kind": "sign", "at": [-7.85, 1.8, -12.8], "yaw": 90, "text": "NOVA", "color": "#ff60a0", "size": 0.004},
-              {"kind": "sign", "at": [-7.85, 1.8, -13.5], "yaw": 90, "text": "ROOK", "color": "#80ff80", "size": 0.004}]
+CASE_BOARD = [{"kind": "box", "at": [-7.6, 1.6, -13.2], "size": [0.05, 1.0, 1.4], "color": "#9a6a3a"},
+              {"kind": "sign", "at": [-7.55, 1.8, -12.7], "yaw": 90, "text": "NOVA", "color": "#ff60a0", "size": 0.004},
+              {"kind": "sign", "at": [-7.55, 1.8, -13.68], "yaw": 90, "text": "ROOK", "color": "#80ff80", "size": 0.004}]
 # The crate Marr waits on in the lab.
 CRATE = {"kind": "box", "at": [0, 0.25, -4.2], "size": [0.6, 0.5, 0.6], "color": "#7a5a34"}
 # Marr and Jax either side of the old rack in the Pier Four lab.
@@ -82,7 +82,7 @@ STAGING.update({
   dict(camera=[[-4.6, 1.7, -11.6], [-7.6, 1.5, -13.2]], lights="lamp",
        cast=[at("rook", -7.0, -13.0, (-8, -13.2), "Interact"), at("jax", -4.6, -12.6, (-7, -13), "GroundSit_Idle")], props=CASE_BOARD),
   dict(camera=[[-5.0, 1.75, -12.2], [-7.9, 1.55, -13.2]], lights="lamp", cast=[],
-       props=CASE_BOARD + [{"kind": "sign", "at": [-7.85, 1.4, -13.15], "yaw": 90, "text": "MARR", "color": "#c8b8ff", "size": 0.004}]),
+       props=CASE_BOARD + [{"kind": "sign", "at": [-7.55, 1.4, -13.15], "yaw": 90, "text": "MARR", "color": "#c8b8ff", "size": 0.004}]),
  ],
  "a4_marr": [
   dict(set="place:old_lab", camera=[[1.6, 1.6, -3.2], [-0.2, 1.1, -4.4]],
@@ -155,9 +155,12 @@ VIDEO_STAGING.update({
        cast=[at("jax", 0.9, 1.4, (0, 0), "Interact", 0)], props=[{"kind": "forge", "at": [0, 0, 0]}, light(0.6, 1.4, 0.8, CYAN, 2.5, 3)]),
   dict(camera=[[-4.0, 1.6, -13.2], [-5.5, 1.35, -16.6]], lights="lamp", screen="overclock", screen_text="DRAWINGS: 14 FILES",
        cast=[at("rook", -5.4, -15.2, (-5.5, -17), "Interact")]),
-  dict(set="circuit", camera=[[48, 1.6, 12], [52, 0.6, 14]], mood="fire",
-       cast=[at("rook", 52, 14.2, (48, 12), "GroundSit_Idle", 0)],
-       props=[{"kind": "box", "at": [52, 0.3, 14], "size": [6, 0.4, 0.4], "color": "#6a6e74", "yaw": 20}]),
+  # The fallen gantry, and Rook beside it holding up the new arm.
+  dict(set="circuit", camera=[[51.5, 1.5, -9.8], [54.2, 1.1, -7.0]], mood="fire",
+       cast=[at("rook", 54.0, -7.8, (51.5, -9.8), "Idle", 0) | {"implant": ["arm", CYAN], "arm": [[-0.5, -0.3, 0.7], [0.0, 0.9, 0.5]]}],
+       props=[{"kind": "box", "at": [54, 0.35, -6.2], "size": [7, 0.4, 1.0], "color": "#5a5a60", "yaw": 12},
+              {"kind": "box", "at": [57.4, 0.9, -5.2], "size": [0.3, 2.0, 0.3], "color": "#4a4a50"},
+              light(53.0, 1.8, -8.8, CYAN, 1.5, 4)]),
   dict(camera=[[4.6, 1.9, -8.6], [6.4, 1.2, -10.8]], lights="lamp",
        cast=[at("jax", 6.4, -11, CORE, "Counter_Idle"), at("marr", 5.2, -9.6, (6.4, -11), "Interact")], props=[light(6.2, 1.6, -10.6, CYAN, 1.5, 3)]),
   dict(camera=[[10.7, 1.75, 9.3], [10, 1.55, 10]], cast=[on_street("marr", 10, 10, (10.7, 9.3), "Idle_TalkingPhone")],
@@ -203,7 +206,7 @@ STAGING.update({
  ],
  "a4_lead_lights": [
   dict(camera=[[0, 3.0, 10], [0, 3, -4]], mood="night", cast=[at("jax_suit", -0.6, 3, (0, 10), "Idle", 0.15)],
-       props=[{"kind": "drone", "at": [x, 3.2, 1], "color": CYAN} for x in (-2, 0, 2)]),
+       props=[{"kind": "drone", "at": [x, 3.0, 2], "color": CYAN, "scale": 2.2} for x in (-2.6, 0.2, 2.6)]),
  ],
  "a4_lead_siege": [
   dict(set="place:helix_tower", camera=[[1.6, 2.0, 3.6], [-0.4, 1.4, -8]], mood="",

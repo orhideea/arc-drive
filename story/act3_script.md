@@ -608,7 +608,7 @@ As in Episode 1, every fight and race gets a short build-up before any controls 
 
 **Panel 1** · INT. THE PIT
 
-- CAPTION: The crowd bangs the iron benches while Jax wheels the robot out onto the sand.
+- PICTURE: The crowd bangs the iron benches while Jax wheels the robot out onto the sand.
 - MOXIE: New blood from Kettle Street, folks! Let’s see if it lasts longer than the last one!
 - KESTREL: Drive it like you drive the suit: strike, block, and wait for the other machine to overreach.
 
@@ -630,7 +630,7 @@ As in Episode 1, every fight and race gets a short build-up before any controls 
 
 **Panel 1** · EXT. KETTLE CIRCUIT, THE GRID
 
-- CAPTION: The crowd sings under the floodlights. One by one, the cameras on the light towers turn red-magenta.
+- PICTURE: The crowd sings under the floodlights. One by one, the cameras on the light towers turn red-magenta.
 - ROOK: Spark, they’re all looking at you. Every camera on the track.
 
 ## Quest guide: next steps, Episode 3

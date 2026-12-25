@@ -18,7 +18,8 @@ void vertex() {
 void fragment() {
 	ALBEDO = pow(COLOR.rgb, vec3(2.2));
 	// Vertices with no alpha glow, such as neon hair and visors.
-	EMISSION = ALBEDO * (1.0 - COLOR.a) * 2.0;
+	// A little light of their own too, so the crowd still reads at night.
+	EMISSION = ALBEDO * ((1.0 - COLOR.a) * 2.0 + 0.35);
 	ROUGHNESS = 0.75;
 	RIM = 0.25;
 }

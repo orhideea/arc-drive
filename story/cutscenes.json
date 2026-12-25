@@ -808,17 +808,19 @@
     "set": "studio",
     "camera": [
      [
-      3,
-      2.2,
-      7
+      1.6,
+      2.1,
+      3.4
      ],
      [
-      0,
-      2,
-      -5
+      -1.6,
+      1.6,
+      -5.5
      ]
     ],
     "mood": "cold",
+    "exposure": 1.5,
+    "fill": 1.0,
     "props": [
      {
       "kind": "sealed_forge",
@@ -827,6 +829,28 @@
        0,
        0
       ]
+     },
+     {
+      "kind": "light",
+      "at": [
+       -1.5,
+       3.5,
+       -2.5
+      ],
+      "color": "#c8d8ff",
+      "energy": 3.0,
+      "range": 9
+     },
+     {
+      "kind": "light",
+      "at": [
+       -3.5,
+       2.0,
+       -4.8
+      ],
+      "color": "#ffb040",
+      "energy": 2.0,
+      "range": 4
      }
     ],
     "cast": [
@@ -901,7 +925,7 @@
      ]
     ],
     "mood": "lab",
-    "exposure": 0.6,
+    "exposure": 0.8,
     "props": [
      {
       "kind": "lab",
@@ -1879,18 +1903,19 @@
     "set": "studio",
     "camera": [
      [
-      0.75,
       1.3,
-      1.75
+      1.75,
+      2.3
      ],
      [
-      0.55,
-      1.2,
-      1.0
+      1.55,
+      1.7,
+      0.4
      ]
     ],
     "mood": "day",
     "overlay": "tv",
+    "exposure": 0.75,
     "props": [
      {
       "kind": "home",
@@ -1899,43 +1924,48 @@
        0,
        0
       ]
-     },
-     {
-      "kind": "arm",
-      "at": [
-       0.3,
-       1.2,
-       1.0
-      ]
      }
     ],
     "cast": [
      {
       "who": "father",
       "at": [
-       0.0,
+       2.0,
        0,
        0.4
       ],
       "look": [
-       2,
-       0.4
+       1.7,
+       4
       ],
-      "pose": "Idle"
+      "pose": "Idle",
+      "arm": [
+       [
+        -0.9,
+        0.15,
+        0.4
+       ],
+       [
+        -0.15,
+        1.0,
+        0.2
+       ]
+      ]
      },
      {
-      "who": "child",
+      "who": "child_girl",
       "at": [
-       1.3,
-       0,
-       0.6
+       1.44,
+       1.57,
+       0.63
       ],
       "look": [
-       0,
-       0.6
+       1.3,
+       4
       ],
-      "pose": "Celebration",
-      "scale": 0.6
+      "pose": "Sitting_Talking",
+      "scale": 0.55,
+      "chair": false
      }
     ]
    },
@@ -2395,12 +2425,12 @@
     "set": "studio",
     "camera": [
      [
-      3.8,
-      6.4,
-      8.2
+      3.1,
+      6.85,
+      7.1
      ],
      [
-      2.3,
+      2.2,
       6.1,
       6
      ]
@@ -2423,6 +2453,17 @@
        0,
        6
       ]
+     },
+     {
+      "kind": "light",
+      "at": [
+       3.0,
+       7.0,
+       7.0
+      ],
+      "color": "#c8d0ff",
+      "energy": 0.5,
+      "range": 3
      }
     ]
    },
@@ -2445,14 +2486,14 @@
     "set": "studio",
     "camera": [
      [
-      -6,
-      5,
-      12
+      -2.0,
+      2.2,
+      8.5
      ],
      [
-      0,
-      10,
-      -8
+      0.3,
+      3.9,
+      -1
      ]
     ],
     "mood": "kettle",
@@ -2467,73 +2508,94 @@
       ]
      },
      {
-      "kind": "drone",
-      "at": [
-       -6,
-       12,
-       0
-      ],
-      "color": "#ff1020",
-      "move": [
-       0,
-       0,
-       -1
-      ]
-     },
-     {
-      "kind": "drone",
-      "at": [
-       -3,
-       12,
-       -3
-      ],
-      "color": "#ff1020",
-      "move": [
-       0,
-       0,
-       -1
-      ]
-     },
-     {
-      "kind": "drone",
+      "kind": "light",
       "at": [
        0,
-       12,
-       -6
-      ],
-      "color": "#ff1020",
-      "move": [
-       0,
-       0,
-       -1
-      ]
-     },
-     {
-      "kind": "drone",
-      "at": [
-       3,
-       12,
-       -3
-      ],
-      "color": "#ff1020",
-      "move": [
-       0,
-       0,
-       -1
-      ]
-     },
-     {
-      "kind": "drone",
-      "at": [
        6,
-       12,
-       0
+       5
+      ],
+      "color": "#d0d8ff",
+      "energy": 2.0,
+      "range": 9
+     },
+     {
+      "kind": "drone",
+      "at": [
+       -4,
+       5.0,
+       -1.5
       ],
       "color": "#ff1020",
+      "body": "#5a6070",
+      "scale": 1.6,
       "move": [
        0,
        0,
-       -1
+       -0.3
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       -2,
+       4.5,
+       0.5
+      ],
+      "color": "#ff1020",
+      "body": "#5a6070",
+      "scale": 1.6,
+      "move": [
+       0,
+       0,
+       -0.3
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       0,
+       4.0,
+       2.5
+      ],
+      "color": "#ff1020",
+      "body": "#5a6070",
+      "scale": 1.6,
+      "move": [
+       0,
+       0,
+       -0.3
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       2,
+       4.5,
+       0.5
+      ],
+      "color": "#ff1020",
+      "body": "#5a6070",
+      "scale": 1.6,
+      "move": [
+       0,
+       0,
+       -0.3
+      ]
+     },
+     {
+      "kind": "drone",
+      "at": [
+       4,
+       5.0,
+       -1.5
+      ],
+      "color": "#ff1020",
+      "body": "#5a6070",
+      "scale": 1.6,
+      "move": [
+       0,
+       0,
+       -0.3
       ]
      },
      {
@@ -2621,14 +2683,14 @@
     "set": "studio",
     "camera": [
      [
-      1.5,
-      1.7,
-      7.5
+      -0.2,
+      1.6,
+      4.5
      ],
      [
-      -0.5,
-      1.3,
-      1
+      0,
+      1.35,
+      1.2
      ]
     ],
     "mood": "kettle",
@@ -2642,46 +2704,22 @@
       ]
      },
      {
-      "kind": "market_stall",
-      "at": [
-       -3,
-       0,
-       2
-      ],
-      "yaw": 90
-     },
-     {
-      "kind": "box",
-      "at": [
-       -2.35,
-       1.05,
-       2.1
-      ],
-      "size": [
-       0.05,
-       0.05,
-       0.05
-      ],
-      "color": "#ff1020",
-      "energy": 8.0
-     },
-     {
       "kind": "car",
       "at": [
-       3.5,
+       -2.7,
        -0.04,
-       4
+       1.0
       ],
-      "yaw": 180,
-      "paint": "#3b3b3f",
+      "yaw": 145,
+      "paint": "#5a5a66",
       "neon": "#ff1020"
      },
      {
       "kind": "box",
       "at": [
-       3.5,
-       0.9,
-       4.5
+       1.75,
+       1.72,
+       1.6
       ],
       "size": [
        0.05,
@@ -2694,9 +2732,9 @@
      {
       "kind": "box",
       "at": [
-       2.62,
-       1.7,
-       -0.75
+       1.63,
+       1.72,
+       1.6
       ],
       "size": [
        0.05,
@@ -2705,32 +2743,81 @@
       ],
       "color": "#ff1020",
       "energy": 8.0
+     },
+     {
+      "kind": "light",
+      "at": [
+       0.3,
+       2.6,
+       3.6
+      ],
+      "color": "#c8d0ff",
+      "energy": 1.2,
+      "range": 7
+     },
+     {
+      "kind": "light",
+      "at": [
+       -2.2,
+       1.8,
+       3.0
+      ],
+      "color": "#ffffff",
+      "energy": 1.2,
+      "range": 4
+     },
+     {
+      "kind": "light",
+      "at": [
+       2.2,
+       2.2,
+       2.8
+      ],
+      "color": "#ffffff",
+      "energy": 0.8,
+      "range": 4
      }
     ],
     "cast": [
      {
       "who": "mother",
       "at": [
-       -1.8,
+       -0.2,
        0,
-       2
+       2.2
       ],
       "look": [
-       -3,
-       2
+       0.1,
+       6
       ],
-      "pose": "Interact"
+      "pose": "Surprise",
+      "implant": [
+       "arm",
+       "#ff1020"
+      ],
+      "arm": [
+       [
+        -0.85,
+        0.1,
+        0.5
+       ],
+       [
+        -0.05,
+        1.0,
+        0.35
+       ]
+      ]
      },
      {
       "who": "warden_white",
       "at": [
-       2.5,
+       1.7,
        0,
-       -1
+       1.4
       ],
       "look": [
-       0,
-       4
+       0.3,
+       6
       ],
       "pose": "Idle"
      }
@@ -2900,14 +2987,14 @@
     "set": "circuit",
     "camera": [
      [
-      56.4,
-      1.55,
-      -1.6
+      55.7,
+      1.6,
+      -3.2
      ],
      [
-      54.3,
-      1.35,
-      -3.4
+      53.9,
+      1.05,
+      -5
      ]
     ],
     "mood": "night",
@@ -2915,28 +3002,29 @@
      {
       "who": "corin",
       "at": [
-       54.2,
-       0,
-       -3.3
+       54.33,
+       0.1,
+       -5.0
       ],
       "look": [
-       56.5,
-       -1.5
+       60,
+       -5
       ],
-      "pose": "Idle_Talking"
+      "pose": "Driving",
+      "chair": false
      }
     ],
     "props": [
      {
-      "kind": "car",
+      "kind": "cockpit",
       "at": [
        54,
-       -0.04,
+       0,
        -5
       ],
       "yaw": 90,
-      "paint": "#d4a020",
-      "neon": "#00e5ff"
+      "color": "#9a7410",
+      "number": "9"
      },
      {
       "kind": "car",
@@ -2948,6 +3036,17 @@
       "yaw": 90,
       "paint": "#9a2b2b",
       "neon": "#00e5ff"
+     },
+     {
+      "kind": "light",
+      "at": [
+       55.6,
+       2.2,
+       -3.8
+      ],
+      "color": "#ffd8a8",
+      "energy": 2.0,
+      "range": 4
      },
      {
       "kind": "floodlight",
@@ -3417,14 +3516,14 @@
     "set": "studio",
     "camera": [
      [
-      1.2,
+      0.6,
       1.6,
-      5.5
+      -1.6
      ],
      [
-      0.1,
-      0.9,
-      -4.5
+      0.8,
+      0.75,
+      -5.6
      ]
     ],
     "mood": "kettle",
@@ -3436,6 +3535,26 @@
        0,
        0
       ]
+     },
+     {
+      "kind": "sparks",
+      "at": [
+       0.6,
+       0.6,
+       -5.5
+      ],
+      "color": "#ffd080"
+     },
+     {
+      "kind": "light",
+      "at": [
+       0.4,
+       1.8,
+       -3.8
+      ],
+      "color": "#ffb040",
+      "energy": 1.5,
+      "range": 4
      }
     ],
     "cast": [
@@ -4641,13 +4760,13 @@
     "map_labels": [],
     "camera": [
      [
-      2.9,
-      1.75,
-      -13.0
+      0.7,
+      1.8,
+      -13.9
      ],
      [
-      1.6,
-      1.5,
+      1.8,
+      1.35,
       -16.6
      ]
     ],
@@ -4661,9 +4780,9 @@
      {
       "who": "jax",
       "at": [
-       2.7,
+       0.2,
        0.3,
-       -15.9
+       -16.0
       ],
       "look": [
        1.5,
@@ -5827,14 +5946,14 @@
     "map_labels": [],
     "camera": [
      [
-      3.3,
-      1.6,
-      -13.2
+      0.6,
+      1.7,
+      -12.8
      ],
      [
-      1.4,
-      1.2,
-      -16.2
+      1.5,
+      1.3,
+      -16.3
      ]
     ],
     "lights": "blackout",
@@ -6217,7 +6336,7 @@
        -6.6
       ],
       "color": "#00e5ff",
-      "energy": 3,
+      "energy": 1.0,
       "range": 4
      },
      {
@@ -7025,7 +7144,7 @@
     "tags": [],
     "lines": [],
     "map_labels": [],
-    "exposure": 0.6,
+    "exposure": 0.45,
     "camera": [
      [
       -15.8,
@@ -10487,14 +10606,12 @@
   "panels": [
    {
     "place": "FLOODED STORM DRAIN, UNDER THE LANTERN MARKET",
-    "notes": [],
+    "notes": [
+     "PICTURE: Racers rev their engines in the black water while flares spit along the walls."
+    ],
     "sfx": "",
     "tags": [],
     "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "Racers rev their engines in the black water while flares spit along the walls."
-     },
      {
       "speaker": "KADE",
       "text": "Slot seven, sweetheart. The boy with the torch will wave you in."
@@ -10655,14 +10772,12 @@
   "panels": [
    {
     "place": "SKY LANES START PLATFORM, 300 METRES UP",
-    "notes": [],
+    "notes": [
+     "PICTURE: The bikes clamp onto the rail and the platform swings out over the tunnel."
+    ],
     "sfx": "",
     "tags": [],
     "lines": [
-     {
-      "speaker": "CAPTION",
-      "text": "The bikes clamp onto the rail and the platform swings out over the tunnel."
-     },
      {
       "speaker": "DEX",
       "text": "Don’t look down. I mean it. I looked down once and I’ve regretted it for three years."
@@ -10709,6 +10824,164 @@
        0.5
       ],
       "pose": "Idle_Talking"
+     }
+    ],
+    "props": [
+     {
+      "kind": "box",
+      "at": [
+       -0.4,
+       0.35,
+       -1.6
+      ],
+      "size": [
+       6.0,
+       0.12,
+       0.12
+      ],
+      "color": "#8a9098"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.9,
+       0.62,
+       -1.6
+      ],
+      "size": [
+       1.8,
+       0.4,
+       0.4
+      ],
+      "color": "#2a2e38"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.25,
+       0.9,
+       -1.6
+      ],
+      "size": [
+       0.7,
+       0.14,
+       0.3
+      ],
+      "color": "#101014"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.2999999999999998,
+       1.05,
+       -1.6
+      ],
+      "size": [
+       0.12,
+       0.45,
+       0.12
+      ],
+      "color": "#3a3e48"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.2999999999999998,
+       1.28,
+       -1.6
+      ],
+      "size": [
+       0.1,
+       0.1,
+       0.7
+      ],
+      "color": "#3a3e48"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.9,
+       0.62,
+       -1.38
+      ],
+      "size": [
+       1.7,
+       0.08,
+       0.02
+      ],
+      "color": "#00e5ff",
+      "energy": 3.0
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.0,
+       0.62,
+       -1.6
+      ],
+      "size": [
+       1.8,
+       0.4,
+       0.4
+      ],
+      "color": "#2a2e38"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.65,
+       0.9,
+       -1.6
+      ],
+      "size": [
+       0.7,
+       0.14,
+       0.3
+      ],
+      "color": "#101014"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.6,
+       1.05,
+       -1.6
+      ],
+      "size": [
+       0.12,
+       0.45,
+       0.12
+      ],
+      "color": "#3a3e48"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.6,
+       1.28,
+       -1.6
+      ],
+      "size": [
+       0.1,
+       0.1,
+       0.7
+      ],
+      "color": "#3a3e48"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.0,
+       0.62,
+       -1.38
+      ],
+      "size": [
+       1.7,
+       0.08,
+       0.02
+      ],
+      "color": "#4dff6a",
+      "energy": 3.0
      }
     ]
    }
@@ -10790,14 +11063,14 @@
     "map_labels": [],
     "camera": [
      [
+      1.3,
       1.6,
-      1.6,
-      6
+      4.2
      ],
      [
       0,
-      1.3,
-      0
+      1.1,
+      -0.5
      ]
     ],
     "mood": "night",
@@ -10818,9 +11091,9 @@
      {
       "who": "jax",
       "at": [
-       0.6,
+       1.7,
        0.15,
-       3.6
+       2.2
       ],
       "look": [
        0,
@@ -12321,14 +12594,14 @@
     "video": true,
     "camera": [
      [
-      -11,
+      -10.6,
       1.7,
-      3
+      2.6
      ],
      [
-      -14,
-      1.4,
-      -4
+      -13.6,
+      1.3,
+      -3
      ]
     ],
     "cast": [
@@ -12337,7 +12610,7 @@
       "at": [
        -14,
        0.15,
-       -3.6
+       -3.0
       ],
       "look": [
        -12,
@@ -12365,29 +12638,43 @@
       "at": [
        -14,
        1.3,
-       -4.25
+       -3.6
       ],
       "size": [
-       1.2,
-       2.3,
-       0.1
+       1.4,
+       2.4,
+       0.15
       ],
-      "color": "#1f5a35"
+      "color": "#2a8a4a"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -12.4,
+       0.21,
+       0.2
+      ],
+      "size": [
+       1.3,
+       0.12,
+       1.3
+      ],
+      "color": "#8a6a3a"
      },
      {
       "kind": "crucible",
       "at": [
        -12.4,
-       0.15,
+       0.27,
        0.2
       ]
      },
      {
       "kind": "light",
       "at": [
-       -14,
+       -13.6,
        2.6,
-       -3.6
+       -2.4
       ],
       "color": "#ffd08a",
       "energy": 2,

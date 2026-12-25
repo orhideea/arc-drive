@@ -753,8 +753,8 @@
   "floor": "#2a2420",
   "walls": "#2e2622",
   "ambient": [
-   "#ff9050",
-   0.4
+   "#ffb080",
+   1.8
   ],
   "lights": [
    {
@@ -1408,8 +1408,8 @@
   "floor": "#1c1712",
   "walls": "#2a2016",
   "ambient": [
-   "#ff9a40",
-   0.7
+   "#ffc090",
+   2.4
   ],
   "lights": [
    {
@@ -1919,7 +1919,6 @@
      "BROTHER AUREL"
     ],
     "lines": [
-     "An old man in a patched leather apron is waiting at the bottom of the ladder, holding an oil lamp.",
      "AUREL: The manhole sang when your core touched it. It hasn't sung for anyone in sixty-one years.",
      "AUREL: Step where I step. The floor here remembers the fire.",
      "KESTREL: Follow Aurel. There are three sigils on the way to the door."
@@ -1980,8 +1979,8 @@
   "floor": "#241a10",
   "walls": "#3a2814",
   "ambient": [
-   "#ffa040",
-   0.3
+   "#ffb870",
+   1.6
   ],
   "lights": [
    {
@@ -2276,10 +2275,10 @@
    26
   ],
   "floor": "#e9edf2",
-  "walls": "#f6f8fb",
+  "walls": "#c4ced8",
   "ambient": [
    "#dfe6ee",
-   0.55
+   0.28
   ],
   "lights": [
    {

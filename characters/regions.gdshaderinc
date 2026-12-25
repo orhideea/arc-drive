@@ -7,6 +7,8 @@ uniform float shoulder_width = 0.2;
 uniform float wrist_width = 0.7;
 uniform float waist_height = 1.075;
 uniform float ankle_height = 0.09;
+// Someone with a prosthetic right arm has no arm of their own past the shoulder.
+uniform bool no_right_arm = false;
 
 const int SKIN = 0;
 const int TOP = 1;
@@ -31,6 +33,10 @@ int region_at(vec3 p) {
 		return TOP;
 	}
 	return p.y > ankle_height ? BOTTOM : SHOE;
+}
+
+bool cut_off(vec3 p) {
+	return no_right_arm && p.x < -shoulder_width && p.y > neck_height - 0.2;
 }
 
 // How far a point is from the nearest edge between two pieces.

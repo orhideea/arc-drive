@@ -9,6 +9,7 @@ const Props := preload("res://cutscene/cutscene_props.gd")
 # Scripts are preloaded by path rather than used by class name, so the cutscene still loads
 # when the editor's list of class names is out of date.
 const PersonScript := preload("res://characters/person.gd")
+const ArmPose := preload("res://characters/arm_pose.gd")
 const PlaceScript := preload("res://places/place.gd")
 const StoryDataScript := preload("res://story/story_data.gd")
 const CharacterCardScript := preload("res://ui/character_card.gd")
@@ -77,7 +78,7 @@ const ACTORS := {
 ## How much to brighten or dim a panel on sets and in moods that would otherwise be too
 ## dark to read or burn out to white. A panel's own "exposure" comes first, then its set's.
 const SET_EXPOSURE := {
-	"place:hospital_act2": 0.55,
+	"place:hospital_act2": 0.75,
 	"place:helix_tower": 0.7,
 	"place:tower_office": 0.7,
 	"place:tower_roof": 0.75,
@@ -503,6 +504,15 @@ func stage_cast(cast: Array) -> void:
 			steps.tween_callback(person.play_loop.bind("Idle"))
 		if info.has("implant"):
 			add_implant(person, info.implant[0], Color.html(info.implant[1]))
+		# Holds the right arm a set way: where the upper arm and forearm point, to the person's own
+		# right (-X) and front (+Z).
+		if info.has("arm"):
+			var hold := ArmPose.new()
+			hold.aims = {
+				"upperarm_r": ["lowerarm_r", array_to_vector(info.arm[0])],
+				"lowerarm_r": ["hand_r", array_to_vector(info.arm[1])],
+			}
+			person.skeleton.add_child(hold)
 		if info.has("label"):
 			var label := Label3D.new()
 			label.text = info.label
@@ -517,18 +527,13 @@ func stage_cast(cast: Array) -> void:
 			person.add_child(label)
 
 
-## A Helix eye or prosthetic hand that glows in `color`.
+## A Helix eye or prosthetic arm that glows in `color`.
 func add_implant(person: PersonScript, part: String, color: Color) -> void:
 	if part == "eye":
 		var eye: float = PersonScript.EYE_HEIGHT[person.female]
 		person.attach("Head", person.sphere(0.017), color, Vector3(0.033, eye, 0.095), Vector3.ZERO, Vector3.ONE, true)
-		return
-	# The white plates of a Helix hand and wrist, with lights on the joints.
-	var white := Color(0.93, 0.93, 0.96)
-	person.attach("lowerarm_r", person.cylinder(0.05, 0.22), white, Vector3(-0.62, 1.44, -0.07), Vector3(0, 0, PI / 2))
-	person.attach("hand_r", person.box(Vector3(0.11, 0.055, 0.11)), white, Vector3(-0.79, 1.44, -0.07))
-	person.attach("lowerarm_r", person.cylinder(0.056, 0.035), color, Vector3(-0.71, 1.44, -0.07), Vector3(0, 0, PI / 2), Vector3.ONE, true)
-	person.attach("hand_r", person.sphere(0.035), color, Vector3(-0.79, 1.48, -0.07), Vector3.ZERO, Vector3.ONE, true)
+	else:
+		person.add_prosthetic_arm(color)
 
 
 ## A light just behind each person, as seen from the camera.
@@ -647,11 +652,10 @@ func set_mood(mood: String) -> void:
 			environment.fog_density = 0.03
 		"lab":
 			environment.background_mode = Environment.BG_COLOR
-			environment.background_color = Color(0.9, 0.93, 0.97)
+			environment.background_color = Color(0.55, 0.6, 0.68)
 			environment.ambient_light_color = Color(0.95, 0.97, 1)
-			environment.ambient_light_energy = 0.8
+			environment.ambient_light_energy = 0.3
 			environment.fog_enabled = false
-			%Actors.add_child(Props.make({"kind": "sun", "at": [0, 0, 0]}))
 		"cold":
 			sky.sky_top_color = Color(0.02, 0.03, 0.06)
 			sky.sky_horizon_color = Color(0.12, 0.15, 0.22)

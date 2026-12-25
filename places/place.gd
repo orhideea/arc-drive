@@ -413,7 +413,7 @@ func build_room() -> void:
 	if data.has("floor_surface"):
 		floor_look = Surfaces.tinted(Surfaces.WOOD, floor_color)
 	if outdoor and in_crown:
-		floor_look = Surfaces.tinted(Surfaces.WHITE_PANEL, Color(0.76, 0.79, 0.83))
+		floor_look = Surfaces.tinted(Surfaces.WHITE_PANEL, Color(0.55, 0.59, 0.66))
 	ground.get_node("Mesh").mesh.material = floor_look
 	var height := WALL_HEIGHT if outdoor else size.y
 	var wall_color := Color.html(data.get("walls", "#000000"))

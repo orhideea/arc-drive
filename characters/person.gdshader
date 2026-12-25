@@ -90,6 +90,9 @@ bool accent_here(vec3 p) {
 }
 
 void fragment() {
+	if (cut_off(standing)) {
+		discard;
+	}
 	int region = region_at(standing);
 	vec3 skin = texture(skin_texture, UV).rgb / TEXTURE_SKIN * skin_color.rgb;
 	vec3 colour = top_color.rgb;
