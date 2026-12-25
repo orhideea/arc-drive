@@ -384,7 +384,7 @@ func add_gateway(x: float) -> void:
 func add_street_brass() -> void:
 	# [x, on the north side, height].
 	var runs := [[-56.8, true, 16.0], [-44.8, true, 22.0], [-29.2, true, 24.0], [-8.9, true, 24.0],
-			[8.9, true, 22.0], [23.8, true, 16.0], [37.2, true, 24.0], [57.2, true, 24.0],
+			[8.9, true, 22.0], [22.6, true, 16.0], [35.8, true, 24.0], [57.2, true, 24.0],
 			[-59.5, false, 16.0], [-45.6, false, 24.0], [-19.2, false, 22.0], [-4.6, false, 22.0],
 			[9.4, false, 16.0], [26.2, false, 22.0], [48.0, false, 24.0]]
 	for i in runs.size():
