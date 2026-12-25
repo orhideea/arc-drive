@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Part" format=3]
+
+[ext_resource type="Script" path="res://parts/part.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "spiral_coil"
+display_name = "Spiral Coil"
+slot = "bike_drive"
+description = "Mag drive with a big top end. Twitchy at low speed."
+flavour = "Built for the Spiral. Hates everything else."
+price = 0
+engine_power = 900.0
+grip = -0.6

@@ -117,7 +117,7 @@ func add_lights() -> void:
 	add_child(overclock_glow)
 	var camera := Camera3D.new()
 	add_child(camera)
-	camera.look_at_from_position(Vector3(0, 2.2, 7.5), Vector3(0, 1.2, 0))
+	camera.look_at_from_position(Vector3(0, 2.2, 6.6), Vector3(0, 1.2, 0))
 
 
 func add_hud() -> void:
@@ -128,13 +128,13 @@ func add_hud() -> void:
 	bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	bar.offset_left = -320
 	bar.offset_right = 320
-	bar.offset_top = 40
-	bar.offset_bottom = 66
+	bar.offset_top = 60
+	bar.offset_bottom = 86
 	layer.add_child(bar)
 	status = Label.new()
 	status.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	status.offset_top = -170
-	status.offset_bottom = -120
+	status.offset_top = -340
+	status.offset_bottom = -290
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status.add_theme_font_size_override("font_size", 26)
 	status.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -152,7 +152,7 @@ func push_lights(delta: float) -> void:
 	# [R] pushes Jax's light. Overclock always pushes back.
 	if Input.is_action_pressed("reset_car"):
 		balance += (JAX_PUSH + allies_awake * ALLY_PUSH) * delta
-	balance -= OVERCLOCK_PUSH * delta
+	balance -= OVERCLOCK_PUSH * Game.difficulty().enemy_damage * delta
 
 	time_to_amber -= delta
 	if time_to_amber <= 0.0:

@@ -5,6 +5,8 @@ signal retry_pressed
 signal continue_pressed
 
 var message_time_left := 0.0
+## The health last shown, from 0 to 1, for the medal at the end.
+var health_share := 1.0
 
 
 func _ready() -> void:
@@ -22,8 +24,16 @@ func _process(delta: float) -> void:
 			%Message.text = ""
 
 
+## For fights where it isn't the Mark One that's being hit, such as the drone cup.
+func show_fighter(fighter_name: String, controls := "") -> void:
+	%HealthLabel.text = fighter_name
+	if controls != "":
+		%Controls.text = controls
+
+
 func show_health(health: float, max_health: float) -> void:
-	%Health.value = health / max_health * 100.0
+	health_share = health / max_health
+	%Health.value = health_share * 100.0
 
 
 func show_heat(heat: float, overheated: bool) -> void:
@@ -51,12 +61,17 @@ func hide_boss() -> void:
 	%Boss.hide()
 
 
-func show_results(title: String, text: String, reward: String, won: bool) -> void:
+## "leave" shows Continue after a loss too, with no retry, such as after a paid bout.
+func show_results(title: String, text: String, reward: String, won: bool, leave := false) -> void:
+	# A tip or banner still up would be drawn across the result.
+	Messages.tip_panel.hide()
+	%Message.text = ""
 	%Title.text = title
 	%Text.text = text
-	%Reward.text = reward
-	%Continue.visible = won
-	%Retry.visible = not won
+	var medal: String = Game.record_fight(won, health_share)
+	%Reward.text = "\n".join([reward, medal]).strip_edges()
+	%Continue.visible = won or leave
+	%Retry.visible = not won and not leave
 	%Results.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	(%Continue if won else %Retry).grab_focus()
+	(%Continue if %Continue.visible else %Retry).grab_focus()

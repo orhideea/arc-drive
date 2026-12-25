@@ -52,7 +52,8 @@ VIDEO_STAGING.update({
   dict(set="street", camera=[[-12, 2.0, 16], [12, 3, -10]], mood="red", lights="blackout", cast=FROZEN, props=FROZEN_GLOW),
   dict(camera=[[-2.6, 12.0, -7.4], [3, 11.6, 6]], mood="red", cast=[at("hex", 0, -6, (3, 6), "Crouch_Idle", ROOF)]),
   dict(set="studio", camera=[[0, 1.5, 3], [0, 1.6, 0]], mood="day", cast=[],
-       props=[box(0, 2, -3, [14, 9, 0.1], "#ffffff", 2.0)] + [box(x * 0.7 - 2.5, 0.4 + (x * 7 % 5) * 0.5, -1, [0.05, 0.05, 0.05], "#ffffff", 2.0) for x in range(8)]),
+       props=[box(0, 2, -3, [14, 9, 0.1], "#f4f8fc", 0.8)] +
+             [box(x * 0.13 - 2.6, 0.2 + (x * 17 % 29) * 0.1, -1.5 + (x * 7 % 5) * 0.3, [0.035, 0.035, 0.035], "#5f86b8", 0.6) for x in range(40)]),
  ],
  "Outside": [
   dict(camera=[[3.6, 1.3, -8.6], [6.4, 0.8, -10.6]], lights="off", cast=[at("jax", 6.2, -10.4, (4, -10), "GroundSit_Idle")],
@@ -64,7 +65,7 @@ VIDEO_STAGING.update({
        props=[sign(12, 42, -80, "HELIX", MAGENTA, 0.2), light(12, 40, -70, MAGENTA, 8, 120)]),
   dict(set="studio", camera=[[1.0, 1.45, -0.2], [1.6, 1.1, -1.7]], mood="mine", cast=[],
        props=[{"kind": "workshop", "at": [0, 0, 0]}, snowglobe(1.75, 0.9, -1.6, 0.22, True), light(1.2, 1.5, -0.8, CYAN, 1.5, 3)]),
-  dict(camera=[[-3.6, 1.7, -9.0], [-7.7, 1.9, -11]], lights="lamp", cast=[at("jax", -5.6, -10.4, (-8, -11), "Idle")],
+  dict(camera=[[-4.7, 1.8, -10.4], [-7.7, 2.0, -11]], lights="lamp", hide=["Garage/ProjectCar"], cast=[at("jax", -5.6, -10.4, (-8, -11), "Idle")],
        props=[sign(-7.55, 2.7, -11, "I    II    III    IV    V    VI", CYAN, 0.006, 90), light(-7, 2.6, -11, CYAN, 1.5, 3)]),
  ],
 })
@@ -74,18 +75,18 @@ STAGING.update({
   dict(camera=[[-1.5, 2.2, -4.8], [2.6, 0.8, -7.6]], mood="day", screen_text="HELIX\nHAVE A WONDERFUL DAY",
        cast=[at("jax", 2.4, -7.6, (-1, -5), "GroundSit_Idle", F + 0.45)], props=[COT]),
   dict(camera=[[-5.0, 1.7, -12.0], [-8.6, 1.5, -15]], mood="day", door="open",
-       cast=[at("rook", -8.5, -15, (-5, -12), "Idle_Talking"), at("jax", -5.4, -13.2, (-8.5, -15), "Idle")],
-       props=[box(-8.1, 1.25, -14.7, [0.08, 0.12, 0.08], "#f0f0f0"), box(-8.1, 1.25, -15.3, [0.08, 0.12, 0.08], "#f0f0f0")]),
+       cast=[at("rook", -7.5, -14.8, (-5, -12), "Idle_Talking"), at("jax", -5.4, -13.2, (-8.5, -15), "Idle")],
+       props=[box(-7.2, 1.25, -14.55, [0.08, 0.12, 0.08], "#f0f0f0"), box(-7.2, 1.25, -15.0, [0.08, 0.12, 0.08], "#f0f0f0")]),
   dict(camera=[[-5.0, 1.7, -12.0], [-8.0, 1.4, -14.6]], mood="day", door="open",
-       cast=[at("pip", -7.8, -14.4, (-5.4, -13.2), "Celebration"), at("rook", -6.6, -15.2, (-7.8, -14.4), "Idle_Talking"), at("jax", -5.4, -13.2, (-7.8, -14.4), "Idle")]),
+       cast=[at("pip", -7.4, -14.3, (-5.4, -13.2), "Celebration"), at("rook", -6.8, -15.6, (-7.4, -14.3), "Idle_Talking"), at("jax", -5.4, -13.2, (-7.8, -14.4), "Idle")]),
   dict(camera=[[-5.0, 1.7, -12.0], [-8.6, 1.5, -15]], mood="day", door="open",
-       cast=[at("marr", -8.8, -15, (-5, -12), "Idle_Talking"), at("jax", -5.4, -13.2, (-8.8, -15), "Idle")],
-       props=[box(-8.4, 1.1, -14.6, [0.3, 0.12, 0.3], "#ffffff")]),
+       cast=[at("marr", -7.5, -14.8, (-5, -12), "Idle_Talking"), at("jax", -5.4, -13.2, (-8.8, -15), "Idle")],
+       props=[box(-7.2, 1.1, -14.6, [0.3, 0.12, 0.3], "#ffffff")]),
   dict(camera=[[-6.4, 1.75, -13.6], [-5.4, 1.6, -13.2]], mood="day", cast=[at("jax", -5.4, -13.2, (-7, -14), "Idle")]),
   dict(set="street", camera=[[-14, 2.2, 10], [10, 4, 8]], mood="day", cameras="white",
        cast=[at(who, x, z, (40, z), "Walk", STREET) for who, x, z in (("father", -6, 9), ("mother", -2, 11), ("child", 1, 9.5), ("guild", 5, 12))],
        props=GREEN_LIGHTS),
-  dict(camera=[[-4.6, 1.9, -13.4], [-5.5, 1.35, -17.1]], screen_text="HELIX", cast=[at("jax", -5.5, -15.2, (-5.5, -17), "Interact")],
+  dict(exposure=0.65, camera=[[-4.6, 1.9, -13.4], [-5.5, 1.35, -17.1]], screen_text="HELIX", cast=[at("jax", -5.5, -15.2, (-5.5, -17), "Interact")],
        props=[light(-4.2, 1.9, -16.6, CYAN, 2.0, 2)]),
   dict(camera=[[-5.5, 1.5, -13.4], [-5.5, 1.2, -15.2]], lights="lamp", screen_text="HELIX", cast=[at("jax", -5.5, -15.2, (-5.5, -17), "Interact")],
        props=[light(-5.5, 1.2, -14.9, CYAN, 2.0, 1.5)]),
@@ -95,10 +96,10 @@ STAGING.update({
        cast=[at("rook", 6.0, -9.0, (4.4, -10.8), "Drink"), at("jax", 4.4, -10.8, (6, -9), "Idle")],
        props=[box(7.1, 1.2, -11.4, [0.2, 0.4, 0.2], GOLD, 1.5), box(0, 5.2, -11, [14, 0.05, 0.05], "#ff40a0", 2.0), box(0, 5.0, -9, [14, 0.05, 0.05], CYAN, 2.0)]),
   dict(camera=[[-5.2, 1.75, -12.4], [-7.4, 1.5, -10.6]], lights="lamp", fill=0.8, cast=[at("jax", -6.6, -11, (-8, -11), "Idle")]),
-  dict(camera=[[-4.0, 1.7, -12.6], [-6, 1.5, -10.6]], lights="lamp",
+  dict(camera=[[-4.0, 1.7, -12.6], [-6, 1.5, -10.6]], lights="lamp", hide=["Garage/ProjectCar"],
        cast=[at("jax", -6.6, -11, (-4.8, -9.6), "Idle_Talking"), at("rook", -4.8, -9.6, (-6.6, -11), "Idle_Talking")]),
   dict(camera=[[-5.6, 1.7, -10.2], [-6.6, 1.6, -11]], lights="lamp", cast=[at("jax", -6.6, -11, (-4.8, -9.6), "Idle")]),
-  dict(camera=[[-4.2, 1.7, -12.0], [-4.8, 1.4, -9.6]], lights="lamp", fill=0.8, cast=[at("rook", -4.8, -9.6, (-6.6, -11), "Drink")]),
+  dict(camera=[[-4.2, 1.7, -12.0], [-4.8, 1.4, -9.6]], lights="lamp", hide=["Garage/ProjectCar"], fill=0.8, cast=[at("rook", -4.8, -9.6, (-6.6, -11), "Drink")]),
   dict(camera=[[4.6, 1.8, -6.5], [7.8, 2.4, -6.5]], lights="lamp", cast=[at("jax", 6.9, -6.5, (8, -6.5), "Idle")],
        props=[box(8.6 + (i % 3) * 0.4, 1.2 + i * 0.35, -7.4 + (i * 5 % 4) * 0.5, [0.05, 0.05, 0.05], "#ffffff", 2.0) for i in range(9)]),
  ],
@@ -172,12 +173,12 @@ STAGING.update({
        cast=[at("rook", -1.2, -11.2, (-2.6, -12), "Interact")] + [at(who, x, z, (x, -4), "GroundSit_Idle", F + 0.45) for who, x, z in (("father", -4, -14), ("mother", -1, -14), ("guild", 2, -14), ("exec", -4, -9))],
        props=[box(x, 0.5, z, [0.9, 0.4, 2.0], "#d8d4c8") for x, z in ((-4, -14), (-1, -14), (2, -14), (-4, -9))] + [light(-1, 2, -12, CYAN, 1.5, 6)]),
   dict(camera=[[0.8, 1.4, -6.0], [2.4, 0.9, -7.6]], lights="lamp",
-       cast=[at("pip", 2.4, -7.6, (-1, -5), "GroundSit_Idle", F + 0.45), at("rook", 1.4, -6.6, (2.4, -7.6), "GroundSit_Idle")], props=[COT]),
+       cast=[at("pip", 2.4, -7.6, (-1, -5), "GroundSit_Idle", F + 0.45), at("rook", 2.1, -8.4, (2.5, -7.4), "Sitting_Idle")], props=[COT]),
   TITLE,
  ],
  "a5_secret": [
   dict(camera=[[5.0, 1.7, -9.2], [7.1, 1.1, -11]], lights="lamp", cast=[], props=[snowglobe(7.0, 1.0, z, 0.08) for z in (-11.8, -11.5, -11.2, -10.9, -10.6)]),
-  dict(camera=[[6.5, 1.22, -11.2], [7.0, 1.12, -11.2]], lights="lamp", cast=[], props=[snowglobe(7.0, 1.0, -11.2, 0.08), light(6.8, 1.3, -11.2, "#ffffff", 1.0, 1.5)]),
+  dict(exposure=0.55, camera=[[6.5, 1.22, -11.2], [7.0, 1.12, -11.2]], lights="lamp", cast=[], props=[snowglobe(7.0, 1.0, -11.2, 0.08), light(6.8, 1.3, -11.2, "#ffffff", 1.0, 1.5)]),
   dict(camera=[[-5.5, 1.5, -15.4], [-5.5, 1.3, -17.15]], lights="off", screen_text="Hello again.", cast=[]),
  ],
 })
@@ -199,14 +200,14 @@ STAGING.update({
  "a5_lead_boss": [
   dict(set=HEART, camera=[[1.4, 1.8, 4.6], [-0.2, 1.4, -3]], fill=0.8, cast=[at("jax_suit", 0, 0.5, (0, -5), "Idle", 0)],
        props=[{"kind": "box", "at": [x, 2, -4], "size": [0.04, 4, 0.04], "color": CYAN, "energy": 3.0} for x in (-4, -2, 0, 2, 4)] +
-             [{"kind": "box", "at": [0, y, -4], "size": [8, 0.04, 0.04], "color": CYAN, "energy": 3.0} for y in (0.5, 2, 3.5)] + [light(0, 3, -2, MAGENTA, 3, 8)]),
+             [{"kind": "box", "at": [0, y, -4], "size": [8, 0.04, 0.04], "color": CYAN, "energy": 3.0} for y in (0.5, 2, 3.5)] + [light(0, 3, -2, MAGENTA, 3, 8), snowglobe(0, 1.0, -3, 1.1)]),
  ],
 })
 
 
 def assemble(cutscenes, videos):
     split_first_cutscene(cutscenes, "a5_morning")
-    cutscenes["a5_morning"]["panels"] = recap(sys.argv[1], [4, 3, 5]) + [EPISODE_TITLE(5, "The Globe")] + cutscenes["a5_morning"]["panels"]
+    cutscenes["a5_morning"]["panels"] = videos["Previously on ARC//DRIVE"] + [EPISODE_TITLE(5, "The Globe")] + cutscenes["a5_morning"]["panels"]
     cutscenes["a5_outside"] = {"title": "Outside", "panels": shorten("Outside", videos["Outside"])}
     # The endings and the secret epilogue have their own kind of heading in the script.
     for heading, body in sections(read_script(sys.argv[1])):

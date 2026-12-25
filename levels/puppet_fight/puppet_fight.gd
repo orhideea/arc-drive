@@ -136,7 +136,7 @@ func spawn(kind: String, at: Vector3, outfit := {}, body: PackedScene = null) ->
 func wave_cleared() -> void:
 	await get_tree().create_timer(2.0).timeout
 	if not over:
-		fighter.heal(fighter.MAX_HEALTH / 3.0)
+		fighter.heal(fighter.max_health / 3.0)
 		next_wave()
 
 

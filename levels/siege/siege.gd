@@ -54,6 +54,8 @@ func add_civilians() -> void:
 		var person: Person = CIVILIANS[i].instantiate()
 		person.idle_animation = "Crouch_Idle"
 		add_child(person)
+		# The third is the child.
+		person.scale = Vector3.ONE * (0.6 if i == 2 else 1.0)
 		person.global_position = CIVILIANS_AT + Vector3(i * 0.9 - 0.9, 0, (i % 2) * 0.6)
 	var marker := OmniLight3D.new()
 	marker.light_color = Color(0.3, 0.5, 1)
@@ -94,7 +96,7 @@ func spawn_next() -> void:
 func harm_civilians(delta: float) -> void:
 	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
 		if not frozen.has(enemy) and enemy.global_position.distance_to(CIVILIANS_AT) < HARM_REACH:
-			civilians_health -= HARM_PER_SECOND * delta
+			civilians_health -= HARM_PER_SECOND * Game.difficulty().enemy_damage * delta
 	hud.show_boss("CIVILIANS", maxf(civilians_health, 0.0) / 100.0)
 	if civilians_health < 25.0 and not backup_came:
 		backup_came = true

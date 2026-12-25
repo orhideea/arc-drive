@@ -21,7 +21,7 @@
   "walls": "#a8d8ff",
   "ambient": [
    "#fff0d0",
-   1.1
+   0.6
   ],
   "spawn": [
    0,
@@ -73,6 +73,7 @@
    }
   ],
   "props": [
+   {"kind": "snowglobe", "size": 0.12, "at": [18.5, 0, -10]},
    {
     "box": [
      36,
@@ -510,6 +511,7 @@
     ]
    },
    {
+    "after_flag": "hex_purged",
     "flag": "corin_awake",
     "at": [
      8,
@@ -569,38 +571,10 @@
      "KESTREL: It can't draw things it doesn't understand. It never understood the Guild.",
      "KESTREL: Pick the build. Fill every slot with a Guild sigil, and use the Aether core."
     ],
-    "options": [
-     {
-      "id": "helix",
-      "label": "Helix cell, Helix plating, Helix everything",
-      "retry": true,
-      "lines": [
-       "OVERCLOCK: Lovely choice. I can draw that all day.",
-       "KESTREL: Of course it can. It made those."
-      ]
-     },
-     {
-      "id": "aether",
-      "label": "Aether core, stable Flux, a Guild sigil on every slot",
-      "sets": "any_route",
-      "lines": [
-       "You fit the core. You etch a sigil onto every part, one by one. The garage lights flicker.",
-       "OVERCLOCK: That isn't a valid configuration.",
-       "JAX: It's valid. You just can't draw it.",
-       "You drive one lap. Behind you, the grandstand renders as wireframe. Then the pit wall. Then the sky.",
-       "GLOBE STABILITY: DROPPING.",
-       "KESTREL: It can't keep up with you. That's a crack. A big one."
-      ]
-     },
-     {
-      "id": "stable",
-      "label": "The stable core, and the parts you always use",
-      "retry": true,
-      "lines": [
-       "OVERCLOCK: I know this car. I've watched it every night for a year.",
-       "KESTREL: It knows your usual build. Give it something it's never seen."
-      ]
-     }
+    "editor": true,
+    "lines": [
+     "OVERCLOCK: That isn't a valid configuration.",
+     "JAX: It's valid. You just can't draw it."
     ]
    }
   ],
@@ -611,6 +585,7 @@
      1,
      4.4
     ],
+    "seam": true,
     "prompt": "Stand where the memorial was",
     "lines": [
      "A flower bed. Pink flowers, perfectly spaced.",
@@ -624,6 +599,7 @@
      1,
      -10
     ],
+    "seam": true,
     "prompt": "Look at the crowd",
     "lines": [
      "Every face in the grandstand is smiling. The same smile.",
@@ -636,6 +612,7 @@
      1,
      11.8
     ],
+    "seam": true,
     "prompt": "Look up",
     "lines": [
      "The sky is blue. Perfectly blue. You reach up and touch it. It's a wall, painted blue.",
@@ -694,7 +671,7 @@
   "walls": "#7a5a3a",
   "ambient": [
    "#ffd8a0",
-   1.0
+   0.7
   ],
   "spawn": [
    0,
@@ -746,6 +723,7 @@
    }
   ],
   "props": [
+   {"kind": "snowglobe", "size": 0.12, "at": [-11, 0, -14]},
    {
     "grid": [
      1.2,
@@ -989,6 +967,7 @@
      1,
      -10
     ],
+    "seam": true,
     "prompt": "Read a price tag",
     "lines": [
      "Every tag says FREE. The ones on the back say FREE too.",
@@ -1047,7 +1026,7 @@
   "walls": "#5a4a40",
   "ambient": [
    "#ffe8c8",
-   1.0
+   0.65
   ],
   "spawn": [
    0,
@@ -1089,6 +1068,7 @@
    }
   ],
   "props": [
+   {"kind": "snowglobe", "size": 0.12, "at": [12.4, 0, -12.4]},
    {
     "box": [
      16,
@@ -1268,6 +1248,7 @@
      1,
      -7.4
     ],
+    "seam": true,
     "prompt": "Look at the sand",
     "lines": [
      "Raked smooth. No footprints. Nobody has ever stood here.",
@@ -1326,7 +1307,7 @@
   "walls": "#e8ecf4",
   "ambient": [
    "#f0f4ff",
-   1.0
+   0.5
   ],
   "spawn": [
    0,
@@ -1511,6 +1492,7 @@
      1.6,
      -4.4
     ],
+    "seam": true,
     "prompt": "Read the board",
     "lines": [
      "CRIMES TODAY: 0. Below it, every case from the last ten years, stamped SOLVED.",
@@ -1555,7 +1537,7 @@
   "walls": "#f4f6fa",
   "ambient": [
    "#f4f8ff",
-   0.9
+   0.45
   ],
   "spawn": [
    0,
@@ -1597,6 +1579,7 @@
    }
   ],
   "props": [
+   {"kind": "snowglobe", "size": 0.12, "at": [-4.4, 0, -5.4]},
    {
     "box": [
      1,
@@ -1768,6 +1751,7 @@
      1.4,
      -4.6
     ],
+    "seam": true,
     "prompt": "Look at the server rack",
     "lines": [
      "One status light. Green. In the real lab, it's been red for ten years.",
@@ -1812,7 +1796,7 @@
   "walls": "#8a7a6a",
   "ambient": [
    "#ffd8b0",
-   0.9
+   0.65
   ],
   "spawn": [
    0,
@@ -1854,6 +1838,7 @@
    }
   ],
   "props": [
+   {"kind": "snowglobe", "size": 0.12, "at": [8.2, 0, -8.2]},
    {
     "box": [
      3,
@@ -1992,6 +1977,7 @@
      1,
      -5
     ],
+    "seam": true,
     "prompt": "Look at the forge fire",
     "lines": [
      "The fire doesn't flicker. You touch it. It's painted on.",
@@ -2004,6 +1990,7 @@
      1,
      -2.3
     ],
+    "seam": true,
     "prompt": "Look at Aurel's book",
     "lines": [
      "The same page. Page 211. His finger hasn't moved."
@@ -2047,7 +2034,7 @@
   "walls": "#f4f6f8",
   "ambient": [
    "#ffffff",
-   1.2
+   0.55
   ],
   "spawn": [
    0,
@@ -2079,6 +2066,7 @@
    }
   ],
   "props": [
+   {"model": "hover_bike", "at": [-2.4, 0, -5.4], "yaw": 180},
    {
     "box": [
      4,
@@ -2207,6 +2195,7 @@
      1,
      0
     ],
+    "seam": true,
     "prompt": "Throw something off the bridge",
     "lines": [
      "You toss a bolt over the rail. It lands on the sea with a click, like it hit glass, and sits there.",
@@ -2219,6 +2208,7 @@
      1,
      -6.8
     ],
+    "seam": true,
     "prompt": "Look at the end of the road",
     "lines": [
      "The tarmac just stops. Past it, white. No sky, no ground. White."
@@ -2360,21 +2350,7 @@
     ],
     "color": "#101820"
    },
-   {
-    "box": [
-     0.7,
-     0.7,
-     0.7
-    ],
-    "at": [
-     0,
-     1.35,
-     -3
-    ],
-    "color": "#ffffff",
-    "glow": true,
-    "solid": false
-   }
+   {"kind": "snowglobe", "size": 0.35, "at": [0, 1, -3]}
   ],
   "signs": [
    {

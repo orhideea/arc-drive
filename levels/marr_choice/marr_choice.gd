@@ -47,9 +47,17 @@ const OPTIONS := {
 
 func _ready() -> void:
 	add_child(Place.make_set("old_lab"))
-	add_person(MARR, Vector3(-0.6, 0, -3.2), Vector3(1, 0, 0.6), "Idle_FoldArms")
-	add_person(JAX, Vector3(1.6, 0, -2.6), Vector3(-0.6, 0, -3.2), "Idle")
-	$Camera.look_at(Vector3(0.4, 1.4, -3.0))
+	# In front of the rack, so it frames them instead of hiding them.
+	add_person(MARR, Vector3(-1.0, 0, -0.6), Vector3(1.2, 0, 0), "Idle_FoldArms")
+	add_person(JAX, Vector3(1.2, 0, 0), Vector3(-1.0, 0, -0.6), "Idle")
+	$Camera.look_at_from_position(Vector3(1.0, 1.7, 3.2), Vector3(0, 1.2, -0.8))
+	# A soft work lamp on their faces.
+	var lamp := OmniLight3D.new()
+	lamp.position = Vector3(0.3, 2.6, 1.6)
+	lamp.light_color = Color(0.85, 0.9, 1)
+	lamp.light_energy = 1.4
+	lamp.omni_range = 6.0
+	add_child(lamp)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Messages.play_conversation(KESTREL_LINES)
 	await Messages.conversation_finished

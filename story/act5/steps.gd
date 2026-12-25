@@ -15,7 +15,7 @@ const ALLIES := ["rook_awake", "pip_awake", "nova_awake", "marr_awake", "corin_a
 		"moxie_awake", "kade_awake", "holloway_awake", "route_pure_light"]
 const ROUTE_GOALS := [
 	["any_route", "MagRailStation", "Choose a way out, any order: the mag-rail, or the garage terminal.", "KESTREL: Everything it got wrong is a way out."],
-	["", "door:globe_heart", "Go to the heart, at the back of the garage.", "KESTREL: Every extra way out makes the end kinder."],
+	["", "door:globe_heart", "Go to the heart, through the STORE door at the back of the garage.", "KESTREL: Every extra way out makes the end kinder."],
 ]
 const ROUTE_GREETING := [
 	"KESTREL: Six ways out. Wake the people you love. Follow my voice. Build what it can't draw.",
@@ -69,7 +69,7 @@ const STEPS := [
 	},
 	{
 		"kind": "race", "id": "the_edge", "only_if": "route_edge", "laps": 1, "rival_skill": 1.0, "rigged": false,
-		"look": "sky", "venue": "globe_edge", "rivals": [], "start_now": true, "sets": "any_route",
+		"look": "sky", "bike": true, "venue": "globe_edge", "rivals": [], "start_now": true, "sets": "any_route",
 		"title": "THE EDGE",
 		"subtitle": "The Sky Lanes, past the end of the map  ·  1 lap",
 		"body": "The road builds itself in front of you, slower and slower. Don't slow down.",

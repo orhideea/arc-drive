@@ -3,11 +3,22 @@ extends Control
 
 signal closed
 
-const SLOTS := ["core", "frame", "drive", "armor", "module"]
+const CarStats := preload("res://vehicles/car/car_stats.gd")
+const RigPanel := preload("res://garage/rig_panel.gd")
+## The header's tabs, and the flag that brings each one: the suit once Jax has seen it,
+## the drone once the Pit's cups are open.
+const TABS := {"car": "", "suit": "seen_mark_one", "drone": "bought_frame"}
+## A line of advice for some story steps.
+const HINTS := {
+	"qualifier": "Welcome to the garage. Click a slot on the left to see the parts you own.",
+	"grand_prix": "Overclock will try to hack the car. Parts with SHIELDING keep it out.",
+}
+const SLOTS := ["core", "frame", "drive", "bike_drive", "armor", "module"]
 const SLOT_LABELS := {
 	"core": "CORE  -  power and Flux type",
 	"frame": "FRAME  -  weight and handling",
 	"drive": "DRIVE  -  speed and acceleration",
+	"bike_drive": "BIKE DRIVE  -  hover-bike races only",
 	"armor": "ARMOR  -  protection and shielding",
 	"module": "MODULE  -  special ability",
 }
@@ -15,35 +26,36 @@ const ALL_PARTS := [
 	"helix_cell", "ember_core", "stable_core",
 	"steel_frame", "carbon_frame", "frost_titanium_frame", "ember_titanium_frame", "volt_titanium_frame",
 	"street_drive", "circuit_drive", "ember_drive",
+	"stock_bike", "rail_skimmer", "spiral_coil",
 	"light_plating", "iron_plating", "sigil_plating", "undertow_plating", "iron_undertow_plating",
 	"no_module", "drift_stabilizer", "nitro_injector", "volt_firewall", "volt_jammer", "pit_scanner",
 	"pit_brawler_frame", "purge_sigil",
 	"mark3_shell", "mercy_pulse", "squad_uplink", "ghost_wing", "aether_shard",
+	"phantom_cell", "retrieval_drive",
 ]
-## Parts the shop never sells. They come from the story instead.
+## Parts the shop never sells. They come from the story or the black market instead.
 const STORY_PARTS := [
 	"stable_core", "ember_titanium_frame", "volt_titanium_frame", "undertow_plating", "iron_undertow_plating", "volt_jammer", "pit_scanner",
 	"pit_brawler_frame", "purge_sigil",
 	"mark3_shell", "mercy_pulse", "squad_uplink", "aether_shard",
+	"phantom_cell", "retrieval_drive", "rail_skimmer", "spiral_coil",
 ]
+## Small enough that all seven and the footer fit the window without scrolling.
+const SLOT_BUTTON_SIZE := Vector2(300, 56)
+const SLOT_TEXT_SIZE := 18
 const PURCHASE_QUIPS := [
 	"KESTREL: Installed. I gave it a name. I will not tell you the name.",
 	"KESTREL: Rook will ask how much that cost. I will say I do not know.",
 	"KESTREL: New part. The car seems happier. I am projecting.",
 ]
-## Each stat bar: label, stat name, the value that fills the bar, and whether lower is better.
-const STAT_BARS := [
-	["POWER", "engine_power", 4000.0, false],
-	["BOOST", "boost_power", 4800.0, false],
-	["BOOST REFILL", "boost_refill", 0.2, false],
-	["GRIP", "grip", 6.0, false],
-	["WEIGHT", "mass", 1300.0, true],
-	["SHIELDING", "shielding", 1.0, false],
-]
-
 var selected_slot := "core"
 var selected_part: Part
+var selected_tab := "car"
+var tab_buttons := {}
+var rig_panels := {}
 var design_button := Button.new()
+var rest_button := Button.new()
+var stat_bars := preload("res://garage/stat_bars.gd").new()
 var design_panel := preload("res://garage/design_panel.gd").new()
 
 @onready var credits_label: Label = %Credits
@@ -67,19 +79,68 @@ func _ready() -> void:
 		var button := Button.new()
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.toggle_mode = true
-		button.custom_minimum_size = Vector2(320, 64)
+		button.custom_minimum_size = SLOT_BUTTON_SIZE
+		button.add_theme_font_size_override("font_size", SLOT_TEXT_SIZE)
 		button.pressed.connect(select_slot.bind(slot))
 		slot_buttons.add_child(button)
 	design_button.text = "DESIGN\nShape, armour, material, paint"
 	design_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	design_button.toggle_mode = true
-	design_button.custom_minimum_size = Vector2(320, 64)
+	design_button.custom_minimum_size = SLOT_BUTTON_SIZE
+	design_button.add_theme_font_size_override("font_size", SLOT_TEXT_SIZE)
 	design_button.pressed.connect(select_design)
 	slot_buttons.add_child(design_button)
+	stat_rows.add_child(stat_bars)
 	design_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	design_panel.hide()
 	%PartsPanel.get_parent().add_child(design_panel)
+	add_tabs()
+	rest_button.text = "REST  (Jax is bruised)"
+	rest_button.pressed.connect(func() -> void:
+		Game.rest()
+		rest_button.hide()
+		Messages.say("KESTREL: Twenty minutes on the couch. Much better."))
+	next_event_button.add_sibling(rest_button)
 	hide()
+
+
+## CAR, SUIT and DRONE buttons beside the title.
+func add_tabs() -> void:
+	var header := credits_label.get_parent()
+	for tab: String in TABS:
+		var button := Button.new()
+		button.text = tab.to_upper()
+		button.toggle_mode = true
+		button.custom_minimum_size = Vector2(130, 0)
+		button.pressed.connect(select_tab.bind(tab))
+		header.add_child(button)
+		header.move_child(button, header.get_child_count() - 2)
+		tab_buttons[tab] = button
+
+
+func select_tab(tab: String) -> void:
+	selected_tab = tab
+	slot_buttons.visible = tab == "car"
+	for name_of_tab: String in tab_buttons:
+		tab_buttons[name_of_tab].button_pressed = name_of_tab == tab
+	for panel: Control in rig_panels.values():
+		panel.hide()
+	if tab == "car":
+		select_slot(selected_slot)
+		return
+	%PartsPanel.hide()
+	%DetailPanel.hide()
+	design_panel.hide()
+	if not rig_panels.has(tab):
+		var panel := RigPanel.new()
+		panel.kind = tab
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		panel.bought.connect(refresh_slot_buttons)
+		%PartsPanel.get_parent().add_child(panel)
+		rig_panels[tab] = panel
+	rig_panels[tab].show()
+	var title := "SUIT BUILDER" if tab == "suit" else "DRONE BUILDER"
+	ControlsCard.show_once(self, "controls_%s_builder" % tab, title, [tab + "_builder"])
 
 
 func open() -> void:
@@ -88,11 +149,15 @@ func open() -> void:
 	var step: Dictionary = Game.current_step()
 	next_event_button.text = "NEXT EVENT:  %s" % step.get("title", "")
 	next_event_button.visible = step.kind == "race"
-	select_slot(selected_slot)
-	if step.id == "qualifier":
-		Messages.show_tip("garage_open", "Welcome to the garage. Click a slot on the left to see the parts you own.")
-	elif step.id == "grand_prix":
-		Messages.show_tip("garage_shielding", "Overclock will try to hack the car. Parts with SHIELDING keep it out.")
+	# Only the tabs the story has reached are shown, and none of them while there is just the car.
+	for tab: String in tab_buttons:
+		tab_buttons[tab].visible = Game.has_flag("seen_mark_one") and (TABS[tab] == "" or Game.has_flag(TABS[tab]))
+	rest_button.visible = Game.bruised
+	# Hover bikes come with the Sky Lanes in Act 2.
+	slot_buttons.get_child(SLOTS.find("bike_drive")).visible = Game.has_flag("bought_frame")
+	select_tab("car")
+	# Written in the heading, where it covers nothing.
+	%Hint.text = HINTS.get(step.id, "")
 
 
 func close() -> void:
@@ -153,11 +218,13 @@ func part_status(part: Part) -> String:
 
 
 func refresh_slot_buttons() -> void:
-	credits_label.text = "%d CREDITS" % Game.credits
+	credits_label.text = "%d CREDITS  ·  REPUTATION %d" % [Game.credits, Game.reputation]
+	if selected_tab != "car":
+		return
 	for i in SLOTS.size():
 		var slot: String = SLOTS[i]
 		var button: Button = slot_buttons.get_child(i)
-		button.text = "%s\n%s" % [slot.to_upper(), Game.get_part(Game.equipped[slot]).display_name]
+		button.text = "%s\n%s" % [slot.to_upper().replace("_", " "), Game.get_part(Game.equipped[slot]).display_name]
 		button.button_pressed = slot == selected_slot
 	design_button.button_pressed = selected_slot == "design"
 
@@ -166,6 +233,8 @@ func select_part(part: Part) -> void:
 	selected_part = part
 	part_name.text = part.display_name
 	part_description.text = part.description
+	if Game.sigil_on(part.id) != "":
+		part_description.text += "  (%s sigil etched)" % Game.sigil_on(part.id).capitalize()
 	part_flavour.text = part.flavour
 	show_stats(part)
 
@@ -185,48 +254,11 @@ func select_part(part: Part) -> void:
 
 ## Shows the car's stats with this part fitted, and how they differ from now.
 func show_stats(part: Part) -> void:
-	var current_parts := Game.equipped_parts()
+	var current_parts := Game.equipped_parts(part.slot == "bike_drive")
 	var preview_parts: Array = []
 	for fitted in current_parts:
-		preview_parts.append(part if fitted.slot == part.slot else fitted)
-	var now := Part.total_stats(current_parts)
-	var preview := Part.total_stats(preview_parts)
-
-	for child in stat_rows.get_children():
-		child.queue_free()
-	for bar_info in STAT_BARS:
-		var stat: String = bar_info[1]
-		var row := HBoxContainer.new()
-		var name_label := Label.new()
-		name_label.text = bar_info[0]
-		name_label.custom_minimum_size = Vector2(170, 0)
-		name_label.add_theme_font_size_override("font_size", 18)
-		var bar := ProgressBar.new()
-		bar.show_percentage = false
-		bar.max_value = bar_info[2]
-		bar.value = preview[stat]
-		bar.custom_minimum_size = Vector2(220, 14)
-		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var change := Label.new()
-		change.add_theme_font_size_override("font_size", 18)
-		var difference: float = preview[stat] - now[stat]
-		if not is_zero_approx(difference):
-			var better: bool = (difference > 0.0) != bar_info[3]
-			change.text = ("+" if difference > 0.0 else "") + format_stat(stat, difference)
-			change.modulate = Color(0.4, 1, 0.5) if better else Color(1, 0.4, 0.4)
-		row.add_child(name_label)
-		row.add_child(bar)
-		row.add_child(change)
-		stat_rows.add_child(row)
-
-
-func format_stat(stat: String, value: float) -> String:
-	match stat:
-		"boost_refill", "shielding":
-			return "%d%%" % roundi(value * 100.0)
-		"grip":
-			return "%.1f" % value
-	return "%d" % roundi(value)
+		preview_parts.append(Game.etched(part) if fitted.slot == part.slot else fitted)
+	stat_bars.show_stats(CarStats.of(Game.car_design, preview_parts), CarStats.of(Game.car_design, current_parts))
 
 
 func _on_action_pressed() -> void:

@@ -67,6 +67,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "SKIP TRAINING"
 
+[node name="Medals" type="Button" parent="Center/Scroll/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MEDALS"
+
 [node name="Settings" type="Button" parent="Center/Scroll/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2

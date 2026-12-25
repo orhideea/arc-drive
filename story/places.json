@@ -20,6 +20,7 @@
    0.5
   ],
   "lights": [
+   {"at": [2.0, 2.2, 1.0], "color": "#ffd0a0", "energy": 1.0, "range": 5},
    {
     "at": [
      -1,
@@ -38,6 +39,11 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "broken_seal", "after_flag": "rook_exposed", "at": [0, 1.35, 2.86]},
+   {"model": "packed_bag", "after_flag": "rook_stopped", "at": [0.9, 0, 2.3], "yaw": 25},
+   {"model": "papers", "at": [3.15, 0.75, 0.6]},
+   {"model": "drawings", "until_flag": "rook_stopped", "at": [-3.97, 1.45, -0.2], "yaw": 90},
+   {"model": "tunnel_window", "at": [0, 1.6, -2.96]},
    {
     "box": [
      2.0,
@@ -116,150 +122,14 @@
      0.6
     ],
     "color": "#8a8f96"
-   },
-   {
-    "box": [
-     0.3,
-     0.04,
-     0.22
-    ],
-    "at": [
-     3.2,
-     0.77,
-     0.6
-    ],
-    "color": "#f0f0f0"
-   },
-   {
-    "box": [
-     0.06,
-     0.06,
-     0.3
-    ],
-    "at": [
-     3.2,
-     0.81,
-     0.6
-    ],
-    "color": "#606670"
-   },
-   {
-    "box": [
-     2.2,
-     1.3,
-     0.05
-    ],
-    "at": [
-     0,
-     1.6,
-     -2.97
-    ],
-    "color": "#dfe8ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     0.02,
-     0.36,
-     0.28
-    ],
-    "at": [
-     -3.97,
-     1.7,
-     -0.9
-    ],
-    "color": "#00e5ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     0.02,
-     0.36,
-     0.28
-    ],
-    "at": [
-     -3.97,
-     1.7,
-     -0.4
-    ],
-    "color": "#33d6ff",
-    "solid": false
-   },
-   {
-    "box": [
-     0.02,
-     0.36,
-     0.28
-    ],
-    "at": [
-     -3.97,
-     1.7,
-     0.1
-    ],
-    "color": "#00e5ff",
-    "solid": false
-   },
-   {
-    "box": [
-     0.02,
-     0.36,
-     0.28
-    ],
-    "at": [
-     -3.97,
-     1.2,
-     -0.65
-    ],
-    "color": "#2bc4e0",
-    "solid": false
-   },
-   {
-    "box": [
-     0.02,
-     0.36,
-     0.28
-    ],
-    "at": [
-     -3.97,
-     1.2,
-     -0.15
-    ],
-    "color": "#00e5ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     0.02,
-     0.36,
-     0.28
-    ],
-    "at": [
-     -3.97,
-     1.2,
-     0.35
-    ],
-    "color": "#33d6ff",
-    "solid": false
    }
   ],
   "signs": [
-   {
-    "text": "HELIX TOWER",
-    "at": [
-     0,
-     1.9,
-     -2.9
-    ],
-    "size": 0.006,
-    "color": "#ffffff"
-   }
   ],
   "people": [
    {
     "id": "rook",
+    "steps": ["qualifier", "suit_test", "grand_prix"],
     "scene": "rook",
     "at": [
      1.8,
@@ -273,6 +143,73 @@
     ],
     "talk_again": [
      "ROOK: Go race, Spark. I'll keep counting."
+    ]
+   },
+   {
+    "id": "rook_convinced", "name": "Rook",
+    "scene": "rook",
+    "at": [
+     1.8,
+     0,
+     -0.4
+    ],
+    "yaw": 90,
+    "pose": "Sitting_Idle",
+    "after_flag": "rook_convinced",
+    "steps": [
+     "kettle_500",
+     "augments"
+    ],
+    "talk": [
+     "ROOK: It asks me how you are every night, as if it cares. What am I supposed to tell it?",
+     "JAX: Tell it I'm tired. That one's true."
+    ],
+    "talk_again": [
+     "ROOK: Two phones. The cyan one says SEND THIS ONE, so I don't get it wrong."
+    ]
+   },
+   {
+    "id": "rook_stopped", "name": "Rook",
+    "scene": "rook",
+    "at": [
+     1.8,
+     0,
+     -0.4
+    ],
+    "yaw": 90,
+    "pose": "Idle_Tired",
+    "after_flag": "rook_stopped",
+    "steps": [
+     "kettle_500",
+     "augments"
+    ],
+    "talk": [
+     "ROOK: Came for the rest of my stuff? There isn't much."
+    ],
+    "talk_again": [
+     "ROOK: The bag's by the door. I haven't decided where it's going."
+    ]
+   },
+   {
+    "id": "rook_exposed", "name": "Rook",
+    "scene": "rook",
+    "at": [
+     1.8,
+     0,
+     -0.4
+    ],
+    "yaw": 90,
+    "pose": "GroundSit_Idle",
+    "after_flag": "rook_exposed",
+    "steps": [
+     "kettle_500",
+     "augments"
+    ],
+    "talk": [
+     "ROOK: Helix's lawyers got me out. Then they cut Pip off the program. So, congratulations, I suppose."
+    ],
+    "talk_again": [
+     "ROOK: There was an Aegis seal on the door. I broke it. What are they going to do, arrest me?"
     ]
    }
   ],
@@ -309,10 +246,59 @@
     "lines": [
      "No sky. Just the far wall of the tunnel, stacked with lit windows, and the rock vault above it, dripping. Somewhere up there, past two hundred metres of rock, Helix Tower is standing in the sun."
     ]
+   },
+   {
+    "at": [
+     3.1,
+     1.0,
+     -0.8
+    ],
+    "prompt": "Look at the second phone",
+    "after_flag": "rook_convinced",
+    "steps": [
+     "kettle_500",
+     "augments"
+    ],
+    "lines": [
+     "A second phone on the desk, marked in cyan tape: SEND THIS ONE."
+    ]
+   },
+   {
+    "at": [
+     0,
+     0.6,
+     2.4
+    ],
+    "prompt": "Look at the packed bag",
+    "after_flag": "rook_stopped",
+    "steps": [
+     "kettle_500",
+     "augments"
+    ],
+    "lines": [
+     "A packed bag by the door. The wall where Pip's drawings were is bare except for the tape."
+    ]
+   },
+   {
+    "at": [
+     -1.6,
+     1.2,
+     2.4
+    ],
+    "prompt": "Look at the door",
+    "after_flag": "rook_exposed",
+    "steps": [
+     "kettle_500",
+     "augments"
+    ],
+    "lines": [
+     "An Aegis seal on the door, broken."
+    ]
    }
   ],
   "scenes": [
    {
+    "steps": ["qualifier", "suit_test", "grand_prix"],
     "flag": "seen_rook_flat",
     "at": [
      0,
@@ -346,7 +332,7 @@
    "to": "street",
    "spot": "rook_door"
   },
-  "next": "The Qualifier starts soon. Mag-rail, east end of the street."
+  "next": "Head back down when you're ready."
  },
  "pit_lane": {
   "name": "KETTLE CIRCUIT",
@@ -410,16 +396,7 @@
     "energy": 2.0,
     "range": 6
    },
-   {
-    "at": [
-     15,
-     3,
-     -5
-    ],
-    "color": "#ffffff",
-    "energy": 3.0,
-    "range": 7
-   }
+   {"at": [15, 3, -5], "color": "#ffffff", "energy": 1.0, "range": 7}
   ],
   "spawn": [
    -20,
@@ -428,6 +405,7 @@
   ],
   "facing": -90,
   "props": [
+   {"model": "track_map", "at": [-3, 1.55, 6.52], "yaw": 180},
    {
     "box": [
      44,
@@ -545,21 +523,7 @@
     ],
     "color": "#f2f4f8"
    },
-   {
-    "box": [
-     5.6,
-     0.02,
-     4.6
-    ],
-    "at": [
-     15,
-     0.01,
-     -5
-    ],
-    "color": "#ffffff",
-    "glow": true,
-    "solid": false
-   },
+   {"box": [5.6, 0.02, 4.6], "at": [15, 0.01, -5], "color": "#c8ccd6", "glow": false, "solid": false},
    {
     "box": [
      40,
@@ -572,48 +536,6 @@
      6.8
     ],
     "color": "#45484f"
-   },
-   {
-    "box": [
-     1.4,
-     0.8,
-     0.06
-    ],
-    "at": [
-     -6,
-     1.5,
-     6.55
-    ],
-    "color": "#3388ff",
-    "glow": true
-   },
-   {
-    "box": [
-     1.4,
-     0.8,
-     0.06
-    ],
-    "at": [
-     -3,
-     1.5,
-     6.55
-    ],
-    "color": "#3388ff",
-    "glow": true
-   },
-   {
-    "box": [
-     1.4,
-     0.8,
-     0.06
-    ],
-    "at": [
-     0,
-     1.5,
-     6.55
-    ],
-    "color": "#3388ff",
-    "glow": true
    },
    {
     "box": [
@@ -889,10 +811,10 @@
    26
   ],
   "floor": "#e9edf2",
-  "walls": "#f6f8fb",
+  "walls": "#c4ced8",
   "ambient": [
    "#dfe6ee",
-   0.55
+   0.28
   ],
   "lights": [
    {
@@ -933,9 +855,10 @@
   ],
   "facing": 0,
   "props": [
-   {"box": [2.4, 1.5, 0.05], "at": [1.0, 1.8, -12.95], "color": "#8ac8ff", "glow": true, "solid": false},
-   {"box": [2.4, 0.55, 0.06], "at": [1.0, 1.32, -12.93], "color": "#4a9a50", "glow": true, "solid": false},
-   {"box": [2.6, 0.08, 0.1], "at": [1.0, 0.99, -12.92], "color": "#d8dde4", "glow": false, "solid": false},
+   {"model": "ceiling_camera", "at": [-4.4, 2.35, -12.4], "yaw": 40},
+   {"model": "card", "at": [1.3, 0.7, -9.3], "yaw": 15},
+   {"model": "heart_monitor", "at": [3.45, 1.3, -10.4], "yaw": -35},
+   {"model": "garden_screen", "at": [1.0, 1.75, -12.96]},
    {
     "box": [
      3.2,
@@ -949,21 +872,7 @@
     ],
     "color": "#ffffff"
    },
-   {
-    "box": [
-     3.4,
-     0.05,
-     1.0
-    ],
-    "at": [
-     -2.5,
-     1.12,
-     8
-    ],
-    "color": "#ff2a8a",
-    "glow": true,
-    "solid": false
-   },
+   {"box": [3.4, 0.05, 1.0], "at": [-2.5, 1.12, 8], "color": "#ff2a8a", "glow": false, "solid": false},
    {
     "box": [
      0.06,
@@ -1083,35 +992,6 @@
    },
    {
     "box": [
-     0.5,
-     0.6,
-     0.25
-    ],
-    "at": [
-     3.6,
-     1.3,
-     -10.2
-    ],
-    "color": "#f4f6fa",
-    "glow": true
-   },
-   {
-    "box": [
-     0.25,
-     0.18,
-     0.02
-    ],
-    "at": [
-     1.3,
-     0.8,
-     -9.3
-    ],
-    "color": "#00e5ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
      0.6,
      0.7,
      0.5
@@ -1122,36 +1002,6 @@
      -9.3
     ],
     "color": "#d8dee8"
-   },
-   {
-    "box": [
-     3.2,
-     1.5,
-     0.05
-    ],
-    "at": [
-     1.0,
-     1.7,
-     -12.95
-    ],
-    "color": "#b8c8ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     0.2,
-     0.15,
-     0.2
-    ],
-    "at": [
-     -4.6,
-     3.0,
-     -12.6
-    ],
-    "color": "#ffffff",
-    "glow": true,
-    "solid": false
    }
   ],
   "signs": [
@@ -1173,7 +1023,7 @@
      2.0,
      7
     ],
-    "size": 0.005,
+    "size": 0.0024,
     "color": "#ffffff",
     "yaw": -90
    },
@@ -1395,9 +1245,11 @@
   "floor": "#2a2e2a",
   "ambient": [
    "#8a93a8",
-   0.45
+   0.9
   ],
   "lights": [
+   {"at": [0, 2.6, -8.8], "color": "#ffd8a0", "energy": 1.0, "range": 5},
+   {"at": [-2.6, 2.6, 10.8], "color": "#c8d8ff", "energy": 1.2, "range": 5},
    {
     "at": [
      -2,
@@ -1456,6 +1308,8 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "statue", "at": [-4, 0, 11], "yaw": 100},
+   {"box": [2.0, 0.42, 0.05], "at": [0, 0.5, -10.72], "color": "#b08440", "solid": false},
    {
     "box": [
      0.6,
@@ -1579,34 +1433,7 @@
     ],
     "color": "#3a4a34"
    },
-   {
-    "box": [
-     3.2,
-     2.2,
-     0.5
-    ],
-    "at": [
-     0,
-     1.1,
-     -11
-    ],
-    "color": "#0c0c0e"
-   },
-   {
-    "box": [
-     1.3,
-     0.3,
-     0.05
-    ],
-    "at": [
-     0,
-     0.45,
-     -10.72
-    ],
-    "color": "#c08a3a",
-    "glow": true,
-    "solid": false
-   },
+   {"box": [3.2, 2.2, 0.5], "at": [0, 1.1, -11], "color": "#34363c"},
    {
     "box": [
      1.8,
@@ -1646,48 +1473,11 @@
     ],
     "color": "#2a2420",
     "solid": false
-   },
-   {
-    "box": [
-     1.0,
-     1.0,
-     1.0
-    ],
-    "at": [
-     -4,
-     0.5,
-     11
-    ],
-    "color": "#55585a"
-   },
-   {
-    "box": [
-     0.6,
-     1.8,
-     0.45
-    ],
-    "at": [
-     -4,
-     1.9,
-     11
-    ],
-    "color": "#6b6f70"
-   },
-   {
-    "box": [
-     0.15,
-     0.6,
-     0.15
-    ],
-    "at": [
-     -3.6,
-     2.4,
-     11.2
-    ],
-    "color": "#6b6f70"
    }
   ],
   "signs": [
+   {"text": "LOST TO AN UNFORESEEN SOFTWARE FAULT.\nHELIX REMEMBERS.", "at": [0, 0.5, -10.69], "size": 0.002, "color": "#201808", "frame": false},
+   {"text": "KETTLE CIRCUIT  ·  2041\n\n#4  SOL VARELA\n#9  CORIN ASHE\nand seven more", "at": [0, 1.45, -10.74], "size": 0.0042, "color": "#d8d0b8", "frame": false},
    {
     "text": "KETTLE CEMETERY",
     "at": [
@@ -1698,33 +1488,10 @@
     "size": 0.012,
     "color": "#c8c0a8",
     "yaw": 180
-   },
-   {
-    "text": "KETTLE CIRCUIT  ·  2041\n\n#4  SOL VARELA  ·  #9  CORIN ASHE\nand seven more",
-    "at": [
-     0,
-     1.5,
-     -10.74
-    ],
-    "size": 0.006,
-    "color": "#d8d0b8"
    }
   ],
   "people": [
-   {
-    "id": "marr",
-    "scene": "marr",
-    "at": [
-     1.6,
-     0,
-     -9.6
-    ],
-    "yaw": 200,
-    "pose": "Idle",
-    "talk": [
-     "MARR: Win the Grand Prix. Then ask me again."
-    ]
-   }
+   {"id": "marr", "scene": "marr", "at": [2.3, 0, -9.7], "yaw": 215, "pose": "Idle", "talk": ["MARR: Win the Grand Prix. Then ask me again."]}
   ],
   "looks": [
    {
@@ -1818,7 +1585,7 @@
   "subtitle": "Under the old pumping station, Kettle Street",
   "reach": "train",
   "stop": "Lantern Market",
-  "open": {
+  "open": {"also_after": "bought_frame", 
    "steps": [
     "lantern_market",
     "marr_lockup",
@@ -1834,13 +1601,16 @@
    9,
    40
   ],
-  "floor": "#2b2420",
-  "walls": "#3b2a22",
+  "floor": "#4a3a30",
+  "walls": "#4e3c30",
   "ambient": [
    "#ffb070",
-   0.55
+   0.9
   ],
   "lights": [
+   {"at": [0, 4.5, 14], "color": "#ffd8b0", "energy": 2.0, "range": 13},
+   {"at": [0, 4.5, 0], "color": "#ffd8b0", "energy": 2.0, "range": 13},
+   {"at": [0, 4.5, -14], "color": "#ffd8b0", "energy": 2.0, "range": 13},{"at": [7.4, 2.6, 10.5], "color": "#ff4fa0", "energy": 1.5, "range": 5}, 
    {
     "at": [
      -6,
@@ -1909,6 +1679,31 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "stairs", "at": [1.3, 0, 19.0], "yaw": -90},
+   {"model": "cash_box", "at": [0.9, 1.1, -15.4]},
+   {"model": "chalk_arrow", "at": [11.85, 1.6, -7.8], "yaw": -90},
+   {"model": "implant_bin", "at": [6.9, 0, -4.4], "yaw": -90},
+   {"model": "guild_pipes", "at": [-7.4, 0, -10.6], "yaw": 90},
+   {"model": "noodle_boat", "at": [0, 0, 0]},
+   {"kind": "market_stall", "at": [7.6, 0, 10.5], "yaw": -90},
+   {"model": "shelves", "at": [11.4, 0, 14], "yaw": -90},
+   {"kind": "market_stall", "at": [8.6, 0, 14], "yaw": -90},
+   {"model": "shelves", "at": [-11.4, 0, 14], "yaw": 90},
+   {"kind": "market_stall", "at": [-8.6, 0, 14], "yaw": 90},
+   {"model": "shelves", "at": [11.4, 0, 7], "yaw": -90},
+   {"kind": "market_stall", "at": [8.6, 0, 7], "yaw": -90},
+   {"model": "shelves", "at": [-11.4, 0, 7], "yaw": 90},
+   {"kind": "market_stall", "at": [-8.6, 0, 7], "yaw": 90},
+   {"model": "shelves", "at": [11.4, 0, 0], "yaw": -90},
+   {"kind": "market_stall", "at": [8.6, 0, 0], "yaw": -90},
+   {"model": "shelves", "at": [-11.4, 0, 0], "yaw": 90},
+   {"kind": "market_stall", "at": [-8.6, 0, 0], "yaw": 90},
+   {"model": "shelves", "at": [-11.4, 0, -7], "yaw": 90},
+   {"kind": "market_stall", "at": [-8.6, 0, -7], "yaw": 90},
+   {"model": "shelves", "at": [11.4, 0, -14], "yaw": -90},
+   {"kind": "market_stall", "at": [8.6, 0, -14], "yaw": -90},
+   {"model": "shelves", "at": [-11.4, 0, -14], "yaw": 90},
+   {"kind": "market_stall", "at": [-8.6, 0, -14], "yaw": 90},{"model": "freight_lift", "at": [-10.4, 0, 10], "yaw": -90}, 
    {
     "box": [
      1,
@@ -1921,157 +1716,6 @@
      19.2
     ],
     "color": "#5a4a3a"
-   },
-   {
-    "grid": [
-     1.2,
-     3,
-     4
-    ],
-    "from": [
-     -11.2,
-     1.5,
-     -14
-    ],
-    "step": [
-     0,
-     0,
-     7
-    ],
-    "count": [
-     1,
-     5
-    ],
-    "color": "#8a6a2a"
-   },
-   {
-    "grid": [
-     1.2,
-     3,
-     4
-    ],
-    "from": [
-     11.2,
-     1.5,
-     -14
-    ],
-    "step": [
-     0,
-     0,
-     7
-    ],
-    "count": [
-     1,
-     5
-    ],
-    "color": "#8a6a2a"
-   },
-   {
-    "grid": [
-     1.2,
-     1.0,
-     3.0
-    ],
-    "from": [
-     -8.2,
-     0.5,
-     -14
-    ],
-    "step": [
-     0,
-     0,
-     7
-    ],
-    "count": [
-     1,
-     5
-    ],
-    "color": "#4a3424"
-   },
-   {
-    "grid": [
-     1.2,
-     1.0,
-     3.0
-    ],
-    "from": [
-     8.2,
-     0.5,
-     -14
-    ],
-    "step": [
-     0,
-     0,
-     7
-    ],
-    "count": [
-     1,
-     5
-    ],
-    "color": "#4a3424"
-   },
-   {
-    "grid": [
-     0.5,
-     0.05,
-     0.5
-    ],
-    "from": [
-     -10.55,
-     2.2,
-     -14
-    ],
-    "step": [
-     0,
-     0,
-     7
-    ],
-    "count": [
-     1,
-     5
-    ],
-    "color": "#ffd060",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "grid": [
-     0.5,
-     0.05,
-     0.5
-    ],
-    "from": [
-     10.55,
-     2.2,
-     -14
-    ],
-    "step": [
-     0,
-     0,
-     7
-    ],
-    "count": [
-     1,
-     5
-    ],
-    "color": "#ffd060",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     0.9,
-     0.35,
-     0.6
-    ],
-    "at": [
-     8.2,
-     1.18,
-     -7
-    ],
-    "color": "#ff2a8a",
-    "glow": true,
-    "solid": false
    },
    {
     "grid": [
@@ -2119,76 +1763,6 @@
     ],
     "color": "#ff4fa0",
     "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     8,
-     0.02,
-     6
-    ],
-    "at": [
-     0,
-     0.01,
-     0
-    ],
-    "color": "#123040",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     2.6,
-     0.6,
-     1.2
-    ],
-    "at": [
-     0,
-     0.3,
-     0
-    ],
-    "color": "#5a3a22"
-   },
-   {
-    "box": [
-     0.08,
-     1.6,
-     0.08
-    ],
-    "at": [
-     -1.1,
-     1.1,
-     0
-    ],
-    "color": "#5a3a22",
-    "solid": false
-   },
-   {
-    "box": [
-     0.08,
-     1.6,
-     0.08
-    ],
-    "at": [
-     1.1,
-     1.1,
-     0
-    ],
-    "color": "#5a3a22",
-    "solid": false
-   },
-   {
-    "box": [
-     2.6,
-     0.06,
-     1.4
-    ],
-    "at": [
-     0,
-     1.9,
-     0
-    ],
-    "color": "#c83a3a",
     "solid": false
    },
    {
@@ -2276,6 +1850,7 @@
    }
   ],
   "signs": [
+   {"text": "MAG-RAIL  ↑", "at": [2.6, 3.0, 19.8], "size": 0.008, "color": "#ffd040", "yaw": 180},{"text": "SPARROW  \u00b7  NO RECEIPTS", "at": [7.6, 2.7, 10.5], "color": "#ff4fa0", "size": 0.007, "yaw": -90}, {"text": "FREIGHT LIFT  \u00b7  THE PIT", "at": [-11.7, 3.75, 10], "color": "#ffb040", "size": 0.008, "yaw": 90}, 
    {
     "text": "THE LANTERN MARKET",
     "at": [
@@ -2341,7 +1916,7 @@
     "yaw": 90
    }
   ],
-  "people": [
+  "people": [{"id": "sparrow", "scene": "moth", "at": [8.8, 0, 10.5], "yaw": 90, "set": {"hair": "beanie", "hair_color": "#20202a", "top_color": "#40204a", "sleeve_color": "#40204a"}, "talk": ["SPARROW: Buying? Stand at the counter. Just looking? Look faster."]}, 
    {
     "id": "kade",
     "scene": "kade",
@@ -2459,39 +2034,11 @@
    }
   ],
   "looks": [
-   {
-    "at": [
-     -10.4,
-     1.6,
-     -14
-    ],
-    "prompt": "Look at the Guild pipes",
-    "lines": [
-     "Old Foundry brass. The sigils still glow when you touch them. Nobody up there remembers what they mean."
-    ]
-   },
-   {
-    "at": [
-     7.8,
-     1.2,
-     -7
-    ],
-    "prompt": "Look in the bin",
-    "lines": [
-     "Helix arms in a bin, red lights still blinking. Someone's selling these by weight."
-    ]
-   },
-   {
-    "at": [
-     11.0,
-     1.5,
-     -7.5
-    ],
-    "prompt": "Read the chalk",
-    "lines": [
-     "UNDERTOW →. Someone's drawn a skull on the arrow. Encouraging."
-    ]
-   },
+   {"at": [-8.4, 1.4, -7], "prompt": "Ask about Frost titanium", "flag": "asked_cells", "mark": true, "steps": ["lantern_market"], "after_flag": "seen_lantern_market", "completes": {"flag": "asked_vendors", "needs": ["asked_cells", "asked_brass"]}, "lines": ["JAX: I'm looking for Frost titanium. A car frame.", "VENDOR: Titanium's not my shelf, friend. Cells I've got. Frames go to Kade.", "VENDOR: Furnace door, far end. You can't miss her. People try."]},
+   {"at": [8.4, 1.4, 0], "prompt": "Ask about Frost titanium", "flag": "asked_brass", "mark": true, "steps": ["lantern_market"], "after_flag": "seen_lantern_market", "completes": {"flag": "asked_vendors", "needs": ["asked_cells", "asked_brass"]}, "lines": ["JAX: Seen any Frost titanium come through?", "VENDOR: If it's shiny and it used to be somebody's, it's at Kade's.", "VENDOR: End of the hall. Be polite. She remembers who isn't."]},
+   {"at": [-7.0, 1.4, -10.6], "prompt": "Look at the Guild pipes", "lines": ["Old Foundry brass. The sigils still glow when you touch them. Nobody up there remembers what they mean."]},
+   {"at": [6.6, 0.9, -4.4], "prompt": "Look in the bin", "lines": ["Helix arms in a bin, red lights still blinking. Someone's selling these by weight."]},
+   {"at": [11.2, 1.5, -7.8], "prompt": "Read the chalk", "lines": ["UNDERTOW →. Someone's drawn a skull on the arrow. Encouraging."]},
    {
     "at": [
      -1.6,
@@ -2503,17 +2050,8 @@
      "A noodle stall in a rowing boat, floating in the last puddle of the reservoir. Cash only."
     ]
    },
-   {
-    "at": [
-     2.2,
-     1.1,
-     -15
-    ],
-    "prompt": "Look at Kade's counter",
-    "lines": [
-     "A furnace door with a cash box bolted to it. The cash box has a better lock than my garage."
-    ]
-   }
+   {"at": [1.1, 1.3, -15.0], "prompt": "Look at Kade's counter", "lines": ["A furnace door with a cash box bolted to it. The cash box has a better lock than my garage."]},
+   {"at": [1.9, 1, -14.6], "prompt": "Ask Kade about a side job", "after_flag": "met_kade", "flag": "kade_job", "optional": true, "steps": ["lantern_market", "marr_lockup", "undertow", "sky_lanes", "garage_logs", "nova_bay"], "lines": ["KADE: There's a Helix drone that does a run past Pier Nine at midnight. Full of cells. Bring me the crate, I'll knock two thousand off.", "JAX: So you want me to rob Helix.", "KADE: I want you to help a small business owner, sweetheart.", "KESTREL: Pier Nine is on the mag-rail now. You don't have to. The frame can always be bought for the full price."]}
   ],
   "scenes": [
    {
@@ -2537,6 +2075,7 @@
    },
    {
     "flag": "met_kade",
+     "after_flag": "asked_vendors",
     "at": [
      0,
      0,
@@ -2579,6 +2118,8 @@
     "KADE: The kind I think of later."
    ]
   },
+  "fight_board": {"at": [-11, 1, 10], "prompt": "Ride the freight lift's fight board"},
+  "black_market": {"at": [6.6, 1, 10.5], "prompt": "See what Sparrow is selling"},
   "race_at": {
    "at": [
     11,
@@ -2638,6 +2179,8 @@
    0.35
   ],
   "lights": [
+   {"at": [0, 2.3, 2.5], "color": "#ffc080", "energy": 1.0, "range": 5},
+   {"at": [0, 2.3, -2.5], "color": "#ffe0b0", "energy": 1.5, "range": 5},
    {
     "at": [
      0,
@@ -2656,66 +2199,10 @@
   ],
   "facing": 0,
   "props": [
-   {
-    "box": [
-     0.4,
-     2.2,
-     6
-    ],
-    "at": [
-     -2.25,
-     1.1,
-     -0.5
-    ],
-    "color": "#3a2a1e"
-   },
-   {
-    "grid": [
-     0.12,
-     0.2,
-     0.12
-    ],
-    "from": [
-     -2.0,
-     1.4,
-     -3
-    ],
-    "step": [
-     0,
-     0,
-     0.5
-    ],
-    "count": [
-     1,
-     11
-    ],
-    "color": "#d8a040",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "grid": [
-     0.12,
-     0.2,
-     0.12
-    ],
-    "from": [
-     -2.0,
-     0.8,
-     -3
-    ],
-    "step": [
-     0,
-     0,
-     0.5
-    ],
-    "count": [
-     1,
-     11
-    ],
-    "color": "#a07a40",
-    "solid": false
-   },
+   {"model": "face_down_photo", "at": [0.95, 0.92, -2.25], "yaw": -20},
+   {"model": "ring_sketch", "at": [1.6, 0.91, -2.55], "yaw": 8},
+   {"model": "jars", "at": [-1.9, 0.85, -0.5], "yaw": 90},
+   {"box": [0.4, 2.2, 6], "at": [-2.25, 1.1, -0.5], "color": "#4a362a"},
    {
     "box": [
      1.4,
@@ -2728,34 +2215,6 @@
      -2.5
     ],
     "color": "#6a5038"
-   },
-   {
-    "box": [
-     1.2,
-     0.02,
-     0.8
-    ],
-    "at": [
-     1.4,
-     0.91,
-     -2.5
-    ],
-    "color": "#e8dcc0",
-    "solid": false
-   },
-   {
-    "box": [
-     0.25,
-     0.03,
-     0.2
-    ],
-    "at": [
-     1.0,
-     0.93,
-     -2.3
-    ],
-    "color": "#2a1a10",
-    "solid": false
    },
    {
     "box": [
@@ -2772,16 +2231,7 @@
    }
   ],
   "signs": [
-   {
-    "text": "NO SIGIL WITHOUT A SKETCH",
-    "at": [
-     1.4,
-     2.0,
-     -4.45
-    ],
-    "color": "#d8c8a0",
-    "size": 0.004
-   }
+   {"text": "NO SIGIL\nWITHOUT A SKETCH", "at": [1.1, 2.0, -4.45], "color": "#d8c8a0", "size": 0.0034}
   ],
   "people": [
    {
@@ -2945,6 +2395,9 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "coffee_machine", "at": [4.5, 0, -3.5]},
+   {"model": "wanted_board", "at": [3, 1.55, -3.93]},
+   {"model": "glass", "at": [-2, 1.7, 0.35], "size": [4, 1.2, 0.04]},
    {
     "box": [
      4,
@@ -2957,20 +2410,6 @@
      0
     ],
     "color": "#4a4f58"
-   },
-   {
-    "box": [
-     4,
-     1.2,
-     0.05
-    ],
-    "at": [
-     -2,
-     1.7,
-     0.35
-    ],
-    "color": "#a8c8ff",
-    "solid": false
    },
    {
     "box": [
@@ -2987,20 +2426,6 @@
    },
    {
     "box": [
-     2,
-     1.2,
-     0.05
-    ],
-    "at": [
-     3,
-     1.6,
-     -3.95
-    ],
-    "color": "#d8d0b0",
-    "solid": false
-   },
-   {
-    "box": [
      1.6,
      0.9,
      0.8
@@ -3011,34 +2436,6 @@
      -3.2
     ],
     "color": "#4a4f58"
-   },
-   {
-    "box": [
-     0.5,
-     0.9,
-     0.5
-    ],
-    "at": [
-     4.5,
-     0.45,
-     -3.5
-    ],
-    "color": "#e8e8ee"
-   },
-   {
-    "box": [
-     0.2,
-     0.1,
-     0.02
-    ],
-    "at": [
-     4.5,
-     0.75,
-     -3.24
-    ],
-    "color": "#ff2a8a",
-    "glow": true,
-    "solid": false
    }
   ],
   "signs": [
@@ -3051,16 +2448,6 @@
     ],
     "color": "#202020",
     "size": 0.006
-   },
-   {
-    "text": "HELIX",
-    "at": [
-     4.5,
-     1.0,
-     -3.23
-    ],
-    "color": "#ff2a8a",
-    "size": 0.002
    }
   ],
   "people": [
@@ -3611,18 +2998,7 @@
    }
   ],
   "looks": [
-   {
-    "at": [
-     0,
-     1.0,
-     4.6
-    ],
-    "prompt": "Look over the edge",
-    "lines": [
-     "300 metres up. The wind hums in the rails. Don't look down.",
-     "...Looked down."
-    ]
-   }
+   {"at": [-4.5, 1.0, 4.6], "prompt": "Look over the edge", "lines": ["300 metres up. The wind hums in the rails. Don't look down.", "...Looked down."]}
   ],
   "scenes": [
    {
@@ -3692,10 +3068,10 @@
    26
   ],
   "floor": "#e9edf2",
-  "walls": "#f6f8fb",
+  "walls": "#c4ced8",
   "ambient": [
    "#dfe6ee",
-   0.55
+   0.28
   ],
   "lights": [
    {
@@ -3736,9 +3112,10 @@
   ],
   "facing": 0,
   "props": [
-   {"box": [2.4, 1.5, 0.05], "at": [1.0, 1.8, -12.95], "color": "#8ac8ff", "glow": true, "solid": false},
-   {"box": [2.4, 0.55, 0.06], "at": [1.0, 1.32, -12.93], "color": "#4a9a50", "glow": true, "solid": false},
-   {"box": [2.6, 0.08, 0.1], "at": [1.0, 0.99, -12.92], "color": "#d8dde4", "glow": false, "solid": false},
+   {"model": "garden_screen", "at": [1.0, 1.75, -12.96]},
+   {"model": "heart_monitor", "at": [3.45, 1.3, -10.4], "yaw": -35},
+   {"model": "card", "at": [1.3, 0.7, -9.3], "yaw": 15},
+   {"model": "ceiling_camera", "at": [-4.4, 2.35, -12.4], "yaw": 40},
    {
     "box": [
      3.2,
@@ -3752,21 +3129,7 @@
     ],
     "color": "#ffffff"
    },
-   {
-    "box": [
-     3.4,
-     0.05,
-     1.0
-    ],
-    "at": [
-     -2.5,
-     1.12,
-     8
-    ],
-    "color": "#ff2a8a",
-    "glow": true,
-    "solid": false
-   },
+   {"box": [3.4, 0.05, 1.0], "at": [-2.5, 1.12, 8], "color": "#ff2a8a", "glow": false, "solid": false},
    {
     "box": [
      0.06,
@@ -3886,35 +3249,6 @@
    },
    {
     "box": [
-     0.5,
-     0.6,
-     0.25
-    ],
-    "at": [
-     3.6,
-     1.3,
-     -10.2
-    ],
-    "color": "#f4f6fa",
-    "glow": true
-   },
-   {
-    "box": [
-     0.25,
-     0.18,
-     0.02
-    ],
-    "at": [
-     1.3,
-     0.8,
-     -9.3
-    ],
-    "color": "#00e5ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
      0.6,
      0.7,
      0.5
@@ -3925,36 +3259,6 @@
      -9.3
     ],
     "color": "#d8dee8"
-   },
-   {
-    "box": [
-     3.2,
-     1.5,
-     0.05
-    ],
-    "at": [
-     1.0,
-     1.7,
-     -12.95
-    ],
-    "color": "#b8c8ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     0.2,
-     0.15,
-     0.2
-    ],
-    "at": [
-     -4.6,
-     3.0,
-     -12.6
-    ],
-    "color": "#ffffff",
-    "glow": true,
-    "solid": false
    }
   ],
   "signs": [
@@ -3976,7 +3280,7 @@
      2.0,
      7
     ],
-    "size": 0.005,
+    "size": 0.0024,
     "color": "#ffffff",
     "yaw": -90
    },
@@ -4214,6 +3518,7 @@
   ],
   "facing": -90,
   "props": [
+   {"model": "workbench", "at": [-12.8, 0, -6.0]},
    {
     "box": [
      44,
@@ -4459,19 +3764,6 @@
     "yaw": 180,
     "paint": "#f4f4f6",
     "neon": "#ff40a0"
-   },
-   {
-    "box": [
-     0.8,
-     0.9,
-     1.4
-    ],
-    "at": [
-     -12.6,
-     0.45,
-     -6.6
-    ],
-    "color": "#4a4f58"
    }
   ],
   "signs": [
@@ -4642,6 +3934,7 @@
       "label": "EXPOSE",
       "note": "Call Holloway. Risky: some police are paid by Helix.",
       "sets": "nova_exposed",
+      "sometimes": ["officers_turned", 0.3],
       "lines": [
        "JAX: Holloway. Bay 01. Bring cuffs.",
        "HOLLOWAY: On my way. Don't touch anything."
@@ -4650,5 +3943,224 @@
     ]
    }
   ]
+ },
+  "pier_nine": {
+  "name": "PIER NINE",
+  "dressing": [
+   "dock"
+  ],
+  "rain": true,
+  "subtitle": "The old cargo pier, midnight",
+  "reach": "train",
+  "stop": "Pier Nine (Kade's job)",
+  "open": {
+   "steps": [
+    "lantern_market",
+    "marr_lockup",
+    "undertow",
+    "sky_lanes",
+    "garage_logs",
+    "nova_bay"
+   ],
+   "after_flag": "kade_job",
+   "until_flag": "kade_job_done"
+  },
+  "closed_note": "Nothing to do at Pier Nine yet.",
+  "size": [
+   26,
+   0,
+   44
+  ],
+  "outdoor": true,
+  "floor": "#544435",
+  "floor_surface": "wood",
+  "ambient": [
+   "#6078b0",
+   0.55
+  ],
+  "lights": [
+   {
+    "at": [
+     0,
+     5,
+     18
+    ],
+    "color": "#ffd9a0",
+    "energy": 2.0,
+    "range": 10
+   },
+   {
+    "at": [
+     -7,
+     5,
+     4
+    ],
+    "color": "#80b0ff",
+    "energy": 2.0,
+    "range": 11
+   },
+   {
+    "at": [
+     7,
+     5,
+     -6
+    ],
+    "color": "#80b0ff",
+    "energy": 2.0,
+    "range": 11
+   },
+   {
+    "at": [
+     0,
+     4,
+     -18
+    ],
+    "color": "#ff4fa0",
+    "energy": 2.0,
+    "range": 9
+   }
+  ],
+  "spawn": [
+   0,
+   0,
+   19
+  ],
+  "facing": 0,
+  "props": [
+   {"box": [7, 2.6, 2.4], "at": [-3, 1.3, 12], "color": "#7a3b2a", "container": "HELIX FREIGHT"},
+   {"box": [2.4, 2.6, 6], "at": [7.5, 1.3, 9], "color": "#2a5a6a", "container": "KETTLE HARBOUR CO."},
+   {"box": [6, 2.6, 2.4], "at": [4, 1.3, 1], "color": "#6a5a2a", "container": "HELIX  ·  COLD CHAIN"},
+   {"box": [2.4, 2.6, 6], "at": [-7.5, 1.3, 2], "color": "#3a3f66", "container": "CROWN LINES"},
+   {"box": [7, 2.6, 2.4], "at": [-3, 1.3, -8], "color": "#2a5a3a", "container": "HELIX FREIGHT"},
+   {"box": [2.4, 2.6, 5], "at": [7.5, 1.3, -10], "color": "#7a3b2a", "container": "PIER 9  STORAGE"},
+   {"box": [1.4, 1.9, 1.4], "at": [0.5, 0.95, 6.5], "crates": true},
+   {"box": [1.4, 1.9, 1.4], "at": [0, 0.95, -2.5], "crates": true},
+   {"box": [5, 2.6, 2.4], "at": [4, 1.3, -16], "color": "#3a3f66", "container": "HELIX  ·  SEALED"}
+  ],
+  "signs": [
+   {
+    "text": "PIER 9",
+    "at": [
+     0,
+     3.4,
+     -21.8
+    ],
+    "color": "#ffd040",
+    "size": 0.02
+   },
+   {
+    "text": "HELIX FREIGHT  ·  NO ENTRY",
+    "at": [
+     7,
+     2.2,
+     21.8
+    ],
+    "color": "#ff4fa0",
+    "size": 0.007,
+    "yaw": 180
+   }
+  ],
+  "people": [
+   {
+    "id": "moth",
+    "scene": "moth",
+    "at": [
+     2.6,
+     0,
+     20
+    ],
+    "yaw": 30,
+    "talk": [
+     "MOTH: Stay out of the red. It's not complicated. It's just terrifying."
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "flag": "pier_nine_briefed",
+    "at": [
+     0,
+     0,
+     19
+    ],
+    "radius": 4,
+    "lines": [
+     "MOTH: The drone comes past on a loop. See the red light it shines on the ground? That's what it can see. Stay out of the red.",
+     "MOTH: If it sees you, a bar goes up at the top of the screen. Hide behind something and the bar goes down. If it fills, the drone calls Wardens, and we both run.",
+     "KESTREL: And if things go badly, I can jam it with Volt for a few seconds. Press [V]. It's one use, so save it."
+    ]
+   }
+  ],
+  "stealth": {
+   "flag": "kade_job_done",
+   "why": "KESTREL: Stay out of the red beam and it can't see you.",
+   "crate": [
+    -6,
+    0,
+    -18
+   ],
+   "pay": 2000,
+   "part": "nitro_injector",
+   "drones": [
+    {
+     "path": [
+      [
+       -8,
+       8
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       -8,
+       4
+      ]
+     ],
+     "speed": 2.6
+    },
+    {
+     "path": [
+      [
+       9,
+       -4
+      ],
+      [
+       -9,
+       -3
+      ],
+      [
+       -9,
+       -14
+      ],
+      [
+       2,
+       -12
+      ]
+     ],
+     "speed": 2.4
+    }
+   ],
+   "done_lines": [
+    "KADE (on the phone): Is that my crate I hear breathing? Lovely.",
+    "KADE: Two thousand, as promised. Cash in hand. And a little something off a Helix van. Don't ask.",
+    "KESTREL: Plus two thousand credits, and a Nitro Injector for the car."
+   ]
+  },
+  "exit": {
+   "at": [
+    0,
+    1,
+    21
+   ],
+   "prompt": "Slip back out to the mag-rail",
+   "to": "street",
+   "spot": "station"
+  },
+  "next": "Take the crate without being seen."
  }
-}
+ }

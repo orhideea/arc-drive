@@ -9,7 +9,7 @@
 [node name="HubHud" type="CanvasLayer"]
 
 [node name="Info" parent="." instance=ExtResource("6_objective")]
-keys = "[E] use     [V] view     [Tab] codex     [Esc] menu"
+keys = "[E] use     [G] guide     [V] view     [Tab] codex     [Esc] menu"
 
 [node name="GarageScreen" parent="." instance=ExtResource("2_garage")]
 

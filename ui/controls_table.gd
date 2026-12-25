@@ -19,12 +19,13 @@ const SECTIONS := {
 		["F", "Use a pickup"],
 		["R", "Back on the track if stuck"],
 		["V  or  middle mouse", "Change the camera (first person too)"],
-		["Right mouse drag  or  Z X", "Turn the camera (trackpad: two-finger drag)"],
+		["Drag with either mouse button  or  Z X", "Look around (trackpad: two-finger drag)"],
 	]],
 	"on_foot": ["ON FOOT", [
 		["W A S D  or  arrows", "Walk"],
-		["Right mouse drag  or  Z X", "Turn the camera (trackpad: two-finger drag)"],
+		["Drag with either mouse button  or  Z X", "Look around (trackpad: two-finger drag)"],
 		["E", "Use, talk, open"],
+		["G", "Show the trail to the goal again"],
 		["Space", "Jump"],
 		["Shift", "Dodge"],
 		["Tab", "Codex (who's who, lore)"],
@@ -42,6 +43,28 @@ const SECTIONS := {
 		["E", "Grab a staggered enemy"],
 		["V  or  middle mouse", "Change the camera (first person too)"],
 	]],
+	"drone": ["DRONE FLYING", [
+		["W A S D", "Fly"],
+		["Space", "Up"],
+		["Ctrl", "Down"],
+		["Shift", "Dash"],
+		["Drag with right mouse", "Aim"],
+		["Left mouse", "Fire"],
+	]],
+	"suit_builder": ["SUIT BUILDER", [
+		["Point at a part", "See what it would change"],
+		["Click a part", "Fit it (buys it first if you don't own it)"],
+		["Paint, plates, neon, visor", "Change the look, free"],
+		["Drag the model", "Turn it"],
+		["Esc  or  BACK", "Leave the garage"],
+	]],
+	"drone_builder": ["DRONE BUILDER", [
+		["Point at a part", "See what it would change"],
+		["Click a part", "Fit it (buys it first if you don't own it)"],
+		["Paint and neon", "Change the look, free"],
+		["Drag the model", "Turn it"],
+		["Esc  or  BACK", "Leave the garage"],
+	]],
 	"general": ["ANY TIME", [
 		["Esc  or  II button", "Pause"],
 		["Mouse wheel", "Zoom the camera"],
@@ -51,7 +74,7 @@ const SECTIONS := {
 }
 const KEY_COLOR := Color(0, 0.9, 1)
 
-@export var sections: PackedStringArray = ["driving", "on_foot", "fight", "general"]
+@export var sections: PackedStringArray = ["driving", "on_foot", "fight", "drone", "general"]
 @export var font_size := 20
 
 

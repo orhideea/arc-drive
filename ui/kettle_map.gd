@@ -22,7 +22,10 @@ const SPOTS := {
 	"Garage/Crucible": Vector2(4.2, -7),
 }
 const ROOK_DOOR := Vector2(-27, -3.95)
-const NOODLE_STALL := Vector2(-14, 17.5)
+const NOODLE_STALL := Vector2(-16, 17.5)
+
+const ROUTE_NAMES := {"route_awakening": "Wake", "route_signal": "Signal", "route_build": "Build",
+		"kernel_step_4": "Rewrite", "route_edge": "Edge", "route_pure_light": "Pure Light"}
 
 const INK := Color(0.85, 0.9, 1)
 const YOU := Color(0.2, 1, 0.5)
@@ -44,9 +47,20 @@ func _ready() -> void:
 	drawing.custom_minimum_size = MAP_SIZE
 	drawing.draw.connect(draw_map.bind(drawing))
 	rows.add_child(drawing)
+	var routes: Array = Game.current_step().get("routes", [])
+	if not routes.is_empty():
+		add_route_map(routes)
 	if Game.objective != "":
 		add_text("NEXT:  " + Game.objective, 18, GOAL)
 	add_continue_hint("Press N, E, Enter or click to close.")
+
+
+## Kestrel's six marks, lighting up cyan as each way out of the Globe is finished.
+func add_route_map(routes: Array) -> void:
+	var marks: PackedStringArray = []
+	for route: String in routes:
+		marks.append(("◆ " if Game.has_flag(route) else "◇ ") + ROUTE_NAMES[route])
+	add_text("WAYS OUT   " + "   ".join(marks), 16, Color(0, 0.9, 1))
 
 
 func _input(event: InputEvent) -> void:

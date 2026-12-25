@@ -11,7 +11,8 @@ const FAST_SCROLL_SPEED := 400.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	text.position.y = size.y
+	# Starts part way up, so the screen is never just black.
+	text.position.y = size.y * 0.6
 	if next_act_waiting():
 		$Back.text = "CONTINUE →"
 	$Back.pressed.connect(finish)

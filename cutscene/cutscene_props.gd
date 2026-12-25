@@ -18,6 +18,8 @@ static func make(info: Dictionary) -> Node3D:
 	match info.kind:
 		"car":
 			prop = car(info)
+		"cockpit":
+			prop = cockpit(color, info.get("number", "9"))
 		"pit_desk":
 			prop = pit_desk()
 		"fence":
@@ -34,7 +36,9 @@ static func make(info: Dictionary) -> Node3D:
 			prop = big_screen(info.text)
 		"sign":
 			var label := floating_text(info.text, color, info.get("size", 0.01))
-			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			# A sign with a "yaw" is flat on a wall; the others turn to face the camera.
+			if not info.has("yaw"):
+				label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 			prop = label
 		"logo":
 			prop = overclock_logo()
@@ -86,14 +90,25 @@ static func make(info: Dictionary) -> Node3D:
 			prop = kettle()
 		"home":
 			prop = home()
-		"arm":
-			prop = prosthetic_arm()
 		"traffic_camera":
 			prop = traffic_camera()
 		"drone":
-			prop = drone(color)
+			prop = drone(color, Color.html(info.get("body", "#e6e6eb")))
+		"forge_fittings":
+			prop = forge_fittings()
+		"ruin_fittings":
+			prop = ruin_fittings()
+		"lab_fittings":
+			prop = lab_fittings()
+		"globe_fittings":
+			prop = globe_fittings()
 		"market_stall":
 			prop = market_stall()
+		"noodle_counter":
+			prop = noodle_counter()
+		"stool":
+			prop = Node3D.new()
+			add_stool(prop, Vector3.ZERO, info.get("height", 0.7))
 		"floodlight":
 			prop = floodlight()
 		"rain":
@@ -129,6 +144,7 @@ static func make(info: Dictionary) -> Node3D:
 			prop = Node3D.new()
 	prop.position = Vector3(info.at[0], info.at[1], info.at[2])
 	prop.rotation_degrees = Vector3(info.get("pitch", 0.0), info.get("yaw", 0.0), info.get("roll", 0.0))
+	prop.scale = Vector3.ONE * info.get("scale", 1.0)
 	# "move" makes the prop travel, in metres per second, such as a car driving down a road.
 	if info.has("move"):
 		var move: Array = info.move
@@ -188,6 +204,39 @@ static func car(info: Dictionary) -> Node3D:
 	design.neon = Color.html(info.get("neon", "#00e5ff"))
 	body.ready.connect(body.apply_design.bind(design))
 	return body
+
+
+## A race car's open cockpit around a seated driver facing +Z: painted sides, a windscreen
+## frame, the steering wheel and the car's number. The floor is at (0, 0, 0).
+static func cockpit(paint: Color, number: String) -> Node3D:
+	var result := Node3D.new()
+	var dark := Color(0.07, 0.07, 0.08)
+	add_box(result, Vector3(1.1, 0.12, 1.9), Vector3(0, 0.06, 0), dark)
+	for side: float in [-1.0, 1.0]:
+		add_box(result, Vector3(0.22, 0.62, 1.9), Vector3(side * 0.62, 0.36, 0), paint)
+		add_box(result, Vector3(0.24, 0.05, 1.9), Vector3(side * 0.62, 0.69, 0), dark)
+		# The roll hoop over the driver's head, and the windscreen's pillars.
+		add_box(result, Vector3(0.09, 1.0, 0.09), Vector3(side * 0.56, 1.15, -0.62), paint)
+		add_box(result, Vector3(0.07, 0.07, 0.8), Vector3(side * 0.56, 0.95, 0.62), paint).rotation.x = -0.5
+	add_box(result, Vector3(1.2, 0.09, 0.09), Vector3(0, 1.65, -0.62), paint)
+	add_box(result, Vector3(0.6, 1.1, 0.14), Vector3(0, 0.65, -0.55), dark)
+	# The dash and the bonnet ahead of it.
+	add_box(result, Vector3(1.05, 0.2, 0.25), Vector3(0, 0.62, 0.82), dark)
+	add_box(result, Vector3(1.45, 0.35, 1.1), Vector3(0, 0.45, 1.45), paint)
+	for i in 3:
+		add_box(result, Vector3(0.07, 0.035, 0.02), Vector3(-0.3 + i * 0.09, 0.7, 0.69), Color(0.1, 0.9, 1), 3.0)
+	var wheel := MeshInstance3D.new()
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.13
+	ring.outer_radius = 0.17
+	ring.material = material(Color(0.14, 0.14, 0.16))
+	wheel.mesh = ring
+	wheel.position = Vector3(0, 0.82, 0.48)
+	wheel.rotation.x = PI / 2 - 0.3
+	result.add_child(wheel)
+	var label := add_text(result, number, Vector3(0, 0.45, 2.02), Color.WHITE, 0.006)
+	label.outline_size = 8
+	return result
 
 
 ## The pit wall desk: a table under an awning with three monitors.
@@ -371,11 +420,20 @@ static func signals(count: int, spacing: float) -> Node3D:
 ## Flux under the harbour: veins of liquid light, cyan and gold, running through dark rock.
 static func flux_veins() -> Node3D:
 	var rock := Node3D.new()
-	add_box(rock, Vector3(24, 10, 1), Vector3(0, 1.5, -3.2), Color(0.1, 0.09, 0.11))
-	for row in 6:
-		add_rock(rock, Vector3(-9, -1.4 + row * 1.05, -2.8), Vector3(9, -1.4 + row * 1.05, -2.8), 1.0, Color(0.2, 0.18, 0.2))
-	add_light(rock, Vector3(-5, 0, 0), Color(0.3, 0.5, 0.9), 2.0, 9.0)
-	add_light(rock, Vector3(5, 3, 0), Color(0.9, 0.5, 0.25), 2.0, 9.0)
+	add_box(rock, Vector3(44, 18, 1), Vector3(0, 2.0, -3.4), Color(0.2, 0.17, 0.18))
+	for row in 9:
+		add_rock(rock, Vector3(-16, -1.4 + row * 1.05, -2.9), Vector3(16, -1.4 + row * 1.05, -2.9), 1.0, Color(0.36, 0.31, 0.3))
+	# The floor of the working, and the miners' timber props.
+	add_box(rock, Vector3(36, 0.3, 8), Vector3(0, -1.65, 0), Color(0.22, 0.17, 0.14))
+	for x in [-7.5, 7.5]:
+		add_box(rock, Vector3(0.45, 6, 0.45), Vector3(x, 1.5, -1.6), Color(0.45, 0.3, 0.17))
+	add_box(rock, Vector3(16, 0.45, 0.45), Vector3(0, 4.7, -1.6), Color(0.45, 0.3, 0.17))
+	# Oil lamps on the props.
+	for x in [-7.1, 7.1]:
+		add_box(rock, Vector3(0.2, 0.3, 0.2), Vector3(x, 1.6, -1.3), Color(1, 0.7, 0.3), 5.0)
+		add_light(rock, Vector3(x, 1.6, -0.6), Color(1, 0.65, 0.3), 3.0, 8.0)
+	for x in [-11.0, 0.0, 11.0]:
+		add_light(rock, Vector3(x, 1.5, 0.5), Color(0.45, 0.65, 1), 1.5, 10.0)
 	var veins := [
 		[Vector3(-4, 0.2, -1.9), Vector3(3.5, 0.08, 0.1), 25.0, Color(0, 0.9, 1)],
 		[Vector3(-1, 1.4, -1.9), Vector3(4.5, 0.06, 0.1), -15.0, Color(1, 0.75, 0.2)],
@@ -394,12 +452,11 @@ static func flux_veins() -> Node3D:
 		add_vein(rock, Vector3(randf_range(-6, 6), randf_range(-1, 3.8), -1.95), Vector3(randf_range(-1, 1), randf_range(-0.6, 0.6), 0),
 				CYAN if i % 3 else Color(1, 0.75, 0.2), 5)
 	for i in 5:
-		add_box(rock, Vector3(14, 0.08, 0.2), Vector3(0, -1 + i * 1.1, -1.98), Color(0.1, 0.09, 0.1))
+		add_box(rock, Vector3(32, 0.08, 0.2), Vector3(0, -1 + i * 1.1, -1.98), Color(0.24, 0.2, 0.2))
 	# Black harbour water above the rock, with the seabed between them.
-	add_box(rock, Vector3(14, 0.6, 1.1), Vector3(0, 4.25, -2.45), Color(0.1, 0.08, 0.07))
-	add_box(rock, Vector3(14, 3, 1), Vector3(0, 6.0, -2.5), Color(0.01, 0.03, 0.06, 0.9), 0.2)
-	add_box(rock, Vector3(14, 0.05, 6), Vector3(0, 7.5, 0), Color(0.02, 0.06, 0.1, 0.8), 0.3)
-	add_particles(rock, Vector3(0, 6, -1.8), Vector3(12, 2.5, 0.3), 60, material(Color(0.5, 0.8, 1), 1.0), Vector3.ONE * 0.03, Vector3(0, 0.3, 0), 6.0)
+	add_box(rock, Vector3(44, 0.6, 1.4), Vector3(0, 7.9, -2.3), Color(0.2, 0.15, 0.12))
+	add_box(rock, Vector3(44, 6, 1), Vector3(0, 11.2, -2.5), Color(0.02, 0.09, 0.16), 0.6)
+	add_particles(rock, Vector3(0, 9, -1.8), Vector3(30, 2.5, 0.3), 120, material(Color(0.5, 0.8, 1), 1.0), Vector3.ONE * 0.05, Vector3(0, 0.3, 0), 6.0)
 	return rock
 
 
@@ -466,7 +523,7 @@ static func snowglobe(size: float, cracked: bool) -> Node3D:
 	var sphere := SphereMesh.new()
 	sphere.radius = size
 	sphere.height = size * 2.0
-	sphere.material = material(Color(0.85, 0.95, 1, 0.25), 0.5)
+	sphere.material = material(Color(0.85, 0.95, 1, 0.25), 0.1)
 	ball.mesh = sphere
 	ball.position.y = size * 1.3
 	result.add_child(ball)
@@ -475,14 +532,14 @@ static func snowglobe(size: float, cracked: bool) -> Node3D:
 		var angle := i * TAU / 7.0
 		var height := size * (0.25 + (i % 3) * 0.15)
 		var spot := Vector3(cos(angle) * size * 0.45, size * 0.55 + height / 2.0, sin(angle) * size * 0.45)
-		add_box(result, Vector3(size * 0.14, height, size * 0.14), spot, Color(1, 0.85, 0.6), 2.0)
-	add_box(result, Vector3(size * 0.16, size * 0.7, size * 0.16), Vector3(0, size * 0.9, 0), MAGENTA, 3.0)
+		add_box(result, Vector3(size * 0.14, height, size * 0.14), spot, Color(1, 0.85, 0.6), 1.0)
+	add_box(result, Vector3(size * 0.16, size * 0.7, size * 0.16), Vector3(0, size * 0.9, 0), MAGENTA, 1.5)
 	if cracked:
 		for i in 3:
 			var crack := add_box(result, Vector3(size * 0.03, size * 1.2, size * 0.03), Vector3(0, size * 1.3, 0), CYAN, 6.0)
 			crack.rotation = Vector3(0.4 * i, i * 1.1, 0.7)
 			crack.position += Vector3(cos(i * 2.1), 0, sin(i * 2.1)) * size * 0.95
-	add_light(result, Vector3(0, size * 1.3, 0), Color(1, 1, 1), 1.5, size * 8.0)
+	add_light(result, Vector3(0, size * 1.3, 0), Color(1, 1, 1), 0.3, size * 8.0)
 	return result
 
 
@@ -604,7 +661,21 @@ static func puff(color: Color, glow: float) -> StandardMaterial3D:
 	result.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	result.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	result.vertex_color_use_as_albedo = true
+	result.albedo_texture = soft_dot()
 	return result
+
+
+## A round dot that fades out at its edge, so puffs don't show as squares.
+static func soft_dot() -> GradientTexture2D:
+	var fade := Gradient.new()
+	fade.set_color(0, Color.WHITE)
+	fade.set_color(1, Color(1, 1, 1, 0))
+	var picture := GradientTexture2D.new()
+	picture.gradient = fade
+	picture.fill = GradientTexture2D.FILL_RADIAL
+	picture.fill_from = Vector2(0.5, 0.5)
+	picture.fill_to = Vector2(0.5, 0.0)
+	return picture
 
 
 static func add_puffs(parent: Node3D, position: Vector3, area: Vector3, amount: int, look: Material, size: float,
@@ -649,7 +720,7 @@ static func add_embers(parent: Node3D, position: Vector3, area: Vector3) -> void
 
 
 static func add_sparks(parent: Node3D, position: Vector3, color: Color) -> void:
-	var sparks := add_particles(parent, position, Vector3.ONE * 0.2, 60, material(color, 10.0), Vector3(0.02, 0.02, 0.2), Vector3(0, 3, 0), 0.6)
+	var sparks := add_particles(parent, position, Vector3.ONE * 0.2, 40, material(color, 3.0), Vector3(0.01, 0.01, 0.1), Vector3(0, 3, 0), 0.6)
 	sparks.spread = 70.0
 	sparks.gravity = Vector3(0, -9.8, 0)
 
@@ -658,6 +729,10 @@ static func add_sparks(parent: Node3D, position: Vector3, color: Color) -> void:
 static func add_rain(parent: Node3D, area: Vector3) -> void:
 	var drops := int(clampf(area.x * area.z * 0.6, 200, 2500))
 	var rain_look := material(Color(0.7, 0.8, 1, 0.45), 0.6)
+	# Drops right in front of the lens would show as fat blue bars, so they fade out.
+	rain_look.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	rain_look.distance_fade_min_distance = 2.0
+	rain_look.distance_fade_max_distance = 4.0
 	add_particles(parent, Vector3(0, area.y, 0), Vector3(area.x, 2, area.z), drops, rain_look, Vector3(0.015, 0.5, 0.015),
 			Vector3(0.6, -16, 0), (area.y + 2.0) / 16.0)
 
@@ -683,6 +758,132 @@ static func sigil(radius: float, color: Color) -> Node3D:
 		var angle := i * TAU / 3.0
 		side.rotation.z = angle
 		side.position = Vector3(-sin(angle), -cos(angle), 0) * radius * -0.27
+	return result
+
+
+## An iron bowl of burning coals on a stand, with its warm light.
+static func brazier(parent: Node3D, position: Vector3) -> void:
+	add_cylinder(parent, 0.08, 0.9, position + Vector3(0, 0.45, 0), IRON)
+	add_cone(parent, 0.18, 0.45, 0.3, position + Vector3(0, 1.0, 0), IRON)
+	add_cylinder(parent, 0.36, 0.06, position + Vector3(0, 1.15, 0), Color(1, 0.4, 0.05), 4.0)
+	add_flames(parent, position + Vector3(0, 1.25, 0), Vector3(0.4, 0.1, 0.4), 0.4)
+	add_light(parent, position + Vector3(0, 1.9, 0), Color(1, 0.55, 0.2), 2.5, 8.0)
+
+
+## A forge mouth built into a wall, facing +Z: brick hood, glowing opening and light.
+static func furnace(parent: Node3D, position: Vector3) -> void:
+	var brick := Color(0.42, 0.2, 0.12)
+	for x in [-1.05, 1.05]:
+		add_box(parent, Vector3(0.5, 2.0, 0.8), position + Vector3(x, 1.0, 0), brick)
+	add_box(parent, Vector3(2.6, 0.5, 0.9), position + Vector3(0, 2.25, 0), brick.darkened(0.2))
+	add_cone(parent, 1.1, 0.4, 1.6, position + Vector3(0, 3.3, 0), BRASS.darkened(0.3))
+	add_box(parent, Vector3(1.6, 1.2, 0.1), position + Vector3(0, 0.8, -0.3), Color(1, 0.45, 0.08), 3.0)
+	add_flames(parent, position + Vector3(0, 0.4, 0), Vector3(1.2, 0.1, 0.2), 0.45)
+	add_light(parent, position + Vector3(0, 1.2, 1.0), Color(1, 0.5, 0.15), 3.0, 8.0)
+
+
+## A Guild sigil burning on a wall, turned "yaw" degrees to face into the room.
+static func wall_sigil(parent: Node3D, position: Vector3, yaw: float, radius: float, color: Color) -> void:
+	var mark := sigil(radius, color)
+	mark.position = position
+	mark.rotation_degrees.y = yaw
+	parent.add_child(mark)
+	add_light(mark, Vector3(0, 0, 0.5), color, 0.8, radius * 4.0)
+
+
+# What a place gains when it is used as a film set: more light and more to look at.
+
+## The sealed forge (18 x 18 m): furnaces, braziers and burning sigils.
+static func forge_fittings() -> Node3D:
+	var result := Node3D.new()
+	for x in [-4.8, 4.8]:
+		furnace(result, Vector3(x, 0, -8.4))
+	for x in [-6.6, 6.6]:
+		for z in [-5.5, 3.5]:
+			brazier(result, Vector3(x, 0, z))
+	for x in [-7.2, -2.2, 2.2, 7.2]:
+		wall_sigil(result, Vector3(x, 4.0, -8.85), 0.0, 0.8, Color(1, 0.72, 0.25))
+	for z in [-4.0, 2.0]:
+		wall_sigil(result, Vector3(-8.85, 3.8, z), 90.0, 0.7, Color(1, 0.72, 0.25))
+		wall_sigil(result, Vector3(8.85, 3.8, z), -90.0, 0.7, Color(1, 0.72, 0.25))
+	add_light(result, Vector3(0, 7.5, 2), Color(1, 0.78, 0.55), 1.6, 18.0)
+	add_embers(result, Vector3(0, 2, -5), Vector3(12, 2, 5))
+	return result
+
+
+## The foundry ruins (24 x 56 m): braziers down the hall and sigils on the pillars.
+static func ruin_fittings() -> Node3D:
+	var result := Node3D.new()
+	for z in [20.0, 6.0, -8.0, -22.0]:
+		for x in [-6.5, 6.5]:
+			brazier(result, Vector3(x, 0, z))
+		wall_sigil(result, Vector3(-8.3, 3.2, z - 4.0), 90.0, 0.8, Color(1, 0.72, 0.25))
+		wall_sigil(result, Vector3(8.3, 3.2, z - 4.0), -90.0, 0.8, Color(1, 0.72, 0.25))
+		add_light(result, Vector3(0, 8, z), Color(1, 0.75, 0.5), 1.2, 16.0)
+	return result
+
+
+## A lit vault in the old lab, facing +Z: a steel frame round a pale window with a sample inside.
+static func vault(parent: Node3D, position: Vector3) -> void:
+	var steel := Color(0.36, 0.4, 0.45)
+	add_box(parent, Vector3(2.0, 2.8, 0.25), position + Vector3(0, 1.4, 0), steel)
+	add_box(parent, Vector3(1.5, 1.9, 0.05), position + Vector3(0, 1.55, 0.14), Color(0.35, 0.65, 0.8), 0.5)
+	for y in [1.0, 1.7, 2.4]:
+		add_box(parent, Vector3(1.6, 0.06, 0.1), position + Vector3(0, y, 0.18), steel.darkened(0.3))
+		add_box(parent, Vector3(0.35, 0.25, 0.1), position + Vector3(0.3 - y * 0.25, y + 0.16, 0.18), BRASS)
+	add_box(parent, Vector3(0.5, 0.1, 0.06), position + Vector3(0, 0.35, 0.15), Color(1, 0.6, 0.2), 3.0)
+	add_light(parent, position + Vector3(0, 1.6, 0.9), Color(0.55, 0.8, 1), 0.8, 4.0)
+
+
+## A work lamp on a tripod, its lit face towards +Z.
+static func work_lamp(parent: Node3D, position: Vector3, yaw: float) -> void:
+	var lamp := Node3D.new()
+	lamp.position = position
+	lamp.rotation_degrees.y = yaw
+	parent.add_child(lamp)
+	add_cylinder(lamp, 0.04, 1.9, Vector3(0, 0.95, 0), IRON)
+	for angle in [0.0, 120.0, 240.0]:
+		var leg := add_box(lamp, Vector3(0.05, 0.05, 0.7), Vector3.ZERO, IRON)
+		leg.rotation_degrees.y = angle
+		leg.position = leg.basis.z * 0.3 + Vector3(0, 0.05, 0)
+	add_box(lamp, Vector3(0.6, 0.4, 0.2), Vector3(0, 2.05, 0), Color(0.75, 0.55, 0.12))
+	add_box(lamp, Vector3(0.5, 0.3, 0.02), Vector3(0, 2.05, 0.11), Color(1, 0.88, 0.65), 4.0)
+	add_light(lamp, Vector3(0, 2.0, 0.6), Color(1, 0.86, 0.65), 2.2, 8.0)
+
+
+## Marr's old lab (16 x 16 m): lit vaults, work lamps, shelves of jars and ceiling strips.
+static func lab_fittings() -> Node3D:
+	var result := Node3D.new()
+	for x in [-5.8, -3.2, 3.2, 5.8]:
+		vault(result, Vector3(x, 0, -7.75))
+	wall_sigil(result, Vector3(0, 3.3, -7.85), 0.0, 0.9, Color(1, 0.72, 0.25))
+	work_lamp(result, Vector3(-5.2, 0, -5.2), 45.0)
+	work_lamp(result, Vector3(5.6, 0, -2.0), -70.0)
+	work_lamp(result, Vector3(-5.6, 0, 3.5), 120.0)
+	for y in [1.3, 2.2, 3.1]:
+		add_box(result, Vector3(0.4, 0.08, 5.0), Vector3(7.7, y, 1.0), IRON.lightened(0.2))
+		for i in 9:
+			var glow: Color = [CYAN, Color(1, 0.7, 0.2), Color(0.5, 1, 0.6)][(i + int(y)) % 3]
+			add_cylinder(result, 0.11, 0.34, Vector3(7.65, y + 0.22, -1.2 + i * 0.55), glow, 1.2, 10)
+	for x in [-4.0, 4.0]:
+		add_box(result, Vector3(0.25, 0.05, 9.0), Vector3(x, 4.93, -1.0), Color(0.8, 0.88, 1), 3.0)
+	add_light(result, Vector3(-4, 3.8, 1), Color(0.65, 0.75, 1), 1.0, 10.0)
+	add_light(result, Vector3(4, 3.8, -3), Color(0.65, 0.75, 1), 1.0, 10.0)
+	return result
+
+
+## The Heart of the Globe (16 x 14 m): burning sigils and lines of light up the walls.
+static func globe_fittings() -> Node3D:
+	var result := Node3D.new()
+	wall_sigil(result, Vector3(-4.6, 2.4, -6.85), 0.0, 1.3, CYAN)
+	wall_sigil(result, Vector3(4.6, 2.4, -6.85), 0.0, 1.3, MAGENTA)
+	for z in [-3.5, 1.5]:
+		wall_sigil(result, Vector3(-7.85, 2.6, z), 90.0, 0.9, CYAN)
+		wall_sigil(result, Vector3(7.85, 2.6, z), -90.0, 0.9, MAGENTA)
+	for i in 9:
+		var color := CYAN if i < 4 else MAGENTA
+		add_box(result, Vector3(0.05, 6, 0.05), Vector3(-7.6 + i * 1.9, 3, -6.9), color, 2.0)
+	add_light(result, Vector3(0, 5, 1), Color(0.6, 0.7, 1), 1.2, 14.0)
 	return result
 
 
@@ -1063,7 +1264,7 @@ static func sealed_forge() -> Node3D:
 ## The room is x = -10 to 10, z = 6 to -14, with windows on the left.
 static func lab() -> Node3D:
 	var room := Node3D.new()
-	var white := Color(0.93, 0.94, 0.96)
+	var white := Color(0.72, 0.74, 0.78)
 	add_shape(room, Vector3(20, 0.2, 20), Vector3(0, -0.1, -4), Surfaces.WHITE_PANEL)
 	add_box(room, Vector3(20, 5, 0.2), Vector3(0, 2.5, -14), white)
 	add_box(room, Vector3(0.2, 5, 20), Vector3(10, 2.5, -4), white)
@@ -1075,8 +1276,8 @@ static func lab() -> Node3D:
 	# Light panels in the ceiling.
 	for x in [-5.0, 0.0, 5.0]:
 		for z in [2.0, -4.0, -10.0]:
-			add_box(room, Vector3(2.5, 0.05, 1.2), Vector3(x, 4.88, z), Color(1, 1, 1), 3.0)
-		add_light(room, Vector3(x, 4.2, -4), Color(0.95, 0.97, 1), 2.0, 14.0)
+			add_box(room, Vector3(2.5, 0.05, 1.2), Vector3(x, 4.88, z), Color(1, 1, 1), 1.2)
+		add_light(room, Vector3(x, 4.2, -4), Color(0.95, 0.97, 1), 0.7, 14.0)
 	# Benches: glass cases with the scorched notebooks, a blue scanning line, screens, samples.
 	for z in [-3.0, -8.0]:
 		for x in [-4.5, 3.5]:
@@ -1351,7 +1552,7 @@ static func traffic_camera() -> Node3D:
 	var post := Node3D.new()
 	add_cylinder(post, 0.1, 6, Vector3(0, 3, 0), Color(0.18, 0.19, 0.2), 0.0, 8)
 	add_box(post, Vector3(1.4, 0.1, 0.1), Vector3(0.6, 5.9, 0), Color(0.18, 0.19, 0.2))
-	add_box(post, Vector3(0.6, 0.12, 0.3), Vector3(1.2, 5.85, 0), Color(1, 0.85, 0.6), 3.0)
+	add_box(post, Vector3(0.6, 0.12, 0.3), Vector3(1.2, 5.85, 0), Color(1, 0.85, 0.6), 1.2)
 	var head := Node3D.new()
 	head.position = Vector3(0, 6.15, 0)
 	head.set_meta("axis", 1)
@@ -1362,16 +1563,18 @@ static func traffic_camera() -> Node3D:
 	post.add_child(head)
 	add_box(head, Vector3(0.5, 0.25, 0.25), Vector3(0.2, 0, 0), Color(0.9, 0.9, 0.92))
 	add_box(head, Vector3(0.55, 0.04, 0.32), Vector3(0.22, 0.15, 0), Color(0.85, 0.85, 0.88))
-	add_cylinder(head, 0.08, 0.06, Vector3(0.47, 0, 0), Color(1, 0.08, 0.15), 6.0, 12).rotation.z = PI / 2
+	# A dark ring round the lens, so the glowing middle reads as an eye.
+	add_cylinder(head, 0.11, 0.08, Vector3(0.48, 0, 0), Color(0.05, 0.05, 0.06), 0.0, 16).rotation.z = PI / 2
+	add_cylinder(head, 0.06, 0.02, Vector3(0.53, 0, 0), Color(1, 0.08, 0.15), 6.0, 12).rotation.z = PI / 2
 	add_box(head, Vector3(0.05, 0.05, 0.05), Vector3(0.1, 0.0, 0.14), Color(1, 0.05, 0.1), 8.0)
 	add_light(head, Vector3(0.6, 0, 0), Color(1, 0.1, 0.15), 1.0, 3.0)
 	return post
 
 
 ## A small Helix drone: a flat body, four rotors and a light underneath in `color`.
-static func drone(color: Color) -> Node3D:
+static func drone(color: Color, body := Color(0.9, 0.9, 0.92)) -> Node3D:
 	var result := Node3D.new()
-	add_box(result, Vector3(0.8, 0.18, 0.5), Vector3.ZERO, Color(0.9, 0.9, 0.92))
+	add_box(result, Vector3(0.8, 0.18, 0.5), Vector3.ZERO, body)
 	for x in [-0.55, 0.55]:
 		for z in [-0.4, 0.4]:
 			add_box(result, Vector3(0.4, 0.04, 0.05), Vector3(x * 0.6, 0.05, z * 0.6), Color(0.3, 0.3, 0.32))
@@ -1442,46 +1645,6 @@ static func home() -> Node3D:
 	return room
 
 
-## A Helix prosthetic arm, close up: white plates and red-magenta joint lights. The forearm
-## bends at the elbow and the fingers curl and open. The upper arm points along +X from the origin.
-static func prosthetic_arm() -> Node3D:
-	var arm := Node3D.new()
-	var white := Color(0.95, 0.95, 0.97)
-	var glow := Color(1, 0.15, 0.55)
-	add_cylinder(arm, 0.07, 0.34, Vector3(0.17, 0, 0), white, 0.0, 20).rotation.z = PI / 2
-	add_cylinder(arm, 0.075, 0.02, Vector3(0.05, 0, 0), glow, 4.0, 20).rotation.z = PI / 2
-	var elbow := Node3D.new()
-	elbow.position = Vector3(0.36, 0, 0)
-	elbow.set_meta("axis", 2)
-	elbow.set_meta("speed", 1.6)
-	elbow.set_meta("amount", 0.45)
-	elbow.add_to_group("swing")
-	arm.add_child(elbow)
-	var joint := MeshInstance3D.new()
-	var ball := SphereMesh.new()
-	ball.radius = 0.06
-	ball.height = 0.12
-	ball.material = material(glow, 5.0)
-	joint.mesh = ball
-	elbow.add_child(joint)
-	add_cylinder(elbow, 0.055, 0.3, Vector3(0.18, 0, 0), white, 0.0, 20).rotation.z = PI / 2
-	add_box(elbow, Vector3(0.2, 0.01, 0.06), Vector3(0.18, 0.055, 0), glow, 3.0)
-	add_box(elbow, Vector3(0.12, 0.05, 0.1), Vector3(0.38, 0, 0), white)
-	for i in 4:
-		var finger := Node3D.new()
-		finger.position = Vector3(0.44, 0, -0.04 + i * 0.027)
-		finger.set_meta("axis", 2)
-		finger.set_meta("speed", 3.0)
-		finger.set_meta("amount", 0.6)
-		finger.set_meta("phase", i * 0.3)
-		finger.add_to_group("swing")
-		elbow.add_child(finger)
-		add_box(finger, Vector3(0.08, 0.02, 0.02), Vector3(0.04, 0, 0), white)
-		add_box(finger, Vector3(0.012, 0.022, 0.022), Vector3(0.0, 0, 0), glow, 5.0)
-	add_light(elbow, Vector3(0, 0.15, 0.15), glow, 0.8, 1.2)
-	return arm
-
-
 ## A Kettle market stall: an awning, crates of fruit and lanterns. The counter is at (0, 0, 0)
 ## facing +Z.
 static func market_stall() -> Node3D:
@@ -1496,6 +1659,53 @@ static func market_stall() -> Node3D:
 	for x in [-1.0, 1.0]:
 		add_cylinder(stall, 0.12, 0.25, Vector3(x, 2.25, 0.6), Color(1, 0.4, 0.5), 4.0, 10)
 	add_light(stall, Vector3(0, 2.0, 0.8), Color(1, 0.6, 0.5), 2.0, 5.0)
+	return stall
+
+
+## A round stool with a red seat `height` off the floor and a ring to rest the feet on.
+static func add_stool(parent: Node3D, position: Vector3, height: float) -> void:
+	var steel := Color(0.5, 0.52, 0.55)
+	add_cylinder(parent, 0.2, 0.07, position + Vector3(0, height - 0.035, 0), Color(0.45, 0.07, 0.07))
+	add_cylinder(parent, 0.035, height - 0.07, position + Vector3(0, (height - 0.07) / 2.0, 0), steel)
+	add_cylinder(parent, 0.19, 0.03, position + Vector3(0, 0.015, 0), steel)
+	add_cylinder(parent, 0.17, 0.025, position + Vector3(0, height - 0.39, 0), steel)
+
+
+## Auntie Shu's counter: five stools, a bowl and chopsticks at each place, steaming pots on
+## the back bench, lanterns and a clock face behind the time.
+static func noodle_counter() -> Node3D:
+	var stall := Node3D.new()
+	var china := Color(0.8, 0.78, 0.72)
+	var steam := puff(Color(0.8, 0.8, 0.85), 0.0)
+	for i in 5:
+		var x := i - 2.0
+		add_stool(stall, Vector3(x, 0, -0.85), 0.75)
+		add_cone(stall, 0.07, 0.13, 0.1, Vector3(x, 1.21, -1.65), china)
+		add_cylinder(stall, 0.115, 0.01, Vector3(x, 1.262, -1.65), Color(0.6, 0.35, 0.08))
+		add_box(stall, Vector3(0.05, 0.015, 0.04), Vector3(x + 0.03, 1.27, -1.67), Color(0.9, 0.8, 0.5))
+		add_cylinder(stall, 0.025, 0.012, Vector3(x - 0.04, 1.27, -1.62), Color(0.2, 0.45, 0.12))
+		for side in [0.16, 0.19]:
+			add_box(stall, Vector3(0.012, 0.012, 0.3), Vector3(x + side, 1.17, -1.63), Color(0.55, 0.36, 0.18))
+		add_cylinder(stall, 0.045, 0.11, Vector3(x - 0.3, 1.215, -1.85), Color(0.2, 0.35, 0.4))
+		add_puffs(stall, Vector3(x, 1.3, -1.65), Vector3(0.08, 0.02, 0.08), 5, steam, 0.14, 0.18, 2.0, Color(1, 1, 1, 0.3))
+	for x in [-1.5, 0.5, 1.5]:
+		add_cylinder(stall, 0.03, 0.2, Vector3(x, 1.26, -2.15), Color(0.35, 0.06, 0.04))
+	# The back bench with its pots, and a stack of clean bowls.
+	add_box(stall, Vector3(5.6, 0.95, 0.5), Vector3(0, 0.475, -3.25), Color(0.25, 0.2, 0.17))
+	for x in [-1.3, 1.2]:
+		add_cylinder(stall, 0.27, 0.42, Vector3(x, 1.16, -3.15), Color(0.42, 0.44, 0.48))
+		add_cylinder(stall, 0.29, 0.03, Vector3(x, 1.38, -3.15), Color(0.6, 0.62, 0.66))
+		add_puffs(stall, Vector3(x, 1.42, -3.15), Vector3(0.3, 0.02, 0.3), 9, steam, 0.34, 0.35, 2.4, Color(1, 1, 1, 0.4))
+	for i in 5:
+		add_cone(stall, 0.08, 0.13, 0.05, Vector3(2.1, 0.98 + i * 0.045, -3.15), china)
+	# Paper lanterns along the awning.
+	for i in 6:
+		var at := Vector3(-3.0 + i * 1.2, 2.56, -1.2)
+		add_cylinder(stall, 0.13, 0.26, at, Color(0.85, 0.2, 0.1) if i % 2 == 0 else Color(0.9, 0.55, 0.15), 1.1, 10)
+		add_cylinder(stall, 0.07, 0.04, at + Vector3(0, 0.15, 0), IRON)
+	# The clock's face, behind the time on the wall.
+	add_box(stall, Vector3(0.8, 0.5, 0.04), Vector3(2.5, 2.2, -3.4), Color(0.12, 0.08, 0.05))
+	add_box(stall, Vector3(0.7, 0.4, 0.05), Vector3(2.5, 2.2, -3.39), Color(0.75, 0.72, 0.62))
 	return stall
 
 

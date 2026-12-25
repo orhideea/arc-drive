@@ -7,6 +7,14 @@ extends "res://levels/puppet_fight/puppet_fight.gd"
 ## The story step's "clear" says how many cleared districts end this part of the mission.
 
 const TERMINAL := preload("res://hub/terminal.tscn")
+## Where each district sits on the drawn map, as a share of the screen.
+const MAP_SPOTS := {
+	"kettle": Vector2(0.5, 0.56),
+	"circuit": Vector2(0.24, 0.36),
+	"sky_lanes": Vector2(0.46, 0.14),
+	"underground": Vector2(0.76, 0.38),
+}
+const MAP_LINKS := [["kettle", "circuit"], ["circuit", "sky_lanes"], ["kettle", "underground"], ["sky_lanes", "underground"]]
 const DISTRICTS := {
 	"circuit": {"name": "THE CIRCUIT", "stage": "circuit_streets", "spreads_to": "sky_lanes",
 			"ally": "KADE: Shortcut's on the house, sweetheart. Just this once."},
@@ -48,6 +56,11 @@ func _ready() -> void:
 	dark.color = Color(0.02, 0.03, 0.06)
 	dark.set_anchors_preset(Control.PRESET_FULL_RECT)
 	backdrop.add_child(dark)
+	var map := Control.new()
+	map.theme = PauseCard.THEME
+	map.set_anchors_preset(Control.PRESET_FULL_RECT)
+	map.draw.connect(draw_infection_map.bind(map))
+	backdrop.add_child(map)
 	add_child(backdrop)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	await get_tree().process_frame
@@ -56,6 +69,30 @@ func _ready() -> void:
 		Messages.play_conversation(MAP_LINES)
 		await Messages.conversation_finished
 	show_map()
+
+
+## Kestrel's map behind the briefing: the districts and the roads between them, red where
+## Overclock has them and cyan where it doesn't.
+func draw_infection_map(map: Control) -> void:
+	var size := map.size
+	for i in range(1, 20):
+		var x := size.x * i / 20.0
+		map.draw_line(Vector2(x, 0), Vector2(x, size.y), Color(0.2, 0.5, 0.7, 0.12), 1.0)
+	for i in range(1, 12):
+		var y := size.y * i / 12.0
+		map.draw_line(Vector2(0, y), Vector2(size.x, y), Color(0.2, 0.5, 0.7, 0.12), 1.0)
+	for link: Array in MAP_LINKS:
+		map.draw_line(MAP_SPOTS[link[0]] * size, MAP_SPOTS[link[1]] * size, Color(0.4, 0.6, 0.75, 0.5), 3.0, true)
+	var font := map.get_theme_default_font()
+	var red := red_districts()
+	for id: String in MAP_SPOTS:
+		var at: Vector2 = MAP_SPOTS[id] * size
+		var color := Color(1, 0.15, 0.4) if red.has(id) else CYAN
+		map.draw_circle(at, 58.0, Color(color, 0.15))
+		map.draw_circle(at, 34.0, Color(color, 0.35))
+		map.draw_arc(at, 46.0, 0.0, TAU, 48, color, 2.5, true)
+		map.draw_circle(at, 9.0, color)
+		map.draw_string(font, at + Vector2(-150, -68), DISTRICTS[id].name, HORIZONTAL_ALIGNMENT_CENTER, 300, 24, Color.WHITE)
 
 
 ## The districts still red: the first three, plus any that have spread, minus any cleared.

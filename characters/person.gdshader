@@ -1,10 +1,11 @@
 shader_type spatial;
-// Skin and clothing for the body. person.gd paints each vertex's red channel with
-// the body part it belongs to, and this shader picks that part's look:
-// the skin texture, tinted, for the face and bare hands, and plain cloth everywhere else.
-// Where two body parts meet, the cloth glows like a suit's piping.
-// person.gd also stores where each vertex sits on the standing body (CUSTOM0), so
-// outfit patterns and tattoos are drawn in place and move with the body.
+// Skin and clothing for the body. Each point's look comes from where it sits on the
+// standing body, which person.gd stores in CUSTOM0: the skin texture, tinted, for the
+// face and bare hands, and plain cloth everywhere else, with clean edges between pieces.
+// Where two pieces meet, the cloth glows like a suit's piping. Outfit patterns and
+// tattoos are drawn in place too, so they move with the body.
+
+#include "res://characters/regions.gdshaderinc"
 
 uniform sampler2D skin_texture : source_color;
 uniform sampler2D skin_normal : hint_normal;
@@ -25,8 +26,6 @@ uniform vec4 tattoo_color : source_color = vec4(0.05, 0.05, 0.08, 1.0);
 uniform bool tattoo_glow = false;
 uniform float eye_height = 1.7;
 
-// Must match the REGION_ numbers in person.gd.
-const float REGIONS = 8.0;
 // The skin texture's own average colour, so skin_color can tint it to any tone.
 const vec3 TEXTURE_SKIN = vec3(0.8, 0.6, 0.5);
 const int TATTOO_FACE = 1;
@@ -91,8 +90,10 @@ bool accent_here(vec3 p) {
 }
 
 void fragment() {
-	float part = COLOR.r * REGIONS;
-	int region = int(round(part));
+	if (cut_off(standing)) {
+		discard;
+	}
+	int region = region_at(standing);
 	vec3 skin = texture(skin_texture, UV).rgb / TEXTURE_SKIN * skin_color.rgb;
 	vec3 colour = top_color.rgb;
 	float roughness = cloth_roughness;
@@ -134,9 +135,7 @@ void fragment() {
 	// A little sheen on fabric edges, so dark clothes still read at night.
 	RIM = bare ? 0.1 : 0.25;
 	RIM_TINT = 0.5;
-	// Between two body parts the painted value is part-way between two numbers: that's a seam.
-	float between = abs(part - round(part));
-	if (between > 0.12 && !bare && seam_color.rgb != vec3(0.0)) {
+	if (edge_distance(standing) < 0.007 && !bare && seam_color.rgb != vec3(0.0)) {
 		ALBEDO = seam_color.rgb * 0.5;
 		EMISSION = seam_color.rgb * 2.5;
 	}

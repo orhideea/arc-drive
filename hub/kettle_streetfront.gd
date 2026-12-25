@@ -11,8 +11,8 @@ const SOUTH_WALL := 19.7
 ## The shops: [middle x, width, on the north side, name]. They stand between the gates,
 ## the doors and the graffiti.
 const SHOPS := [
-	[-55.0, 3.6, true, "EEL PIES"], [-41.8, 4.6, true, "OLD MOTHER WEI"], [-13.2, 5.0, true, "SOCKET & SON"],
-	[11.6, 4.8, true, "LUCKY RIVET"], [24.8, 3.8, true, "LOANS"], [38.2, 5.4, true, "BRASS KETTLE TEAS"],
+	[-55.0, 3.6, true, "EEL PIES"], [-41.8, 4.6, true, "OLD MOTHER WEI"], [-10.6, 3.6, true, "SOCKET & SON"],
+	[11.6, 4.8, true, "LUCKY RIVET"], [21.5, 3.4, true, "LOANS"], [33.9, 3.6, true, "BRASS KETTLE TEAS"],
 	[-49.7, 3.6, false, "GRAFTS"], [-34.5, 3.0, false, "KEYS CUT"], [-17.5, 2.6, false, "PIPS"],
 	[18.0, 4.4, false, "MOTH LANTERN CO"], [35.5, 4.2, false, "RAMEN 9"], [43.0, 5.0, false, "SECOND HAND ARMS"],
 ]

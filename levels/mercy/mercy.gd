@@ -87,7 +87,7 @@ func wave_cleared() -> void:
 	await get_tree().create_timer(1.5).timeout
 	if over:
 		return
-	fighter.heal(fighter.MAX_HEALTH / 3.0)
+	fighter.heal(fighter.max_health / 3.0)
 	match stage:
 		"teo":
 			start_corridor()

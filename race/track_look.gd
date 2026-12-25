@@ -21,6 +21,9 @@ static func apply(circuit: Node3D, look: String) -> void:
 		"sim":
 			make_sim(circuit, dressing)
 	circuit.add_child.call_deferred(dressing)
+	# The start gantry names the track being raced.
+	for sign_name in ["Sign", "SignBack"]:
+		circuit.get_node("StartGantry/" + sign_name).text = Game.TRACKS[look]
 
 
 ## Nothing below the road but cloud, with towers rising out of it.
@@ -109,13 +112,19 @@ static func make_sim(circuit: Node3D, dressing: Node3D) -> void:
 	sky_material.ground_bottom_color = Color(0.6, 0.65, 0.7)
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color(1, 0.95, 0.85)
-	environment.ambient_light_energy = 1.2
-	environment.fog_light_color = Color(0.9, 0.93, 1)
+	environment.ambient_light_energy = 0.55
+	# Bright, but not so bright the road and sky wash into one white.
+	environment.tonemap_exposure = 0.7
+	environment.glow_intensity = 0.4
+	environment.fog_light_color = Color(0.7, 0.8, 1)
 	environment.fog_density = 0.002
+	# The sky stays a clean blue: nothing hangs in the air of the Globe.
+	environment.fog_sky_affect = 0.0
+	environment.volumetric_fog_enabled = false
 	circuit.get_node("WorldEnvironment").environment = environment
 	var sun := DirectionalLight3D.new()
 	sun.light_color = Color(1, 0.95, 0.85)
-	sun.light_energy = 1.4
+	sun.light_energy = 0.9
 	sun.rotation_degrees = Vector3(-50, 30, 0)
 	dressing.add_child(sun)
 
@@ -128,8 +137,8 @@ static func make_sim(circuit: Node3D, dressing: Node3D) -> void:
 		var edge := Node3D.new()
 		edge.transform = spot
 		dressing.add_child(edge)
-		add_box(edge, Vector3(0.3, 0.15, 7), Vector3(-10.5, 0.1, 0), Color.WHITE, 3.0)
-		add_box(edge, Vector3(0.3, 0.15, 7), Vector3(10.5, 0.1, 0), Color.WHITE, 3.0)
+		add_box(edge, Vector3(0.3, 0.15, 7), Vector3(-10.5, 0.1, 0), Color.WHITE, 1.4)
+		add_box(edge, Vector3(0.3, 0.15, 7), Vector3(10.5, 0.1, 0), Color.WHITE, 1.4)
 		# A building that hasn't been filled in: just its corner lines, in cyan.
 		var away := spot.origin + spot.basis.x * 45.0 * (1 if number % 2 == 0 else -1)
 		var clear := path.curve.get_closest_point(away).distance_to(away) > 30.0

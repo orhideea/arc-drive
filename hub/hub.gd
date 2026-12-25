@@ -1,5 +1,6 @@
 extends Node3D
 const Waypoint := preload("res://ui/waypoint.gd")
+const FightBoard := preload("res://ui/fight_board.gd")
 ## Kettle Street and Jax's garage: where the player goes between events.
 ## Connects the garage's interactive objects to the screens they open, and the
 ## mag-rail station and Rook's door to the other places in story/places.json.
@@ -50,6 +51,8 @@ const STEP_GREETINGS := {
 }
 ## Places with their own door on Kettle Street, built from story/places.json.
 const DOOR_SIZE := Vector2(1.2, 2.3)
+## The freight lift down to the Pit, on the far pavement.
+const PIT_LIFT := Vector3(43.0, 0.15, -3.95)
 
 ## Kestrel's first words when the player arrives, so someone new knows where they are.
 const FIRST_VISIT_LINES := [
@@ -65,12 +68,26 @@ const CRUCIBLE_SPOT := Vector3(1.2, 0.3, -27.0)
 ## Below this height Jax has slipped out of the world, and is put back on the street.
 const FALL_LIMIT := -0.5
 const CutsceneProps := preload("res://cutscene/cutscene_props.gd")
+const PlaceProps := preload("res://places/place_props.gd")
 const CutsceneScript := preload("res://cutscene/cutscene.gd")
 const StoryDataScript := preload("res://story/story_data.gd")
+const NoodleCounter := preload("res://props/noodle_counter.gd")
+const Glitches := preload("res://hub/glitches.gd")
+const Seams := preload("res://hub/seams.gd")
+const GlobeStreet := preload("res://hub/globe_street.gd")
+const Contagion := preload("res://hub/contagion.gd")
+const Act1Street := preload("res://hub/act1_street.gd")
+## The steps of Act 2, while Overclock's first wave is playing with the street.
+const GLITCH_STEPS := ["lantern_market", "marr_lockup", "undertow", "sky_lanes", "garage_logs", "nova_bay", "nova_chase"]
+## The front of Auntie Shu's counter, the stools along it and who is eating there.
+## Jax's stool is the middle one.
+const NOODLE_COUNTER := Vector3(-16, 0.15, 16.9)
+const NOODLE_STOOLS := [-1.6, -0.8, 0.0, 0.8, 1.6]
+const NOODLE_DINERS := {"guild_worker": -1.6, "miner": 0.8, "ad_mother": 1.6}
+const TROPHY_SPOT := Vector3(6.75, 1.0, -10.4)
 ## In front of the vice, on the corner of the workbench.
 const VICE_SPOT := Vector3(6.4, 1.0, -12.5)
 
-var rook_talks := 0
 var goal_target: Node3D
 var waypoint: Waypoint
 ## The doors built from places.json, by place id.
@@ -85,6 +102,9 @@ var doors := {}
 
 func _ready() -> void:
 	Messages.clear()
+	if Game.resume_place != "":
+		Game.resume_place = ""
+		Game.save_game()
 	$Garage/ProjectCar.apply_design(Game.car_design)
 	for screen in [garage_screen, briefing, terminal, codex_screen]:
 		screen.closed.connect(_on_screen_closed)
@@ -98,6 +118,16 @@ func _ready() -> void:
 	$RookDoor/Entrance.interacted.connect(enter.bind("rook_flat", rook_door))
 	$Garage/SideDoorLook.interacted.connect(toggle_side_door)
 	add_doors()
+	if Game.side_fights_open():
+		add_pit_lift()
+	add_noodle_counter()
+	add_keepsakes(self)
+	# The Mark One stays under its tarp until Jax shows it to Rook.
+	var suit := CutsceneProps.loader_suit("off" if Game.has_flag("seen_mark_one") else "half", false)
+	suit.position = Vector3(4.6, 0.3, -27.2)
+	add_child(suit)
+	if Game.has_flag("champion"):
+		add_trophy()
 	if Game.has_flag("has_crucible"):
 		add_crucible()
 
@@ -122,6 +152,21 @@ func _ready() -> void:
 	if step.has("use"):
 		set_up_job(step)
 	set_up_act_3(step)
+	if GLITCH_STEPS.has(step.get("id", "")):
+		add_child(Glitches.new())
+	if Contagion.STEPS.has(step.get("id", "")):
+		add_child(Contagion.new())
+	if Act1Street.STEPS.has(step.get("id", "")):
+		add_child(Act1Street.new())
+	if GlobeStreet.STEPS.has(step.get("id", "")):
+		var globe := GlobeStreet.new()
+		globe.player = player
+		add_child(globe)
+	if Seams.STEPS.has(step.get("id", "")):
+		var seams := Seams.new()
+		seams.player = player
+		seams.seams = Seams.STREET_SEAMS
+		add_child(seams)
 
 	waypoint = Waypoint.add_to(self, player)
 	update_goal()
@@ -174,6 +219,11 @@ func greet(step: Dictionary) -> void:
 		await card.closed
 	Messages.show_tip("hub_move", "[W] [A] [S] [D] or arrow keys to walk, hold the right mouse button and drag (or Z and X) to look. [E] to use things. [V] changes the camera. [Tab] opens the codex.")
 	await play_carry_on(step)
+	# Coming back to a task already started doesn't begin its briefing again.
+	var greeted := "greeted_" + str(step.get("id", ""))
+	if Game.has_flag(greeted):
+		return
+	Game.set_flag(greeted)
 	match step.get("id"):
 		"qualifier":
 			if not Game.has_flag("first_visit"):
@@ -267,7 +317,7 @@ func do_job(step: Dictionary) -> void:
 
 
 ## A door on the street for each place that has one in places.json, such as Marr's lock-up.
-## Auntie Shu's has a stool at the counter instead.
+## Auntie Shu's has a stool at the counter instead, the one with the marker over it.
 func add_doors() -> void:
 	var places := Place.load_places()
 	for id: String in places:
@@ -281,9 +331,7 @@ func add_doors() -> void:
 		if info.get("ladder", false):
 			# Nothing to build: the street already has its sealed ladders.
 			pass
-		elif info.get("seat", false):
-			door.add_child(Furniture.make("stoolBar", 0.75, Color(0.6, 0.45, 0.35)))
-		else:
+		elif not info.get("seat", false):
 			swinging = add_door(door, Color.html(info.color))
 		var sign_label := Label3D.new()
 		sign_label.add_to_group("framed")
@@ -301,12 +349,98 @@ func add_doors() -> void:
 		entrance.monitoring = false
 		var shape := CollisionShape3D.new()
 		shape.shape = SphereShape3D.new()
-		shape.shape.radius = 1.4
+		shape.shape.radius = 0.8 if info.get("seat", false) else 1.4
 		entrance.add_child(shape)
-		entrance.position = Vector3(0, 1, 0.8)
+		# In front of a door, or on the street side of a stool.
+		entrance.position = Vector3(0, 1, -0.5 if info.get("seat", false) else 0.8)
 		entrance.interacted.connect(enter.bind(id, swinging))
 		door.add_child(entrance)
 		doors[id] = door
+
+
+## The lift to the illegal fights: its fight board takes the entry fee.
+func add_pit_lift() -> void:
+	var lift := Node3D.new()
+	lift.name = "PitLift"
+	lift.position = PIT_LIFT
+	add_child(lift)
+	add_door(lift, Color(0.35, 0.22, 0.08))
+	var sign_label := Label3D.new()
+	sign_label.add_to_group("framed")
+	sign_label.text = "THE PIT  ·  LIFT"
+	sign_label.pixel_size = 0.006
+	sign_label.font_size = 64
+	sign_label.outline_size = 0
+	sign_label.modulate = Color(1, 0.7, 0.25)
+	sign_label.position = Vector3(0, 2.65, 0.05)
+	lift.add_child(sign_label)
+	var entrance := Interactable.new()
+	entrance.prompt = "Look at the fight board"
+	entrance.collision_layer = 8
+	entrance.collision_mask = 0
+	entrance.monitoring = false
+	var shape := CollisionShape3D.new()
+	shape.shape = SphereShape3D.new()
+	shape.shape.radius = 1.4
+	entrance.add_child(shape)
+	entrance.position = Vector3(0, 1, 0.8)
+	entrance.interacted.connect(open_fight_board)
+	lift.add_child(entrance)
+
+
+func open_fight_board() -> void:
+	player.can_move = false
+	Messages.show_prompt("")
+	await FightBoard.open_over(self).closed
+	player.can_move = true
+
+
+## Makes the things in the garage look like what they are: the photo, the calendar, the window
+## with the camera across the road and the three snowglobes. The fights in the garage use this too.
+static func add_keepsakes(street: Node3D) -> void:
+	for placeholder in ["Photo", "Calendar", "WindowPane", "Tarp", "SuitStencil"]:
+		street.get_node("Garage/" + placeholder).hide()
+	street.add_child(PlaceProps.make({"model": "photo", "at": [7.74, 1.75, -10.8], "yaw": -90}))
+	street.add_child(PlaceProps.make({"model": "calendar", "at": [-2.0, 1.8, -17.76]}))
+	street.add_child(PlaceProps.make({"model": "tunnel_window", "at": [7.74, 2.2, -6.5], "yaw": -90}))
+	var camera := PlaceProps.make({"model": "ceiling_camera", "at": [7.66, 2.15, -6.3], "yaw": -90})
+	camera.scale = Vector3.ONE * 0.6
+	street.add_child(camera)
+	for name_of_globe in ["Snowglobe1", "Snowglobe2", "Snowglobe3"]:
+		var globe: MeshInstance3D = street.get_node(name_of_globe)
+		globe.mesh = null
+		var look := CutsceneProps.snowglobe(0.14, false)
+		look.position.y = -0.18
+		globe.add_child(look)
+
+
+## Stools along Auntie Shu's counter, with people eating on some of them.
+func add_noodle_counter() -> void:
+	var counter := NoodleCounter.new()
+	counter.position = NOODLE_COUNTER
+	# The customers stand on the street side.
+	counter.rotation.y = PI
+	add_child(counter)
+	counter.add_stools(NOODLE_STOOLS)
+	for scene: String in NOODLE_DINERS:
+		counter.add_diner(scene, NOODLE_DINERS[scene], {"solid": true})
+
+
+## The Kettle 500 trophy, on the corner of the workbench.
+func add_trophy() -> void:
+	var gold := Color(1, 0.75, 0.2)
+	for part: Array in [[Vector3(0.22, 0.08, 0.22), 0.04], [Vector3(0.05, 0.2, 0.05), 0.18], [Vector3(0.24, 0.22, 0.24), 0.39]]:
+		var block := MeshInstance3D.new()
+		var shape := BoxMesh.new()
+		shape.size = part[0]
+		block.mesh = shape
+		var metal := StandardMaterial3D.new()
+		metal.albedo_color = gold
+		metal.metallic = 1.0
+		metal.roughness = 0.25
+		block.material_override = metal
+		block.position = TROPHY_SPOT + Vector3(0, part[1], 0)
+		add_child(block)
 
 
 ## A door in a frame, opening out onto the street.
@@ -368,6 +502,10 @@ func open_crucible() -> void:
 
 ## Where to stand Jax when they come back from a place: a named spot, or in front of a door.
 func arrival_spot(spot: String) -> Vector3:
+	if spot == "door:noodle_stall":
+		return doors.noodle_stall.position + Vector3(0, 0.25, -1.2)
+	if spot == "pit_lift":
+		return PIT_LIFT + Vector3(0, 0.25, 1.6)
 	if spot.begins_with("door:"):
 		return doors[spot.trim_prefix("door:")].position + Vector3(0, 0.25, 1.6)
 	if spot == "manhole":
@@ -472,11 +610,11 @@ func _on_credit_chip() -> void:
 
 func _on_rook_talk() -> void:
 	var step_id: String = Game.current_step().get("id", "")
-	rook_talks += 1
+	var talked_before := Game.has_flag("talked_rook_" + step_id)
 	Game.set_flag("talked_rook_" + step_id)
 	update_goal()
 	var lines: Array = ROOK_LINES.get(step_id, Game.current_step().get("rook", ["ROOK: Spark."]))
-	if rook_talks > 1:
+	if talked_before:
 		lines = ROOK_LATER_LINES.get(step_id, lines)
 	Messages.play_conversation(lines)
 

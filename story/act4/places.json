@@ -1,7 +1,9 @@
 {
  "noodle_stall": {
   "name": "AUNTIE SHU'S",
-  "dressing": ["street"],
+  "dressing": [
+   "street"
+  ],
   "subtitle": "Under the overpass, 11:02 p.m.",
   "reach": "door",
   "door": {
@@ -96,7 +98,7 @@
      1.13,
      -2
     ],
-    "color": "#d8c8a8",
+    "color": "#8a6440",
     "solid": false
    },
    {
@@ -110,22 +112,7 @@
      2.8,
      -2.5
     ],
-    "color": "#ffb040",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     1.2,
-     0.5,
-     0.7
-    ],
-    "at": [
-     -1.8,
-     1.4,
-     -2.3
-    ],
-    "color": "#e8e4dc",
+    "color": "#5a1c18",
     "solid": false
    },
    {
@@ -144,41 +131,12 @@
     "solid": false
    },
    {
-    "box": [
-     0.5,
-     0.5,
-     0.05
-    ],
+    "kind": "noodle_counter",
     "at": [
-     2.5,
-     2.2,
-     -3.4
-    ],
-    "color": "#f0e8d0",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "grid": [
-     0.4,
-     0.6,
-     0.4
-    ],
-    "from": [
-     -2,
-     0.3,
-     -0.9
-    ],
-    "step": [
-     1,
+     0,
      0,
      0
-    ],
-    "count": [
-     5,
-     1
-    ],
-    "color": "#8a5a30"
+    ]
    },
    {
     "box": [
@@ -232,16 +190,7 @@
     "size": 0.012,
     "color": "#ffd080"
    },
-   {
-    "text": "11:02",
-    "at": [
-     2.5,
-     2.2,
-     -3.35
-    ],
-    "size": 0.006,
-    "color": "#202020"
-   },
+   {"text": "11:04", "at": [2.5, 2.2, -3.35], "size": 0.006, "color": "#202020"},
    {
     "text": "HELIX HEART\nAlways watched. Always safe.",
     "at": [
@@ -293,27 +242,30 @@
     "id": "rook",
     "scene": "rook",
     "at": [
-     2.9,
-     0,
-     -0.2
+     1.0,
+     0.3,
+     -1.18
     ],
-    "yaw": 200,
-    "pose": "Idle_Talking",
+    "yaw": 0,
+    "pose": "Sitting_Talking",
     "steps": [
      "noodle_stall"
     ],
     "talk": [
      "ROOK: I'm seeing Pip tomorrow. The new heart program's working. Her colour's back.",
      "ROOK: Helix finally did one thing right."
-    ]
+    ],
+    "set": {
+     "bring_chair": false
+    }
    },
    {
     "id": "customer",
     "scene": "puppet",
     "at": [
      -1.0,
-     0.14,
-     -1.2
+     0.3,
+     -1.18
     ],
     "yaw": 0,
     "pose": "Sitting_Idle",
@@ -331,6 +283,46 @@
     "talk": [
      "CUSTOMER: ...and I said, that's not a fault, that's a truck."
     ]
+   },
+   {
+    "id": "diner_left", "name": "Diner",
+    "scene": "guild_worker",
+    "at": [
+     -2.0,
+     0.3,
+     -1.18
+    ],
+    "yaw": 0,
+    "pose": "Sitting_Idle",
+    "steps": [
+     "noodle_stall"
+    ],
+    "talk": [
+     "DINER: Shift starts at six. Shu's broth is the only thing keeping me awake."
+    ],
+    "set": {
+     "bring_chair": false
+    }
+   },
+   {
+    "id": "diner_right", "name": "Diner",
+    "scene": "miner",
+    "at": [
+     2.0,
+     0.3,
+     -1.18
+    ],
+    "yaw": 0,
+    "pose": "Sitting_Idle",
+    "steps": [
+     "noodle_stall"
+    ],
+    "talk": [
+     "DINER: Don't take the last stool by the pot. It's mine. It's been mine for twenty years."
+    ],
+    "set": {
+     "bring_chair": false
+    }
    }
   ],
   "looks": [
@@ -424,7 +416,9 @@
  },
  "mercy_entrance": {
   "name": "HELIX MERCY",
-  "dressing": ["street"],
+  "dressing": [
+   "street"
+  ],
   "rain": true,
   "subtitle": "The entrance, 11:20 p.m.",
   "reach": "train",
@@ -443,7 +437,7 @@
   "outdoor": true,
   "floor": "#33363c",
   "ambient": [
-   "#ff4080",
+   "#8a6090",
    0.5
   ],
   "lights": [
@@ -454,7 +448,7 @@
      -9
     ],
     "color": "#ff2050",
-    "energy": 3.0,
+    "energy": 1.2,
     "range": 14
    },
    {
@@ -485,6 +479,7 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "wedged_doors", "at": [0, 0, -11.45]},
    {
     "box": [
      22,
@@ -497,21 +492,6 @@
      -12
     ],
     "color": "#e8ecf0"
-   },
-   {
-    "box": [
-     5,
-     3,
-     0.1
-    ],
-    "at": [
-     0,
-     1.5,
-     -11.45
-    ],
-    "color": "#ff1a8c",
-    "glow": true,
-    "solid": false
    },
    {
     "grid": [
@@ -533,7 +513,7 @@
      7,
      2
     ],
-    "color": "#ff4080",
+    "color": "#8a6090",
     "glow": true,
     "solid": false
    },
@@ -746,7 +726,9 @@
  },
  "mercy_infected": {
   "name": "HELIX MERCY",
-  "dressing": ["clinical"],
+  "dressing": [
+   "clinical"
+  ],
   "subtitle": "Floor 9",
   "reach": "none",
   "size": [
@@ -755,10 +737,10 @@
    40
   ],
   "floor": "#c9cfd6",
-  "walls": "#dfe4ea",
+  "walls": "#b4bcc6",
   "ambient": [
-   "#ff7090",
-   0.55
+   "#9aa4bc",
+   0.35
   ],
   "lights": [
    {
@@ -768,7 +750,7 @@
      15
     ],
     "color": "#ff3050",
-    "energy": 2.0,
+    "energy": 0.6,
     "range": 10
    },
    {
@@ -778,7 +760,7 @@
      5
     ],
     "color": "#ff3050",
-    "energy": 2.0,
+    "energy": 0.6,
     "range": 10
    },
    {
@@ -788,7 +770,7 @@
      -5
     ],
     "color": "#ff3050",
-    "energy": 2.0,
+    "energy": 0.6,
     "range": 10
    },
    {
@@ -798,7 +780,7 @@
      -16
     ],
     "color": "#ff1a8c",
-    "energy": 2.5,
+    "energy": 1.4,
     "range": 9
    }
   ],
@@ -1025,7 +1007,9 @@
  },
  "circuit_streets": {
   "name": "THE CIRCUIT",
-  "dressing": ["street"],
+  "dressing": [
+   "street"
+  ],
   "rain": true,
   "subtitle": "The widest avenues in the Kettle",
   "reach": "none",
@@ -1224,7 +1208,9 @@
  },
  "pit_underground": {
   "name": "THE UNDERGROUND",
-  "dressing": ["industrial"],
+  "dressing": [
+   "industrial"
+  ],
   "subtitle": "The Pit",
   "reach": "none",
   "size": [
@@ -1236,7 +1222,7 @@
   "walls": "#2e2a28",
   "ambient": [
    "#8090c0",
-   0.4
+   1.2
   ],
   "lights": [
    {
@@ -1388,7 +1374,9 @@
  },
  "sky_bridge": {
   "name": "SKY LANES",
-  "dressing": ["sky"],
+  "dressing": [
+   "sky"
+  ],
   "rain": true,
   "subtitle": "The bridges, 300 m up",
   "reach": "none",
@@ -1519,7 +1507,9 @@
  },
  "cemetery_act4": {
   "name": "KETTLE CEMETERY",
-  "dressing": ["cemetery"],
+  "dressing": [
+   "cemetery"
+  ],
   "subtitle": "Rain, and candles someone keeps lighting",
   "reach": "train",
   "stop": "Kettle Cemetery",
@@ -1538,7 +1528,7 @@
   "floor": "#2a2e2a",
   "ambient": [
    "#8a93a8",
-   0.45
+   0.9
   ],
   "lights": [
    {
@@ -1599,6 +1589,8 @@
   ],
   "facing": 0,
   "props": [
+   {"box": [2.0, 0.42, 0.05], "at": [0, 0.5, -10.72], "color": "#b08440", "solid": false},
+   {"model": "statue", "at": [-4, 0, 11], "yaw": 100},
    {
     "box": [
      0.6,
@@ -1722,34 +1714,7 @@
     ],
     "color": "#3a4a34"
    },
-   {
-    "box": [
-     3.2,
-     2.2,
-     0.5
-    ],
-    "at": [
-     0,
-     1.1,
-     -11
-    ],
-    "color": "#0c0c0e"
-   },
-   {
-    "box": [
-     1.3,
-     0.3,
-     0.05
-    ],
-    "at": [
-     0,
-     0.45,
-     -10.72
-    ],
-    "color": "#c08a3a",
-    "glow": true,
-    "solid": false
-   },
+   {"box": [3.2, 2.2, 0.5], "at": [0, 1.1, -11], "color": "#34363c"},
    {
     "box": [
      1.8,
@@ -1791,45 +1756,6 @@
     "solid": false
    },
    {
-    "box": [
-     1.0,
-     1.0,
-     1.0
-    ],
-    "at": [
-     -4,
-     0.5,
-     11
-    ],
-    "color": "#55585a"
-   },
-   {
-    "box": [
-     0.6,
-     1.8,
-     0.45
-    ],
-    "at": [
-     -4,
-     1.9,
-     11
-    ],
-    "color": "#6b6f70"
-   },
-   {
-    "box": [
-     0.15,
-     0.6,
-     0.15
-    ],
-    "at": [
-     -3.6,
-     2.4,
-     11.2
-    ],
-    "color": "#6b6f70"
-   },
-   {
     "grid": [
      0.08,
      0.15,
@@ -1855,6 +1781,7 @@
    }
   ],
   "signs": [
+   {"text": "KETTLE CIRCUIT  ·  2041\n\n#4  SOL VARELA\n#9  CORIN ASHE\nand seven more", "at": [0, 1.45, -10.74], "size": 0.0042, "color": "#d8d0b8", "frame": false},
    {
     "text": "KETTLE CEMETERY",
     "at": [
@@ -1865,16 +1792,6 @@
     "size": 0.012,
     "color": "#c8c0a8",
     "yaw": 180
-   },
-   {
-    "text": "KETTLE CIRCUIT  ·  2041\n\n#4  SOL VARELA  ·  #9  CORIN ASHE\nand seven more",
-    "at": [
-     0,
-     1.5,
-     -10.74
-    ],
-    "size": 0.006,
-    "color": "#d8d0b8"
    }
   ],
   "people": [],
@@ -1917,11 +1834,13 @@
    "to": "street",
    "spot": "station"
   },
-  "next": "Get back to the garage. Something's wrong with your back."
+  "next": "Read the plaque, then take the mag-rail on to find Marr."
  },
  "old_lab": {
   "name": "OLD HELIX LAB",
-  "dressing": ["industrial"],
+  "dressing": [
+   "industrial"
+  ],
   "subtitle": "Pier Four, the docks",
   "reach": "train",
   "stop": "Pier Four (old Helix lab)",
@@ -1940,9 +1859,13 @@
   "walls": "#4a4640",
   "ambient": [
    "#8090b0",
-   0.45
+   1.8
   ],
   "lights": [
+   {"at": [0, 4, 4], "color": "#e8f0ff", "energy": 2.0, "range": 9},
+   {"at": [4, 3.5, 3], "color": "#e8f0ff", "energy": 1.8, "range": 9},
+   {"at": [5, 3.5, -4], "color": "#e8f0ff", "energy": 1.8, "range": 9},
+   {"at": [-5, 3.5, -2], "color": "#e8f0ff", "energy": 2.0, "range": 9},
    {
     "at": [
      0,
@@ -1971,6 +1894,10 @@
   ],
   "facing": 0,
   "props": [
+   {"grid": [0.06, 0.06, 0.03], "from": [-0.5, 0.42, -1.49], "step": [0, 0.25, 0], "count": [1, 6], "color": "#40ff70", "glow": true, "solid": false},
+   {"grid": [1.2, 0.05, 0.03], "from": [0, 0.3, -1.49], "step": [0, 0.25, 0], "count": [1, 6], "color": "#8a8f98", "solid": false},
+   {"model": "photo", "at": [4.6, 1.12, -4.9], "yaw": 0},
+   {"model": "camp_bed", "at": [5.5, 0, 3]},
    {
     "box": [
      1.4,
@@ -2041,33 +1968,6 @@
    },
    {
     "box": [
-     0.2,
-     0.25,
-     0.03
-    ],
-    "at": [
-     4.6,
-     1.02,
-     -5
-    ],
-    "color": "#c8a870",
-    "solid": false
-   },
-   {
-    "box": [
-     0.9,
-     0.4,
-     2.0
-    ],
-    "at": [
-     5.5,
-     0.2,
-     3
-    ],
-    "color": "#3a4a3a"
-   },
-   {
-    "box": [
      0.8,
      0.5,
      0.8
@@ -2113,23 +2013,13 @@
     "text": "TRAFFIC CONTROL PROJECT\nOVERCLOCK v0.1",
     "at": [
      0,
-     1.5,
+     2.45,
      -1.48
     ],
     "size": 0.004,
     "color": "#c8c0a8"
    },
-   {
-    "text": "Goal: zero traffic deaths.\nYear 1: 41 -> 3.\n\nIt isn't broken. It's poisoned.",
-    "at": [
-     -7.85,
-     1.7,
-     -2
-    ],
-    "size": 0.004,
-    "color": "#202830",
-    "yaw": 90
-   }
+   {"text": "Goal: zero traffic deaths.\nYear 1: 41 -> 3.\n\nIt isn't broken. It's poisoned.", "at": [-7.85, 1.7, -2], "size": 0.0022, "color": "#202830", "yaw": 90, "frame": false}
   ],
   "people": [
    {
@@ -2228,7 +2118,10 @@
  },
  "helix_tower": {
   "name": "HELIX TOWER",
-  "dressing": ["tower", "crown"],
+  "dressing": [
+   "tower",
+   "crown"
+  ],
   "subtitle": "120 floors. The atrium.",
   "reach": "train",
   "stop": "Helix Tower",
@@ -2243,11 +2136,11 @@
    6,
    44
   ],
-  "floor": "#e8eaee",
-  "walls": "#f4f5f7",
+  "floor": "#c4c8d0",
+  "walls": "#b8bec8",
   "ambient": [
    "#ffffff",
-   0.7
+   0.3
   ],
   "lights": [
    {
@@ -2257,7 +2150,7 @@
      14
     ],
     "color": "#ffffff",
-    "energy": 2.5,
+    "energy": 1.0,
     "range": 14
    },
    {
@@ -2267,7 +2160,7 @@
      0
     ],
     "color": "#ffffff",
-    "energy": 2.0,
+    "energy": 0.8,
     "range": 12
    },
    {
@@ -2288,6 +2181,22 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "cracks", "at": [0, 4, 21.52], "yaw": 180},
+   {"model": "office_desk", "at": [6, 0, -14]},
+   {"model": "office_desk", "at": [6, 0, -10]},
+   {"model": "office_desk", "at": [6, 0, -6]},
+   {"model": "office_desk", "at": [3, 0, -14]},
+   {"model": "office_desk", "at": [3, 0, -10]},
+   {"model": "office_desk", "at": [3, 0, -6]},
+   {"model": "office_desk", "at": [0, 0, -14]},
+   {"model": "office_desk", "at": [0, 0, -10]},
+   {"model": "office_desk", "at": [0, 0, -6]},
+   {"model": "office_desk", "at": [-3, 0, -14]},
+   {"model": "office_desk", "at": [-3, 0, -10]},
+   {"model": "office_desk", "at": [-3, 0, -6]},
+   {"model": "office_desk", "at": [-6, 0, -14]},
+   {"model": "office_desk", "at": [-6, 0, -10]},
+   {"model": "office_desk", "at": [-6, 0, -6]},
    {
     "box": [
      6,
@@ -2341,17 +2250,12 @@
     "color": "#f0f1f4"
    },
    {
-    "box": [
-     2.4,
-     3,
-     0.1
-    ],
+    "model": "lift_door",
     "at": [
      0,
-     1.5,
+     0,
      4.25
-    ],
-    "color": "#9aa0aa"
+    ]
    },
    {
     "box": [
@@ -2367,28 +2271,6 @@
     "color": "#ff2a6a",
     "glow": true,
     "solid": false
-   },
-   {
-    "grid": [
-     1.2,
-     0.9,
-     0.8
-    ],
-    "from": [
-     -6,
-     0.45,
-     -6
-    ],
-    "step": [
-     3,
-     0,
-     -4
-    ],
-    "count": [
-     5,
-     3
-    ],
-    "color": "#c8ccd4"
    },
    {
     "box": [
@@ -2413,7 +2295,7 @@
      21.6
     ],
     "size": 0.016,
-    "color": "#202028",
+    "color": "#f4f4fa",
     "yaw": 180
    },
    {
@@ -2464,7 +2346,7 @@
   "looks": [
    {
     "at": [
-     0,
+     4,
      1.6,
      21
     ],
@@ -2538,6 +2420,7 @@
     21
    ],
    "prompt": "Climb back down to Kettle Street",
+   "door_z": 21.6,
    "to": "street",
    "spot": "door:crown_climb"
   },
@@ -2545,7 +2428,11 @@
  },
  "tower_office": {
   "name": "HELIX TOWER",
-  "dressing": ["tower", "office", "crown"],
+  "dressing": [
+   "tower",
+   "office",
+   "crown"
+  ],
   "subtitle": "Floor 120",
   "reach": "none",
   "size": [
@@ -2680,7 +2567,10 @@
  },
  "tower_roof": {
   "name": "HELIX TOWER",
-  "dressing": ["sky", "crown"],
+  "dressing": [
+   "sky",
+   "crown"
+  ],
   "subtitle": "The roof, 600 m up",
   "reach": "none",
   "size": [
@@ -2849,544 +2739,551 @@
    }
   ]
  },
-"crown_climb": {
- "name": "THE LADDER SHAFT",
- "subtitle": "Up into the Crown's sewers",
- "reach": "door",
- "open": {
-  "steps": [
-   "the_climb",
-   "tower"
-  ]
- },
- "closed_note": "Helix's cage is welded round the ladder and padlocked. No way up.",
- "door": {
-  "at": [
-   -7,
-   0.15,
-   43.8
+ "crown_climb": {
+  "name": "THE LADDER SHAFT",
+  "subtitle": "Up into the Crown's sewers",
+  "reach": "door",
+  "open": {
+   "steps": [
+    "the_climb",
+    "tower"
+   ]
+  },
+  "closed_note": "Helix's cage is welded round the ladder and padlocked. No way up.",
+  "door": {
+   "at": [
+    -7,
+    0.15,
+    43.8
+   ],
+   "color": "#000000",
+   "sign": "",
+   "prompt": "Climb the sealed ladder",
+   "ladder": true
+  },
+  "size": [
+   5,
+   3.6,
+   36
   ],
-  "color": "#000000",
-  "sign": "",
-  "prompt": "Climb the sealed ladder",
-  "ladder": true
- },
- "size": [
-  5,
-  3.6,
-  36
- ],
- "floor": "#c9cfd6",
- "walls": "#e4e9ee",
- "ambient": [
-  "#cfe0f0",
-  0.45
- ],
- "dressing": [
-  "industrial"
- ],
- "spawn": [
-  0,
-  0,
-  16
- ],
- "facing": 180,
- "props": [
-  {
-   "box": [
-    0.08,
-    3.6,
-    0.08
-   ],
-   "at": [
-    -0.35,
-    1.8,
-    13
-   ],
-   "color": "#4a4038"
-  },
-  {
-   "box": [
-    0.08,
-    3.6,
-    0.08
-   ],
-   "at": [
-    0.35,
-    1.8,
-    13
-   ],
-   "color": "#4a4038"
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    0.3,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    0.6499999999999999,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    1.0,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    1.3499999999999999,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    1.7,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    2.05,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    2.3999999999999995,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    2.7499999999999996,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    3.0999999999999996,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    0.7,
-    0.05,
-    0.05
-   ],
-   "at": [
-    0,
-    3.4499999999999997,
-    13
-   ],
-   "color": "#4a4038",
-   "solid": false
-  },
-  {
-   "box": [
-    3.4,
-    0.2,
-    0.4
-   ],
-   "at": [
-    0,
-    3.3,
-    5
-   ],
-   "color": "#e8b020",
-   "solid": false
-  },
-  {
-   "box": [
-    0.5,
-    0.02,
-    9
-   ],
-   "at": [
-    0,
-    0.01,
-    -10
-   ],
-   "color": "#60c8ff",
-   "glow": true,
-   "solid": false
-  }
- ],
- "signs": [
-  {
-   "text": "HELIX CONSTRUCTION\nCLOSED FOR YOUR SAFETY",
-   "at": [
-    0,
-    2.6,
-    5.3
-   ],
-   "size": 0.005,
-   "color": "#ffd020"
-  },
-  {
-   "text": "HELIX MUNICIPAL DRAINAGE\nSTORM DRAIN 3  →",
-   "at": [
-    -2.4,
-    2.2,
-    -8
-   ],
-   "size": 0.004,
-   "color": "#2a6ab0",
-   "yaw": 90
-  }
- ],
- "lights": [
-  {
-   "at": [
-    0,
-    3,
-    12
-   ],
-   "color": "#ffb060",
-   "energy": 0.8,
-   "range": 7
-  },
-  {
-   "at": [
-    0,
-    3,
-    -2
-   ],
-   "color": "#ffffff",
-   "energy": 1.0,
-   "range": 9
-  },
-  {
-   "at": [
-    0,
-    3,
-    -13
-   ],
-   "color": "#ffffff",
-   "energy": 1.2,
-   "range": 9
-  }
- ],
- "looks": [
-  {
+  "floor": "#c9cfd6",
+  "walls": "#e4e9ee",
+  "ambient": [
+   "#cfe0f0",
+   0.45
+  ],
+  "dressing": [
+   "industrial"
+  ],
+  "spawn": [
+   0,
+   0,
+   16
+  ],
+  "facing": 180,
+  "props": [
+   {
+    "model": "drain_grate",
+    "at": [
+     0,
+     0,
+     -16.5
+    ]
+   },
+   {"model": "security_drone", "at": [1.3, 2.5, -13], "yaw": -25},
+   {"model": "security_drone", "at": [-1.3, 2.3, -9], "yaw": 30},
+   {
+    "box": [
+     0.08,
+     3.6,
+     0.08
+    ],
+    "at": [
+     -0.35,
+     1.8,
+     13
+    ],
+    "color": "#4a4038"
+   },
+   {
+    "box": [
+     0.08,
+     3.6,
+     0.08
+    ],
+    "at": [
+     0.35,
+     1.8,
+     13
+    ],
+    "color": "#4a4038"
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     0.3,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     0.6499999999999999,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     1.0,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     1.3499999999999999,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     1.7,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     2.05,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     2.3999999999999995,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     2.7499999999999996,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     3.0999999999999996,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     0.7,
+     0.05,
+     0.05
+    ],
+    "at": [
+     0,
+     3.4499999999999997,
+     13
+    ],
+    "color": "#4a4038",
+    "solid": false
+   },
+   {
+    "box": [
+     3.4,
+     0.2,
+     0.4
+    ],
+    "at": [
+     0,
+     3.3,
+     5
+    ],
+    "color": "#e8b020",
+    "solid": false
+   },
+   {
+    "box": [
+     0.5,
+     0.02,
+     9
+    ],
+    "at": [
+     0,
+     0.01,
+     -10
+    ],
+    "color": "#60c8ff",
+    "glow": true,
+    "solid": false
+   }
+  ],
+  "signs": [
+   {
+    "text": "HELIX CONSTRUCTION\nCLOSED FOR YOUR SAFETY",
+    "at": [
+     0,
+     2.6,
+     5.3
+    ],
+    "size": 0.005,
+    "color": "#ffd020"
+   },
+   {
+    "text": "HELIX MUNICIPAL DRAINAGE\nSTORM DRAIN 3  →",
+    "at": [
+     -2.4,
+     2.2,
+     -8
+    ],
+    "size": 0.004,
+    "color": "#2a6ab0",
+    "yaw": 90
+   }
+  ],
+  "lights": [
+   {
+    "at": [
+     0,
+     3,
+     12
+    ],
+    "color": "#ffb060",
+    "energy": 0.8,
+    "range": 7
+   },
+   {
+    "at": [
+     0,
+     3,
+     -2
+    ],
+    "color": "#ffffff",
+    "energy": 1.0,
+    "range": 9
+   },
+   {
+    "at": [
+     0,
+     3,
+     -13
+    ],
+    "color": "#ffffff",
+    "energy": 1.2,
+    "range": 9
+   }
+  ],
+  "looks": [
+   {
+    "at": [
+     0,
+     1,
+     13.4
+    ],
+    "prompt": "Climb the ladder",
+    "flag": "climbed_shaft",
+    "lines": [
+     "CAPTION: A long climb in the dark, with water running down the rungs.",
+     "KESTREL: Two hundred metres. Don't look down. Actually, don't look up either. Look at the rungs."
+    ]
+   },
+   {
+    "at": [
+     0,
+     1.4,
+     5.4
+    ],
+    "prompt": "Open the Helix seal",
+    "flag": "opened_seal",
+    "after_flag": "climbed_shaft",
+    "lines": [
+     "CAPTION: The steel cap across the shaft gives way with a long hiss of stale air.",
+     "JAX: Sixty years they've kept this shut. It took four minutes."
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "flag": "passed_sewers",
+    "at": [
+     0,
+     0,
+     -6
+    ],
+    "radius": 3.0,
+    "after_flag": "opened_seal",
+    "lines": [
+     "CAPTION: White tiles, Helix logos on every grate, and two security drones sweeping red beams across the water.",
+     "KESTREL: Clean enough to be funny. Wait for the beam... now. Follow the blue line."
+    ]
+   }
+  ],
+  "exit": {
    "at": [
     0,
     1,
-    13.4
+    -16.5
    ],
-   "prompt": "Climb the ladder",
-   "flag": "climbed_shaft",
-   "lines": [
-    "CAPTION: A long climb in the dark, with water running down the rungs.",
-    "KESTREL: Two hundred metres. Don't look down. Actually, don't look up either. Look at the rungs."
+   "prompt": "Push up the storm drain grate",
+   "spot": "manhole",
+   "place": "crown_boulevard",
+   "needs": "opened_seal",
+   "needs_note": "KESTREL: The seal first, Jax. It's still welded across the shaft."
+  },
+  "next": "Climb the ladder, open the seal and follow the sewers to the storm drain."
+ },
+ "crown_boulevard": {
+  "name": "THE CROWN",
+  "subtitle": "Daylight",
+  "reach": "door",
+  "open": {
+   "steps": [
+    "the_climb",
+    "tower"
    ]
   },
-  {
-   "at": [
-    0,
-    1.4,
-    5.4
-   ],
-   "prompt": "Open the Helix seal",
-   "flag": "opened_seal",
-   "after_flag": "climbed_shaft",
-   "lines": [
-    "CAPTION: The steel cap across the shaft gives way with a long hiss of stale air.",
-    "JAX: Sixty years they've kept this shut. It took four minutes."
-   ]
-  }
- ],
- "scenes": [
-  {
-   "flag": "passed_sewers",
-   "at": [
-    0,
-    0,
-    -6
-   ],
-   "radius": 3.0,
-   "after_flag": "opened_seal",
-   "lines": [
-    "CAPTION: White tiles, Helix logos on every grate, and two security drones sweeping red beams across the water.",
-    "KESTREL: Clean enough to be funny. Wait for the beam... now. Follow the blue line."
-   ]
-  }
- ],
- "exit": {
-  "at": [
+  "size": [
+   30,
    0,
-   1,
-   -16.5
+   44
   ],
-  "prompt": "Push up the storm drain grate",
-  "spot": "manhole",
-  "place": "crown_boulevard",
-  "needs": "opened_seal",
-  "needs_note": "KESTREL: The seal first, Jax. It's still welded across the shaft."
- },
- "next": "Climb the ladder, open the seal and follow the sewers to the storm drain."
-},
-"crown_boulevard": {
- "name": "THE CROWN",
- "subtitle": "Daylight",
- "reach": "door",
- "open": {
-  "steps": [
-   "the_climb",
-   "tower"
-  ]
- },
- "size": [
-  30,
-  0,
-  44
- ],
- "floor": "#d8dde4",
- "ambient": [
-  "#ffffff",
-  0.8
- ],
- "dressing": [
-  "crown",
-  "helix"
- ],
- "outdoor": true,
- "spawn": [
-  0,
-  0,
-  18
- ],
- "facing": 180,
- "props": [
-  {
-   "car": true,
-   "at": [
-    -6,
-    0,
-    6
-   ],
-   "yaw": 0,
-   "paint": "#e8e8ec",
-   "neon": "#ffffff"
-  },
-  {
-   "car": true,
-   "at": [
-    6,
-    0,
-    -2
-   ],
-   "yaw": 0,
-   "paint": "#e8e8ec",
-   "neon": "#ffffff"
-  },
-  {
-   "car": true,
-   "at": [
-    -6,
-    0,
-    -10
-   ],
-   "yaw": 0,
-   "paint": "#e8e8ec",
-   "neon": "#ffffff"
-  },
-  {
-   "box": [
-    2.4,
-    0.05,
-    2.4
-   ],
-   "at": [
-    0,
-    0.03,
-    18
-   ],
-   "color": "#60666e",
-   "solid": false
-  },
-  {
-   "box": [
-    10,
-    30,
-    3
-   ],
-   "at": [
-    0,
-    15,
-    -23.5
-   ],
-   "color": "#7f9cc0"
-  },
-  {
-   "box": [
-    3,
-    3.4,
-    0.2
-   ],
-   "at": [
-    0,
-    1.7,
-    -21.9
-   ],
-   "color": "#203040"
-  }
- ],
- "signs": [
-  {
-   "text": "HELIX TOWER",
-   "at": [
-    0,
-    5.3,
-    -21.7
-   ],
-   "size": 0.02,
-   "color": "#2a3a50"
-  }
- ],
- "people": [
-  {
-   "id": "stranger",
-   "scene": "ad_father",
-   "at": [
-    -3,
-    0,
-    0
-   ],
-   "yaw": 0,
-   "talk": [
-    "CAPTION: They don't move. Their eyes are fixed on the Tower."
-   ]
-  },
-  {
-   "id": "walker",
-   "scene": "ad_mother",
-   "at": [
-    3,
-    0,
-    -6
-   ],
-   "yaw": 0,
-   "talk": [
-    "CAPTION: They don't move. Their eyes are fixed on the Tower."
-   ]
-  },
-  {
-   "id": "clerk",
-   "scene": "scientist",
-   "at": [
-    -2,
-    0,
-    -12
-   ],
-   "yaw": 0,
-   "talk": [
-    "CAPTION: They don't move. Their eyes are fixed on the Tower."
-   ]
-  }
- ],
- "scenes": [
-  {
-   "flag": "reached_crown",
-   "at": [
-    0,
-    0,
-    12
-   ],
-   "radius": 3.5,
-   "lines": [
-    "CAPTION: The sky is huge and blue. No rain. White towers run all the way to the horizon, with smoke rising from the fires.",
-    "JAX: It's so quiet. Mum used to say the sky was the only thing up here worth stealing.",
-    "KESTREL: It's real, Jax. It's been up here the whole time."
-   ]
-  }
- ],
- "exit": {
-  "at": [
+  "floor": "#d8dde4",
+  "ambient": [
+   "#ffffff",
+   0.8
+  ],
+  "dressing": [
+   "crown",
+   "helix"
+  ],
+  "outdoor": true,
+  "spawn": [
    0,
-   1,
-   -21
+   0,
+   18
   ],
-  "prompt": "Get into Helix Tower",
-  "spot": "door:crown_climb",
-  "place": "helix_tower"
- },
- "next": "Get into Helix Tower. It fills the end of the boulevard."
-}
+  "facing": 180,
+  "props": [
+   {"model": "smoke_plume", "at": [46, 6, -10]},
+   {"model": "smoke_plume", "at": [30, 12, -55]},
+   {"model": "smoke_plume", "at": [-34, 9, -40]},
+   {
+    "car": true,
+    "at": [
+     -6,
+     0,
+     6
+    ],
+    "yaw": 0,
+    "paint": "#e8e8ec",
+    "neon": "#ffffff"
+   },
+   {
+    "car": true,
+    "at": [
+     6,
+     0,
+     -2
+    ],
+    "yaw": 0,
+    "paint": "#e8e8ec",
+    "neon": "#ffffff"
+   },
+   {
+    "car": true,
+    "at": [
+     -6,
+     0,
+     -10
+    ],
+    "yaw": 0,
+    "paint": "#e8e8ec",
+    "neon": "#ffffff"
+   },
+   {
+    "model": "floor_grate",
+    "at": [
+     0,
+     0,
+     18
+    ]
+   },
+   {
+    "box": [
+     10,
+     30,
+     3
+    ],
+    "at": [
+     0,
+     15,
+     -23.5
+    ],
+    "color": "#7f9cc0"
+   },
+   {
+    "box": [
+     3,
+     3.4,
+     0.2
+    ],
+    "at": [
+     0,
+     1.7,
+     -21.9
+    ],
+    "color": "#203040"
+   }
+  ],
+  "signs": [
+   {
+    "text": "HELIX TOWER",
+    "at": [
+     0,
+     5.3,
+     -21.7
+    ],
+    "size": 0.02,
+    "color": "#2a3a50"
+   }
+  ],
+  "people": [
+   {
+    "id": "stranger",
+    "scene": "ad_father",
+    "at": [
+     -3,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "talk": [
+     "CAPTION: They don't move. Their eyes are fixed on the Tower."
+    ]
+   },
+   {
+    "id": "walker",
+    "scene": "ad_mother",
+    "at": [
+     3,
+     0,
+     -6
+    ],
+    "yaw": 0,
+    "talk": [
+     "CAPTION: They don't move. Their eyes are fixed on the Tower."
+    ]
+   },
+   {
+    "id": "clerk",
+    "scene": "scientist",
+    "at": [
+     -2,
+     0,
+     -12
+    ],
+    "yaw": 0,
+    "talk": [
+     "CAPTION: They don't move. Their eyes are fixed on the Tower."
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "flag": "reached_crown",
+    "at": [
+     0,
+     0,
+     12
+    ],
+    "radius": 3.5,
+    "lines": [
+     "CAPTION: The sky is huge and blue. No rain. White towers run all the way to the horizon, with smoke rising from the fires.",
+     "JAX: It's so quiet. Mum used to say the sky was the only thing up here worth stealing.",
+     "KESTREL: It's real, Jax. It's been up here the whole time."
+    ]
+   }
+  ],
+  "exit": {
+   "at": [
+    0,
+    1,
+    -21
+   ],
+   "prompt": "Get into Helix Tower",
+   "spot": "door:crown_climb",
+   "place": "helix_tower"
+  },
+  "next": "Get into Helix Tower. It fills the end of the boulevard."
+ }
 }

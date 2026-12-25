@@ -11,10 +11,18 @@ const Waypoint := preload("res://ui/waypoint.gd")
 const CHARACTER_FOLDER := "res://characters/%s.tscn"
 const PROPS := preload("res://cutscene/cutscene_props.gd")
 const DRESSING := preload("res://places/place_dressing.gd")
+const PlaceProps := preload("res://places/place_props.gd")
+const Dock := preload("res://places/dock.gd")
+const NoodleCounter := preload("res://props/noodle_counter.gd")
 const NIGHT := preload("res://levels/night_environment.tres")
 ## The Crown is always seen in clear, bright daylight.
 const CROWN_DAY := preload("res://levels/crown_day_environment.tres")
 const SIGIL_CARD := preload("res://ui/sigil_card.gd")
+const FightBoard := preload("res://ui/fight_board.gd")
+const MarketCard := preload("res://ui/market_card.gd")
+const SigilBuild := preload("res://garage/sigil_build.gd")
+const Seams := preload("res://hub/seams.gd")
+const DroneWatch := preload("res://levels/pier_nine/drone_watch.gd")
 ## How tall the invisible walls around an open-air place are.
 const WALL_HEIGHT := 4.0
 
@@ -23,7 +31,13 @@ var people := {}
 ## The door Jax leaves by, in rooms that are left through a door.
 var exit_door: Door
 var scenes_waiting: Array = []
+## Things to use that stay hidden until their "after_flag" is set, as [spot, entry] pairs.
+var spots_waiting: Array = []
 var waypoint: Waypoint
+## The floating marks over people still to be asked, by the flag that clears each.
+var spots_marked := {}
+## The drones watching this place, if it has a "stealth" entry.
+var watch: Node3D
 
 @onready var player: Player = $Player
 
@@ -37,6 +51,12 @@ static func load_places() -> Dictionary:
 ## the story steps it lists by id, or between two step numbers, maybe after a flag.
 static func is_open(place: Dictionary, game: Node) -> bool:
 	var open: Dictionary = place.get("open", {})
+	# Somewhere that is done with for good once this flag is set, such as a one-off job.
+	if game.has_flag(open.get("until_flag", "")):
+		return false
+	# Somewhere that stays open for good once this flag is set, such as the Lantern Market.
+	if open.get("also_after", "") != "" and game.has_flag(open.also_after):
+		return true
 	if open.get("race_only", false):
 		# The pit lane: open for races that don't name another venue.
 		return game.current_step().kind == "race" and not game.current_step().has("venue")
@@ -75,22 +95,38 @@ func _ready() -> void:
 	for person: Dictionary in data.get("people", []):
 		if is_for_now(person):
 			add_person(person)
+	if data.has("counter") and is_for_now(data.counter):
+		add_counter(data.counter)
 	for look: Dictionary in data.get("looks", []):
-		if not is_for_now(look):
+		if not is_for_now(look, false) or look.get("seam", false):
 			continue
-		var spot := add_spot(look.at, look.prompt)
+		var spot := add_waiting_spot(look)
 		spot.first_look = PackedStringArray(look.lines)
 		if look.has("flag"):
 			spot.interacted.connect(_on_clue_look.bind(look))
+		if look.get("mark", false) and not Game.has_flag(look.flag):
+			spots_marked[look.flag] = add_mark(spot)
 	for scene: Dictionary in data.get("scenes", []):
 		# A scene's "after_flag" is checked as the player walks about, since it can be set mid-visit.
 		if not Game.has_flag(scene.flag) and is_for_now(scene, false):
 			scenes_waiting.append(scene)
 	for choice: Dictionary in data.get("choices", []):
-		if not Game.has_flag(choice.flag) and is_for_now(choice):
-			add_spot(choice.at, choice.prompt).interacted.connect(_on_choice.bind(choice))
-	if data.has("buy") and is_for_now(data.buy) and not Game.has_flag(data.buy.flag):
-		add_spot(data.buy.at, data.buy.prompt).interacted.connect(_on_buy)
+		if not Game.has_flag(choice.flag) and is_for_now(choice, false):
+			add_waiting_spot(choice).interacted.connect(_on_choice.bind(choice))
+	if data.has("buy") and is_for_now(data.buy, false) and not Game.has_flag(data.buy.flag):
+		add_waiting_spot(data.buy).interacted.connect(_on_buy)
+	if data.has("fight_board") and Game.side_fights_open():
+		add_spot(data.fight_board.at, data.fight_board.prompt).interacted.connect(_on_fight_board)
+	if data.has("black_market") and Game.side_fights_open():
+		add_spot(data.black_market.at, data.black_market.prompt).interacted.connect(_on_black_market)
+	if data.has("stealth") and not Game.has_flag(data.stealth.flag):
+		watch = DroneWatch.new()
+		add_child(watch)
+	if data.get("dressing", []).has("sim"):
+		var seams := Seams.new()
+		seams.player = player
+		seams.seams = data.get("looks", []).filter(func(look: Dictionary) -> bool: return look.get("seam", false))
+		add_child(seams)
 	if data.has("race_at"):
 		add_spot(data.race_at.at, data.race_at.prompt).interacted.connect(_on_race)
 	for pad: Dictionary in data.get("sigils", []):
@@ -107,11 +143,19 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	# An "after_flag" can be set mid-visit, such as meeting Kade before buying from them.
+	for waiting: Array in spots_waiting:
+		waiting[0].visible = is_for_now(waiting[1])
 	var next := next_step()
 	waypoint.target = next[0]
 	var goal := Game.current_goal()
 	Game.why = "" if goal.is_empty() else goal[3]
-	$Hud/Info.show_objective(Game.current_step().get("title", data.name), next[1], Game.why)
+	var title: String = Game.current_step().get("title", data.name)
+	# A side job has its own heading and reason, not those of the story step it sits in.
+	if watch and not Game.has_flag(data.stealth.flag):
+		title = data.name
+		Game.why = data.stealth.why
+	$Hud/Info.show_objective(title, next[1], Game.why)
 	if scenes_waiting.is_empty() or Messages.is_busy() or not player.can_move:
 		return
 	for scene: Dictionary in scenes_waiting:
@@ -127,10 +171,12 @@ func _process(_delta: float) -> void:
 ## Where to go next in this place, and what to say about it: [position, instruction].
 ## With nothing left to do here, it's the way out.
 func next_step() -> Array:
+	if watch and not Game.has_flag(data.stealth.flag):
+		return watch.next_step()
 	for scene: Dictionary in scenes_waiting:
 		if not scene.has("after_flag") or Game.has_flag(scene.after_flag):
 			return [to_vector(scene.at), data.get("next", "Follow the marker.")]
-	var clues: Array = data.get("looks", []).filter(func(look: Dictionary) -> bool: return look.has("flag"))
+	var clues: Array = data.get("looks", []).filter(func(look: Dictionary) -> bool: return look.has("flag") and not look.get("optional", false))
 	for thing: Dictionary in clues + data.get("sigils", []) + data.get("choices", []):
 		if not Game.has_flag(thing.flag) and is_for_now(thing):
 			return [to_vector(thing.at), thing.prompt + " (follow the marker)"]
@@ -144,7 +190,6 @@ func next_step() -> Array:
 
 ## Shows anyone new on a character card, then plays the scene's lines.
 func play_scene(scene: Dictionary) -> void:
-	Game.set_flag(scene.flag)
 	player.can_move = false
 	for card_name: String in scene.get("cards", []):
 		var card := CharacterCard.show_once(self, card_name)
@@ -152,6 +197,8 @@ func play_scene(scene: Dictionary) -> void:
 			await card.closed
 	Messages.play_conversation(scene.lines)
 	await Messages.conversation_finished
+	# Only now is it done, so quitting halfway through plays it again.
+	Game.set_flag(scene.flag)
 	for id: String in scene.get("hide_after", []):
 		people[id].hide()
 		people[id].process_mode = Node.PROCESS_MODE_DISABLED
@@ -172,12 +219,32 @@ func is_for_now(thing: Dictionary, check_flag := true) -> bool:
 ## A look that is also a clue: it sets a flag the first time, which may end the step.
 func _on_clue_look(look: Dictionary) -> void:
 	player.can_move = false
+	if look.has("sit"):
+		player.sit_down(to_vector(look.sit))
 	Messages.play_conversation(look.lines)
 	await Messages.conversation_finished
+	if look.has("sit"):
+		player.stand_up()
 	Game.set_flag(look.flag)
+	if spots_marked.has(look.flag):
+		spots_marked[look.flag].hide()
+	# Some looks count towards something bigger, such as asking both stallholders.
+	var completes: Dictionary = look.get("completes", {})
+	if not completes.is_empty() and completes.needs.all(func(flag: String) -> bool: return Game.has_flag(flag)):
+		Game.set_flag(completes.flag)
 	if Game.check_step_done():
 		return
 	player.can_move = true
+
+
+## A floating "?" over someone worth asking.
+func add_mark(spot: Interactable) -> Label3D:
+	var mark := PROPS.floating_text("?", Color(1, 0.8, 0.2), 0.012)
+	mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	mark.outline_size = 12
+	mark.position.y = 0.9
+	spot.add_child(mark)
+	return mark
 
 
 ## Buying something back across a counter, such as the Frost frame from Kade.
@@ -203,6 +270,9 @@ func _on_choice(choice: Dictionary) -> void:
 	player.can_move = false
 	Messages.play_conversation(choice.intro)
 	await Messages.conversation_finished
+	if choice.get("editor", false):
+		_on_build(choice)
+		return
 	var card := ChoiceCard.new()
 	card.add_text(choice.title, 34, Color(0.2, 0.9, 1))
 	var clues := Game.clues_found()
@@ -230,6 +300,9 @@ func _on_choice(choice: Dictionary) -> void:
 		return
 	Game.set_flag(option.sets)
 	Game.set_flag(choice.flag)
+	# Something that only sometimes follows from a choice: [flag, how likely].
+	if option.has("sometimes") and randf() < option.sometimes[1]:
+		Game.set_flag(option.sometimes[0])
 	for flag: String in option.get("also_sets", []):
 		Game.set_flag(flag)
 	if option.has("gives"):
@@ -237,6 +310,18 @@ func _on_choice(choice: Dictionary) -> void:
 	if Game.check_step_done():
 		return
 	player.can_move = true
+
+
+## The Build route: the car is put together in the sigil editor, then driven.
+func _on_build(choice: Dictionary) -> void:
+	var card := SigilBuild.open_over(self)
+	await card.closed
+	if not card.complete:
+		player.can_move = true
+		return
+	Messages.play_conversation(choice.lines)
+	await Messages.conversation_finished
+	Game.start_build_drive()
 
 
 ## A Guild sigil pad, such as the three on the sealed forge's door: the player traces its
@@ -254,9 +339,9 @@ func _on_sigil(pad: Dictionary) -> void:
 	var card: Node = SIGIL_CARD.open_over(self, pad.shape, "AUREL")
 	var traced: bool = await card.finished
 	if traced:
-		Game.set_flag(pad.flag)
 		Messages.play_conversation(pad.lines)
 		await Messages.conversation_finished
+		Game.set_flag(pad.flag)
 		if Game.check_step_done():
 			return
 	player.can_move = true
@@ -281,12 +366,17 @@ func build() -> void:
 	var size := to_vector(data.size)
 	build_room()
 	for prop: Dictionary in data.get("props", []):
-		add_prop(prop)
+		# Some things are taken away once a flag is set, like Pip's drawings, and some
+		# only appear after one, like Rook's packed bag.
+		if is_for_now(prop) and not Game.has_flag(prop.get("until_flag", "")):
+			add_prop(prop)
 	for sign_info: Dictionary in data.get("signs", []):
 		add_sign(sign_info)
 	for light: Dictionary in data.get("lights", []):
 		add_light(light)
 	DRESSING.new(self, data).dress()
+	if data.get("exit", {}).get("prompt", "").begins_with("Mag-rail"):
+		add_station_door()
 	if data.get("rain", false):
 		var rain := Node3D.new()
 		PROPS.add_rain(rain, Vector3(size.x, 12, size.z))
@@ -324,8 +414,10 @@ func build_room() -> void:
 	var floor_color := Color.html(data.floor)
 	var ground := add_box(Vector3(size.x, 0.2, size.z), Vector3(0, -0.1, 0), floor_color)
 	var floor_look := Surfaces.tinted(floor_surface(floor_color, outdoor), floor_color)
+	if data.has("floor_surface"):
+		floor_look = Surfaces.tinted(Surfaces.WOOD, floor_color)
 	if outdoor and in_crown:
-		floor_look = Surfaces.tinted(Surfaces.WHITE_PANEL, Color(0.76, 0.79, 0.83))
+		floor_look = Surfaces.tinted(Surfaces.WHITE_PANEL, Color(0.55, 0.59, 0.66))
 	ground.get_node("Mesh").mesh.material = floor_look
 	var height := WALL_HEIGHT if outdoor else size.y
 	var wall_color := Color.html(data.get("walls", "#000000"))
@@ -342,6 +434,18 @@ func build_room() -> void:
 		add_box(Vector3(size.x, 0.2, size.z), Vector3(0, size.y + 0.1, 0), wall_color.darkened(0.3))
 		if not data.get("exit", {}).get("spot", "station") in ["station", "manhole"]:
 			add_exit_door(half.z)
+
+
+## The mag-rail's doors on the edge of the place nearest the way out, facing in.
+func add_station_door() -> void:
+	var exit := to_vector(data.exit.at)
+	var half := to_vector(data.size) / 2.0
+	var at := [exit.x, 0.0, signf(exit.z) * (half.z - 0.1)]
+	var yaw := 180.0 if exit.z > 0 else 0.0
+	if half.x - absf(exit.x) < half.z - absf(exit.z):
+		at = [signf(exit.x) * (half.x - 0.1), 0.0, exit.z]
+		yaw = -90.0 if exit.x > 0 else 90.0
+	add_child(PlaceProps.make({"model": "station_door", "at": at, "yaw": yaw}))
 
 
 ## The Crown's sun. Indoors it casts no shadows, so it reaches in as if through the windows.
@@ -375,7 +479,8 @@ static func wall_surface(color: Color) -> StandardMaterial3D:
 func add_exit_door(wall_z: float) -> void:
 	exit_door = Door.new()
 	exit_door.color = Color(0.3, 0.24, 0.2)
-	exit_door.position = Vector3(data.exit.at[0], 0, wall_z - 0.05)
+	# "door_z" brings the door forward where something is built in front of the wall.
+	exit_door.position = Vector3(data.exit.at[0], 0, data.exit.get("door_z", wall_z - 0.05))
 	exit_door.rotation.y = PI
 	add_child(exit_door)
 
@@ -387,6 +492,15 @@ func add_prop(prop: Dictionary) -> void:
 		add_child(car)
 		car.position = to_vector(prop.at)
 		car.rotation.y = deg_to_rad(prop.get("yaw", 0.0))
+	elif prop.has("model"):
+		add_child(PlaceProps.make(prop))
+	elif prop.has("kind"):
+		# A piece of furnishing built by the cutscene props, such as a noodle counter.
+		add_child(PROPS.make(prop))
+	elif prop.has("container"):
+		add_child(Dock.container(prop, color))
+	elif prop.has("crates"):
+		add_child(Dock.crate_stack(prop))
 	elif prop.has("grid"):
 		# A block of the same box repeated: rows of headstones, a row of lights.
 		for column in prop.count[0]:
@@ -429,7 +543,9 @@ func add_box(size: Vector3, at: Vector3, color: Color, glow := false, solid := t
 ## place, so its words never read backwards, and it can't be seen from behind.
 func add_sign(info: Dictionary) -> void:
 	var label := Label3D.new()
-	label.add_to_group("framed")
+	# Neon signs get a lit frame; engravings and plaques say "frame": false.
+	if info.get("frame", true):
+		label.add_to_group("framed")
 	label.text = info.text
 	label.position = to_vector(info.at)
 	label.rotation.y = deg_to_rad(info.get("yaw", 0.0))
@@ -468,6 +584,8 @@ func add_person(info: Dictionary) -> void:
 		person.idle_animation = info.pose
 	person.position = to_vector(info.at)
 	person.rotation.y = deg_to_rad(info.get("yaw", 0.0))
+	# Children are drawn small.
+	person.scale = Vector3.ONE * info.get("scale", 1.0)
 	add_child(person)
 	people[info.id] = person
 	var lines: Array = info.talk
@@ -478,10 +596,27 @@ func add_person(info: Dictionary) -> void:
 	# Someone who has changed, such as an ally woken up inside the Globe.
 	if info.has("awake_flag") and Game.has_flag(info.awake_flag):
 		lines = info.awake_talk
-	var spot := add_spot(info.at, "Talk to " + info.id.capitalize())
+	var spot := add_spot(info.at, "Talk to " + info.get("name", info.id.capitalize()))
 	spot.position.y = 1.0
 	spot.first_look = PackedStringArray(lines)
 	spot.later_look = PackedStringArray(info.get("talk_again", []))
+
+
+## A counter's stools, with bowls on it and people eating. People listed with "eats"
+## are already sitting there and only need their chopsticks.
+func add_counter(info: Dictionary) -> void:
+	var counter := NoodleCounter.new()
+	counter.position = to_vector(info.at)
+	counter.counter_height = info.height
+	add_child(counter)
+	counter.add_stools(info.stools)
+	for scene: String in info.diners:
+		counter.add_diner(scene, info.diners[scene], {"solid": true})
+	for x: float in info.bowls:
+		counter.add_bowl(x)
+	for person: Dictionary in data.people:
+		if person.get("eats", false) and is_for_now(person):
+			counter.add_chopsticks(people[person.id])
 
 
 ## Something to use with [E].
@@ -500,13 +635,60 @@ func add_spot(at: Array, prompt: String) -> Interactable:
 	return spot
 
 
+## A spot for a look, choice or purchase, hidden until the flag it waits for is set.
+func add_waiting_spot(thing: Dictionary) -> Interactable:
+	var spot := add_spot(thing.at, thing.prompt)
+	if thing.has("after_flag"):
+		spot.visible = is_for_now(thing)
+		spots_waiting.append([spot, thing])
+	return spot
+
+
+## The illegal fights, run from the freight lift.
+func _on_fight_board() -> void:
+	player.can_move = false
+	Messages.show_prompt("")
+	await FightBoard.open_over(self, Game.place_id).closed
+	player.can_move = true
+
+
+## The stall that sells what no garage does.
+func _on_black_market() -> void:
+	player.can_move = false
+	Messages.show_prompt("")
+	await MarketCard.open_over(self).closed
+	player.can_move = true
+
+
 ## Starts the story's race if it's run from here. Races without a venue start in the pit lane.
 func _on_race() -> void:
 	var step: Dictionary = Game.current_step()
 	if step.kind == "race" and step.get("venue", "pit_lane") == Game.place_id:
-		Game.start_event()
+		if step.get("id") == "sky_lanes" and not Game.has_flag("rail_practice_done"):
+			offer_practice()
+		else:
+			Game.start_event()
 	else:
 		Messages.say(data.race_at.get("not_now", "ROOK: No race tonight, Spark."))
+
+
+## Dex offers the practice rail before the first Sky Lanes race.
+func offer_practice() -> void:
+	player.can_move = false
+	var card := ChoiceCard.new()
+	card.add_text("DEX", 34, Color(0.35, 1, 0.5))
+	card.add_text("First time on a bike? Come on, practice rail. I'll show you before the real thing.", 20)
+	card.add_choice("practice", "PRACTICE RAIL WITH DEX")
+	card.add_choice("race", "I'VE GOT IT  -  RACE")
+	add_child(card)
+	match await card.chosen:
+		"practice":
+			Game.start_practice()
+		"race":
+			Game.set_flag("rail_practice_done")
+			Game.start_event()
+		_:
+			player.can_move = true
 
 
 ## Goes back to Kettle Street, or on to the place the exit leads to, once any flag it
@@ -515,6 +697,8 @@ func leave() -> void:
 	if data.exit.has("needs") and not Game.has_flag(data.exit.needs):
 		Messages.say(data.exit.needs_note)
 		return
+	if watch:
+		await watch.pay_out()
 	if exit_door:
 		player.can_move = false
 		exit_door.open()

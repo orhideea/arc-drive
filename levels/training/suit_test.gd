@@ -49,7 +49,7 @@ var step_time := 0.0
 
 
 func _ready() -> void:
-	player = ARENA.set_up_suit_fight(self, Vector3(1.0, 0.4, -19.8), 0.0)
+	player = ARENA.set_up_suit_fight(self, Vector3(1.0, 0.4, -21.0), 0.0)
 	fighter = player.get_node("Fighter")
 	fighter.health_changed.connect(hud.show_health)
 	fighter.heat_changed.connect(_on_heat_changed)
@@ -132,9 +132,9 @@ func next_step() -> void:
 	if step.until == "dodged":
 		broom.process_mode = Node.PROCESS_MODE_INHERIT
 	# The suit may already be hot enough, or already cool, when its step starts.
-	if step.until == "heated" and fighter.heat >= HEATED:
+	if step.until == "heated" and fighter.heat_percent() >= HEATED:
 		count.call_deferred("heated")
-	if step.until == "cooled" and fighter.heat < COOLED:
+	if step.until == "cooled" and fighter.heat_percent() < COOLED:
 		count.call_deferred("cooled")
 
 

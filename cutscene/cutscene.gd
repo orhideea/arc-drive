@@ -9,6 +9,7 @@ const Props := preload("res://cutscene/cutscene_props.gd")
 # Scripts are preloaded by path rather than used by class name, so the cutscene still loads
 # when the editor's list of class names is out of date.
 const PersonScript := preload("res://characters/person.gd")
+const ArmPose := preload("res://characters/arm_pose.gd")
 const PlaceScript := preload("res://places/place.gd")
 const StoryDataScript := preload("res://story/story_data.gd")
 const CharacterCardScript := preload("res://ui/character_card.gd")
@@ -56,23 +57,58 @@ const ACTORS := {
 	"scientist": "res://characters/scientist.tscn",
 	"miner": "res://characters/miner.tscn",
 	"marshal": "res://characters/marshal.tscn",
+	"marshal_woman": "res://characters/marshal_woman.tscn",
+	"diner_docker": "res://characters/diner_docker.tscn",
+	"diner_courier": "res://characters/diner_courier.tscn",
+	"diner_eye": "res://characters/diner_eye.tscn",
+	"diner_old": "res://characters/diner_old.tscn",
+	"diner_student": "res://characters/diner_student.tscn",
+	"neighbor_woman": "res://characters/neighbor_woman.tscn",
+	"neighbor_man": "res://characters/neighbor_man.tscn",
+	"guild_elder": "res://characters/guild_elder.tscn",
+	"guild_woman": "res://characters/guild_woman.tscn",
+	"miner_woman": "res://characters/miner_woman.tscn",
+	"miner_old": "res://characters/miner_old.tscn",
+	"child_girl": "res://characters/child_girl.tscn",
+	"child_boy": "res://characters/child_boy.tscn",
+	"child_tall": "res://characters/child_tall.tscn",
+	"scientist_woman": "res://characters/scientist_woman.tscn",
+	"scientist_old": "res://characters/scientist_old.tscn",
 }
 ## How much to brighten or dim a panel on sets and in moods that would otherwise be too
 ## dark to read or burn out to white. A panel's own "exposure" comes first, then its set's.
 const SET_EXPOSURE := {
-	"place:hospital_act2": 0.65,
+	"place:hospital_act2": 0.75,
 	"place:helix_tower": 0.7,
 	"place:tower_office": 0.7,
 	"place:tower_roof": 0.75,
 	"place:mercy_infected": 0.75,
+	"place:noodle_stall": 0.85,
 	"place:pit_garage": 0.6,
-	"place:sealed_forge": 1.5,
-	"place:foundry_ruins": 1.5,
+	"place:sealed_forge": 1.1,
+	"place:foundry_ruins": 1.7,
 	"place:the_pit": 1.7,
-	"place:old_lab": 1.5,
+	"place:old_lab": 1.1,
 	"place:marr_lockup": 1.15,
 }
 const MOOD_EXPOSURE := {"crown": 0.75, "day": 0.75, "lab": 0.75}
+## Dark places get extra lamps and details when they are used as a set.
+const SET_FITTINGS := {
+	"place:sealed_forge": "forge_fittings",
+	"place:foundry_ruins": "ruin_fittings",
+	"place:old_lab": "lab_fittings",
+	"place:globe_heart": "globe_fittings",
+}
+## On dark sets a light behind each person picks out their outline.
+const RIM_COLORS := {
+	"studio": Color(0.6, 0.75, 1),
+	"place:sealed_forge": Color(1, 0.65, 0.3),
+	"place:foundry_ruins": Color(1, 0.65, 0.3),
+	"place:old_lab": Color(0.5, 0.75, 1),
+	"place:globe_heart": Color(0.2, 0.9, 1),
+}
+## How long one panel takes to fade into the next, and the whole cutscene to fade out.
+const FADE_TIME := 0.3
 const OVERCLOCK_COLOR := Color(1, 0.1, 0.5)
 const KESTREL_COLOR := Color(0, 0.9, 1)
 const SPEAKER_COLORS := {
@@ -112,6 +148,9 @@ var lines: Array = []
 var line_index := 0
 var wants_skip := false
 var camera_tween: Tween
+var fade_tween: Tween
+## The cutscene is fading to black on its way out.
+var leaving := false
 ## The player stopped the video and the camera move to read at their own speed.
 var paused := false
 ## Seconds until the cutscene moves on by itself. Zero or less means it waits for a click.
@@ -128,6 +167,7 @@ var fill_light := OmniLight3D.new()
 
 @onready var camera: Camera3D = %Camera
 @onready var set_root: Node3D = %Set
+@onready var old_view: TextureRect = %OldView
 
 
 func _ready() -> void:
@@ -135,7 +175,7 @@ func _ready() -> void:
 	# The buttons work first, so even a cutscene with broken data can be skipped.
 	%Back.pressed.connect(go_back)
 	%Next.pressed.connect(advance)
-	%Skip.pressed.connect(finish)
+	%Skip.pressed.connect(leave)
 	%Pause.pressed.connect(toggle_pause)
 	add_child(voice)
 	fill_light.position = Vector3(0.8, 0.5, 0)
@@ -187,7 +227,11 @@ func build_set(set_name: String) -> Node3D:
 		return Node3D.new()
 	# "place:lantern_market" uses a place from story/places.json as the set.
 	if set_name.begins_with("place:"):
-		return PlaceScript.make_set(set_name.trim_prefix("place:"))
+		var place: Node3D = PlaceScript.make_set(set_name.trim_prefix("place:"))
+		if SET_FITTINGS.has(set_name):
+			place.add_child(Props.make({"kind": SET_FITTINGS[set_name], "at": [0, 0, 0]}))
+		fit_to_film(set_name, place)
+		return place
 	if not SETS.has(set_name):
 		push_warning("Unknown cutscene set: " + set_name)
 		return Node3D.new()
@@ -204,6 +248,21 @@ func build_set(set_name: String) -> Node3D:
 	return level
 
 
+## Changes to things a place already has, which would fill or burn out a close shot.
+func fit_to_film(set_name: String, place: Node3D) -> void:
+	if set_name == "place:old_lab":
+		# The sign on the rack is shrunk to the width of the rack.
+		for sign_label: Label3D in place.find_children("*", "Label3D", false, false):
+			if sign_label.text.begins_with("TRAFFIC"):
+				sign_label.pixel_size *= 0.42
+	# Big glowing blocks, the forge's altar top and the Globe's cube, would show as blank shapes.
+	for mesh: MeshInstance3D in place.find_children("Mesh", "MeshInstance3D", true, false):
+		var box := mesh.mesh as BoxMesh
+		var look: Material = mesh.mesh.material
+		if look is StandardMaterial3D and look.emission_enabled and box.size.x > 0.65 and box.size.z > 0.65:
+			look.emission_energy_multiplier = 0.7
+
+
 ## Gives a mesh its own glowing material, so changing it doesn't change the level for gameplay.
 ## A mesh the level no longer has gets a material that is simply not shown.
 func override_material(mesh: MeshInstance3D) -> StandardMaterial3D:
@@ -216,6 +275,7 @@ func override_material(mesh: MeshInstance3D) -> StandardMaterial3D:
 
 
 func open_panel(index: int, first_line: int) -> void:
+	var old_picture := take_picture()
 	panel_index = index
 	# Anything a panel leaves out gets a safe default, so a panel with missing data still shows its words.
 	var panel := {"lines": [], "cast": [], "props": [], "tags": [], "camera": null, "set": "street"}
@@ -235,6 +295,7 @@ func open_panel(index: int, first_line: int) -> void:
 	# A set that couldn't be built shows the panel as a title card with its words on it.
 	var has_set: bool = sets.get(panel.set) != null
 	show_shot(panel.camera if has_set else null)
+	fade_to_new_panel(old_picture)
 	show_line()
 	if panel.has("auto"):
 		autoplay_left = panel.auto
@@ -246,6 +307,8 @@ func open_panel(index: int, first_line: int) -> void:
 	if paused and camera_tween:
 		camera_tween.pause()
 	stage_cast(panel.cast)
+	if RIM_COLORS.has(panel.set):
+		add_rim_lights(RIM_COLORS[panel.set])
 	place_props(panel.props)
 	set_mood(panel.get("mood", ""))
 	# A panel can be brightened or dimmed as a whole, and have its faces lit.
@@ -370,14 +433,43 @@ func show_shot(shot) -> void:
 	var focus := array_to_vector(shot[1])
 	# A slow push towards the subject keeps the still panel alive. Video shots move further.
 	var is_video: bool = panels[panel_index].get("video", false)
-	var end := start.lerp(focus, 0.22 if is_video else 0.08)
+	var end := start.lerp(focus, 0.22 if is_video else 0.1)
 	if camera_tween:
 		camera_tween.kill()
 	camera.look_at_from_position(start, focus)
 	camera_tween = create_tween()
-	camera_tween.tween_property(camera, "position", end, 14.0 if is_video else 8.0).set_trans(Tween.TRANS_SINE)
-	%View.modulate = Color(3, 3, 3)
-	create_tween().tween_property(%View, "modulate", Color.WHITE, 0.3)
+	# Easing out only, so the camera is already moving as the panel fades in.
+	camera_tween.tween_property(camera, "position", end, 14.0 if is_video else 8.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+
+## The picture on screen now, to fade out over the next panel.
+## There is none before the first panel, on a title card, or without a screen (in tests).
+func take_picture() -> Texture2D:
+	if panel_index < 0 or %Card.visible or DisplayServer.get_name() == "headless":
+		return null
+	return ImageTexture.create_from_image(%View.get_child(0).get_texture().get_image())
+
+
+## Cross-fades from the old picture. With no picture, the new panel fades up from black.
+func fade_to_new_panel(old_picture: Texture2D) -> void:
+	if fade_tween:
+		fade_tween.kill()
+	%View.modulate = Color.WHITE
+	%Card.modulate = Color.WHITE
+	old_view.visible = old_picture != null and %View.visible
+	# A character card pauses the game, and the fade still has to finish behind it.
+	fade_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	if old_view.visible:
+		old_view.texture = old_picture
+		# A copy of the material keeps the old panel's exposure.
+		old_view.material = %View.material.duplicate()
+		old_view.modulate = Color.WHITE
+		fade_tween.tween_property(old_view, "modulate:a", 0.0, FADE_TIME)
+		fade_tween.tween_callback(old_view.hide)
+	else:
+		var shown: Control = %Card if %Card.visible else %View
+		shown.modulate = Color.BLACK
+		fade_tween.tween_property(shown, "modulate", Color.WHITE, FADE_TIME)
 
 
 ## Puts the panel's people on set, each in a pose, facing a point.
@@ -394,6 +486,8 @@ func stage_cast(cast: Array) -> void:
 		var person: PersonScript = load(ACTORS[info.who]).instantiate()
 		var pose: String = info.get("pose", "Idle")
 		person.idle_animation = pose
+		# Someone seated on a stool or crate that is already there gets no chair.
+		person.bring_chair = info.get("chair", true)
 		# People keep their pose while a character card pauses the game in front of them.
 		person.process_mode = Node.PROCESS_MODE_ALWAYS
 		%Actors.add_child(person)
@@ -408,6 +502,17 @@ func stage_cast(cast: Array) -> void:
 			var steps := person.create_tween()
 			steps.tween_property(person, "position", person.position + ahead, distance / PersonScript.WALK_SPEED)
 			steps.tween_callback(person.play_loop.bind("Idle"))
+		if info.has("implant"):
+			add_implant(person, info.implant[0], Color.html(info.implant[1]))
+		# Holds the right arm a set way: where the upper arm and forearm point, to the person's own
+		# right (-X) and front (+Z).
+		if info.has("arm"):
+			var hold := ArmPose.new()
+			hold.aims = {
+				"upperarm_r": ["lowerarm_r", array_to_vector(info.arm[0])],
+				"lowerarm_r": ["hand_r", array_to_vector(info.arm[1])],
+			}
+			person.skeleton.add_child(hold)
 		if info.has("label"):
 			var label := Label3D.new()
 			label.text = info.label
@@ -420,6 +525,29 @@ func stage_cast(cast: Array) -> void:
 			label.modulate = SPEAKER_COLORS.get(info.label.get_slice(" ", 0), Color.WHITE)
 			label.position = Vector3(0, 2.15, 0)
 			person.add_child(label)
+
+
+## A Helix eye or prosthetic arm that glows in `color`.
+func add_implant(person: PersonScript, part: String, color: Color) -> void:
+	if part == "eye":
+		var eye: float = PersonScript.EYE_HEIGHT[person.female]
+		person.attach("Head", person.sphere(0.017), color, Vector3(0.033, eye, 0.095), Vector3.ZERO, Vector3.ONE, true)
+	else:
+		person.add_prosthetic_arm(color)
+
+
+## A light just behind each person, as seen from the camera.
+func add_rim_lights(color: Color) -> void:
+	for person: Node3D in %Actors.get_children():
+		var away := person.position - camera.position
+		away.y = 0.0
+		away = away.normalized()
+		var light := OmniLight3D.new()
+		light.light_color = color
+		light.light_energy = 3.0
+		light.omni_range = 2.2
+		light.position = person.position + away * 0.5 + away.cross(Vector3.UP) * 0.35 + Vector3(0, 1.7, 0)
+		%Actors.add_child(light)
 
 
 func place_props(props: Array) -> void:
@@ -524,11 +652,10 @@ func set_mood(mood: String) -> void:
 			environment.fog_density = 0.03
 		"lab":
 			environment.background_mode = Environment.BG_COLOR
-			environment.background_color = Color(0.9, 0.93, 0.97)
+			environment.background_color = Color(0.55, 0.6, 0.68)
 			environment.ambient_light_color = Color(0.95, 0.97, 1)
-			environment.ambient_light_energy = 0.8
+			environment.ambient_light_energy = 0.3
 			environment.fog_enabled = false
-			%Actors.add_child(Props.make({"kind": "sun", "at": [0, 0, 0]}))
 		"cold":
 			sky.sky_top_color = Color(0.02, 0.03, 0.06)
 			sky.sky_horizon_color = Color(0.12, 0.15, 0.22)
@@ -597,6 +724,7 @@ func show_line() -> void:
 	%Speech.hide()
 	%Back.disabled = panel_index == 0 and line_index == 0
 	autoplay_left = 0.0
+	voice.stop()
 	if panels[panel_index].get("video", false):
 		play_voice()
 		autoplay_left = reading_time()
@@ -605,7 +733,7 @@ func show_line() -> void:
 		var words := PackedStringArray()
 		for line: Dictionary in lines:
 			var speaker: String = line.get("speaker", "")
-			var spoken := speaker not in CAPTION_SPEAKERS and speaker not in ["TITLE", "SUBTITLE", ""]
+			var spoken := speaker not in CAPTION_SPEAKERS and speaker not in ["TITLE", "SUBTITLE", "NARRATOR", ""]
 			words.append("%s: %s" % [speaker, line.text] if spoken else line.text)
 		%CardText.text = "\n".join(words)
 		# Long words on a card are set smaller, and the line under the title is left out.
@@ -657,7 +785,6 @@ func toggle_pause() -> void:
 
 ## Plays the recording of the current line, if it has one (see tools/make_voices.py).
 func play_voice() -> void:
-	voice.stop()
 	if lines.is_empty():
 		return
 	# A title card shows all its lines at once, so any of them may be the one read aloud.
@@ -666,6 +793,7 @@ func play_voice() -> void:
 		if path != "" and ResourceLoader.exists(path):
 			voice.stream = load(path)
 			voice.play()
+			voice.stream_paused = paused
 
 
 func advance() -> void:
@@ -677,7 +805,7 @@ func advance() -> void:
 	elif panel_index + 1 < panels.size():
 		open_panel(panel_index + 1, 0)
 	else:
-		finish()
+		leave()
 
 
 func go_back() -> void:
@@ -689,6 +817,19 @@ func go_back() -> void:
 	elif panel_index > 0:
 		# Opens the previous panel on its last line.
 		open_panel(panel_index - 1, 999)
+
+
+## Fades to black, then moves on with the story.
+func leave() -> void:
+	if leaving:
+		return
+	leaving = true
+	voice.stop()
+	set_process(false)
+	set_process_unhandled_input(false)
+	var tween := create_tween()
+	tween.tween_property(self, "modulate", Color.BLACK, FADE_TIME)
+	tween.tween_callback(finish)
 
 
 func finish() -> void:
@@ -706,7 +847,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
 		if wants_skip:
-			finish()
+			leave()
 		else:
 			wants_skip = true
 			%Hint.text = "press Esc again to skip the cutscene"

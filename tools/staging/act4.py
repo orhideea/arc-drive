@@ -32,9 +32,11 @@ def on_street(who, x, z, look, pose="Idle"):
 
 TOWER = (12, -80)
 HELIX_SIGN = {"kind": "sign", "at": [12, 42, -80], "text": "HELIX", "color": MAGENTA, "size": 0.2}
-CASE_BOARD = [{"kind": "box", "at": [-7.9, 1.6, -13.2], "size": [0.05, 1.0, 1.4], "color": "#9a6a3a"},
-              {"kind": "sign", "at": [-7.85, 1.8, -12.8], "yaw": 90, "text": "NOVA", "color": "#ff60a0", "size": 0.004},
-              {"kind": "sign", "at": [-7.85, 1.8, -13.5], "yaw": 90, "text": "ROOK", "color": "#80ff80", "size": 0.004}]
+CASE_BOARD = [{"kind": "box", "at": [-7.6, 1.6, -13.2], "size": [0.05, 1.0, 1.4], "color": "#9a6a3a"},
+              {"kind": "sign", "at": [-7.55, 1.8, -12.7], "yaw": 90, "text": "NOVA", "color": "#ff60a0", "size": 0.004},
+              {"kind": "sign", "at": [-7.55, 1.8, -13.68], "yaw": 90, "text": "ROOK", "color": "#80ff80", "size": 0.004}]
+# The crate Marr waits on in the lab.
+CRATE = {"kind": "box", "at": [0, 0.25, -4.2], "size": [0.6, 0.5, 0.6], "color": "#7a5a34"}
 # Marr and Jax either side of the old rack in the Pier Four lab.
 MARR_AT = (-1.6, -0.9)
 JAX_AT = (1.6, -0.6)
@@ -43,13 +45,16 @@ SNOW = [{"kind": "box", "at": [x * 1.7 - 10, 1 + (x * 7 % 9) * 0.6, 4 + (x * 5 %
 
 STAGING.update({
  "a4_contagion": [
-  dict(set="place:noodle_stall", camera=[[3.6, 1.7, 3.2], [0, 1.2, -2]],
-       cast=[on_place("auntie_shu", 0, -2.9, (0, 0), "Idle_Talking"), on_place("father", -2, -0.9, (-2, -3)), on_place("puppet", -1, -0.9, (-1, -3)),
-             on_place("mother", 0.4, -0.9, (0.4, -3), "Idle_Talking"), on_place("puppet", 1.5, -0.9, (1.5, -3)), on_place("exec", 2.4, -0.6, (1.5, -2))],
-       props=[light(0, 2.4, -1.6, AMBER, 2.0, 6)]),
-  dict(set="place:noodle_stall", camera=[[0.2, 1.5, 0.8], [0.3, 1.4, -0.9]], mood="red",
-       cast=[on_place("puppet", -1, -0.9, (9, 6)), on_place("puppet", 1.5, -0.9, (11, 6))],
-       props=[light(-0.9, 1.5, -0.7, MAGENTA, 1.2, 2), light(1.4, 1.5, -0.7, MAGENTA, 1.2, 2)]),
+  # Five on stools, one with a Helix hand and one with a Helix eye, and others waiting.
+  dict(set="place:noodle_stall", camera=[[2.7, 2.15, 0.9], [-0.5, 1.3, -1.7]],
+       cast=[on_place("auntie_shu", 0.4, -2.9, (1, 0), "Idle_Talking"), diner("diner_old", -2, 0.9, -1.8), diner("diner_docker", -1, -0.9, -1.8, "hand"),
+             diner("diner_student", 0, 0.2), diner("diner_eye", 1, 0.9, -1.8, "eye"), diner("diner_courier", 2, -0.9, -1.8),
+             on_place("neighbor_man", 3.3, -1.3, (2, -1.3), "Idle_Talking"), on_place("neighbor_woman", -3.6, -0.6, (-2, -1.2), "Idle_FoldArms")]),
+  # The two implants switch on, and their owners swing round on their stools.
+  dict(set="place:noodle_stall", camera=[[0.1, 1.95, 1.25], [0, 1.4, -1.3]], mood="red",
+       cast=[diner("diner_docker", -1, 0.4, 1.5, "hand", MAGENTA), diner("diner_eye", 1, -0.4, 1.5, "eye", MAGENTA), diner("diner_student", 0),
+             diner("diner_old", -2), diner("diner_courier", 2), on_place("auntie_shu", 0.2, -2.9, (0, 2), "Surprise")],
+       props=[light(-1.3, 1.1, -0.1, MAGENTA, 0.6, 1.2), light(1.0, 1.7, -0.3, MAGENTA, 0.5, 1.0)]),
   dict(camera=STREET_VIEW, mood="red", props=[HELIX_SIGN],
        cast=[on_street("puppet", x, z, TOWER) for x, z in ((-6, 4), (-2, 6), (3, 5), (8, 7), (12, 4), (16, 8), (-10, 9), (20, 5), (1, 10), (6, 2))]),
   dict(set="place:mercy_infected", camera=[[0.4, 1.4, -14.2], [2.8, 0.9, -17]],
@@ -77,13 +82,13 @@ STAGING.update({
   dict(camera=[[-4.6, 1.7, -11.6], [-7.6, 1.5, -13.2]], lights="lamp",
        cast=[at("rook", -7.0, -13.0, (-8, -13.2), "Interact"), at("jax", -4.6, -12.6, (-7, -13), "GroundSit_Idle")], props=CASE_BOARD),
   dict(camera=[[-5.0, 1.75, -12.2], [-7.9, 1.55, -13.2]], lights="lamp", cast=[],
-       props=CASE_BOARD + [{"kind": "sign", "at": [-7.85, 1.4, -13.15], "yaw": 90, "text": "MARR", "color": "#c8b8ff", "size": 0.004}]),
+       props=CASE_BOARD + [{"kind": "sign", "at": [-7.55, 1.4, -13.15], "yaw": 90, "text": "MARR", "color": "#c8b8ff", "size": 0.004}]),
  ],
  "a4_marr": [
-  dict(set="place:old_lab", camera=[[3.4, 1.6, -2.4], [0, 1.0, -4.2]],
-       cast=[at("marr", 0, -4.2, (0, 6), "GroundSit_Idle", 0.5)], fill=1.0),
+  dict(set="place:old_lab", camera=[[1.6, 1.6, -3.2], [-0.2, 1.1, -4.4]],
+       cast=[sit("marr", 0, -4.2, (0, 6), seat=0.5)], fill=1.0, props=[CRATE]),
   dict(set="place:old_lab", camera=[[4.5, 2.0, 1.5], [0, 1.2, 0]],
-       cast=[at("marr", 0, -4.2, (0, 5), "GroundSit_Idle", 0.5), on_place("jax", 0, 5, (0, -4), "Idle_Talking")]),
+       cast=[sit("marr", 0, -4.2, (0, 5), seat=0.5), on_place("jax", 0, 5, (0, -4), "Idle_Talking")], props=[CRATE]),
   dict(set="place:old_lab", camera=[[-2.9, 1.65, 1.1], [-0.8, 1.35, -1.2]], fill=0.6,
        cast=[on_place("marr", MARR_AT[0], MARR_AT[1], (0, -2), "Interact")]),
   dict(set="place:old_lab", camera=[[-0.6, 1.65, 0.8], [-1.6, 1.45, -0.9]], fill=0.6,
@@ -150,9 +155,12 @@ VIDEO_STAGING.update({
        cast=[at("jax", 0.9, 1.4, (0, 0), "Interact", 0)], props=[{"kind": "forge", "at": [0, 0, 0]}, light(0.6, 1.4, 0.8, CYAN, 2.5, 3)]),
   dict(camera=[[-4.0, 1.6, -13.2], [-5.5, 1.35, -16.6]], lights="lamp", screen="overclock", screen_text="DRAWINGS: 14 FILES",
        cast=[at("rook", -5.4, -15.2, (-5.5, -17), "Interact")]),
-  dict(set="circuit", camera=[[48, 1.6, 12], [52, 0.6, 14]], mood="fire",
-       cast=[at("rook", 52, 14.2, (48, 12), "GroundSit_Idle", 0)],
-       props=[{"kind": "box", "at": [52, 0.3, 14], "size": [6, 0.4, 0.4], "color": "#6a6e74", "yaw": 20}]),
+  # The fallen gantry, and Rook beside it holding up the new arm.
+  dict(set="circuit", camera=[[51.5, 1.5, -9.8], [54.2, 1.1, -7.0]], mood="fire",
+       cast=[at("rook", 54.0, -7.8, (51.5, -9.8), "Idle", 0) | {"implant": ["arm", CYAN], "arm": [[-0.5, -0.3, 0.7], [0.0, 0.9, 0.5]]}],
+       props=[{"kind": "box", "at": [54, 0.35, -6.2], "size": [7, 0.4, 1.0], "color": "#5a5a60", "yaw": 12},
+              {"kind": "box", "at": [57.4, 0.9, -5.2], "size": [0.3, 2.0, 0.3], "color": "#4a4a50"},
+              light(53.0, 1.8, -8.8, CYAN, 1.5, 4)]),
   dict(camera=[[4.6, 1.9, -8.6], [6.4, 1.2, -10.8]], lights="lamp",
        cast=[at("jax", 6.4, -11, CORE, "Counter_Idle"), at("marr", 5.2, -9.6, (6.4, -11), "Interact")], props=[light(6.2, 1.6, -10.6, CYAN, 1.5, 3)]),
   dict(camera=[[10.7, 1.75, 9.3], [10, 1.55, 10]], cast=[on_street("marr", 10, 10, (10.7, 9.3), "Idle_TalkingPhone")],
@@ -198,19 +206,20 @@ STAGING.update({
  ],
  "a4_lead_lights": [
   dict(camera=[[0, 3.0, 10], [0, 3, -4]], mood="night", cast=[at("jax_suit", -0.6, 3, (0, 10), "Idle", 0.15)],
-       props=[{"kind": "drone", "at": [x, 3.2, 1], "color": CYAN} for x in (-2, 0, 2)]),
+       props=[{"kind": "drone", "at": [x, 3.0, 2], "color": CYAN, "scale": 2.2} for x in (-2.6, 0.2, 2.6)]),
  ],
  "a4_lead_siege": [
   dict(set="place:helix_tower", camera=[[1.6, 2.0, 3.6], [-0.4, 1.4, -8]], mood="",
        cast=[at("jax_suit", 0, 1, (0, -10), "Idle", 0)],
-       props=[{"kind": "drone", "at": [x, 2.5 + x % 2, -9], "color": "#ff1020", "move": [0, 0, 0.6]} for x in (-4, -2, 0, 2, 4)]),
+       props=[{"kind": "drone", "at": [x, y, z], "color": "#ff1020", "body": "#1c1e24", "scale": 1.5, "move": [0, 0, 0.6]}
+              for x, y, z in ((-4.5, 3.2, -8), (-2.2, 2.3, -6), (-0.8, 3.8, -10), (1.2, 2.7, -5), (2.8, 4.0, -8), (4.2, 2.2, -7), (5.8, 3.3, -11), (-6.0, 2.0, -12))]),
  ],
 })
 
 
 def assemble(cutscenes, videos):
     # The recap and the title open the act, before the noodle stall.
-    cutscenes["a4_previously"] = {"title": "Previously on ARC//DRIVE", "panels": recap(sys.argv[1], [2, 3, 5]) + [EPISODE_TITLE(4, "Contagion")]}
+    cutscenes["a4_previously"] = {"title": "Previously on ARC//DRIVE", "panels": videos["Previously on ARC//DRIVE"] + [EPISODE_TITLE(4, "Contagion")]}
     split_first_cutscene(cutscenes, "a4_contagion")
     after = cutscenes.pop("a4_marr_after")
     cutscenes["a4_marr"]["panels"] += shorten("Good Morning", videos["Good Morning"]) + after["panels"]

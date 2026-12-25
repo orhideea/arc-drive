@@ -42,6 +42,9 @@ const ROOF_STRIPS := [2, 3]
 
 @export var paint: Material
 
+## The body as last built, front to back: [z, half width, bottom height, top height].
+var shape := []
+
 
 func _ready() -> void:
 	build(Game.DEFAULT_DESIGN)
@@ -54,6 +57,7 @@ func build(design: Dictionary) -> void:
 	var armour_bulk := lerpf(0.0, 0.07, design.armour)
 
 	var body_rings := []
+	shape = []
 	for section in BODY_SECTIONS:
 		var z: float = section[0]
 		var top: float = section[3]
@@ -62,7 +66,8 @@ func build(design: Dictionary) -> void:
 			# A longer nose also sits lower at the very front.
 			top -= (nose_stretch - 1.0) * z * 0.25
 		var width: float = section[1] * width_scale + armour_bulk
-		body_rings.append(body_ring(z, width, section[2] - armour_bulk * 0.5, top + armour_bulk * 0.5))
+		shape.append([z, width, section[2] - armour_bulk * 0.5, top + armour_bulk * 0.5])
+		body_rings.append(body_ring(z, width, shape[-1][2], shape[-1][3]))
 	var canopy_rings := []
 	for section in CANOPY_SECTIONS:
 		var top: float = section[3]
@@ -83,6 +88,18 @@ func build(design: Dictionary) -> void:
 			# Only the windscreen stays.
 			add_surface(array_mesh, canopy_rings.slice(0, 2), false, glass)
 	mesh = array_mesh
+
+
+## The body's [z, half width, bottom height, top height] at any point along it, so lamps and
+## trim can sit on the surface whatever shape the design gives it.
+func section_at(z: float) -> Array:
+	for i in shape.size() - 1:
+		var front: Array = shape[i]
+		var back: Array = shape[i + 1]
+		if z >= back[0]:
+			var along := clampf(inverse_lerp(front[0], back[0], z), 0.0, 1.0)
+			return [z, lerpf(front[1], back[1], along), lerpf(front[2], back[2], along), lerpf(front[3], back[3], along)]
+	return shape[-1]
 
 
 static func window_material(tint: String) -> StandardMaterial3D:

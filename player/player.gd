@@ -10,6 +10,8 @@ extends CharacterBody3D
 @export var dodge_speed := 16.0
 @export var dodge_duration := 0.25
 @export var dodge_cooldown := 0.5
+## The tallest step, kerb or stair Jax walks straight up without jumping.
+@export var max_step_height := 0.4
 
 ## Set to false to freeze Jax, for example while a menu is open.
 var can_move := true
@@ -18,6 +20,8 @@ var dodge_cooldown_left := 0.0
 var dodge_direction := Vector3.ZERO
 var nearest_interactable: Interactable
 var start_position := Vector3.ZERO
+## Where the model stands inside the body, to go back to after sitting.
+var model_home := Vector3.ZERO
 
 @onready var model: Person = $Model
 @onready var reach: Area3D = $Reach
@@ -26,6 +30,7 @@ var start_position := Vector3.ZERO
 func _ready() -> void:
 	add_to_group("player")
 	start_position = global_position
+	model_home = model.position
 
 
 func _physics_process(delta: float) -> void:
@@ -52,7 +57,11 @@ func _physics_process(delta: float) -> void:
 	if not busy and Input.is_action_just_pressed("dodge") and dodge_cooldown_left <= 0.0:
 		start_dodge(direction)
 
+	var stepped := step_up(delta)
 	move_and_slide()
+	if stepped:
+		# Put Jax back down on top of the step.
+		move_and_collide(Vector3.DOWN * max_step_height)
 	# If Jax ever slips through the world, put them back where they started.
 	if global_position.y < -10.0:
 		global_position = start_position
@@ -65,6 +74,23 @@ func _physics_process(delta: float) -> void:
 	model.animate(flat_speed, is_on_floor(), delta)
 
 	update_interaction(busy)
+
+
+## Lifts Jax onto a step or stair in the way, if it is low enough and there is room on top.
+## Returns true if Jax was lifted.
+func step_up(delta: float) -> bool:
+	var motion := Vector3(velocity.x, 0.0, velocity.z) * delta
+	if not is_on_floor() or motion.length() < 0.001:
+		return false
+	if not test_move(global_transform, motion):
+		return false
+	var lift := Vector3.UP * max_step_height
+	if test_move(global_transform, lift):
+		return false
+	if test_move(global_transform.translated(lift), motion):
+		return false
+	global_position += lift
+	return true
 
 
 func get_move_direction() -> Vector3:
@@ -110,6 +136,22 @@ func is_dodging() -> bool:
 	return dodge_time_left > 0.0
 
 
+## Sits Jax on a stool: `seat` is where the sitting model goes, facing -Z, in the world.
+func sit_down(seat: Vector3) -> void:
+	# The body waits where the hips are, so the camera stays behind the stool.
+	global_position = Vector3(seat.x, global_position.y, seat.z + 0.33)
+	velocity = Vector3.ZERO
+	model.global_position = seat
+	model.global_rotation.y = 0.0
+	model.bring_chair = false
+	model.set_pose("Sitting_Talking")
+
+
+func stand_up() -> void:
+	model.position = model_home
+	model.set_pose("Idle")
+
+
 ## Finds the closest thing in reach, shows its prompt, and uses it on [E].
 func update_interaction(busy: bool) -> void:
 	nearest_interactable = null
@@ -129,3 +171,8 @@ func update_interaction(busy: bool) -> void:
 			nearest_interactable.interact()
 	else:
 		Messages.show_prompt("")
+
+
+## A prompt left on screen mustn't follow Jax into the next scene.
+func _exit_tree() -> void:
+	Messages.show_prompt("")

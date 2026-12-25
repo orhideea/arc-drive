@@ -7,6 +7,12 @@ extends Node
 
 signal started
 
+const CarStats := preload("res://vehicles/car/car_stats.gd")
+const BikeLook := preload("res://vehicles/bike/bike_look.gd")
+const RailLesson := preload("res://vehicles/bike/rail_lesson.gd")
+const GlobeDrive := preload("res://race/globe_drive.gd")
+const PitStop := preload("res://race/pit_stop.gd")
+
 @export var race_line: Path3D
 @export var cars: Node3D
 @export var hud: CanvasLayer
@@ -44,10 +50,14 @@ var crashed_car: Car
 var crash_time_left := 0.0
 ## Rivals Overclock has taken over in this race (see update_hijacks).
 var taken_over: Array[Car] = []
+## Time trials: the lap being driven, when it began, and the times of the ones done.
+var timed_lap := 1
+var lap_started := 0.0
+var lap_times: Array[float] = []
 
 
 func _ready() -> void:
-	step = Game.current_step()
+	step = Game.race_step()
 	if step.kind == "race":
 		TrackLook.apply(get_parent(), step.get("look", ""))
 		laps = step.laps
@@ -72,19 +82,36 @@ func _ready() -> void:
 		car.start_engine_sound()
 		if car.player_controlled:
 			player_racer = racer
-			car.apply_parts(Game.equipped_parts())
+			car.apply_parts(Game.equipped_parts(step.get("bike", false)))
 			car.apply_design(Game.car_design)
 		else:
-			car.engine_power *= rival_skill
+			car.engine_power *= rival_skill * Game.difficulty().rival_power
+		# After the garage design, which would show the car's wing again.
+		if step.get("bike", false):
+			car.add_child(BikeLook.new())
 	if step.get("ramming", false):
 		for racer in racers:
 			if racer != player_racer:
 				racer.car.get_node("RivalDriver").ram_target = player_racer.car
 
+	if step.has("pit_stop"):
+		var pit := PitStop.new()
+		pit.race = self
+		add_child(pit)
+	if step.has("practice"):
+		var lesson := RailLesson.new()
+		lesson.race = self
+		add_child(lesson)
+	if step.has("build"):
+		var drive := GlobeDrive.new()
+		drive.race = self
+		add_child(drive)
 	hud.continue_pressed.connect(_on_continue_pressed)
 	hud.retry_pressed.connect(get_tree().reload_current_scene)
 	hud.get_node("TrackMap").setup.call_deferred(self)
 	ControlsCard.show_once(self, "controls_driving", "DRIVING", ["driving", "general"])
+	if step.get("bike", false):
+		Messages.show_tip("hover_bike", "Bikes lean into corners. [A] [D] to lean, [Space] to hop across to the next rail.")
 
 
 func _physics_process(delta: float) -> void:
@@ -112,6 +139,8 @@ func _physics_process(delta: float) -> void:
 	var standings := get_standings()
 	var player_car := player_racer.car
 	hud.show_status(standings.find(player_racer) + 1, racers.size(), player_racer.lap, laps, race_time)
+	if step.has("trial"):
+		hud.show_best_lap(Game.best_laps.get(step.id, 0.0))
 	hud.show_speed(player_car.get_speed() * 3.6, player_car.boost)
 	hud.show_item(player_car)
 	var distance_done := (player_racer.lap - 1) * track_length + player_racer.offset
@@ -140,6 +169,9 @@ func update_racer(racer: Racer) -> void:
 	elif racer.offset < track_length * 0.25 and new_offset > track_length * 0.75:
 		racer.lap -= 1
 	racer.offset = new_offset
+	if step.has("trial") and racer.lap > timed_lap:
+		time_lap()
+		timed_lap = racer.lap
 
 	if racer.lap > laps and racer.finish_time < 0.0:
 		racer.finish_time = race_time
@@ -358,7 +390,7 @@ func _on_item_used(car: Car, item: String) -> void:
 		if target == player_racer.car:
 			hud.show_message("SHIELD BLOCKED THE EMP", 1.5)
 		return
-	target.stun_time = 1.5 * (1.0 - clampf(target.armour, 0.0, 1.0) * 0.6)
+	target.stun_time = 1.5 * (1.0 - CarStats.protection(target.armour))
 	if target == player_racer.car:
 		hud.show_message("EMP HIT", 1.5, Color(1, 0.3, 0.3))
 		Sound.play("glitch", -2.0)
@@ -394,6 +426,15 @@ func finish_race() -> void:
 	car.wants_boost = false
 	hud.show_stuck(false)
 	hud.show_wrong_way(false)
+	if step.has("trial"):
+		finish_trial()
+		return
+	if step.has("practice"):
+		Game.set_flag("rail_practice_done")
+		say_lines(["DEX: Not bad, Kettle Street. The dinner bet's still on. Loser pays, winner picks.",
+				"JAX: You're going to pick something expensive.", "DEX: Oh, I'm going to pick something so expensive."])
+		hud.show_results("PRACTICE RAIL DONE", "")
+		return
 
 	var standings := get_standings()
 	var place := standings.find(player_racer) + 1
@@ -406,14 +447,48 @@ func finish_race() -> void:
 		var time: String = hud.format_time(racer.finish_time) if racer.finish_time >= 0.0 else "--:--"
 		lines.append("%d.  %-10s %s" % [i + 1, racer.car.name, time])
 	var prize: int = Game.race_finished(place)
-	var reward := "+%d credits" % prize
 	var won: bool = place <= step.get("win_place", 1)
+	if won and step.has("win_prize"):
+		Game.credits += step.win_prize - prize
+		prize = step.win_prize
+	var reward := "+%d credits" % prize
 	if won and step.has("prize_part"):
 		Game.give_part(step.prize_part)
 		reward += "   +%s" % Game.get_part(step.prize_part).display_name
+	# Stopping to help a crashed rival costs the race, not the reputation.
+	if won or not Game.has_flag(step.get("crash", {}).get("flag", "")):
+		Game.change_reputation(won)
+	var average := laps * track_length / player_racer.finish_time
+	var medal: String = Game.award_medal("race:" + step.get("id", ""), step.get("title", ""), Game.race_medal(place, average))
+	if medal != "":
+		reward += "\n" + medal
 	hud.show_results("\n".join(lines), reward)
 	say_lines(talk.get("won" if won else "lost", []))
 	say_result(place)
+
+
+func time_lap() -> void:
+	var lap_time := race_time - lap_started
+	lap_started = race_time
+	lap_times.append(lap_time)
+	if Game.save_lap(step.id, lap_time):
+		hud.show_message("BEST LAP  %s" % hud.format_time(lap_time), 2.0, Color(1, 0.8, 0.25))
+
+
+func finish_trial() -> void:
+	hud.show_message("FINISHED", 2.0)
+	await get_tree().create_timer(2.0).timeout
+	var lines := []
+	for i in lap_times.size():
+		lines.append("LAP %d    %s" % [i + 1, hud.format_time(lap_times[i])])
+	var best: float = lap_times.min()
+	var level := Game.trial_medal(best, track_length)
+	var medal: String = Game.award_medal("trial:" + step.id, Game.TRACKS[step.id], level)
+	lines.append("")
+	lines.append("BEST LAP EVER    %s" % hud.format_time(Game.best_laps[step.id]))
+	if level < Game.TRIAL_SPEEDS.size():
+		lines.append("%s LAP    %s" % [Game.MEDAL_NAMES[level + 1], hud.format_time(track_length / Game.TRIAL_SPEEDS[level])])
+	hud.show_results("\n".join(lines), medal if medal != "" else "No medal this time.")
 
 
 ## What the crew says about Act 1's results. Every place leads on in the story.
@@ -427,7 +502,13 @@ func say_result(place: int) -> void:
 
 
 func _on_continue_pressed() -> void:
-	if Game.current_step().kind == "race":
+	if step.has("practice"):
+		Game.end_practice()
+	elif step.has("build"):
+		Game.end_build_drive()
+	elif step.has("trial"):
+		Loading.go_to(Game.MAIN_MENU)
+	elif step.kind == "race":
 		Game.complete_step()
 	else:
 		get_tree().reload_current_scene()

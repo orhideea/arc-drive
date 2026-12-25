@@ -4,20 +4,25 @@ extends Node3D
 ## [Shift] to dash, dragging with the right mouse button to aim and the left mouse button to fire.
 ## Three rounds, each with one more of the league's drones, which circle the ring and fire slow red bolts.
 ## If Kestrel is knocked out twice, Kestrel asks for more armour and gets it.
+## The drone flies and fights with the parts and paint chosen in the garage.
+## A bout from the fight board (Game.side_bout) is a single round against that opponent.
 
 const PROPS := preload("res://cutscene/cutscene_props.gd")
+const RigStats := preload("res://garage/rig_stats.gd")
 const MAGENTA := Color(1, 0.1, 0.55)
 const CYAN := Color(0, 0.9, 1)
 ## The middle of the ring in the Pit, at flying height.
 const RING := Vector3(0, 2.5, 4)
-const FLY_SPEED := 7.0
-const DASH_SPEED := 18.0
 const BOLT_SPEED := 30.0
 const ENEMY_BOLT_SPEED := 9.0
 const ENEMY_BOLT_DAMAGE := 15.0
 const ENEMY_HEALTH := 3
-const FIRE_COOLDOWN := 0.25
+## A shield starts to refill this long after the last hit.
+const SHIELD_DELAY := 3.0
+const SHIELD_PER_SECOND := 10.0
 const ROUNDS := [2, 3, 4]
+## A drone this close to the crosshair is what Kestrel shoots at, in radians.
+const AIM_HELP := 0.12
 
 static var knockouts := 0
 
@@ -25,8 +30,12 @@ var drone: CharacterBody3D
 var camera: Camera3D
 var aim_yaw := PI
 var aim_pitch := -0.15
-var health := 100.0
-var max_health := 100.0
+## The figures for the drone as built in the garage (see rig_stats.gd).
+var stats := RigStats.of("drone", Game.rig)
+var max_health: float = stats.health
+var health := max_health
+var shield: float = stats.shield
+var time_since_hit := 0.0
 var fire_cooldown := 0.0
 var dash_time := 0.0
 var round_number := 0
@@ -37,13 +46,18 @@ var bolts: Array[Dictionary] = []
 var said_first_hit := false
 var said_ow := false
 var playing := false
+## The fight board bout, or {} in the story.
+var side: Dictionary = Game.side_bout
 
 @onready var hud: CanvasLayer = $FightHud
 
 
 func _ready() -> void:
 	add_child(Place.make_set("the_pit"))
-	drone = make_drone(CYAN)
+	add_ring_lights()
+	add_crosshair()
+	var frame := RigStats.fitted("frame", Game.rig)
+	drone = make_drone(Game.drone_design.paint, Game.drone_design.neon, frame.get("size", 1.0))
 	add_child(drone)
 	drone.position = RING + Vector3(0, 0, -4)
 	camera = Camera3D.new()
@@ -52,14 +66,24 @@ func _ready() -> void:
 	camera.current = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	hud.retry_pressed.connect(get_tree().reload_current_scene)
-	hud.continue_pressed.connect(Game.complete_step)
-	if knockouts >= 2:
-		max_health = 150.0
+	hud.continue_pressed.connect(Game.complete_step if side.is_empty() else Game.leave_side_bout)
+	if side.is_empty() and knockouts >= 2:
+		max_health *= 1.5
 		Messages.say("KESTREL: Can I have a little more armour? I'll be careful with it. ...Thank you.")
 	health = max_health
 	hud.show_health(health, max_health)
 	hud.show_heat(0.0, false)
+	hud.show_fighter(fighter_name(), "FLY  W A S D     UP  Space     DOWN  Ctrl     AIM  drag right mouse     FIRE  Left mouse     DASH  Shift")
+	show_shield()
 
+	var card := ControlsCard.show_once(self, "controls_drone", "DRONE FLYING", ["drone"])
+	if card:
+		await card.closed
+	if not side.is_empty():
+		hud.show_message("UNDERGROUND DRONE CUP\n%s" % side.name, 3.0)
+		await get_tree().create_timer(3.0).timeout
+		start_round()
+		return
 	hud.show_message("UNDERGROUND DRONE CUP\nThree rounds. Kestrel flies.", 4.0)
 	Messages.show_tip("combat_drone", "[W] [A] [S] [D] to fly, [Space] up, [Ctrl] down, hold the right mouse button and drag to aim, [Left mouse] to fire, [Shift] to dash.")
 	Messages.say("KESTREL: Oh. Oh, Jax. Up is so much bigger than I thought.")
@@ -69,8 +93,19 @@ func _ready() -> void:
 	start_round()
 
 
-## A small drone: a body, four rotors and a light in its own colour.
-func make_drone(color: Color) -> CharacterBody3D:
+## The story's drone is Kestrel's; a fight board bout is just the one built in the garage.
+func fighter_name() -> String:
+	return "KESTREL" if side.is_empty() else "YOUR DRONE"
+
+
+## The league lights the ring so the drones can be seen.
+func add_ring_lights() -> void:
+	for x: float in [-6.0, 6.0]:
+		PROPS.add_light(self, RING + Vector3(x, 4.0, 0), Color(1, 0.92, 0.8), 5.0, 18.0)
+
+
+## A small drone: a body to fly or shoot at, with the drone's shape on it.
+func make_drone(paint: Color, neon: Color, size := 1.0) -> CharacterBody3D:
 	var body := CharacterBody3D.new()
 	body.collision_layer = 2
 	body.collision_mask = 1
@@ -78,25 +113,24 @@ func make_drone(color: Color) -> CharacterBody3D:
 	shape.shape = SphereShape3D.new()
 	shape.shape.radius = 0.4
 	body.add_child(shape)
-	PROPS.add_box(body, Vector3(0.5, 0.18, 0.5), Vector3.ZERO, Color(0.15, 0.16, 0.2))
-	PROPS.add_box(body, Vector3(0.2, 0.06, 0.08), Vector3(0, 0, -0.27), color, 3.0)
-	for corner: Vector3 in [Vector3(-0.35, 0.1, -0.35), Vector3(0.35, 0.1, -0.35), Vector3(-0.35, 0.1, 0.35), Vector3(0.35, 0.1, 0.35)]:
-		PROPS.add_box(body, Vector3(0.3, 0.02, 0.3), corner, Color(0.5, 0.52, 0.58))
-	PROPS.add_light(body, Vector3(0, -0.2, 0), color, 1.5, 3.0)
+	RigStats.build_drone(body, paint, neon, size)
 	return body
 
 
 func start_round() -> void:
 	round_number += 1
-	var count: int = ROUNDS[round_number - 1]
+	var count: int = ROUNDS[round_number - 1] if side.is_empty() else side.drones
 	for i in count:
-		var enemy := make_drone(MAGENTA)
+		var enemy := make_drone(RigStats.DEFAULT_DRONE.paint, MAGENTA)
 		add_child(enemy)
 		var angle := TAU * i / count
 		enemy.position = RING + Vector3(cos(angle) * 5.0, 0.5, sin(angle) * 5.0)
-		enemies.append({"body": enemy, "health": ENEMY_HEALTH, "angle": angle, "reload": 2.0 + i})
-	hud.show_message("ROUND %d" % round_number, 2.0)
-	Messages.say("MOXIE: Round %d! %d drones in the ring, and one very excited bird!" % [round_number, count])
+		enemies.append({"body": enemy, "health": roundi(side.get("hull", ENEMY_HEALTH) * Game.difficulty().enemy_toughness), "angle": angle, "reload": 2.0 + i})
+	if side.is_empty():
+		hud.show_message("ROUND %d" % round_number, 2.0)
+		Messages.say("MOXIE: Round %d! %d drones in the ring, and one very excited bird!" % [round_number, count])
+	else:
+		Messages.say("MOXIE: %s in the ring! Money's down, no refunds!" % side.name)
 	playing = true
 
 
@@ -115,11 +149,38 @@ func _physics_process(delta: float) -> void:
 	if not playing:
 		return
 	fire_cooldown -= delta
+	refill_shield(delta)
 	if Input.is_action_pressed("attack_light") and fire_cooldown <= 0.0:
-		fire_cooldown = FIRE_COOLDOWN
-		fire(drone.global_position, -aim_basis().z, true)
+		fire_cooldown = 1.0 / stats.fire_rate
+		fire(drone.global_position, drone.global_position.direction_to(aim_point()), true)
 	move_enemies(delta)
 	move_bolts(delta)
+
+
+## What the crosshair is on: a league drone close to the middle of the screen, or a point
+## far down the middle of it.
+func aim_point() -> Vector3:
+	var forward := -camera.global_basis.z
+	for enemy in enemies:
+		var at: Vector3 = enemy.body.global_position
+		if camera.global_position.direction_to(at).angle_to(forward) < AIM_HELP:
+			return at
+	return camera.global_position + forward * 14.0
+
+
+func add_crosshair() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	var crosshair := Label.new()
+	crosshair.text = "+"
+	crosshair.add_theme_font_size_override("font_size", 36)
+	crosshair.add_theme_color_override("font_color", CYAN)
+	crosshair.add_theme_color_override("font_outline_color", Color.BLACK)
+	crosshair.add_theme_constant_override("outline_size", 6)
+	crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	crosshair.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	crosshair.grow_vertical = Control.GROW_DIRECTION_BOTH
+	layer.add_child(crosshair)
 
 
 func aim_basis() -> Basis:
@@ -140,7 +201,7 @@ func fly(delta: float) -> void:
 	dash_time -= delta
 	if Input.is_action_just_pressed("dodge") and direction != Vector3.ZERO:
 		dash_time = 0.2
-	var speed := DASH_SPEED if dash_time > 0.0 else FLY_SPEED
+	var speed: float = stats.dash if dash_time > 0.0 else stats.speed
 	drone.velocity = drone.velocity.lerp(direction.normalized() * speed, minf(8.0 * delta, 1.0))
 	drone.move_and_slide()
 	drone.position.y = clampf(drone.position.y, 0.6, 7.0)
@@ -175,7 +236,8 @@ func move_enemies(delta: float) -> void:
 			body.look_at(drone.global_position)
 		enemy.reload -= delta
 		if enemy.reload <= 0.0:
-			enemy.reload = randf_range(2.5, 4.0)
+			var reload: float = side.get("reload", 3.0)
+			enemy.reload = randf_range(reload - 0.5, reload + 1.0)
 			fire(body.global_position, body.global_position.direction_to(drone.global_position), false)
 
 
@@ -200,14 +262,14 @@ func move_bolts(delta: float) -> void:
 
 
 func hit_enemy(enemy: Dictionary) -> void:
-	enemy.health -= 1
+	enemy.health -= int(stats.damage)
 	Sound.play("punch", -8.0, 1.4)
 	if enemy.health > 0:
 		return
 	enemies.erase(enemy)
 	enemy.body.queue_free()
 	Sound.play("enemy_down", -4.0)
-	if not said_first_hit:
+	if not said_first_hit and side.is_empty():
 		said_first_hit = true
 		Messages.say("KESTREL: I did that. I want that written down somewhere permanent.")
 	if enemies.is_empty():
@@ -215,19 +277,40 @@ func hit_enemy(enemy: Dictionary) -> void:
 
 
 func hit_kestrel() -> void:
-	health -= ENEMY_BOLT_DAMAGE
+	time_since_hit = 0.0
+	var damage: float = side.get("bolt", ENEMY_BOLT_DAMAGE) * Game.difficulty().enemy_damage * (1.0 - stats.armour)
+	var blocked := minf(shield, damage)
+	shield -= blocked
+	health -= damage - blocked
 	hud.show_health(health, max_health)
+	show_shield()
 	Sound.play("glitch", -8.0)
-	if not said_ow:
+	if not said_ow and side.is_empty():
 		said_ow = true
 		Messages.say("KESTREL: Ow. Is that what that is? Ow.")
 	if health <= 0.0:
 		knocked_out()
 
 
+func refill_shield(delta: float) -> void:
+	time_since_hit += delta
+	if time_since_hit > SHIELD_DELAY and shield < stats.shield:
+		shield = minf(stats.shield, shield + SHIELD_PER_SECOND * delta)
+		show_shield()
+
+
+## The shield's charge is shown beside Kestrel's name, if a shield is fitted.
+func show_shield() -> void:
+	if stats.shield > 0.0:
+		hud.show_fighter("%s   SHIELD %d" % [fighter_name(), shield])
+
+
 func round_won() -> void:
 	playing = false
 	clear_bolts()
+	if not side.is_empty():
+		finish_side(true)
+		return
 	if round_number >= ROUNDS.size():
 		win()
 		return
@@ -253,7 +336,19 @@ func win() -> void:
 			"+%d credits" % prize, true)
 
 
+func finish_side(won: bool) -> void:
+	playing = false
+	clear_bolts()
+	var reward := Game.finish_side_bout(won)
+	await get_tree().create_timer(2.0).timeout
+	var text := "%s is down. Moxie counts out your winnings." % side.name if won else "%s wins. Moxie keeps the entry fee." % side.name
+	hud.show_results("YOU WIN" if won else "KNOCKED OUT", text, reward, won, true)
+
+
 func knocked_out() -> void:
+	if not side.is_empty():
+		finish_side(false)
+		return
 	playing = false
 	knockouts += 1
 	clear_bolts()

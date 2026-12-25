@@ -78,6 +78,7 @@ static func set_up_suit_fight(scene: Node3D, start: Vector3, facing: float) -> P
 	suit_player.position = start
 	suit_player.rotation = Vector3(0, facing, 0)
 	scene.add_child(street)
+	load("res://hub/hub.gd").add_keepsakes(street)
 	# Nothing in the garage can be used mid-fight.
 	suit_player.get_node("Reach").collision_mask = 0
 	var camera := street.get_node("ChaseCamera")
@@ -118,7 +119,7 @@ func next_wave() -> void:
 		return
 	var info: Dictionary = WAVES[wave]
 	if wave > 0:
-		fighter.heal(fighter.MAX_HEALTH / 3.0)
+		fighter.heal(fighter.max_health / 3.0)
 	if wave == 1:
 		Messages.say("KESTREL: Wave's down. Suit's patching. Breathe.")
 	hud.show_objective(info.objective)

@@ -45,6 +45,9 @@ func _physics_process(delta: float) -> void:
 	# Look further ahead to brake before corners: the sharper the bend, the slower to go.
 	var corner_angle := absf(angle_to_track(offset + 25.0 + car.get_speed() * 1.2))
 	var safe_speed := lerpf(60.0, 18.0, clampf(corner_angle / 0.9, 0.0, 1.0))
+	# A car with more grip can take the same bend faster: speed² grows with cornering force.
+	if corner_angle > 0.1:
+		safe_speed *= sqrt(car.cornering)
 	car.throttle = -1.0 if car.get_speed() > safe_speed + 3.0 else 1.0
 	car.wants_boost = corner_angle < 0.1
 	car.handbrake = false
