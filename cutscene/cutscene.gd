@@ -733,7 +733,7 @@ func show_line() -> void:
 		var words := PackedStringArray()
 		for line: Dictionary in lines:
 			var speaker: String = line.get("speaker", "")
-			var spoken := speaker not in CAPTION_SPEAKERS and speaker not in ["TITLE", "SUBTITLE", ""]
+			var spoken := speaker not in CAPTION_SPEAKERS and speaker not in ["TITLE", "SUBTITLE", "NARRATOR", ""]
 			words.append("%s: %s" % [speaker, line.text] if spoken else line.text)
 		%CardText.text = "\n".join(words)
 		# Long words on a card are set smaller, and the line under the title is left out.

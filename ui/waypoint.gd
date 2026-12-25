@@ -7,6 +7,8 @@ extends Node3D
 const COLOR := Color(1, 0.8, 0.2)
 const MARKER_HEIGHT := 1.6
 const EDGE_MARGIN := 70.0
+## Kept clear at the top and bottom of the screen for the banner and tips above, and speech below.
+const EDGE_MARGIN_TOP := 120.0
 const TRAIL_DOTS := 6
 const TRAIL_SPACING := 1.2
 ## How long the trail shows, and how much of that time it spends fading away.
@@ -121,7 +123,7 @@ func update_arrow(distance: float) -> void:
 	var direction := Vector2(local.x, -local.y).normalized()
 	if direction == Vector2.ZERO:
 		direction = Vector2.DOWN
-	var half := screen / 2.0 - Vector2.ONE * EDGE_MARGIN
+	var half := screen / 2.0 - Vector2(EDGE_MARGIN, EDGE_MARGIN_TOP)
 	var reach := minf(half.x / maxf(absf(direction.x), 0.001), half.y / maxf(absf(direction.y), 0.001))
 	arrow.position = screen / 2.0 + direction * reach
 	arrow.rotation = direction.angle()
