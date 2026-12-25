@@ -65,6 +65,8 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "van", "at": [-4, 0, -12]},
+   {"model": "flower_memorial", "at": [10, 0, 9.35], "yaw": 180},
    {
     "box": [
      44,
@@ -194,32 +196,8 @@
     ],
     "color": "#30343c"
    },
-   {
-    "box": [
-     14,
-     10,
-     10
-    ],
-    "at": [
-     -15,
-     5,
-     12
-    ],
-    "color": "#343842"
-   },
-   {
-    "box": [
-     14,
-     14,
-     10
-    ],
-    "at": [
-     15,
-     7,
-     13
-    ],
-    "color": "#2c3038"
-   },
+   {"box": [14, 10, 6], "at": [-15, 5, 13.8], "color": "#343842"},
+   {"box": [14, 14, 6], "at": [15, 7, 13.5], "color": "#2c3038"},
    {
     "box": [
      10,
@@ -263,142 +241,6 @@
     "solid": false
    },
    {
-    "box": [
-     0.3,
-     0.3,
-     0.3
-    ],
-    "at": [
-     8.6,
-     0.15,
-     9.2
-    ],
-    "color": "#ff6080",
-    "solid": false
-   },
-   {
-    "box": [
-     0.3,
-     0.25,
-     0.3
-    ],
-    "at": [
-     9.1,
-     0.12,
-     9.1
-    ],
-    "color": "#ffd040",
-    "solid": false
-   },
-   {
-    "box": [
-     0.35,
-     0.3,
-     0.3
-    ],
-    "at": [
-     9.6,
-     0.15,
-     9.25
-    ],
-    "color": "#ffffff",
-    "solid": false
-   },
-   {
-    "box": [
-     0.3,
-     0.35,
-     0.3
-    ],
-    "at": [
-     10.1,
-     0.17,
-     9.15
-    ],
-    "color": "#ff8040",
-    "solid": false
-   },
-   {
-    "box": [
-     0.3,
-     0.3,
-     0.3
-    ],
-    "at": [
-     10.6,
-     0.15,
-     9.2
-    ],
-    "color": "#c060ff",
-    "solid": false
-   },
-   {
-    "box": [
-     0.3,
-     0.25,
-     0.3
-    ],
-    "at": [
-     11.1,
-     0.12,
-     9.1
-    ],
-    "color": "#ff6080",
-    "solid": false
-   },
-   {
-    "box": [
-     0.4,
-     0.5,
-     0.02
-    ],
-    "at": [
-     9.4,
-     0.5,
-     9.5
-    ],
-    "color": "#f0f0f0",
-    "solid": false
-   },
-   {
-    "box": [
-     0.4,
-     0.5,
-     0.02
-    ],
-    "at": [
-     10.6,
-     0.5,
-     9.5
-    ],
-    "color": "#f8e8c0",
-    "solid": false
-   },
-   {
-    "grid": [
-     0.08,
-     0.15,
-     0.08
-    ],
-    "from": [
-     8.8,
-     0.08,
-     8.8
-    ],
-    "step": [
-     0.5,
-     0,
-     0
-    ],
-    "count": [
-     6,
-     1
-    ],
-    "color": "#ffd060",
-    "glow": true,
-    "solid": false
-   },
-   {
     "car": true,
     "at": [
      -9,
@@ -407,34 +249,6 @@
     ],
     "yaw": 90,
     "paint": "#2b4f9a"
-   },
-   {
-    "box": [
-     2.2,
-     2.4,
-     5.2
-    ],
-    "at": [
-     -4,
-     1.2,
-     -12
-    ],
-    "color": "#e8e8ec"
-   },
-   {
-    "box": [
-     2.25,
-     0.3,
-     5.25
-    ],
-    "at": [
-     -4,
-     2.0,
-     -12
-    ],
-    "color": "#ff1a8c",
-    "glow": true,
-    "solid": false
    },
    {
     "box": [
@@ -570,17 +384,7 @@
     "color": "#202020",
     "size": 0.008
    },
-   {
-    "text": "STILL HERE",
-    "yaw": 180,
-    "at": [
-     10,
-     0.55,
-     9.48
-    ],
-    "color": "#202020",
-    "size": 0.003
-   },
+   {"text": "STILL HERE", "yaw": 180, "at": [10, 1.15, 9.47], "color": "#202020", "size": 0.004, "frame": false},
    {
     "text": "HELIX ROAD SERVICES",
     "at": [
@@ -629,7 +433,8 @@
    },
    {
     "id": "child",
-    "scene": "ad_child",
+    "scene": "child_girl",
+    "scale": 0.6,
     "at": [
      13.3,
      0,
@@ -750,13 +555,16 @@
    11,
    32
   ],
-  "floor": "#2a2420",
-  "walls": "#2e2622",
+  "floor": "#524438",
+  "walls": "#5a4a40",
   "ambient": [
    "#ffb080",
    1.8
   ],
   "lights": [
+   {"at": [0, 6, 4], "color": "#fff0d8", "energy": 2.5, "range": 14},
+   {"at": [-12.5, 4, 6], "color": "#ffd8a0", "energy": 2.0, "range": 9},
+   {"at": [-12.5, 4, -6], "color": "#ffd8a0", "energy": 2.0, "range": 9},
    {
     "at": [
      -6,
@@ -824,8 +632,14 @@
    13.5
   ],
   "facing": 0,
-  "props": [{"box": [2.4, 1.4, 0.1], "at": [3.6, 1.7, 15.85], "color": "#20303a", "solid": false}, 
-   {
+  "props": [
+   {"model": "fight_board", "at": [3.6, 1.7, 15.75], "yaw": 180},
+   {"model": "robot_heads", "at": [-15.45, 1.3, -8], "yaw": 90},
+   {"model": "robot_bench", "at": [-11.5, 0, 8]},
+   {"model": "robot_bench", "at": [-11.5, 0, 4]},
+   {"model": "robot_bench", "at": [-11.5, 0, 0]},
+   {"model": "robot_bench", "at": [-11.5, 0, -4]},
+   {"model": "robot_bench", "at": [-11.5, 0, -8]},{
     "box": [
      12,
      0.02,
@@ -960,113 +774,6 @@
      13
     ],
     "color": "#202024",
-    "solid": false
-   },
-   {
-    "grid": [
-     2,
-     1,
-     1.4
-    ],
-    "from": [
-     -11.5,
-     0.5,
-     -8
-    ],
-    "step": [
-     0,
-     0,
-     4
-    ],
-    "count": [
-     1,
-     5
-    ],
-    "color": "#4a3a2a"
-   },
-   {
-    "grid": [
-     0.3,
-     0.05,
-     0.3
-    ],
-    "from": [
-     -11.5,
-     1.03,
-     -8
-    ],
-    "step": [
-     0,
-     0,
-     4
-    ],
-    "count": [
-     1,
-     5
-    ],
-    "color": "#00e5ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "grid": [
-     0.6,
-     0.6,
-     0.6
-    ],
-    "from": [
-     -15.6,
-     1.6,
-     -12
-    ],
-    "step": [
-     0,
-     0,
-     1.1
-    ],
-    "count": [
-     1,
-     8
-    ],
-    "color": "#606268",
-    "solid": false
-   },
-   {
-    "grid": [
-     0.6,
-     0.6,
-     0.6
-    ],
-    "from": [
-     -15.6,
-     2.5,
-     -11.5
-    ],
-    "step": [
-     0,
-     0,
-     1.1
-    ],
-    "count": [
-     1,
-     7
-    ],
-    "color": "#4a4c52",
-    "solid": false
-   },
-   {
-    "box": [
-     0.05,
-     0.1,
-     0.3
-    ],
-    "at": [
-     -15.28,
-     1.7,
-     -7.6
-    ],
-    "color": "#ff1a8c",
-    "glow": true,
     "solid": false
    },
    {
@@ -1243,34 +950,8 @@
      ]
     }
    },
-   {
-    "id": "builder",
-    "scene": "guild_worker",
-    "at": [
-     -12.8,
-     0,
-     -4
-    ],
-    "yaw": 90,
-    "pose": "Interact",
-    "talk": [
-     "BUILDER: Moxie pays in parts Helix won't sell you. Helix won't sell you anything, so that's most parts."
-    ]
-   },
-   {
-    "id": "builder_2",
-    "scene": "moth",
-    "at": [
-     -12.8,
-     0,
-     4
-    ],
-    "yaw": 90,
-    "pose": "Interact",
-    "talk": [
-     "BUILDER: Don't touch my robot. It bites. I built it to bite."
-    ]
-   },
+   {"id": "builder", "scene": "guild_worker", "at": [-12.8, 0, -4], "yaw": 270, "pose": "Interact", "talk": ["BUILDER: Moxie pays in parts Helix won't sell you. Helix won't sell you anything, so that's most parts."]},
+   {"id": "builder_2", "scene": "moth", "at": [-12.8, 0, 4], "yaw": 270, "pose": "Interact", "talk": ["BUILDER: Don't touch my robot. It bites. I built it to bite."]},
    {
     "id": "dex",
     "scene": "dex",
@@ -1405,13 +1086,15 @@
    12,
    56
   ],
-  "floor": "#1c1712",
-  "walls": "#2a2016",
+  "floor": "#3a3026",
+  "walls": "#4c3c2a",
   "ambient": [
    "#ffc090",
    2.4
   ],
   "lights": [
+   {"at": [0, 7, -10], "color": "#ffd8a8", "energy": 2.0, "range": 18},
+   {"at": [0, 7, 10], "color": "#ffd8a8", "energy": 2.0, "range": 18},
    {
     "at": [
      0,
@@ -1480,6 +1163,11 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "sigil_stone", "at": [0, 0, -25.85], "scale": 2.2},
+   {"model": "sigil_stone", "at": [2, 0, -6]},
+   {"model": "sigil_stone", "at": [-2, 0, 6]},
+   {"model": "handprints", "at": [11.86, 1.5, 0], "yaw": -90},
+   {"model": "bell", "at": [-7, 0, 12]},
    {
     "grid": [
      1.2,
@@ -1543,92 +1231,6 @@
     "solid": false
    },
    {
-    "box": [
-     2.2,
-     1.6,
-     2.2
-    ],
-    "at": [
-     -7,
-     0.8,
-     12
-    ],
-    "color": "#8a6a2a"
-   },
-   {
-    "box": [
-     1.4,
-     0.6,
-     1.4
-    ],
-    "at": [
-     -7,
-     1.9,
-     12
-    ],
-    "color": "#8a6a2a"
-   },
-   {
-    "box": [
-     0.1,
-     3,
-     6
-    ],
-    "at": [
-     11.9,
-     1.8,
-     0
-    ],
-    "color": "#100c08",
-    "solid": false
-   },
-   {
-    "grid": [
-     0.05,
-     0.2,
-     0.16
-    ],
-    "from": [
-     11.82,
-     1.2,
-     -2
-    ],
-    "step": [
-     0,
-     0,
-     0.7
-    ],
-    "count": [
-     1,
-     6
-    ],
-    "color": "#000000",
-    "solid": false
-   },
-   {
-    "grid": [
-     0.05,
-     0.14,
-     0.11
-    ],
-    "from": [
-     11.82,
-     0.8,
-     -1.6
-    ],
-    "step": [
-     0,
-     0,
-     0.9
-    ],
-    "count": [
-     1,
-     4
-    ],
-    "color": "#000000",
-    "solid": false
-   },
-   {
     "grid": [
      0.15,
      0.02,
@@ -1653,62 +1255,6 @@
    },
    {
     "box": [
-     0.3,
-     1.0,
-     0.3
-    ],
-    "at": [
-     -2,
-     0.5,
-     6
-    ],
-    "color": "#3a2c18"
-   },
-   {
-    "box": [
-     0.9,
-     0.9,
-     0.1
-    ],
-    "at": [
-     -2,
-     1.3,
-     6
-    ],
-    "color": "#ffb040",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     0.3,
-     1.0,
-     0.3
-    ],
-    "at": [
-     2,
-     0.5,
-     -6
-    ],
-    "color": "#3a2c18"
-   },
-   {
-    "box": [
-     0.9,
-     0.9,
-     0.1
-    ],
-    "at": [
-     2,
-     1.3,
-     -6
-    ],
-    "color": "#ffb040",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
      8,
      8,
      0.6
@@ -1719,21 +1265,6 @@
      -26.5
     ],
     "color": "#5a4220"
-   },
-   {
-    "box": [
-     0.9,
-     0.9,
-     0.1
-    ],
-    "at": [
-     0,
-     1.4,
-     -26.15
-    ],
-    "color": "#ffb040",
-    "glow": true,
-    "solid": false
    },
    {
     "grid": [
@@ -1983,6 +1514,7 @@
    1.6
   ],
   "lights": [
+   {"at": [0, 6, 2], "color": "#ffe0b8", "energy": 2.0, "range": 14},
    {
     "at": [
      0,
@@ -2031,6 +1563,7 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "anvil", "at": [0, 1.45, 0], "yaw": 20},
    {
     "box": [
      2.6,

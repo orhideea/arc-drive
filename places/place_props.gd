@@ -62,8 +62,27 @@ static func make(info: Dictionary) -> Node3D:
 			result = face_down_photo()
 		"workbench":
 			result = workbench()
+		"bell":
+			result = bell()
+		"handprints":
+			result = handprints()
+		"sigil_stone":
+			result = sigil_stone()
+		"robot_heads":
+			result = robot_heads()
+		"robot_bench":
+			result = robot_bench()
+		"flower_memorial":
+			result = flower_memorial()
+		"van":
+			result = van()
+		"anvil":
+			result = anvil()
+		"fight_board":
+			result = fight_board()
 	result.position = Vector3(info.at[0], info.at[1], info.at[2])
 	result.rotation.y = deg_to_rad(info.get("yaw", 0.0))
+	result.scale = Vector3.ONE * info.get("scale", 1.0)
 	return result
 
 
@@ -566,4 +585,194 @@ static func station_door() -> Node3D:
 	label.position = Vector3(0, 2.66, 0.09)
 	label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	result.add_child(label)
+	return result
+
+
+## A solid block, so that the player cannot walk through a big model.
+static func add_solid(parent: Node3D, size: Vector3, at: Vector3) -> void:
+	var body := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	shape.shape.size = size
+	body.add_child(shape)
+	body.position = at
+	parent.add_child(body)
+
+
+## A brass bell as tall as Jax, sunk in rubble, with a crack down its side.
+static func bell() -> Node3D:
+	var result := Node3D.new()
+	var brass := Color(0.75, 0.55, 0.2)
+	PROPS.add_cone(result, 1.2, 0.75, 1.3, Vector3(0, 0.65, 0), brass, 0.0, 24)
+	PROPS.add_cone(result, 0.75, 0.35, 0.45, Vector3(0, 1.52, 0), brass, 0.0, 24)
+	PROPS.add_cylinder(result, 1.3, 0.14, Vector3(0, 0.22, 0), brass.darkened(0.25), 0.0, 24)
+	PROPS.add_cylinder(result, 1.0, 0.08, Vector3(0, 0.75, 0), brass.darkened(0.3), 0.0, 24)
+	PROPS.add_cylinder(result, 0.16, 0.4, Vector3(0, 1.9, 0), brass.darkened(0.35))
+	for i in 5:
+		box(result, Vector3(0.06, 0.3, 0.06), Vector3(0.08 if i % 2 else -0.08, 0.35 + i * 0.25, 1.17 - i * 0.09), Color(0.05, 0.03, 0.02), 0.0, -30.0 if i % 2 else 30.0)
+	for i in 9:
+		var angle := TAU * i / 9.0
+		box(result, Vector3(0.45, 0.25, 0.4), Vector3(cos(angle) * 1.45, 0.1, sin(angle) * 1.45), Color(0.22, 0.17, 0.12), 0.0, i * 17.0)
+	add_solid(result, Vector3(2.2, 2.0, 2.2), Vector3(0, 1.0, 0))
+	return result
+
+
+## A brass plate on the wall with handprints burned into it, some of them small.
+static func handprints() -> Node3D:
+	var result := Node3D.new()
+	box(result, Vector3(5.0, 2.4, 0.04), Vector3.ZERO, Color(0.62, 0.45, 0.18))
+	var soot := Color(0.08, 0.04, 0.02)
+	for print_at: Array in [[-1.9, 0.3, 1.0, 14], [-1.2, -0.2, 0.6, -20], [-0.55, 0.45, 1.1, -8], [0.0, -0.45, 0.6, 25],
+			[0.55, 0.15, 1.0, 10], [1.2, -0.35, 0.65, -15], [1.8, 0.35, 0.9, -25]]:
+		var hand := Node3D.new()
+		hand.position = Vector3(print_at[0], print_at[1], 0.03)
+		hand.scale = Vector3.ONE * print_at[2] * 1.4
+		hand.rotation.z = deg_to_rad(print_at[3])
+		result.add_child(hand)
+		box(hand, Vector3(0.17, 0.18, 0.01), Vector3.ZERO, soot)
+		for finger in 4:
+			box(hand, Vector3(0.036, 0.16 - absf(finger - 1.5) * 0.02, 0.01), Vector3((finger - 1.5) * 0.045, 0.17, 0), soot, 0.0, (1.5 - finger) * 7.0)
+		box(hand, Vector3(0.045, 0.12, 0.01), Vector3(0.12, 0.01, 0), soot, 0.0, -50.0)
+	var lamp := PROPS.point_light(Color(1, 0.8, 0.5), 0.8, 4.0)
+	lamp.position = Vector3(0, 1.3, 1.4)
+	result.add_child(lamp)
+	return result
+
+
+## A waist-high stone carrying a disc with a glowing Guild sigil: a ring, and strokes in it.
+static func sigil_stone() -> Node3D:
+	var result := Node3D.new()
+	var stone := Color(0.16, 0.13, 0.11)
+	box(result, Vector3(0.4, 0.9, 0.3), Vector3(0, 0.45, -0.1), stone)
+	var disc := PROPS.add_cylinder(result, 0.55, 0.12, Vector3(0, 1.35, -0.08), stone, 0.0, 32)
+	disc.rotation.x = PI / 2.0
+	var gold := Color(1, 0.62, 0.15)
+	for radius: float in [0.46, 0.22]:
+		var ring := MeshInstance3D.new()
+		ring.mesh = TorusMesh.new()
+		ring.mesh.inner_radius = radius - 0.03
+		ring.mesh.outer_radius = radius
+		ring.mesh.material = PROPS.material(gold, 2.0)
+		ring.rotation.x = PI / 2.0
+		ring.position = Vector3(0, 1.35, 0)
+		result.add_child(ring)
+	for i in 3:
+		box(result, Vector3(0.035, 0.9, 0.02), Vector3(0, 1.35, 0.0), gold, 2.0, i * 60.0)
+	add_solid(result, Vector3(0.5, 1.8, 0.3), Vector3(0, 0.9, -0.1))
+	return result
+
+
+## Two shelves of beaten robots' heads, each with a pair of dead eyes. One still blinks.
+static func robot_heads() -> Node3D:
+	var result := Node3D.new()
+	var paints := [Color(0.55, 0.58, 0.62), Color(0.7, 0.25, 0.15), Color(0.2, 0.45, 0.6), Color(0.75, 0.6, 0.15), Color(0.35, 0.5, 0.3)]
+	for row in 2:
+		box(result, Vector3(8.8, 0.08, 0.7), Vector3(0, row * 1.0 - 0.04, 0), Color(0.3, 0.2, 0.12))
+		for i in 8:
+			var paint: Color = paints[(i * 3 + row) % paints.size()]
+			var at := Vector3(-3.85 + i * 1.1, row * 1.0, 0)
+			var round := (i + row) % 3 == 0
+			if round:
+				PROPS.add_cylinder(result, 0.3, 0.55, at + Vector3(0, 0.28, 0), paint)
+			else:
+				box(result, Vector3(0.6, 0.5, 0.45), at + Vector3(0, 0.25, 0), paint)
+			box(result, Vector3(0.44, 0.14, 0.02), at + Vector3(0, 0.3, 0.31 if round else 0.23), Color(0.03, 0.03, 0.04))
+			for eye: float in [-0.1, 0.1]:
+				var lit := row == 0 and i == 6
+				var look := box(result, Vector3(0.08, 0.06, 0.02), at + Vector3(eye, 0.3, 0.33 if round else 0.25), Color(1, 0.1, 0.3) if lit else Color(0.3, 0.3, 0.32), 4.0 if lit else 0.0)
+				if lit:
+					var blink := Timer.new()
+					blink.wait_time = 0.7
+					blink.autostart = true
+					blink.timeout.connect(func() -> void: look.visible = not look.visible)
+					look.add_child(blink)
+			PROPS.add_cylinder(result, 0.015, 0.2, at + Vector3(0.2, 0.62 if not round else 0.65, 0), Color(0.2, 0.2, 0.22))
+	return result
+
+
+## A builder's bench with a half-built fighting robot lying open on it.
+static func robot_bench() -> Node3D:
+	var result := Node3D.new()
+	var steel := Color(0.55, 0.57, 0.62)
+	box(result, Vector3(1.4, 0.95, 2.0), Vector3(0, 0.475, 0), Color(0.36, 0.26, 0.17))
+	box(result, Vector3(0.6, 0.4, 0.7), Vector3(0, 1.17, -0.15), Color(0.7, 0.25, 0.15))
+	box(result, Vector3(0.3, 0.12, 0.3), Vector3(0, 1.43, -0.15), Color(0.1, 0.9, 1), 1.5)
+	box(result, Vector3(0.36, 0.34, 0.34), Vector3(0.05, 1.14, 0.55), steel)
+	for eye: float in [-0.08, 0.08]:
+		box(result, Vector3(0.02, 0.07, 0.07), Vector3(0.24, 1.18, 0.55 + eye), Color(1, 0.15, 0.3), 2.0)
+	for side: float in [-0.45, 0.45]:
+		PROPS.add_cylinder(result, 0.09, 0.55, Vector3(side, 1.05, -0.45), steel).rotation.x = PI / 2.0
+		PROPS.add_cylinder(result, 0.12, 0.2, Vector3(side, 1.05, -0.8), Color(0.2, 0.2, 0.22)).rotation.x = PI / 2.0
+	add_solid(result, Vector3(1.4, 1.4, 2.0), Vector3(0, 0.7, 0))
+	return result
+
+
+## Bunches of flowers, cards and candles left on the pavement.
+static func flower_memorial() -> Node3D:
+	var result := Node3D.new()
+	var petals := [Color(1, 0.35, 0.5), Color(1, 0.85, 0.2), Color(0.97, 0.97, 0.97), Color(1, 0.5, 0.2), Color(0.75, 0.4, 1)]
+	for i in 8:
+		var at := Vector3(-1.4 + i * 0.4, 0, -0.35 + (i % 3) * 0.18)
+		PROPS.add_cone(result, 0.04, 0.14, 0.3, at + Vector3(0, 0.15, 0), Color(0.2, 0.45, 0.2))
+		for j in 5:
+			var angle := TAU * j / 5.0
+			var bloom := at + Vector3(cos(angle) * 0.1, 0.36 + (j % 2) * 0.05, sin(angle) * 0.1)
+			PROPS.add_cylinder(result, 0.07, 0.05, bloom, petals[(i + j / 3) % petals.size()], 0.35, 8)
+	for i in 7:
+		var at := Vector3(-1.3 + i * 0.43, 0, -0.65)
+		PROPS.add_cylinder(result, 0.04, 0.14, at + Vector3(0, 0.07, 0), Color(0.95, 0.92, 0.85))
+		PROPS.add_cone(result, 0.025, 0.0, 0.08, at + Vector3(0, 0.19, 0), Color(1, 0.7, 0.2), 4.0, 8)
+	for x: float in [-0.85, -0.25, 0.35, 0.95]:
+		box(result, Vector3(0.35, 0.45, 0.02), Vector3(x, 0.55, 0.02), PAPER, 0.25, x * 6.0)
+		for line in 3:
+			box(result, Vector3(0.22, 0.025, 0.01), Vector3(x, 0.65 - line * 0.09, 0.035), Color(0.15, 0.2, 0.45))
+	return result
+
+
+## A Helix road crew's van, seen side on to the road: windows, stripe and wheels.
+static func van() -> Node3D:
+	var result := Node3D.new()
+	var white := Color(0.9, 0.9, 0.93)
+	box(result, Vector3(2.2, 1.9, 3.6), Vector3(0, 1.45, -0.8), white)
+	box(result, Vector3(2.2, 1.0, 1.6), Vector3(0, 1.0, 1.8), white)
+	box(result, Vector3(2.0, 0.8, 0.9), Vector3(0, 1.9, 1.45), Color(0.1, 0.18, 0.28))
+	box(result, Vector3(2.25, 0.25, 5.25), Vector3(0, 1.2, 0), Color(1, 0.1, 0.55), 1.5)
+	for x: float in [-1.0, 1.0]:
+		for z: float in [-1.8, 1.8]:
+			PROPS.add_cylinder(result, 0.45, 0.3, Vector3(x, 0.45, z), Color(0.04, 0.04, 0.05)).rotation.z = PI / 2.0
+		box(result, Vector3(0.3, 0.2, 0.05), Vector3(x * 0.7, 1.0, 2.62), Color(1, 0.95, 0.8), 2.0)
+	box(result, Vector3(0.6, 0.18, 0.3), Vector3(0, 2.5, 0.2), Color(1, 0.6, 0.1), 3.0)
+	add_solid(result, Vector3(2.2, 2.4, 5.2), Vector3(0, 1.2, 0))
+	return result
+
+
+## An anvil and a hammer, for the top of the forge.
+static func anvil() -> Node3D:
+	var result := Node3D.new()
+	var iron := Color(0.14, 0.14, 0.16)
+	box(result, Vector3(0.6, 0.18, 0.4), Vector3(0, 0.09, 0), iron)
+	box(result, Vector3(0.32, 0.3, 0.24), Vector3(0, 0.33, 0), iron)
+	box(result, Vector3(0.85, 0.22, 0.38), Vector3(0, 0.59, 0), iron)
+	PROPS.add_cone(result, 0.11, 0.0, 0.45, Vector3(0.65, 0.59, 0), iron).rotation.z = -PI / 2.0
+	box(result, Vector3(0.45, 0.05, 0.05), Vector3(-0.05, 0.73, 0), Color(0.5, 0.3, 0.15))
+	box(result, Vector3(0.14, 0.12, 0.22), Vector3(-0.3, 0.76, 0), Color(0.45, 0.45, 0.5))
+	return result
+
+
+## The Pit's chalked list of tonight's bouts.
+static func fight_board() -> Node3D:
+	var result := Node3D.new()
+	box(result, Vector3(2.6, 1.7, 0.08), Vector3.ZERO, Color(0.35, 0.22, 0.12))
+	box(result, Vector3(2.4, 1.5, 0.02), Vector3(0, 0, 0.05), Color(0.05, 0.1, 0.09))
+	var chalk := Label3D.new()
+	chalk.text = "TONIGHT\n\nSCRAPJAW  v  LADY RUST\nTIN SAINT  v  BOLT 9\nOLD KETTLE  v  THE DENTIST\n\nHOUSE TAKES 10%"
+	chalk.font_size = 64
+	chalk.pixel_size = 0.0022
+	chalk.modulate = Color(0.93, 0.93, 0.88)
+	chalk.outline_size = 0
+	chalk.position.z = 0.07
+	result.add_child(chalk)
+	var lamp := PROPS.point_light(Color(1, 0.85, 0.6), 1.0, 3.0)
+	lamp.position = Vector3(0, 1.1, 1.0)
+	result.add_child(lamp)
 	return result

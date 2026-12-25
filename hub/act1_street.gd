@@ -12,8 +12,9 @@ func _ready() -> void:
 		shu = "AUNTIE SHU: The whole street watched you race on my little TV. I charged them all for the noodles, of course."
 	add_talk(Vector3(-15.2, 0.15, 16.5), "Talk to Auntie Shu", [shu])
 
-	add_person("child_boy", Vector3(8, 0.15, 10), PI / 2)
-	add_person("child_girl", Vector3(9.4, 0.15, 10), -PI / 2)
+	for child: Person in [add_person("child_boy", Vector3(8, 0.15, 10), PI / 2),
+			add_person("child_girl", Vector3(9.4, 0.15, 10), -PI / 2)]:
+		child.scale = Vector3.ONE * 0.6
 	add_talk(Vector3(8.7, 0.15, 10), "Talk to the kids", [
 			"KID 1: Are you the one with the blue car?", "KID 2: It's not blue, it's cyan. Everybody knows that."])
 

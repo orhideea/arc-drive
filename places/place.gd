@@ -582,6 +582,8 @@ func add_person(info: Dictionary) -> void:
 		person.idle_animation = info.pose
 	person.position = to_vector(info.at)
 	person.rotation.y = deg_to_rad(info.get("yaw", 0.0))
+	# Children are drawn small.
+	person.scale = Vector3.ONE * info.get("scale", 1.0)
 	add_child(person)
 	people[info.id] = person
 	var lines: Array = info.talk

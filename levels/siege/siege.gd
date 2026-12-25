@@ -54,6 +54,8 @@ func add_civilians() -> void:
 		var person: Person = CIVILIANS[i].instantiate()
 		person.idle_animation = "Crouch_Idle"
 		add_child(person)
+		# The third is the child.
+		person.scale = Vector3.ONE * (0.6 if i == 2 else 1.0)
 		person.global_position = CIVILIANS_AT + Vector3(i * 0.9 - 0.9, 0, (i % 2) * 0.6)
 	var marker := OmniLight3D.new()
 	marker.light_color = Color(0.3, 0.5, 1)
