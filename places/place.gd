@@ -11,6 +11,7 @@ const Waypoint := preload("res://ui/waypoint.gd")
 const CHARACTER_FOLDER := "res://characters/%s.tscn"
 const PROPS := preload("res://cutscene/cutscene_props.gd")
 const DRESSING := preload("res://places/place_dressing.gd")
+const PlaceProps := preload("res://places/place_props.gd")
 const Dock := preload("res://places/dock.gd")
 const NoodleCounter := preload("res://props/noodle_counter.gd")
 const NIGHT := preload("res://levels/night_environment.tres")
@@ -373,6 +374,8 @@ func build() -> void:
 	for light: Dictionary in data.get("lights", []):
 		add_light(light)
 	DRESSING.new(self, data).dress()
+	if data.get("exit", {}).get("prompt", "").begins_with("Mag-rail"):
+		add_station_door()
 	if data.get("rain", false):
 		var rain := Node3D.new()
 		PROPS.add_rain(rain, Vector3(size.x, 12, size.z))
@@ -432,6 +435,18 @@ func build_room() -> void:
 			add_exit_door(half.z)
 
 
+## The mag-rail's doors on the edge of the place nearest the way out, facing in.
+func add_station_door() -> void:
+	var exit := to_vector(data.exit.at)
+	var half := to_vector(data.size) / 2.0
+	var at := [exit.x, 0.0, signf(exit.z) * (half.z - 0.1)]
+	var yaw := 180.0 if exit.z > 0 else 0.0
+	if half.x - absf(exit.x) < half.z - absf(exit.z):
+		at = [signf(exit.x) * (half.x - 0.1), 0.0, exit.z]
+		yaw = -90.0 if exit.x > 0 else 90.0
+	add_child(PlaceProps.make({"model": "station_door", "at": at, "yaw": yaw}))
+
+
 ## The Crown's sun. Indoors it casts no shadows, so it reaches in as if through the windows.
 func add_sun(outdoor: bool) -> void:
 	var sun := DirectionalLight3D.new()
@@ -475,6 +490,8 @@ func add_prop(prop: Dictionary) -> void:
 		add_child(car)
 		car.position = to_vector(prop.at)
 		car.rotation.y = deg_to_rad(prop.get("yaw", 0.0))
+	elif prop.has("model"):
+		add_child(PlaceProps.make(prop))
 	elif prop.has("kind"):
 		# A piece of furnishing built by the cutscene props, such as a noodle counter.
 		add_child(PROPS.make(prop))
@@ -524,7 +541,9 @@ func add_box(size: Vector3, at: Vector3, color: Color, glow := false, solid := t
 ## place, so its words never read backwards, and it can't be seen from behind.
 func add_sign(info: Dictionary) -> void:
 	var label := Label3D.new()
-	label.add_to_group("framed")
+	# Neon signs get a lit frame; engravings and plaques say "frame": false.
+	if info.get("frame", true):
+		label.add_to_group("framed")
 	label.text = info.text
 	label.position = to_vector(info.at)
 	label.rotation.y = deg_to_rad(info.get("yaw", 0.0))

@@ -20,6 +20,7 @@
    0.5
   ],
   "lights": [
+   {"at": [2.0, 2.2, 1.0], "color": "#ffd0a0", "energy": 1.0, "range": 5},
    {
     "at": [
      -1,
@@ -38,6 +39,9 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "papers", "at": [3.15, 0.75, 0.6]},
+   {"model": "drawings", "until_flag": "rook_stopped", "at": [-3.97, 1.45, -0.2], "yaw": 90},
+   {"model": "tunnel_window", "at": [0, 1.6, -2.96]},
    {
     "box": [
      2.0,
@@ -116,152 +120,9 @@
      0.6
     ],
     "color": "#8a8f96"
-   },
-   {
-    "box": [
-     0.3,
-     0.04,
-     0.22
-    ],
-    "at": [
-     3.2,
-     0.77,
-     0.6
-    ],
-    "color": "#f0f0f0"
-   },
-   {
-    "box": [
-     0.06,
-     0.06,
-     0.3
-    ],
-    "at": [
-     3.2,
-     0.81,
-     0.6
-    ],
-    "color": "#606670"
-   },
-   {
-    "box": [
-     2.2,
-     1.3,
-     0.05
-    ],
-    "at": [
-     0,
-     1.6,
-     -2.97
-    ],
-    "color": "#dfe8ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "until_flag": "rook_stopped",
-    "box": [
-     0.02,
-     0.36,
-     0.28
-    ],
-    "at": [
-     -3.97,
-     1.7,
-     -0.9
-    ],
-    "color": "#00e5ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "until_flag": "rook_stopped",
-    "box": [
-     0.02,
-     0.36,
-     0.28
-    ],
-    "at": [
-     -3.97,
-     1.7,
-     -0.4
-    ],
-    "color": "#33d6ff",
-    "solid": false
-   },
-   {
-    "until_flag": "rook_stopped",
-    "box": [
-     0.02,
-     0.36,
-     0.28
-    ],
-    "at": [
-     -3.97,
-     1.7,
-     0.1
-    ],
-    "color": "#00e5ff",
-    "solid": false
-   },
-   {
-    "until_flag": "rook_stopped",
-    "box": [
-     0.02,
-     0.36,
-     0.28
-    ],
-    "at": [
-     -3.97,
-     1.2,
-     -0.65
-    ],
-    "color": "#2bc4e0",
-    "solid": false
-   },
-   {
-    "until_flag": "rook_stopped",
-    "box": [
-     0.02,
-     0.36,
-     0.28
-    ],
-    "at": [
-     -3.97,
-     1.2,
-     -0.15
-    ],
-    "color": "#00e5ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "until_flag": "rook_stopped",
-    "box": [
-     0.02,
-     0.36,
-     0.28
-    ],
-    "at": [
-     -3.97,
-     1.2,
-     0.35
-    ],
-    "color": "#33d6ff",
-    "solid": false
    }
   ],
   "signs": [
-   {
-    "text": "HELIX TOWER",
-    "at": [
-     0,
-     1.9,
-     -2.9
-    ],
-    "size": 0.006,
-    "color": "#ffffff"
-   }
   ],
   "people": [
    {
@@ -533,16 +394,7 @@
     "energy": 2.0,
     "range": 6
    },
-   {
-    "at": [
-     15,
-     3,
-     -5
-    ],
-    "color": "#ffffff",
-    "energy": 3.0,
-    "range": 7
-   }
+   {"at": [15, 3, -5], "color": "#ffffff", "energy": 1.0, "range": 7}
   ],
   "spawn": [
    -20,
@@ -551,6 +403,7 @@
   ],
   "facing": -90,
   "props": [
+   {"model": "track_map", "at": [-3, 1.55, 6.52], "yaw": 180},
    {
     "box": [
      44,
@@ -668,21 +521,7 @@
     ],
     "color": "#f2f4f8"
    },
-   {
-    "box": [
-     5.6,
-     0.02,
-     4.6
-    ],
-    "at": [
-     15,
-     0.01,
-     -5
-    ],
-    "color": "#ffffff",
-    "glow": true,
-    "solid": false
-   },
+   {"box": [5.6, 0.02, 4.6], "at": [15, 0.01, -5], "color": "#c8ccd6", "glow": false, "solid": false},
    {
     "box": [
      40,
@@ -695,48 +534,6 @@
      6.8
     ],
     "color": "#45484f"
-   },
-   {
-    "box": [
-     1.4,
-     0.8,
-     0.06
-    ],
-    "at": [
-     -6,
-     1.5,
-     6.55
-    ],
-    "color": "#3388ff",
-    "glow": true
-   },
-   {
-    "box": [
-     1.4,
-     0.8,
-     0.06
-    ],
-    "at": [
-     -3,
-     1.5,
-     6.55
-    ],
-    "color": "#3388ff",
-    "glow": true
-   },
-   {
-    "box": [
-     1.4,
-     0.8,
-     0.06
-    ],
-    "at": [
-     0,
-     1.5,
-     6.55
-    ],
-    "color": "#3388ff",
-    "glow": true
    },
    {
     "box": [
@@ -1056,9 +853,10 @@
   ],
   "facing": 0,
   "props": [
-   {"box": [2.4, 1.5, 0.05], "at": [1.0, 1.8, -12.95], "color": "#8ac8ff", "glow": true, "solid": false},
-   {"box": [2.4, 0.55, 0.06], "at": [1.0, 1.32, -12.93], "color": "#4a9a50", "glow": true, "solid": false},
-   {"box": [2.6, 0.08, 0.1], "at": [1.0, 0.99, -12.92], "color": "#d8dde4", "glow": false, "solid": false},
+   {"model": "ceiling_camera", "at": [-4.4, 2.35, -12.4], "yaw": 40},
+   {"model": "card", "at": [1.3, 0.7, -9.3], "yaw": 15},
+   {"model": "heart_monitor", "at": [3.45, 1.3, -10.4], "yaw": -35},
+   {"model": "garden_screen", "at": [1.0, 1.75, -12.96]},
    {
     "box": [
      3.2,
@@ -1072,21 +870,7 @@
     ],
     "color": "#ffffff"
    },
-   {
-    "box": [
-     3.4,
-     0.05,
-     1.0
-    ],
-    "at": [
-     -2.5,
-     1.12,
-     8
-    ],
-    "color": "#ff2a8a",
-    "glow": true,
-    "solid": false
-   },
+   {"box": [3.4, 0.05, 1.0], "at": [-2.5, 1.12, 8], "color": "#ff2a8a", "glow": false, "solid": false},
    {
     "box": [
      0.06,
@@ -1206,35 +990,6 @@
    },
    {
     "box": [
-     0.5,
-     0.6,
-     0.25
-    ],
-    "at": [
-     3.6,
-     1.3,
-     -10.2
-    ],
-    "color": "#f4f6fa",
-    "glow": true
-   },
-   {
-    "box": [
-     0.25,
-     0.18,
-     0.02
-    ],
-    "at": [
-     1.3,
-     0.8,
-     -9.3
-    ],
-    "color": "#00e5ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
      0.6,
      0.7,
      0.5
@@ -1245,36 +1000,6 @@
      -9.3
     ],
     "color": "#d8dee8"
-   },
-   {
-    "box": [
-     3.2,
-     1.5,
-     0.05
-    ],
-    "at": [
-     1.0,
-     1.7,
-     -12.95
-    ],
-    "color": "#b8c8ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     0.2,
-     0.15,
-     0.2
-    ],
-    "at": [
-     -4.6,
-     3.0,
-     -12.6
-    ],
-    "color": "#ffffff",
-    "glow": true,
-    "solid": false
    }
   ],
   "signs": [
@@ -1521,6 +1246,8 @@
    0.9
   ],
   "lights": [
+   {"at": [0, 2.6, -8.8], "color": "#ffd8a0", "energy": 1.0, "range": 5},
+   {"at": [-2.6, 2.6, 10.8], "color": "#c8d8ff", "energy": 1.2, "range": 5},
    {
     "at": [
      -2,
@@ -1579,6 +1306,8 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "statue", "at": [-4, 0, 11], "yaw": 100},
+   {"box": [2.0, 0.42, 0.05], "at": [0, 0.5, -10.72], "color": "#b08440", "solid": false},
    {
     "box": [
      0.6,
@@ -1702,34 +1431,7 @@
     ],
     "color": "#3a4a34"
    },
-   {
-    "box": [
-     3.2,
-     2.2,
-     0.5
-    ],
-    "at": [
-     0,
-     1.1,
-     -11
-    ],
-    "color": "#0c0c0e"
-   },
-   {
-    "box": [
-     1.3,
-     0.3,
-     0.05
-    ],
-    "at": [
-     0,
-     0.45,
-     -10.72
-    ],
-    "color": "#c08a3a",
-    "glow": true,
-    "solid": false
-   },
+   {"box": [3.2, 2.2, 0.5], "at": [0, 1.1, -11], "color": "#34363c"},
    {
     "box": [
      1.8,
@@ -1769,48 +1471,11 @@
     ],
     "color": "#2a2420",
     "solid": false
-   },
-   {
-    "box": [
-     1.0,
-     1.0,
-     1.0
-    ],
-    "at": [
-     -4,
-     0.5,
-     11
-    ],
-    "color": "#55585a"
-   },
-   {
-    "box": [
-     0.6,
-     1.8,
-     0.45
-    ],
-    "at": [
-     -4,
-     1.9,
-     11
-    ],
-    "color": "#6b6f70"
-   },
-   {
-    "box": [
-     0.15,
-     0.6,
-     0.15
-    ],
-    "at": [
-     -3.6,
-     2.4,
-     11.2
-    ],
-    "color": "#6b6f70"
    }
   ],
   "signs": [
+   {"text": "LOST TO AN UNFORESEEN SOFTWARE FAULT.\nHELIX REMEMBERS.", "at": [0, 0.5, -10.69], "size": 0.002, "color": "#201808", "frame": false},
+   {"text": "KETTLE CIRCUIT  ·  2041\n\n#4  SOL VARELA\n#9  CORIN ASHE\nand seven more", "at": [0, 1.45, -10.74], "size": 0.0042, "color": "#d8d0b8", "frame": false},
    {
     "text": "KETTLE CEMETERY",
     "at": [
@@ -1821,33 +1486,10 @@
     "size": 0.012,
     "color": "#c8c0a8",
     "yaw": 180
-   },
-   {
-    "text": "KETTLE CIRCUIT  ·  2041\n\n#4  SOL VARELA  ·  #9  CORIN ASHE\nand seven more",
-    "at": [
-     0,
-     1.5,
-     -10.74
-    ],
-    "size": 0.006,
-    "color": "#d8d0b8"
    }
   ],
   "people": [
-   {
-    "id": "marr",
-    "scene": "marr",
-    "at": [
-     1.6,
-     0,
-     -9.6
-    ],
-    "yaw": 200,
-    "pose": "Idle",
-    "talk": [
-     "MARR: Win the Grand Prix. Then ask me again."
-    ]
-   }
+   {"id": "marr", "scene": "marr", "at": [2.3, 0, -9.7], "yaw": 215, "pose": "Idle", "talk": ["MARR: Win the Grand Prix. Then ask me again."]}
   ],
   "looks": [
    {
