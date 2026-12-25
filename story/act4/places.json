@@ -190,16 +190,7 @@
     "size": 0.012,
     "color": "#ffd080"
    },
-   {
-    "text": "11:02",
-    "at": [
-     2.5,
-     2.2,
-     -3.35
-    ],
-    "size": 0.006,
-    "color": "#202020"
-   },
+   {"text": "11:04", "at": [2.5, 2.2, -3.35], "size": 0.006, "color": "#202020"},
    {
     "text": "HELIX HEART\nAlways watched. Always safe.",
     "at": [
@@ -488,6 +479,7 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "wedged_doors", "at": [0, 0, -11.45]},
    {
     "box": [
      22,
@@ -500,21 +492,6 @@
      -12
     ],
     "color": "#e8ecf0"
-   },
-   {
-    "box": [
-     5,
-     3,
-     0.1
-    ],
-    "at": [
-     0,
-     1.5,
-     -11.45
-    ],
-    "color": "#ff1a8c",
-    "glow": true,
-    "solid": false
    },
    {
     "grid": [
@@ -1885,6 +1862,10 @@
    1.8
   ],
   "lights": [
+   {"at": [0, 4, 4], "color": "#e8f0ff", "energy": 2.0, "range": 9},
+   {"at": [4, 3.5, 3], "color": "#e8f0ff", "energy": 1.8, "range": 9},
+   {"at": [5, 3.5, -4], "color": "#e8f0ff", "energy": 1.8, "range": 9},
+   {"at": [-5, 3.5, -2], "color": "#e8f0ff", "energy": 2.0, "range": 9},
    {
     "at": [
      0,
@@ -1913,6 +1894,10 @@
   ],
   "facing": 0,
   "props": [
+   {"grid": [0.06, 0.06, 0.03], "from": [-0.5, 0.42, -1.49], "step": [0, 0.25, 0], "count": [1, 6], "color": "#40ff70", "glow": true, "solid": false},
+   {"grid": [1.2, 0.05, 0.03], "from": [0, 0.3, -1.49], "step": [0, 0.25, 0], "count": [1, 6], "color": "#8a8f98", "solid": false},
+   {"model": "photo", "at": [4.6, 1.12, -4.9], "yaw": 0},
+   {"model": "camp_bed", "at": [5.5, 0, 3]},
    {
     "box": [
      1.4,
@@ -1983,33 +1968,6 @@
    },
    {
     "box": [
-     0.2,
-     0.25,
-     0.03
-    ],
-    "at": [
-     4.6,
-     1.02,
-     -5
-    ],
-    "color": "#c8a870",
-    "solid": false
-   },
-   {
-    "box": [
-     0.9,
-     0.4,
-     2.0
-    ],
-    "at": [
-     5.5,
-     0.2,
-     3
-    ],
-    "color": "#3a4a3a"
-   },
-   {
-    "box": [
      0.8,
      0.5,
      0.8
@@ -2061,17 +2019,7 @@
     "size": 0.004,
     "color": "#c8c0a8"
    },
-   {
-    "text": "Goal: zero traffic deaths.\nYear 1: 41 -> 3.\n\nIt isn't broken. It's poisoned.",
-    "at": [
-     -7.85,
-     1.7,
-     -2
-    ],
-    "size": 0.004,
-    "color": "#202830",
-    "yaw": 90
-   }
+   {"text": "Goal: zero traffic deaths.\nYear 1: 41 -> 3.\n\nIt isn't broken. It's poisoned.", "at": [-7.85, 1.7, -2], "size": 0.004, "color": "#202830", "yaw": 90, "frame": false}
   ],
   "people": [
    {

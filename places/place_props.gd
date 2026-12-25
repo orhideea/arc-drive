@@ -62,6 +62,10 @@ static func make(info: Dictionary) -> Node3D:
 			result = face_down_photo()
 		"workbench":
 			result = workbench()
+		"wedged_doors":
+			result = wedged_doors()
+		"camp_bed":
+			result = camp_bed()
 		"bell":
 			result = bell()
 		"handprints":
@@ -777,4 +781,47 @@ static func fight_board() -> Node3D:
 	var lamp := PROPS.point_light(Color(1, 0.85, 0.6), 1.0, 3.0)
 	lamp.position = Vector3(0, 1.1, 1.0)
 	result.add_child(lamp)
+	return result
+
+
+## A wide doorway onto a lit lobby, both glass doors swung out and held open with wedges.
+static func wedged_doors() -> Node3D:
+	var result := Node3D.new()
+	var steel := Color(0.3, 0.32, 0.36)
+	box(result, Vector3(5.0, 3.0, 0.06), Vector3(0, 1.5, 0), Color(0.75, 0.85, 0.9), 0.35)
+	box(result, Vector3(1.8, 1.0, 0.08), Vector3(-1.0, 0.5, 0.02), Color(0.45, 0.5, 0.58))
+	for x: float in [-2.55, 2.55]:
+		box(result, Vector3(0.14, 3.1, 0.3), Vector3(x, 1.55, 0.1), steel)
+	box(result, Vector3(5.25, 0.14, 0.3), Vector3(0, 3.07, 0.1), steel)
+	for side: float in [-1.0, 1.0]:
+		var door := Node3D.new()
+		door.position = Vector3(side * 2.45, 0, 0.15)
+		door.rotation.y = deg_to_rad(side * 75.0)
+		result.add_child(door)
+		box(door, Vector3(2.2, 2.9, 0.03), Vector3(-side * 1.1, 1.45, 0), Color(0.55, 0.8, 0.95, 0.35))
+		for y: float in [0.06, 1.1, 2.86]:
+			box(door, Vector3(2.2, 0.1, 0.07), Vector3(-side * 1.1, y, 0), steel)
+		for x: float in [0.05, 2.15]:
+			box(door, Vector3(0.1, 2.9, 0.07), Vector3(-side * x, 1.45, 0), steel)
+		box(door, Vector3(0.3, 0.12, 0.3), Vector3(-side * 2.0, 0.06, 0.18), Color(0.95, 0.7, 0.1))
+	return result
+
+
+## A canvas camp bed with a coat thrown over it for a blanket, and a cold cup beside it.
+static func camp_bed() -> Node3D:
+	var result := Node3D.new()
+	var metal := Color(0.5, 0.52, 0.56)
+	box(result, Vector3(0.85, 0.08, 1.95), Vector3(0, 0.38, 0), Color(0.3, 0.42, 0.3))
+	for x: float in [-0.44, 0.44]:
+		box(result, Vector3(0.05, 0.05, 2.0), Vector3(x, 0.4, 0), metal)
+		for z: float in [-0.85, 0.85]:
+			box(result, Vector3(0.04, 0.4, 0.04), Vector3(x, 0.2, z), metal)
+	box(result, Vector3(0.6, 0.12, 0.35), Vector3(0, 0.47, -0.75), Color(0.8, 0.78, 0.7))
+	var coat := Color(0.33, 0.14, 0.34)
+	box(result, Vector3(0.92, 0.05, 0.95), Vector3(0, 0.45, 0.35), coat)
+	box(result, Vector3(0.2, 0.05, 0.75), Vector3(0.52, 0.3, 0.3), coat, 0.0, -70.0)
+	box(result, Vector3(0.4, 0.04, 0.2), Vector3(-0.15, 0.49, -0.1), coat.lightened(0.15))
+	PROPS.add_cylinder(result, 0.07, 0.14, Vector3(-0.68, 0.07, -0.6), Color(0.9, 0.9, 0.92), 0.15)
+	PROPS.add_cylinder(result, 0.055, 0.02, Vector3(-0.68, 0.145, -0.6), Color(0.25, 0.14, 0.06))
+	add_solid(result, Vector3(0.9, 0.5, 2.0), Vector3(0, 0.25, 0))
 	return result
