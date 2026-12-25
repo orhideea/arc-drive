@@ -54,6 +54,14 @@ static func make(info: Dictionary) -> Node3D:
 			result = coffee_machine()
 		"glass":
 			result = glass(info)
+		"jars":
+			result = jars()
+		"ring_sketch":
+			result = ring_sketch()
+		"face_down_photo":
+			result = face_down_photo()
+		"workbench":
+			result = workbench()
 	result.position = Vector3(info.at[0], info.at[1], info.at[2])
 	result.rotation.y = deg_to_rad(info.get("yaw", 0.0))
 	return result
@@ -467,6 +475,72 @@ static func glass(info: Dictionary) -> Node3D:
 		box(result, Vector3(size.x, 0.05, 0.06), Vector3(0, y * size.y, 0), Color(0.3, 0.32, 0.36))
 	for x: float in [-0.5, -0.17, 0.17, 0.5]:
 		box(result, Vector3(0.05, size.y, 0.06), Vector3(x * size.x, 0, 0), Color(0.3, 0.32, 0.36))
+	return result
+
+
+## Two shelves of stoppered jars, each with a paper label, one scraped off.
+static func jars() -> Node3D:
+	var result := Node3D.new()
+	var contents := [Color(1, 0.4, 0.1), Color(0.35, 0.75, 1), Color(1, 0.85, 0.2), Color(0.55, 0.55, 0.6)]
+	for row in 2:
+		box(result, Vector3(5.6, 0.05, 0.3), Vector3(0, row * 0.55 - 0.03, 0), Color(0.3, 0.2, 0.12))
+		for i in 11:
+			var at := Vector3(-2.5 + i * 0.5, row * 0.55, 0)
+			PROPS.add_cylinder(result, 0.11, 0.25, at + Vector3(0, 0.125, 0), contents[(i + row) % 4], 0.7, 12)
+			PROPS.add_cylinder(result, 0.07, 0.07, at + Vector3(0, 0.28, 0), Color(0.45, 0.3, 0.15), 0.0, 12)
+			if not (row == 1 and i == 6):
+				box(result, Vector3(0.14, 0.09, 0.01), at + Vector3(0, 0.12, 0.112), PAPER, 0.2)
+	return result
+
+
+## A sheet of sketched rings, one inside another, the outermost rubbed out until it tore.
+static func ring_sketch() -> Node3D:
+	var result := Node3D.new()
+	box(result, Vector3(0.85, 0.006, 0.75), Vector3.ZERO, PAPER, 0.15)
+	for i in 5:
+		var ring := MeshInstance3D.new()
+		ring.mesh = TorusMesh.new()
+		ring.mesh.inner_radius = 0.05 + i * 0.06
+		ring.mesh.outer_radius = ring.mesh.inner_radius + 0.009
+		ring.mesh.material = PROPS.material(Color(0.2, 0.15, 0.12) if i < 4 else Color(0.62, 0.55, 0.48))
+		ring.position.y = 0.006
+		ring.scale.y = 0.3
+		result.add_child(ring)
+		for mark in i * 3:
+			var angle := TAU * mark / maxf(i * 3.0, 1.0)
+			if i < 4:
+				box(result, Vector3(0.018, 0.004, 0.018), Vector3(cos(angle), 0, sin(angle)) * (0.08 + i * 0.06 - 0.03) + Vector3(0, 0.007, 0), Color(0.2, 0.15, 0.12))
+	box(result, Vector3(0.2, 0.005, 0.12), Vector3(0.27, 0.006, 0.22), Color(0.32, 0.22, 0.14))
+	return result
+
+
+## A framed photo lying on its face: the backing board and its stand.
+static func face_down_photo() -> Node3D:
+	var result := Node3D.new()
+	box(result, Vector3(0.3, 0.025, 0.24), Vector3.ZERO, Color(0.55, 0.38, 0.18))
+	box(result, Vector3(0.24, 0.006, 0.18), Vector3(0, 0.016, 0), Color(0.16, 0.13, 0.1))
+	box(result, Vector3(0.05, 0.012, 0.14), Vector3(0, 0.025, 0.02), Color(0.45, 0.32, 0.18))
+	return result
+
+
+## A pit workbench with tools on it, and a small scanner light blinking underneath.
+static func workbench() -> Node3D:
+	var result := Node3D.new()
+	var steel := Color(0.45, 0.48, 0.55)
+	box(result, Vector3(0.9, 0.08, 1.7), Vector3(0, 0.9, 0), steel)
+	box(result, Vector3(0.7, 0.04, 1.5), Vector3(0, 0.3, 0), steel.darkened(0.4))
+	for x: float in [-0.38, 0.38]:
+		for z: float in [-0.78, 0.78]:
+			box(result, Vector3(0.07, 0.9, 0.07), Vector3(x, 0.45, z), steel.darkened(0.25))
+	box(result, Vector3(0.3, 0.16, 0.45), Vector3(-0.15, 1.02, -0.45), Color(0.75, 0.1, 0.1))
+	for i in 4:
+		box(result, Vector3(0.3, 0.035, 0.05), Vector3(0.1, 0.96, 0.05 + i * 0.16), Color(0.75, 0.78, 0.85), 0.2)
+	PROPS.add_cylinder(result, 0.1, 0.22, Vector3(0.15, 1.05, -0.45), Color(0.95, 0.75, 0.1))
+	PROPS.add_cylinder(result, 0.06, 0.03, Vector3(0.2, 0.86, 0.6), Color(0.1, 0.1, 0.12))
+	box(result, Vector3(0.025, 0.025, 0.025), Vector3(0.45, 0.85, 0.6), Color(1, 0.05, 0.2), 5.0)
+	var lamp := PROPS.point_light(Color(0.9, 0.95, 1), 1.2, 3.0)
+	lamp.position = Vector3(0.6, 1.8, 0)
+	result.add_child(lamp)
 	return result
 
 

@@ -2177,6 +2177,8 @@
    0.35
   ],
   "lights": [
+   {"at": [0, 2.3, 2.5], "color": "#ffc080", "energy": 1.0, "range": 5},
+   {"at": [0, 2.3, -2.5], "color": "#ffe0b0", "energy": 1.5, "range": 5},
    {
     "at": [
      0,
@@ -2195,66 +2197,10 @@
   ],
   "facing": 0,
   "props": [
-   {
-    "box": [
-     0.4,
-     2.2,
-     6
-    ],
-    "at": [
-     -2.25,
-     1.1,
-     -0.5
-    ],
-    "color": "#3a2a1e"
-   },
-   {
-    "grid": [
-     0.12,
-     0.2,
-     0.12
-    ],
-    "from": [
-     -2.0,
-     1.4,
-     -3
-    ],
-    "step": [
-     0,
-     0,
-     0.5
-    ],
-    "count": [
-     1,
-     11
-    ],
-    "color": "#d8a040",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "grid": [
-     0.12,
-     0.2,
-     0.12
-    ],
-    "from": [
-     -2.0,
-     0.8,
-     -3
-    ],
-    "step": [
-     0,
-     0,
-     0.5
-    ],
-    "count": [
-     1,
-     11
-    ],
-    "color": "#a07a40",
-    "solid": false
-   },
+   {"model": "face_down_photo", "at": [0.95, 0.92, -2.25], "yaw": -20},
+   {"model": "ring_sketch", "at": [1.6, 0.91, -2.55], "yaw": 8},
+   {"model": "jars", "at": [-1.9, 0.85, -0.5], "yaw": 90},
+   {"box": [0.4, 2.2, 6], "at": [-2.25, 1.1, -0.5], "color": "#4a362a"},
    {
     "box": [
      1.4,
@@ -2267,34 +2213,6 @@
      -2.5
     ],
     "color": "#6a5038"
-   },
-   {
-    "box": [
-     1.2,
-     0.02,
-     0.8
-    ],
-    "at": [
-     1.4,
-     0.91,
-     -2.5
-    ],
-    "color": "#e8dcc0",
-    "solid": false
-   },
-   {
-    "box": [
-     0.25,
-     0.03,
-     0.2
-    ],
-    "at": [
-     1.0,
-     0.93,
-     -2.3
-    ],
-    "color": "#2a1a10",
-    "solid": false
    },
    {
     "box": [
@@ -2311,16 +2229,7 @@
    }
   ],
   "signs": [
-   {
-    "text": "NO SIGIL WITHOUT A SKETCH",
-    "at": [
-     1.4,
-     2.0,
-     -4.45
-    ],
-    "color": "#d8c8a0",
-    "size": 0.004
-   }
+   {"text": "NO SIGIL\nWITHOUT A SKETCH", "at": [1.1, 2.0, -4.45], "color": "#d8c8a0", "size": 0.0034}
   ],
   "people": [
    {
@@ -3087,18 +2996,7 @@
    }
   ],
   "looks": [
-   {
-    "at": [
-     0,
-     1.0,
-     4.6
-    ],
-    "prompt": "Look over the edge",
-    "lines": [
-     "300 metres up. The wind hums in the rails. Don't look down.",
-     "...Looked down."
-    ]
-   }
+   {"at": [-4.5, 1.0, 4.6], "prompt": "Look over the edge", "lines": ["300 metres up. The wind hums in the rails. Don't look down.", "...Looked down."]}
   ],
   "scenes": [
    {
@@ -3690,6 +3588,7 @@
   ],
   "facing": -90,
   "props": [
+   {"model": "workbench", "at": [-12.8, 0, -6.0]},
    {
     "box": [
      44,
@@ -3935,19 +3834,6 @@
     "yaw": 180,
     "paint": "#f4f4f6",
     "neon": "#ff40a0"
-   },
-   {
-    "box": [
-     0.8,
-     0.9,
-     1.4
-    ],
-    "at": [
-     -12.6,
-     0.45,
-     -6.6
-    ],
-    "color": "#4a4f58"
    }
   ],
   "signs": [
