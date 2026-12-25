@@ -479,7 +479,8 @@ static func wall_surface(color: Color) -> StandardMaterial3D:
 func add_exit_door(wall_z: float) -> void:
 	exit_door = Door.new()
 	exit_door.color = Color(0.3, 0.24, 0.2)
-	exit_door.position = Vector3(data.exit.at[0], 0, wall_z - 0.05)
+	# "door_z" brings the door forward where something is built in front of the wall.
+	exit_door.position = Vector3(data.exit.at[0], 0, data.exit.get("door_z", wall_z - 0.05))
 	exit_door.rotation.y = PI
 	add_child(exit_door)
 

@@ -26,6 +26,14 @@ static func make(info: Dictionary) -> Node3D:
 			result = ceiling_camera()
 		"track_map":
 			result = track_map()
+		"lift_door":
+			result = lift_door()
+		"freight_lift":
+			result = freight_lift()
+		"drain_grate":
+			result = drain_grate()
+		"floor_grate":
+			result = floor_grate()
 		"statue":
 			result = statue()
 		"station_door":
@@ -292,6 +300,93 @@ static func statue() -> Node3D:
 	var chalk := PROPS.sigil(0.24, Color(0.9, 0.93, 0.9))
 	chalk.position = Vector3(0, 0.42, 0.52)
 	result.add_child(chalk)
+	return result
+
+
+## A service lift: a steel shaft with two closed doors, a floor light above and a keypad.
+static func lift_door() -> Node3D:
+	var result := Node3D.new()
+	var shaft := Color(0.45, 0.47, 0.52)
+	var steel := Color(0.6, 0.63, 0.68)
+	var dark := Color(0.08, 0.09, 0.11)
+	box(result, Vector3(2.8, 6.0, 0.5), Vector3(0, 3.0, -0.25), shaft)
+	box(result, Vector3(2.0, 2.65, 0.04), Vector3(0, 1.32, 0.02), dark)
+	for side: float in [-1.0, 1.0]:
+		box(result, Vector3(0.9, 2.5, 0.04), Vector3(side * 0.46, 1.25, 0.04), steel)
+		box(result, Vector3(0.03, 2.3, 0.01), Vector3(side * 0.12, 1.25, 0.065), dark)
+	box(result, Vector3(0.7, 0.22, 0.04), Vector3(0, 2.88, 0.02), dark)
+	for x: float in [-0.18, 0.0, 0.18]:
+		box(result, Vector3(0.1, 0.1, 0.02), Vector3(x, 2.88, 0.045), Color(0, 0.9, 1), 2.0, 45.0)
+	box(result, Vector3(0.18, 0.28, 0.04), Vector3(1.18, 1.3, 0.03), dark)
+	box(result, Vector3(0.08, 0.05, 0.02), Vector3(1.18, 1.38, 0.06), Color(0.2, 1, 0.45), 2.0)
+	return result
+
+
+## An open cage lift, its front towards -Z: yellow posts, mesh sides, a lamp in the roof
+## and the cables running up.
+static func freight_lift() -> Node3D:
+	var result := Node3D.new()
+	var yellow := Color(0.85, 0.62, 0.1)
+	var steel := Color(0.3, 0.31, 0.34)
+	for x: float in [-1.5, 1.5]:
+		for z: float in [-1.4, 1.4]:
+			box(result, Vector3(0.14, 3.2, 0.14), Vector3(x, 1.6, z), yellow, 0.25)
+		for y: float in [1.1, 2.1]:
+			box(result, Vector3(0.06, 0.06, 2.8), Vector3(x, y, 0), steel)
+		for i in 7:
+			box(result, Vector3(0.03, 3.2, 0.03), Vector3(x, 1.6, -1.05 + i * 0.35), steel)
+		box(result, Vector3(0.14, 0.18, 2.9), Vector3(x, 3.2, 0), yellow, 0.25)
+		box(result, Vector3(0.04, 8.0, 0.04), Vector3(x * 0.6, 7.3, 0), steel)
+	for z: float in [-1.4, 1.4]:
+		box(result, Vector3(3.14, 0.18, 0.14), Vector3(0, 3.2, z), yellow, 0.25)
+	for i in 8:
+		box(result, Vector3(0.03, 3.2, 0.03), Vector3(-1.23 + i * 0.35, 1.6, 1.4), steel)
+	# Black and yellow along the front edge.
+	for i in 12:
+		box(result, Vector3(0.25, 0.02, 0.2), Vector3(-1.375 + i * 0.25, 0.04, -1.4), yellow if i % 2 == 0 else Color(0.04, 0.04, 0.04))
+	box(result, Vector3(0.5, 0.08, 0.5), Vector3(0, 3.18, 0), Color(1, 0.85, 0.55), 2.5)
+	var lamp := OmniLight3D.new()
+	lamp.position = Vector3(0, 2.8, 0)
+	lamp.light_color = Color(1, 0.85, 0.55)
+	lamp.omni_range = 4.0
+	result.add_child(lamp)
+	return result
+
+
+## The way up out of a drain, 3.6 high: rungs on two rails, and daylight through a barred
+## grate in the roof.
+static func drain_grate() -> Node3D:
+	var result := Node3D.new()
+	var iron := Color(0.12, 0.13, 0.15)
+	box(result, Vector3(1.7, 0.04, 1.7), Vector3(0, 3.58, 0), Color(0.6, 0.85, 1), 2.5)
+	for i in 6:
+		box(result, Vector3(0.1, 0.1, 1.8), Vector3(-0.75 + i * 0.3, 3.52, 0), iron)
+	for side: float in [-0.9, 0.9]:
+		box(result, Vector3(0.16, 0.16, 1.96), Vector3(side, 3.5, 0), iron)
+		box(result, Vector3(1.96, 0.16, 0.16), Vector3(0, 3.5, side), iron)
+	for x: float in [-0.3, 0.3]:
+		box(result, Vector3(0.07, 3.5, 0.07), Vector3(x, 1.75, -0.8), Color(0.55, 0.5, 0.42))
+	for i in 9:
+		box(result, Vector3(0.6, 0.05, 0.05), Vector3(0, 0.35 + i * 0.36, -0.8), Color(0.55, 0.5, 0.42))
+	var daylight := OmniLight3D.new()
+	daylight.position = Vector3(0, 2.8, 0)
+	daylight.light_color = Color(0.75, 0.9, 1)
+	daylight.light_energy = 3.0
+	daylight.omni_range = 5.0
+	result.add_child(daylight)
+	return result
+
+
+## The same grate seen from the street above: a dark shaft behind iron bars.
+static func floor_grate() -> Node3D:
+	var result := Node3D.new()
+	var iron := Color(0.2, 0.22, 0.25)
+	box(result, Vector3(2.4, 0.03, 2.4), Vector3(0, 0.015, 0), Color(0.02, 0.02, 0.03))
+	for i in 7:
+		box(result, Vector3(0.12, 0.05, 2.4), Vector3(-0.9 + i * 0.3, 0.035, 0), iron)
+	for side: float in [-1.2, 1.2]:
+		box(result, Vector3(0.2, 0.06, 2.6), Vector3(side, 0.04, 0), iron)
+		box(result, Vector3(2.6, 0.06, 0.2), Vector3(0, 0.04, side), iron)
 	return result
 
 

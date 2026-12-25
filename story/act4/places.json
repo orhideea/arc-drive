@@ -2250,17 +2250,12 @@
     "color": "#f0f1f4"
    },
    {
-    "box": [
-     2.4,
-     3,
-     0.1
-    ],
+    "model": "lift_door",
     "at": [
      0,
-     1.5,
+     0,
      4.25
-    ],
-    "color": "#9aa0aa"
+    ]
    },
    {
     "box": [
@@ -2351,7 +2346,7 @@
   "looks": [
    {
     "at": [
-     0,
+     4,
      1.6,
      21
     ],
@@ -2425,6 +2420,7 @@
     21
    ],
    "prompt": "Climb back down to Kettle Street",
+   "door_z": 21.6,
    "to": "street",
    "spot": "door:crown_climb"
   },
@@ -2786,6 +2782,14 @@
   ],
   "facing": 180,
   "props": [
+   {
+    "model": "drain_grate",
+    "at": [
+     0,
+     0,
+     -16.5
+    ]
+   },
    {"model": "security_drone", "at": [1.3, 2.5, -13], "yaw": -25},
    {"model": "security_drone", "at": [-1.3, 2.3, -9], "yaw": 30},
    {
@@ -3167,18 +3171,12 @@
     "neon": "#ffffff"
    },
    {
-    "box": [
-     2.4,
-     0.05,
-     2.4
-    ],
+    "model": "floor_grate",
     "at": [
      0,
-     0.03,
+     0,
      18
-    ],
-    "color": "#60666e",
-    "solid": false
+    ]
    },
    {
     "box": [

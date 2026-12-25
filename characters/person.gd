@@ -355,6 +355,20 @@ func add_prosthetic_arm(glow: Color) -> void:
 			attach(bone, sphere(0.015), glow, rest_position(bone), Vector3.ZERO, Vector3.ONE, true)
 
 
+## A rounded pack with a front pocket, and a strap over each shoulder.
+func add_backpack() -> void:
+	var canvas := Color(0.18, 0.2, 0.17)
+	var bag := CapsuleMesh.new()
+	bag.radius = 0.08
+	bag.height = 0.36
+	attach("spine_03", bag, canvas, Vector3(0, 1.29, -0.18), Vector3.ZERO, Vector3(1.6, 1.0, 0.9))
+	attach("spine_03", bag, canvas.lightened(0.08), Vector3(0, 1.23, -0.245), Vector3.ZERO, Vector3(1.2, 0.55, 0.45))
+	for side: float in [-0.1, 0.1]:
+		attach("spine_03", box(Vector3(0.035, 0.02, 0.2)), canvas.darkened(0.4), Vector3(side, EYE_HEIGHT[female] - 0.22, -0.04))
+		attach("spine_03", box(Vector3(0.035, 0.2, 0.015)), canvas.darkened(0.4), Vector3(side, EYE_HEIGHT[female] - 0.33, 0.085),
+				Vector3(-0.12, 0, 0))
+
+
 ## Where a bone sits on the body standing straight, in the body's own space.
 func rest_position(bone_name: String) -> Vector3:
 	return (skeleton.transform * skeleton.get_bone_global_rest(skeleton.find_bone(bone_name))).origin
@@ -566,9 +580,13 @@ func add_gear(item: String) -> void:
 			attach("upperarm_r", cylinder(0.008, 0.25), Color(1, 0.15, 0.6), Vector3(-0.3, 1.5, 0.0), Vector3(0, 0, PI / 2), Vector3.ONE, true)
 		"headset":
 			# A pit engineer's headset: a band over the head and a microphone at the mouth.
-			attach("Head", box(Vector3(0.22, 0.03, 0.04)), Color(0.1, 0.1, 0.12), Vector3(0, eye_height + 0.12, 0.0))
-			attach("Head", box(Vector3(0.03, 0.08, 0.08)), Color(0.1, 0.1, 0.12), Vector3(0.11, eye_height - 0.02, 0.0))
-			attach("Head", box(Vector3(0.012, 0.012, 0.12)), Color(0.1, 0.1, 0.12), Vector3(0.09, eye_height - 0.08, 0.05))
+			var black := Color(0.1, 0.1, 0.12)
+			attach("Head", box(Vector3(0.1, 0.014, 0.03)), black, Vector3(0, eye_height + 0.125, -0.02))
+			for side: float in [-1.0, 1.0]:
+				attach("Head", box(Vector3(0.014, 0.13, 0.03)), black, Vector3(side * 0.072, eye_height + 0.07, -0.02),
+						Vector3(0, 0, side * 0.42))
+				attach("Head", box(Vector3(0.022, 0.065, 0.055)), black, Vector3(side * 0.092, eye_height - 0.01, -0.02))
+			attach("Head", box(Vector3(0.01, 0.01, 0.12)), black, Vector3(0.082, eye_height - 0.075, 0.04))
 		"chest_plate":
 			# A Warden robot's armoured chest, with its Helix cell glowing in the middle.
 			attach("spine_03", box(Vector3(0.36, 0.3, 0.12)), top_color.lightened(0.1), Vector3(0, 1.32, 0.09))
@@ -577,7 +595,7 @@ func add_gear(item: String) -> void:
 			# A negative depth turns the tube round, so it wraps the front and is open behind.
 			wear_hanging([[1.32, 0.13, -0.15], [1.05, 0.19, -0.17], [0.6, 0.23, -0.2]], 4.0, Color(0.6, 0.56, 0.48))
 		"backpack":
-			attach("spine_03", box(Vector3(0.28, 0.36, 0.14)), Color(0.18, 0.2, 0.17), Vector3(0, 1.3, -0.2))
+			add_backpack()
 		"jacket", "long_coat":
 			var jacket := ShaderMaterial.new()
 			jacket.shader = JACKET_SHADER
