@@ -30,6 +30,10 @@ static func make(info: Dictionary) -> Node3D:
 			result = statue()
 		"station_door":
 			result = station_door()
+		"calendar":
+			result = calendar()
+		"photo":
+			result = photo()
 	result.position = Vector3(info.at[0], info.at[1], info.at[2])
 	result.rotation.y = deg_to_rad(info.get("yaw", 0.0))
 	return result
@@ -213,6 +217,41 @@ static func statue() -> Node3D:
 	var chalk := PROPS.sigil(0.24, Color(0.9, 0.93, 0.9))
 	chalk.position = Vector3(0, 0.42, 0.52)
 	result.add_child(chalk)
+	return result
+
+
+## A wall calendar with the Qualifier circled and the rent in red.
+static func calendar() -> Node3D:
+	var result := Node3D.new()
+	box(result, Vector3(0.6, 0.7, 0.02), Vector3.ZERO, PAPER)
+	box(result, Vector3(0.6, 0.14, 0.01), Vector3(0, 0.28, 0.012), Color(0.75, 0.1, 0.12))
+	for column in 7:
+		for row in 5:
+			box(result, Vector3(0.055, 0.06, 0.004), Vector3(-0.23 + column * 0.077, 0.13 - row * 0.09, 0.012), Color(0.55, 0.55, 0.58))
+	for i in 4:
+		var circle := MeshInstance3D.new()
+		circle.mesh = TorusMesh.new()
+		circle.mesh.inner_radius = 0.032
+		circle.mesh.outer_radius = 0.044
+		circle.mesh.material = PROPS.material(Color(0.9, 0.05, 0.05), 0.4)
+		circle.position = Vector3(-0.23 + [2, 3, 5, 6][i] * 0.077, -0.14 + (i % 2) * 0.012, 0.02)
+		circle.rotation.x = PI / 2
+		result.add_child(circle)
+	return result
+
+
+## The harbor fair photo in its frame: a tall figure, a taller one and a small one by a go-kart.
+static func photo() -> Node3D:
+	var result := Node3D.new()
+	box(result, Vector3(0.42, 0.32, 0.02), Vector3.ZERO, Color(0.25, 0.15, 0.08))
+	box(result, Vector3(0.36, 0.26, 0.01), Vector3(0, 0, 0.012), Color(0.55, 0.75, 0.95), 0.3)
+	box(result, Vector3(0.36, 0.08, 0.004), Vector3(0, -0.09, 0.019), Color(0.45, 0.35, 0.25), 0.2)
+	var people := [[-0.1, 0.13, Color(0.0, 0.7, 0.8)], [-0.02, 0.15, Color(0.3, 0.8, 0.15)], [0.08, 0.08, Color(1, 0.35, 0.6)]]
+	for person: Array in people:
+		var tall: float = person[1]
+		box(result, Vector3(0.045, tall, 0.004), Vector3(person[0], -0.09 + tall / 2.0, 0.023), person[2], 0.2)
+		box(result, Vector3(0.038, 0.038, 0.004), Vector3(person[0], -0.07 + tall, 0.023), Color(0.6, 0.42, 0.3), 0.2)
+	box(result, Vector3(0.09, 0.035, 0.004), Vector3(0.1, -0.08, 0.028), Color(0.85, 0.15, 0.1), 0.3)
 	return result
 
 

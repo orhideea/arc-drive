@@ -7,11 +7,10 @@ const STEPS := ["new_core", "qualifier", "mark_one", "grand_prix"]
 
 func _ready() -> void:
 	var raced: bool = Game.current_step().get("id") in ["mark_one", "grand_prix"]
-	add_person("auntie_shu", Vector3(-16, 0.15, 18.2), 0.0)
 	var shu := "AUNTIE SHU: You look like you haven't slept since Tuesday. Sit down and eat something, and then you can go and break whatever you like."
 	if raced:
 		shu = "AUNTIE SHU: The whole street watched you race on my little TV. I charged them all for the noodles, of course."
-	add_talk(Vector3(-16, 0.15, 16.2), "Talk to Auntie Shu", [shu])
+	add_talk(Vector3(-15.2, 0.15, 16.5), "Talk to Auntie Shu", [shu])
 
 	add_person("child_boy", Vector3(8, 0.15, 10), PI / 2)
 	add_person("child_girl", Vector3(9.4, 0.15, 10), -PI / 2)

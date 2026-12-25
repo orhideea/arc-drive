@@ -68,6 +68,7 @@ const CRUCIBLE_SPOT := Vector3(1.2, 0.3, -27.0)
 ## Below this height Jax has slipped out of the world, and is put back on the street.
 const FALL_LIMIT := -0.5
 const CutsceneProps := preload("res://cutscene/cutscene_props.gd")
+const PlaceProps := preload("res://places/place_props.gd")
 const CutsceneScript := preload("res://cutscene/cutscene.gd")
 const StoryDataScript := preload("res://story/story_data.gd")
 const NoodleCounter := preload("res://props/noodle_counter.gd")
@@ -120,6 +121,7 @@ func _ready() -> void:
 	if Game.side_fights_open():
 		add_pit_lift()
 	add_noodle_counter()
+	add_keepsakes()
 	if Game.has_flag("champion"):
 		add_trophy()
 	if Game.has_flag("has_crucible"):
@@ -386,6 +388,31 @@ func open_fight_board() -> void:
 	Messages.show_prompt("")
 	await FightBoard.open_over(self).closed
 	player.can_move = true
+
+
+## Makes the things Jax can examine look like what they are: the photo, the calendar,
+## the window with the camera across the road, the Mark One and the three snowglobes.
+func add_keepsakes() -> void:
+	$Garage/Photo.hide()
+	add_child(PlaceProps.make({"model": "photo", "at": [7.74, 1.75, -10.8], "yaw": -90}))
+	$Garage/Calendar.hide()
+	add_child(PlaceProps.make({"model": "calendar", "at": [-2.0, 1.8, -17.76]}))
+	$Garage/WindowPane.hide()
+	add_child(PlaceProps.make({"model": "tunnel_window", "at": [7.74, 2.2, -6.5], "yaw": -90}))
+	var camera := PlaceProps.make({"model": "ceiling_camera", "at": [7.66, 2.15, -6.3], "yaw": -90})
+	camera.scale = Vector3.ONE * 0.6
+	add_child(camera)
+	# The Mark One stays under its tarp until Jax shows it to Rook.
+	$Garage/Tarp.hide()
+	$Garage/SuitStencil.hide()
+	var suit := CutsceneProps.loader_suit("off" if Game.has_flag("seen_mark_one") else "half", false)
+	suit.position = Vector3(4.6, 0.3, -27.2)
+	add_child(suit)
+	for globe: MeshInstance3D in [$Snowglobe1, $Snowglobe2, $Snowglobe3]:
+		globe.mesh = null
+		var look := CutsceneProps.snowglobe(0.14, false)
+		look.position.y = -0.18
+		globe.add_child(look)
 
 
 ## Stools along Auntie Shu's counter, with people eating on some of them.
