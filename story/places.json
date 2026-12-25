@@ -39,6 +39,8 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "broken_seal", "after_flag": "rook_exposed", "at": [0, 1.35, 2.86]},
+   {"model": "packed_bag", "after_flag": "rook_stopped", "at": [0.9, 0, 2.3], "yaw": 25},
    {"model": "papers", "at": [3.15, 0.75, 0.6]},
    {"model": "drawings", "until_flag": "rook_stopped", "at": [-3.97, 1.45, -0.2], "yaw": 90},
    {"model": "tunnel_window", "at": [0, 1.6, -2.96]},

@@ -62,6 +62,10 @@ static func make(info: Dictionary) -> Node3D:
 			result = face_down_photo()
 		"workbench":
 			result = workbench()
+		"packed_bag":
+			result = packed_bag()
+		"broken_seal":
+			result = broken_seal()
 		"hover_bike":
 			result = hover_bike()
 		"cracks":
@@ -928,4 +932,29 @@ static func hover_bike() -> Node3D:
 		box(result, Vector3(0.8, 0.14, 0.5), Vector3(0, 0.46, z), Color(0.12, 0.13, 0.16))
 		box(result, Vector3(0.6, 0.03, 0.34), Vector3(0, 0.37, z), neon, 4.0)
 	add_solid(result, Vector3(0.8, 1.2, 2.6), Vector3(0, 0.7, 0))
+	return result
+
+
+## A full holdall, zipped, waiting by the door.
+static func packed_bag() -> Node3D:
+	var result := Node3D.new()
+	var cloth := Color(0.25, 0.42, 0.2)
+	box(result, Vector3(0.7, 0.32, 0.34), Vector3(0, 0.16, 0), cloth)
+	box(result, Vector3(0.66, 0.02, 0.05), Vector3(0, 0.33, 0), Color(0.75, 0.78, 0.8))
+	for x: float in [-0.14, 0.14]:
+		box(result, Vector3(0.05, 0.18, 0.04), Vector3(x, 0.4, 0), Color(0.08, 0.08, 0.1))
+	box(result, Vector3(0.33, 0.04, 0.04), Vector3(0, 0.49, 0), Color(0.08, 0.08, 0.1))
+	return result
+
+
+## An Aegis seal pasted across a door and then torn: two ends of tape with a gap between.
+static func broken_seal() -> Node3D:
+	var result := Node3D.new()
+	for side: float in [-1.0, 1.0]:
+		box(result, Vector3(0.42, 0.11, 0.01), Vector3(side * 0.32, side * 0.05, 0), Color(1, 0.8, 0.1), 0.6, side * 12.0)
+		var word := PROPS.floating_text("AEGIS", Color(0.05, 0.05, 0.08), 0.0014)
+		word.position = Vector3(side * 0.34, side * 0.055, -0.012)
+		word.rotation.y = PI
+		word.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+		result.add_child(word)
 	return result
