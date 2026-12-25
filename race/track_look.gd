@@ -21,6 +21,9 @@ static func apply(circuit: Node3D, look: String) -> void:
 		"sim":
 			make_sim(circuit, dressing)
 	circuit.add_child.call_deferred(dressing)
+	# The start gantry names the track being raced.
+	for sign_name in ["Sign", "SignBack"]:
+		circuit.get_node("StartGantry/" + sign_name).text = Game.TRACKS[look]
 
 
 ## Nothing below the road but cloud, with towers rising out of it.
