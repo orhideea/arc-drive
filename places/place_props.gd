@@ -287,7 +287,7 @@ static func statue() -> Node3D:
 		for player: AnimationPlayer in figure.find_children("*", "AnimationPlayer", true, false):
 			player.speed_scale = 0.0)
 	result.add_child(figure)
-	var bowl := PROPS.add_cylinder(result, 0.2, 0.22, Vector3(0, 2.0, 0.45), Color.WHITE)
+	var bowl := PROPS.add_cylinder(result, 0.11, 0.12, Vector3(-0.27, 2.24, 0.34), Color.WHITE)
 	bowl.material_override = stone
 	var chalk := PROPS.sigil(0.24, Color(0.9, 0.93, 0.9))
 	chalk.position = Vector3(0, 0.42, 0.52)
