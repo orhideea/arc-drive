@@ -2181,6 +2181,22 @@
   ],
   "facing": 0,
   "props": [
+   {"model": "cracks", "at": [0, 4, 21.52], "yaw": 180},
+   {"model": "office_desk", "at": [6, 0, -14]},
+   {"model": "office_desk", "at": [6, 0, -10]},
+   {"model": "office_desk", "at": [6, 0, -6]},
+   {"model": "office_desk", "at": [3, 0, -14]},
+   {"model": "office_desk", "at": [3, 0, -10]},
+   {"model": "office_desk", "at": [3, 0, -6]},
+   {"model": "office_desk", "at": [0, 0, -14]},
+   {"model": "office_desk", "at": [0, 0, -10]},
+   {"model": "office_desk", "at": [0, 0, -6]},
+   {"model": "office_desk", "at": [-3, 0, -14]},
+   {"model": "office_desk", "at": [-3, 0, -10]},
+   {"model": "office_desk", "at": [-3, 0, -6]},
+   {"model": "office_desk", "at": [-6, 0, -14]},
+   {"model": "office_desk", "at": [-6, 0, -10]},
+   {"model": "office_desk", "at": [-6, 0, -6]},
    {
     "box": [
      6,
@@ -2260,28 +2276,6 @@
     "color": "#ff2a6a",
     "glow": true,
     "solid": false
-   },
-   {
-    "grid": [
-     1.2,
-     0.9,
-     0.8
-    ],
-    "from": [
-     -6,
-     0.45,
-     -6
-    ],
-    "step": [
-     3,
-     0,
-     -4
-    ],
-    "count": [
-     5,
-     3
-    ],
-    "color": "#c8ccd4"
    },
    {
     "box": [
@@ -2792,6 +2786,8 @@
   ],
   "facing": 180,
   "props": [
+   {"model": "security_drone", "at": [1.3, 2.5, -13], "yaw": -25},
+   {"model": "security_drone", "at": [-1.3, 2.3, -9], "yaw": 30},
    {
     "box": [
      0.08,
@@ -3134,6 +3130,9 @@
   ],
   "facing": 180,
   "props": [
+   {"model": "smoke_plume", "at": [46, 6, -10]},
+   {"model": "smoke_plume", "at": [30, 12, -55]},
+   {"model": "smoke_plume", "at": [-34, 9, -40]},
    {
     "car": true,
     "at": [

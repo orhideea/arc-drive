@@ -62,6 +62,14 @@ static func make(info: Dictionary) -> Node3D:
 			result = face_down_photo()
 		"workbench":
 			result = workbench()
+		"cracks":
+			result = cracks()
+		"office_desk":
+			result = office_desk()
+		"security_drone":
+			result = security_drone()
+		"smoke_plume":
+			result = smoke_plume()
 		"wedged_doors":
 			result = wedged_doors()
 		"camp_bed":
@@ -824,4 +832,78 @@ static func camp_bed() -> Node3D:
 	PROPS.add_cylinder(result, 0.07, 0.14, Vector3(-0.68, 0.07, -0.6), Color(0.9, 0.9, 0.92), 0.15)
 	PROPS.add_cylinder(result, 0.055, 0.02, Vector3(-0.68, 0.145, -0.6), Color(0.25, 0.14, 0.06))
 	add_solid(result, Vector3(0.9, 0.5, 2.0), Vector3(0, 0.25, 0))
+	return result
+
+
+## A Helix security drone hanging in the air, sweeping a red beam across the water.
+static func security_drone() -> Node3D:
+	var result := Node3D.new()
+	var white := Color(0.75, 0.78, 0.84)
+	box(result, Vector3(0.45, 0.16, 0.45), Vector3.ZERO, white)
+	box(result, Vector3(0.12, 0.08, 0.05), Vector3(0, -0.02, 0.24), Color(1, 0.05, 0.1), 5.0)
+	for x: float in [-0.36, 0.36]:
+		box(result, Vector3(0.3, 0.03, 0.06), Vector3(x * 0.8, 0.05, 0), Color(0.15, 0.16, 0.2))
+		PROPS.add_cylinder(result, 0.18, 0.015, Vector3(x, 0.09, 0), Color(0.4, 0.45, 0.5, 0.5))
+	var beam := Node3D.new()
+	result.add_child(beam)
+	var light := PROPS.add_cone(beam, 0.55, 0.03, 2.6, Vector3(0, -1.35, 0), Color(1, 0.1, 0.15, 0.22), 2.0)
+	light.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	beam.rotation.x = -0.35
+	beam.ready.connect(func() -> void:
+		var sweep := beam.create_tween().set_loops()
+		sweep.tween_property(beam, "rotation:x", 0.35, 1.8).set_trans(Tween.TRANS_SINE)
+		sweep.tween_property(beam, "rotation:x", -0.35, 1.8).set_trans(Tween.TRANS_SINE))
+	return result
+
+
+## Smoke standing up from a fire far off among the towers.
+static func smoke_plume() -> Node3D:
+	var result := Node3D.new()
+	for i in 9:
+		var puff := MeshInstance3D.new()
+		puff.mesh = SphereMesh.new()
+		puff.mesh.radius = 1.6 + i * 0.55
+		puff.mesh.height = puff.mesh.radius * 2.0
+		puff.mesh.material = PROPS.material(Color(0.2, 0.2, 0.23, 0.75 - i * 0.05))
+		puff.position = Vector3(i * i * 0.12, i * 2.6, (i % 3) * 0.8)
+		result.add_child(puff)
+	box(result, Vector3(2.5, 1.2, 2.5), Vector3(0, -0.6, 0), Color(1, 0.45, 0.1), 3.0)
+	return result
+
+
+## An office desk left in a hurry: a screen still on, a full cup, and the chair swung
+## round to face +X.
+static func office_desk() -> Node3D:
+	var result := Node3D.new()
+	var white := Color(0.82, 0.84, 0.88)
+	var dark := Color(0.14, 0.15, 0.18)
+	box(result, Vector3(1.5, 0.06, 0.75), Vector3(0, 0.78, 0), white)
+	for x: float in [-0.7, 0.7]:
+		box(result, Vector3(0.06, 0.78, 0.7), Vector3(x, 0.39, 0), white.darkened(0.2))
+	box(result, Vector3(0.6, 0.36, 0.03), Vector3(-0.15, 1.08, -0.2), dark)
+	box(result, Vector3(0.55, 0.31, 0.01), Vector3(-0.15, 1.08, -0.18), Color(0.35, 0.7, 1), 1.2)
+	box(result, Vector3(0.06, 0.12, 0.05), Vector3(-0.15, 0.86, -0.22), dark)
+	PROPS.add_cylinder(result, 0.05, 0.12, Vector3(0.35, 0.87, 0.05), Color(1, 0.18, 0.55))
+	PROPS.add_cylinder(result, 0.04, 0.01, Vector3(0.35, 0.93, 0.05), Color(0.2, 0.1, 0.05))
+	var chair := Node3D.new()
+	chair.position = Vector3(0.15, 0, 0.75)
+	chair.rotation.y = PI / 2.0
+	result.add_child(chair)
+	box(chair, Vector3(0.5, 0.08, 0.5), Vector3(0, 0.48, 0), dark)
+	box(chair, Vector3(0.48, 0.65, 0.08), Vector3(0, 0.85, -0.23), dark)
+	PROPS.add_cylinder(chair, 0.04, 0.42, Vector3(0, 0.23, 0), white.darkened(0.4))
+	box(chair, Vector3(0.55, 0.04, 0.08), Vector3(0, 0.04, 0), dark)
+	box(chair, Vector3(0.08, 0.04, 0.55), Vector3(0, 0.04, 0), dark)
+	add_solid(result, Vector3(1.5, 0.9, 0.75), Vector3(0, 0.45, 0))
+	return result
+
+
+## Jagged cracks running down through a wall of lettering, about eight metres wide.
+static func cracks() -> Node3D:
+	var result := Node3D.new()
+	for i in 14:
+		var at := Vector3(-3.9 + i * 0.6, 0.18 - (i % 3) * 0.09, 0)
+		for part in 4:
+			var lean := 32.0 if (part + i) % 2 else -32.0
+			box(result, Vector3(0.022, 0.2, 0.004), at + Vector3(0.05 if part % 2 else -0.05, 0.28 - part * 0.17, 0), Color(0.45, 0.45, 0.5), 0.0, lean)
 	return result

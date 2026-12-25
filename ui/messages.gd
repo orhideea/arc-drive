@@ -125,7 +125,8 @@ func show_line(line: String) -> void:
 		speaker = line.substr(0, split)
 		text = line.substr(split + 2)
 	speaker_label.text = speaker
-	speaker_label.visible = speaker != ""
+	# A caption has no one speaking it, so it gets no name.
+	speaker_label.visible = speaker != "" and speaker != "CAPTION"
 	var speaker_key := speaker.get_slice(" ", 0)
 	text_label.modulate = SPEAKER_COLORS.get(speaker_key, Color.WHITE) if speaker != "" else THOUGHT_COLOR
 	speaker_label.modulate = text_label.modulate
