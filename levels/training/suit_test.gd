@@ -49,7 +49,7 @@ var step_time := 0.0
 
 
 func _ready() -> void:
-	player = ARENA.set_up_suit_fight(self, Vector3(1.0, 0.4, -19.8), 0.0)
+	player = ARENA.set_up_suit_fight(self, Vector3(1.0, 0.4, -21.0), 0.0)
 	fighter = player.get_node("Fighter")
 	fighter.health_changed.connect(hud.show_health)
 	fighter.heat_changed.connect(_on_heat_changed)

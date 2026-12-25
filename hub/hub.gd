@@ -121,7 +121,11 @@ func _ready() -> void:
 	if Game.side_fights_open():
 		add_pit_lift()
 	add_noodle_counter()
-	add_keepsakes()
+	add_keepsakes(self)
+	# The Mark One stays under its tarp until Jax shows it to Rook.
+	var suit := CutsceneProps.loader_suit("off" if Game.has_flag("seen_mark_one") else "half", false)
+	suit.position = Vector3(4.6, 0.3, -27.2)
+	add_child(suit)
 	if Game.has_flag("champion"):
 		add_trophy()
 	if Game.has_flag("has_crucible"):
@@ -390,25 +394,19 @@ func open_fight_board() -> void:
 	player.can_move = true
 
 
-## Makes the things Jax can examine look like what they are: the photo, the calendar,
-## the window with the camera across the road, the Mark One and the three snowglobes.
-func add_keepsakes() -> void:
-	$Garage/Photo.hide()
-	add_child(PlaceProps.make({"model": "photo", "at": [7.74, 1.75, -10.8], "yaw": -90}))
-	$Garage/Calendar.hide()
-	add_child(PlaceProps.make({"model": "calendar", "at": [-2.0, 1.8, -17.76]}))
-	$Garage/WindowPane.hide()
-	add_child(PlaceProps.make({"model": "tunnel_window", "at": [7.74, 2.2, -6.5], "yaw": -90}))
+## Makes the things in the garage look like what they are: the photo, the calendar, the window
+## with the camera across the road and the three snowglobes. The fights in the garage use this too.
+static func add_keepsakes(street: Node3D) -> void:
+	for placeholder in ["Photo", "Calendar", "WindowPane", "Tarp", "SuitStencil"]:
+		street.get_node("Garage/" + placeholder).hide()
+	street.add_child(PlaceProps.make({"model": "photo", "at": [7.74, 1.75, -10.8], "yaw": -90}))
+	street.add_child(PlaceProps.make({"model": "calendar", "at": [-2.0, 1.8, -17.76]}))
+	street.add_child(PlaceProps.make({"model": "tunnel_window", "at": [7.74, 2.2, -6.5], "yaw": -90}))
 	var camera := PlaceProps.make({"model": "ceiling_camera", "at": [7.66, 2.15, -6.3], "yaw": -90})
 	camera.scale = Vector3.ONE * 0.6
-	add_child(camera)
-	# The Mark One stays under its tarp until Jax shows it to Rook.
-	$Garage/Tarp.hide()
-	$Garage/SuitStencil.hide()
-	var suit := CutsceneProps.loader_suit("off" if Game.has_flag("seen_mark_one") else "half", false)
-	suit.position = Vector3(4.6, 0.3, -27.2)
-	add_child(suit)
-	for globe: MeshInstance3D in [$Snowglobe1, $Snowglobe2, $Snowglobe3]:
+	street.add_child(camera)
+	for name_of_globe in ["Snowglobe1", "Snowglobe2", "Snowglobe3"]:
+		var globe: MeshInstance3D = street.get_node(name_of_globe)
 		globe.mesh = null
 		var look := CutsceneProps.snowglobe(0.14, false)
 		look.position.y = -0.18

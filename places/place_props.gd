@@ -255,6 +255,23 @@ static func photo() -> Node3D:
 	return result
 
 
+## Rook's broom on a drill motor, for the suit test. "Arm" is the part that swings.
+static func broom_drill() -> Node3D:
+	var result := Node3D.new()
+	var iron := Color(0.2, 0.2, 0.23)
+	box(result, Vector3(0.6, 0.08, 0.6), Vector3(0, 0.04, 0), iron)
+	box(result, Vector3(0.1, 1.2, 0.1), Vector3(0, 0.66, 0), iron)
+	box(result, Vector3(0.22, 0.2, 0.34), Vector3(0, 1.34, 0), Color(0.95, 0.65, 0.05))
+	var arm := Node3D.new()
+	arm.name = "Arm"
+	arm.position.y = 1.5
+	result.add_child(arm)
+	box(arm, Vector3(0.05, 0.05, 1.5), Vector3(0, 0, 0.75), Color(0.6, 0.4, 0.2))
+	box(arm, Vector3(0.55, 0.1, 0.14), Vector3(0, 0, 1.52), Color(0.75, 0.15, 0.1))
+	box(arm, Vector3(0.52, 0.22, 0.1), Vector3(0, -0.15, 1.52), Color(0.85, 0.7, 0.35))
+	return result
+
+
 ## The mag-rail's sliding doors, lit, with the line's name over them.
 static func station_door() -> Node3D:
 	# Solid, so the camera stays on the near side of it.

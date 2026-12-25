@@ -24,6 +24,8 @@ const MODELS := {
 	"fused": preload("res://characters/trooper.tscn"),
 }
 const BOLT := preload("res://enemies/shock_bolt.gd")
+const PROPS := preload("res://cutscene/cutscene_props.gd")
+const PlaceProps := preload("res://places/place_props.gd")
 const MAGENTA := Color(1, 0.1, 0.55)
 
 @export_enum("trooper", "shock", "vey", "dummy", "broom", "hex", "puppet", "fused") var kind := "trooper"
@@ -42,6 +44,8 @@ var arena: Node
 var player: Player
 var attacks_made := 0
 var enraged := false
+## What the suit test's targets look like, in place of a body.
+var rig: Node3D
 
 @onready var model: Person = $Model
 @onready var glow: OmniLight3D = $Glow
@@ -119,6 +123,10 @@ func _ready() -> void:
 			damage = 0.0
 			windup_time = 1.0
 	health = max_health
+	if kind in ["dummy", "broom"]:
+		model.hide()
+		rig = PROPS.dummy() if kind == "dummy" else PlaceProps.broom_drill()
+		add_child(rig)
 	model.idle_animation = "Pistol_Idle" if kind == "shock" else "Idle_Shield"
 
 
@@ -126,6 +134,8 @@ func _physics_process(delta: float) -> void:
 	if state == "dead":
 		return
 	state_time += delta
+	if rig:
+		move_rig(delta)
 	if not is_on_floor():
 		velocity.y -= 18.0 * delta
 	else:
@@ -191,6 +201,22 @@ func get_chase_direction(direction: Vector3, distance: float) -> Vector3:
 	if distance < 3.2 and not has_attack_token:
 		return direction.cross(Vector3.UP) * 0.5
 	return direction if distance > attack_range * 0.8 else Vector3.ZERO
+
+
+## The dummy rocks back when staggered; the broom winds back, then swings through.
+func move_rig(delta: float) -> void:
+	# Props face +Z and people face -Z.
+	rig.rotation.y = model.rotation.y + PI
+	if kind == "dummy":
+		rig.rotation.x = lerp_angle(rig.rotation.x, -0.35 if is_staggered() else 0.0, 10.0 * delta)
+		return
+	var swing := 0.0
+	if state == "windup":
+		swing = -2.0
+	elif state == "recover":
+		swing = 1.4
+	var arm: Node3D = rig.get_node("Arm")
+	arm.rotation.y = lerp_angle(arm.rotation.y, swing, (18.0 if state == "recover" else 5.0) * delta)
 
 
 func can_see_player() -> bool:

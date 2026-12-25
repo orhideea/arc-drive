@@ -78,6 +78,7 @@ static func set_up_suit_fight(scene: Node3D, start: Vector3, facing: float) -> P
 	suit_player.position = start
 	suit_player.rotation = Vector3(0, facing, 0)
 	scene.add_child(street)
+	load("res://hub/hub.gd").add_keepsakes(street)
 	# Nothing in the garage can be used mid-fight.
 	suit_player.get_node("Reach").collision_mask = 0
 	var camera := street.get_node("ChaseCamera")
