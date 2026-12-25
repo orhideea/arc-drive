@@ -158,10 +158,11 @@ func _ready() -> void:
 		add_child(Contagion.new())
 	if Act1Street.STEPS.has(step.get("id", "")):
 		add_child(Act1Street.new())
-	if Seams.STEPS.has(step.get("id", "")):
+	if GlobeStreet.STEPS.has(step.get("id", "")):
 		var globe := GlobeStreet.new()
 		globe.player = player
 		add_child(globe)
+	if Seams.STEPS.has(step.get("id", "")):
 		var seams := Seams.new()
 		seams.player = player
 		seams.seams = Seams.STREET_SEAMS
