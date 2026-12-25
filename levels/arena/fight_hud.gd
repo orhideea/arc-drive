@@ -63,6 +63,9 @@ func hide_boss() -> void:
 
 ## "leave" shows Continue after a loss too, with no retry, such as after a paid bout.
 func show_results(title: String, text: String, reward: String, won: bool, leave := false) -> void:
+	# A tip or banner still up would be drawn across the result.
+	Messages.tip_panel.hide()
+	%Message.text = ""
 	%Title.text = title
 	%Text.text = text
 	var medal: String = Game.record_fight(won, health_share)
