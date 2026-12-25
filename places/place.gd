@@ -594,7 +594,7 @@ func add_person(info: Dictionary) -> void:
 	# Someone who has changed, such as an ally woken up inside the Globe.
 	if info.has("awake_flag") and Game.has_flag(info.awake_flag):
 		lines = info.awake_talk
-	var spot := add_spot(info.at, "Talk to " + info.id.capitalize())
+	var spot := add_spot(info.at, "Talk to " + info.get("name", info.id.capitalize()))
 	spot.position.y = 1.0
 	spot.first_look = PackedStringArray(lines)
 	spot.later_look = PackedStringArray(info.get("talk_again", []))

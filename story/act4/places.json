@@ -294,7 +294,7 @@
     ]
    },
    {
-    "id": "diner_left",
+    "id": "diner_left", "name": "Diner",
     "scene": "guild_worker",
     "at": [
      -2.0,
@@ -314,7 +314,7 @@
     }
    },
    {
-    "id": "diner_right",
+    "id": "diner_right", "name": "Diner",
     "scene": "miner",
     "at": [
      2.0,

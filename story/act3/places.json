@@ -472,7 +472,7 @@
     ]
    },
    {
-    "id": "warden_2",
+    "id": "warden_2", "name": "Warden",
     "scene": "warden_white",
     "at": [
      -6.6,
@@ -951,7 +951,7 @@
     }
    },
    {"id": "builder", "scene": "guild_worker", "at": [-12.8, 0, -4], "yaw": 270, "pose": "Interact", "talk": ["BUILDER: Moxie pays in parts Helix won't sell you. Helix won't sell you anything, so that's most parts."]},
-   {"id": "builder_2", "scene": "moth", "at": [-12.8, 0, 4], "yaw": 270, "pose": "Interact", "talk": ["BUILDER: Don't touch my robot. It bites. I built it to bite."]},
+   {"id": "builder_2", "name": "Builder", "scene": "moth", "at": [-12.8, 0, 4], "yaw": 270, "pose": "Interact", "talk": ["BUILDER: Don't touch my robot. It bites. I built it to bite."]},
    {
     "id": "dex",
     "scene": "dex",

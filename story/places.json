@@ -144,7 +144,7 @@
     ]
    },
    {
-    "id": "rook_convinced",
+    "id": "rook_convinced", "name": "Rook",
     "scene": "rook",
     "at": [
      1.8,
@@ -167,7 +167,7 @@
     ]
    },
    {
-    "id": "rook_stopped",
+    "id": "rook_stopped", "name": "Rook",
     "scene": "rook",
     "at": [
      1.8,
@@ -189,7 +189,7 @@
     ]
    },
    {
-    "id": "rook_exposed",
+    "id": "rook_exposed", "name": "Rook",
     "scene": "rook",
     "at": [
      1.8,

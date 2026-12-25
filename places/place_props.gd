@@ -159,6 +159,8 @@ static func tunnel_window() -> Node3D:
 		box(result, Vector3(0.06, 1.42, 0.08), Vector3(x, 0, 0.03), frame)
 	for y: float in [-0.68, 0.68]:
 		box(result, Vector3(2.3, 0.07, 0.1), Vector3(0, y, 0.04), frame)
+	# Keeps the camera from backing into the window.
+	add_solid(result, Vector3(2.3, 1.42, 0.12), Vector3(0, 0, 0.03))
 	return result
 
 
