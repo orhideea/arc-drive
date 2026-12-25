@@ -358,7 +358,7 @@ size = Vector3(4, 1.1, 1.2)
 size = Vector3(4, 1.1, 1.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_80"]
-material = SubResource("GlowAmber")
+material = ExtResource("mat_wood")
 size = Vector3(5, 0.15, 2.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_81"]
