@@ -2066,6 +2066,7 @@
    }
   ],
   "props": [
+   {"model": "hover_bike", "at": [-2.4, 0, -5.4], "yaw": 180},
    {
     "box": [
      4,
@@ -2349,21 +2350,7 @@
     ],
     "color": "#101820"
    },
-   {
-    "box": [
-     0.7,
-     0.7,
-     0.7
-    ],
-    "at": [
-     0,
-     1.35,
-     -3
-    ],
-    "color": "#ffffff",
-    "glow": true,
-    "solid": false
-   }
+   {"kind": "snowglobe", "size": 0.35, "at": [0, 1, -3]}
   ],
   "signs": [
    {
