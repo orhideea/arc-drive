@@ -2319,9 +2319,10 @@
   ],
   "facing": 0,
   "props": [
-   {"box": [2.4, 1.5, 0.05], "at": [1.0, 1.8, -12.95], "color": "#8ac8ff", "glow": true, "solid": false},
-   {"box": [2.4, 0.55, 0.06], "at": [1.0, 1.32, -12.93], "color": "#4a9a50", "glow": true, "solid": false},
-   {"box": [2.6, 0.08, 0.1], "at": [1.0, 0.99, -12.92], "color": "#d8dde4", "glow": false, "solid": false},
+   {"model": "garden_screen", "at": [1.0, 1.75, -12.96]},
+   {"model": "heart_monitor", "at": [3.45, 1.3, -10.4], "yaw": -35},
+   {"model": "card", "at": [1.3, 0.7, -9.3], "yaw": 15},
+   {"model": "ceiling_camera", "at": [-4.4, 2.35, -12.4], "yaw": 40},
    {
     "box": [
      3.2,
@@ -2335,21 +2336,7 @@
     ],
     "color": "#ffffff"
    },
-   {
-    "box": [
-     3.4,
-     0.05,
-     1.0
-    ],
-    "at": [
-     -2.5,
-     1.12,
-     8
-    ],
-    "color": "#ff2a8a",
-    "glow": true,
-    "solid": false
-   },
+   {"box": [3.4, 0.05, 1.0], "at": [-2.5, 1.12, 8], "color": "#ff2a8a", "glow": false, "solid": false},
    {
     "box": [
      0.06,
@@ -2469,35 +2456,6 @@
    },
    {
     "box": [
-     0.5,
-     0.6,
-     0.25
-    ],
-    "at": [
-     3.6,
-     1.3,
-     -10.2
-    ],
-    "color": "#f4f6fa",
-    "glow": true
-   },
-   {
-    "box": [
-     0.25,
-     0.18,
-     0.02
-    ],
-    "at": [
-     1.3,
-     0.8,
-     -9.3
-    ],
-    "color": "#00e5ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
      0.6,
      0.7,
      0.5
@@ -2508,36 +2466,6 @@
      -9.3
     ],
     "color": "#d8dee8"
-   },
-   {
-    "box": [
-     3.2,
-     1.5,
-     0.05
-    ],
-    "at": [
-     1.0,
-     1.7,
-     -12.95
-    ],
-    "color": "#b8c8ff",
-    "glow": true,
-    "solid": false
-   },
-   {
-    "box": [
-     0.2,
-     0.15,
-     0.2
-    ],
-    "at": [
-     -4.6,
-     3.0,
-     -12.6
-    ],
-    "color": "#ffffff",
-    "glow": true,
-    "solid": false
    }
   ],
   "signs": [
