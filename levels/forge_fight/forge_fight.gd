@@ -27,7 +27,7 @@ var over := false
 
 
 func _ready() -> void:
-	player = PIT_FIGHT.set_up_place_fight(self, "sealed_forge", Vector3(0, 0.4, 4), 0.0, SUIT.instantiate())
+	player = PIT_FIGHT.set_up_place_fight(self, "sealed_forge", Vector3(0, 0.4, 6.5), 0.0, SUIT.instantiate())
 	# A soft light over the floor, so Hex stands out from the dark walls.
 	var fill := OmniLight3D.new()
 	fill.light_color = Color(0.85, 0.9, 1.0)
@@ -56,7 +56,8 @@ func _ready() -> void:
 	hex.arena = self
 	hex.player = player
 	add_child(hex)
-	hex.global_position = Vector3(0, 0.3, -4)
+	# In front of the forge, where Hex can reach Jax.
+	hex.global_position = Vector3(0.5, 0.3, 2.8)
 	hex.max_health = HEX_HEALTH
 	hex.health = HEX_HEALTH
 	hex_glow = OmniLight3D.new()
